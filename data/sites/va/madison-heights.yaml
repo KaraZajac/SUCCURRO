@@ -10,7 +10,7 @@
   external_ids: {usda_master: Cycle 01_VA_SFSP_0027}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/amherst-county-community-health-center
   name: Amherst County Community Health Center
   categories:
@@ -24,7 +24,7 @@
   external_ids: {bphc: BPS-H80-038666}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/eagle-s-nest
   name: Eagle's Nest
   org: va/blue-ridge-area-food-bank
@@ -39,7 +39,7 @@
   external_ids: {va-blue-ridge-area-food-bank: eagle-s-nest}
   sources:
   - foodbank/va-blue-ridge-area-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/elon-elem
   name: Elon Elem
   categories:
@@ -52,7 +52,7 @@
   external_ids: {usda_master: Cycle 01_VA_SFSP_0025}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/faith-baptist-church
   name: Faith Baptist Church
   org: va/blue-ridge-area-food-bank
@@ -68,7 +68,7 @@
   external_ids: {va-blue-ridge-area-food-bank: faith-baptist-church}
   sources:
   - foodbank/va-blue-ridge-area-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/gospel-community-connecting-point
   name: Gospel Community Connecting Point
   org: va/blue-ridge-area-food-bank
@@ -78,11 +78,13 @@
   geo: {lat: 37.42818, lng: -79.15357}
   phone: 434-442-0680
   hours:
+  - {days: [sun], open: '09:30', close: '10:30', note: Meals only}
+  - {days: [wed], open: '09:00', close: '11:00', note: Meals only}
   - {days: [sat], open: '10:00', close: '11:30', note: 1st and 3rd Saturdays}
   external_ids: {va-blue-ridge-area-food-bank: park-view-at-connecting-point}
   sources:
   - foodbank/va-blue-ridge-area-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/grace-baptist-church-grace-s-cupboard
   name: Grace Baptist Church- Grace's Cupboard
   org: va/blue-ridge-area-food-bank
@@ -97,7 +99,7 @@
   external_ids: {va-blue-ridge-area-food-bank: grace-baptist-church-grace-s-cupboard}
   sources:
   - foodbank/va-blue-ridge-area-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/james-river-dental-clinic
   name: James River Dental Clinic
   categories:
@@ -110,7 +112,7 @@
   external_ids: {bphc: BPS-H80-042164}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/johnson-health-center-community-dental-program
   name: Johnson Health Center Community - Dental Program
   categories:
@@ -124,7 +126,7 @@
   external_ids: {bphc: BPS-H80-029753}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/johnson-health-center-mobile-medical-van-1
   name: Johnson Health Center - Mobile Medical Van 1
   categories:
@@ -137,7 +139,7 @@
   external_ids: {bphc: BPS-H80-032606}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/lyncag-head-start-madison-heights
   name: LynCAG Head Start Madison Heights
   categories:
@@ -150,7 +152,7 @@
   phone: 434-849-7542
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/madison-heights-christian-church
   name: Madison Heights Christian Church
   categories:
@@ -161,7 +163,7 @@
   external_ids: {lfp: '463'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/madison-heights-elem
   name: Madison Heights Elem
   categories:
@@ -174,30 +176,32 @@
   external_ids: {usda_master: Cycle 01_VA_SFSP_0022}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/monacan-health-center
   name: Monacan Health Center
   categories:
   - health
   description: IHS health center
-  address: {street: 111 Highview Drive, city: Madison Heights, state: va, zip: '24572'}
+  address: {street: 108 Dixie Airport Road, city: Madison Heights, state: va, zip: '24572'}
   geo: {lat: 37.47781, lng: -79.11721}
   place: '5148520'
-  phone: 434-363-4864
+  phone: 434-322-8900
   website: https://www.ihs.gov/nashville/healthcarefacilities/
   services:
   - Full Ambulatory Care
   - Behavioral Health
+  - Cognitive Assessments
   - Dentistry
-  - Diabetes Care
+  - Diabetes Education
   - Health Promotion & Disease Prevention
   - Lab
   - Pharmacy
   - Primary Care
+  - Purchased/Referred Care (PRC) Program
   external_ids: {asufac: '519205'}
   sources:
   - ihs/find-health-care
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/monacan-indian-nation
   name: Monacan Indian Nation
   org: va/blue-ridge-area-food-bank
@@ -215,7 +219,7 @@
   external_ids: {va-blue-ridge-area-food-bank: monacan-indian-nation}
   sources:
   - foodbank/va-blue-ridge-area-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/monelison-middle
   name: Monelison Middle
   categories:
@@ -228,7 +232,7 @@
   external_ids: {usda_master: Cycle 01_VA_SFSP_0021}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/neighbors-helping-neighbors
   name: Neighbors Helping Neighbors
   org: va/blue-ridge-area-food-bank
@@ -244,7 +248,22 @@
   external_ids: {va-blue-ridge-area-food-bank: neighbors-helping-neighbors}
   sources:
   - foodbank/va-blue-ridge-area-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
+- id: va/madison-heights/red-truck-ministries-at-mt-carmel-baptist-church
+  name: Red Truck Ministries at Mt. Carmel Baptist Church
+  org: va/blue-ridge-area-food-bank
+  categories:
+  - food-pantry
+  place: '5148520'
+  geo: {lat: 37.42605, lng: -79.15094}
+  phone: 434-846-4064
+  website: https://www.redtruckministry.org/
+  hours:
+  - {days: [tue], open: '10:00', close: '11:00'}
+  external_ids: {va-blue-ridge-area-food-bank: red-truck-ministries-at-mr-carmel-baptist-church}
+  sources:
+  - foodbank/va-blue-ridge-area-food-bank
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/red-truck-ministries-rebirth-church
   name: Red Truck Ministries – Rebirth Church
   org: va/blue-ridge-area-food-bank
@@ -260,7 +279,7 @@
   external_ids: {va-blue-ridge-area-food-bank: red-truck-ministries-rebirth-church}
   sources:
   - foodbank/va-blue-ridge-area-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/scott-zion-baptist-church
   name: Scott Zion Baptist Church
   categories:
@@ -274,7 +293,7 @@
   external_ids: {usda_master: Cycle 01_VA_SFSP_0031}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: va/madison-heights/solid-rock-church
   name: Solid Rock Church
   org: va/blue-ridge-area-food-bank
@@ -292,7 +311,7 @@
   external_ids: {va-blue-ridge-area-food-bank: solid-rock-church}
   sources:
   - foodbank/va-blue-ridge-area-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: va/madison-heights/tanglewood-mobile-home-park
   name: Tanglewood Mobile Home Park
   categories:
@@ -306,4 +325,4 @@
   external_ids: {usda_master: Cycle 01_VA_SFSP_0030}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

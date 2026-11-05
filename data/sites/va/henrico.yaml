@@ -21,7 +21,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5144280'
 - id: va/henrico/dominion-care
@@ -41,21 +41,15 @@
   website: https://dominion.care/
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Young adults
-  - Adult women
-  - Adult men
-  - Seniors or older adults
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
-  eligibility: Serves young adults, adults, seniors.
+  - Persons with post-traumatic stress disorder (PTSD)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5123744'
 - id: va/henrico/dorey-park-rec-center
@@ -77,7 +71,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5170256'
 - id: va/henrico/eastern-henrico-rec-center
@@ -99,7 +93,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5124496'
 - id: va/henrico/exceptional-learning-center
@@ -121,7 +115,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5152904'
 - id: va/henrico/henrico-area-mental-health-and-developmental-ser
@@ -155,7 +149,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5123744'
 - id: va/henrico/henrico-arms-connect
@@ -177,7 +171,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5152904'
 - id: va/henrico/henrico-county-department-of-social-services
@@ -195,9 +189,9 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
-  geo: {lat: 37.62836, lng: -77.50965}
+  geo: {lat: 37.62836, lng: -77.50964}
   place: '5144280'
 - id: va/henrico/next-frontier-recovery-llc
   name: Next Frontier Recovery LLC
@@ -225,7 +219,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5179560'
 - id: va/henrico/oakland-connect
@@ -247,7 +241,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5152904'
 - id: va/henrico/parham-doctors-hospital-center-for-emotional-gro
@@ -272,7 +266,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5144280'
 - id: va/henrico/phases-prep-academy
@@ -293,7 +287,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5137032'
 - id: va/henrico/quioccasin-baptist-church
@@ -314,7 +308,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5179560'
 - id: va/henrico/richfield-place-connect
@@ -336,10 +330,38 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5114544'
 - id: va/henrico/river-city-integrate-counseling-services
+  name: River City Integrate Counseling Services
+  categories:
+  - su-treatment
+  - mh-treatment
+  - lgbtq-affirming
+  address:
+    street: 2604 North Parham Road
+    city: Henrico
+    state: va
+    zip: '23294'
+  geo:
+    lat: 37.62537
+    lng: -77.55259
+  phone: 804-230-0999
+  website: https://www.rivercityccs.com
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified:
+    'on': '2026-11-05'
+    method: api
+  place: '5139920'
+- id: va/henrico/river-city-integrate-counseling-services-2
   name: River City Integrate Counseling Services
   categories:
   - su-treatment
@@ -355,13 +377,21 @@
   website: https://www.rivercityccs.com
   services:
   - Outpatient
+  - Residential/24-hour residential
   - Regular outpatient treatment
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  - Short-term residential
+  - Pregnant/postpartum women
+  - Veterans
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced trauma
+  eligibility: Serves children/adolescents, young adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5139920'
 - id: va/henrico/st-luke-apartments
@@ -382,7 +412,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5124496'
 - id: va/henrico/st-mary-st-philopater
@@ -403,6 +433,6 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
   place: '5123744'

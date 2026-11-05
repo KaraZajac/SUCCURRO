@@ -6,26 +6,25 @@
   address: {street: 1009 North Georgetown Street, city: Round Rock, state: tx, zip: '78664'}
   place: '4863500'
   geo: {lat: 30.51674, lng: -97.66915}
-  phone: 512-244-8480
+  phone: 844-309-6385
   website: https://www.bbtrails.org
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Adolescents
-  - Adult women
-  - Adult men
+  - Young adults
+  - Veterans
+  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  languages:
-  - en
-  - es
+  - Clients who have experienced trauma
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/communitycare-mays-crossing
   name: CommUnityCare Mays Crossing
   categories:
@@ -38,7 +37,7 @@
   external_ids: {bphc: BPS-H80-029647}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/deep-wood-el
   name: Deep Wood El
   categories:
@@ -50,7 +49,7 @@
   external_ids: {usda_master: Cycle 06_TX_SSO_0822}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/double-file-trail-el
   name: Double File Trail El
   categories:
@@ -62,7 +61,7 @@
   external_ids: {usda_master: Cycle 06_TX_SSO_0881}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/eixsys-healthcare-system-inc
   name: EIXSYS Healthcare System, Inc.
   categories:
@@ -102,7 +101,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/grace-lutheran-church-little-free-pantry
   name: Grace Lutheran Church Little Free Pantry
   categories:
@@ -113,7 +112,7 @@
   external_ids: {lfp: '4720'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: tx/round-rock/hopewell-middle-school
   name: Hopewell Middle School
   categories:
@@ -125,7 +124,7 @@
   external_ids: {usda_master: Cycle 06_TX_SSO_1411}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/idea-round-rock-tech-academy
   name: Idea Round Rock Tech Academy
   categories:
@@ -137,7 +136,7 @@
   external_ids: {usda_master: Cycle 06_TX_SSO_1512}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/lone-star-circle-of-care-at-round-rock-health-cl
   name: Lone Star Circle of Care at Round Rock Health Clinic
   categories:
@@ -151,7 +150,7 @@
   external_ids: {bphc: BPS-H80-005459}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/lone-star-circle-of-care-at-texas-a-m-health-sci
   name: Lone Star Circle of Care at Texas A&M Health Science Center
   categories:
@@ -165,7 +164,36 @@
   external_ids: {bphc: BPS-H80-009390}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: tx/round-rock/oakvine-recovery-center-administrative-location
+  name: Oakvine Recovery Center Administrative Location
+  categories:
+  - su-treatment
+  address: {street: 2631 Gattis School Road, city: Round Rock, state: tx, zip: '78664'}
+  place: '4863500'
+  geo: {lat: 30.49508, lng: -97.64771}
+  phone: 512-745-9446
+  website: https://www.oakvinerecovery.com
+  services:
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/pathlight-mood-and-anxiety-center
   name: Pathlight Mood and Anxiety Center
   categories:
@@ -178,11 +206,12 @@
   services:
   - Partial hospitalization/day treatment
   - Clients who have experienced trauma
+  - Persons with eating disorders
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/round-rock-h-s
   name: Round Rock H S
   categories:
@@ -194,7 +223,7 @@
   external_ids: {usda_master: Cycle 06_TX_SSO_2767}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/round-rock-h-s-2
   name: Round Rock H S
   categories:
@@ -206,7 +235,7 @@
   external_ids: {usda_master: Cycle 14_TX_SSO_2921}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/round-rock-head-start-0-5
   name: Round Rock Head Start 0-5
   categories:
@@ -218,7 +247,7 @@
   geo: {lat: 30.51078, lng: -97.66858}
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/round-rock-housing-authority
   name: Round Rock Housing Authority
   categories:
@@ -230,7 +259,7 @@
   phone: 512-255-9159
   sources:
   - hud/resource-locator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/round-rock/sacred-herat-community-clinic
   name: Sacred Herat Community Clinic
   categories:
@@ -272,4 +301,4 @@
   external_ids: {usda_master: Cycle 01_TX_SSO_1605}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

@@ -35,7 +35,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mi/allegan/allegan-tech-center-41m000164
   name: Allegan Tech Center - 41M000164
@@ -57,7 +57,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mi/allegan/arbor-circle-outpatient-csl-services-allegan-cou
   name: Arbor Circle Outpatient Csl Services Allegan County
@@ -77,15 +77,12 @@
   website: https://www.arborcircle.org
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mi/allegan/community-action-of-allegan-county
   name: Community Action of Allegan County
@@ -104,9 +101,32 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
-  geo: {lat: 42.52757, lng: -85.84767}
+  geo: {lat: 42.52758, lng: -85.84767}
+- id: mi/allegan/community-action-of-allegan-county-2
+  name: Community Action of Allegan County
+  org: mi/feeding-america-west-michigan
+  categories:
+  - food-pantry
+  address:
+    street: 323 Water St
+    city: Allegan
+    state: mi
+    zip: '49010'
+  place: '2601260'
+  geo:
+    lat: 42.52797
+    lng: -85.84849
+  phone: 269-673-5472
+  website: https://communityactionallegan.org/our-services/
+  external_ids:
+    mi-feeding-america-west-michigan: '272084'
+  sources:
+  - foodbank/mi-feeding-america-west-michigan
+  verified:
+    'on': '2026-11-05'
+    method: scrape
 - id: mi/allegan/ehs-exp-home-based
   name: EHS Exp Home Based
   categories:
@@ -126,7 +146,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mi/allegan/home-based-hs-and-ehs
   name: Home Based (HS and EHS)
@@ -147,7 +167,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mi/allegan/l-e-white-middle-school-030300059
   name: L.E. White Middle School - 030300059
@@ -170,7 +190,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mi/allegan/onpoint
   name: OnPoint
@@ -190,21 +210,19 @@
   website: https://www.onpointallegan.org
   services:
   - Outpatient
-  - Outpatient detoxification
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Pregnant/postpartum women
-  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Young adults
+  - Seniors or older adults
+  - Veterans
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced trauma
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mi/allegan/renewed-hope-free-health-clinic
   name: Renewed Hope Free Health Clinic
@@ -250,5 +268,5 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api

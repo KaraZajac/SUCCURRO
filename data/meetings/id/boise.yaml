@@ -14,7 +14,26 @@
   external_ids: {ms_society: boise-ms-self-help-group}
   sources:
   - ms-society/self-help-groups
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
+- id: id/boise/boise-open-topic-meeting
+  name: Boise Open Topic Meeting
+  program: oa
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: thu, time: '12:00', duration_min: 60}
+  format: in-person
+  types:
+  - literature
+  - topics-vary
+  venue: {street: '2206 N Cole Road, 1st Floor, Davis Room', city: Boise, state: id, zip: '83704'}
+  languages:
+  - en
+  url: https://oa.org/meetings/802355/
+  external_ids: {oa: '802355'}
+  sources:
+  - oa/meeting-finder
+  verified: {'on': '2026-11-05', method: api}
 - id: id/boise/friday-aca
   name: Friday ACA
   program: aca
@@ -37,25 +56,7 @@
   external_ids: {aca: '1688', wso: ID042}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
-- id: id/boise/monthly-support-group-meeting-in-person
-  name: Monthly Support Group Meeting (In Person)
-  program: pflag
-  categories:
-  - lgbtq
-  - family-support
-  - peer-support
-  org: id/pflag-boise-treasure-valley
-  schedule:
-  - {day: mon, time: '18:00', duration_min: 90, note: monthly (MDT)}
-  format: in-person
-  notes: Our monthly support gatherings offer a welcoming, confidential space where LGBTQ+ individuals,
-    their families, and allies can connect, share stories, and learn from one another.
-  url: https://pflag.org/chapter/boise-treasure-valley/
-  external_ids: {pflag_chapter: boise-treasure-valley}
-  sources:
-  - pflag/chapter-meetings
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: api}
 - id: id/boise/return-to-wholeness
   name: Return To Wholeness
   program: aca
@@ -75,42 +76,4 @@
   external_ids: {aca: '7683', wso: ID0062}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
-- id: id/boise/smart-recovery-meeting-2773
-  name: 'SMART Recovery Meeting #2773'
-  program: smart
-  categories:
-  - recovery-meeting
-  schedule:
-  - {day: wed, time: '17:30', duration_min: 90}
-  format: in-person
-  types:
-  - 4-point-recovery
-  - adults
-  venue_name: PEER Wellness Center
-  venue: {city: Boise, state: id, zip: '83709'}
-  languages:
-  - en
-  url: https://meetings.smartrecovery.org/meetings/2773/
-  external_ids: {smart: '2773'}
-  sources:
-  - smart/meeting-finder
-  verified: {'on': '2026-09-05', method: scrape}
-- id: id/boise/southminster-presbyterian-church
-  name: Southminster Presbyterian Church
-  program: oa
-  categories:
-  - recovery-meeting
-  schedule:
-  - {day: mon, time: '19:00'}
-  format: in-person
-  types:
-  - oa-steps-and-or-traditions-study
-  venue: {street: 6500 W Overland Road, city: Boise, state: id, zip: '83709'}
-  languages:
-  - en
-  url: https://oa.org/meetings/01438/
-  external_ids: {oa: 01438}
-  sources:
-  - oa/meeting-finder
-  verified: {'on': '2026-07-20', method: api}
+  verified: {'on': '2026-11-05', method: api}

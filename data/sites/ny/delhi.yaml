@@ -13,7 +13,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
   geo: {lat: 42.27728, lng: -74.91684}
 - id: ny/delhi/delaware-county-department-of-social-services
@@ -31,41 +31,9 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
   geo: {lat: 42.27782, lng: -74.91611}
-- id: ny/delhi/delaware-opportunities-delhi-food-pantry
-  name: Delaware Opportunities – Delhi Food Pantry
-  org: ny/regional-food-bank-of-northeastern-new-york
-  categories:
-  - food-pantry
-  address:
-    street: 1 Church St
-    street2: United Ministry Church
-    city: Delhi
-    state: ny
-    zip: '13753'
-  place: '3620126'
-  geo:
-    lat: 42.27866
-    lng: -74.91647
-  phone: 607-746-2191
-  hours:
-  - days:
-    - mon
-    open: '13:00'
-    close: '15:00'
-  - days:
-    - thu
-    open: '15:30'
-    close: '17:30'
-  external_ids:
-    ny-regional-food-bank-of-northeastern-new-york: '19017'
-  sources:
-  - foodbank/ny-regional-food-bank-of-northeastern-new-york
-  verified:
-    'on': '2026-09-05'
-    method: api
 - id: ny/delhi/delhi-head-start
   name: Delhi Head Start
   categories:
@@ -86,5 +54,31 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
+    method: api
+- id: ny/delhi/rippling-waters-retreat-llc-rrh
+  name: Rippling Waters Retreat LLC RRh
+  categories:
+  - su-treatment
+  address:
+    city: Delhi
+    state: ny
+    zip: '13753'
+  place: '3620126'
+  phone: 607-267-3877
+  website: https://rwmrecoverycenter.com
+  services:
+  - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
+  - Adult men
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced trauma
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-11-05'
     method: api

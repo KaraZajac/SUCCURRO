@@ -18,13 +18,12 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
-- id: mo/kirksville/burrell-inc-centerstone-of-missouri
-  name: Burrell Inc Centerstone of Missouri
+- id: mo/kirksville/centerstone-of-missouri-preferred-family-healthc
+  name: Centerstone of Missouri Preferred Family Healthcare Inc
   categories:
   - su-treatment
-  - mh-treatment
   address:
     street: 1101 South Jamison Street
     city: Kirksville
@@ -34,8 +33,8 @@
   geo:
     lat: 40.18999
     lng: -92.55833
-  phone: 660-665-1962
-  website: https://www.pfh.org
+  phone: 660-785-8860
+  website: https://centerstone.org/
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
@@ -56,7 +55,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/community-action-partnership-of-northeast-missou
   name: Community Action Partnership of Northeast Missouri (CAPNEMO)
@@ -75,7 +74,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
   geo: {lat: 40.1937, lng: -92.58419}
 - id: mo/kirksville/early-childhood-learning-center
@@ -97,7 +96,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/episcopal-little-pantry
   name: Episcopal Little Pantry
@@ -113,7 +112,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
 - id: mo/kirksville/housing-authority-of-the-city-of-kirksville
   name: Housing Authority Of The City Of Kirksville
@@ -133,7 +132,7 @@
   sources:
   - hud/resource-locator
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/jamison-street-head-start-center
   name: Jamison Street Head Start Center
@@ -154,7 +153,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/jaycee-park-non-congregate
   name: Jaycee Park - Non Congregate
@@ -177,7 +176,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/kirksville-mo-corps
   name: Kirksville, MO Corps
@@ -201,7 +200,7 @@
   - Worship Services
   - Giving Back
   - Holiday Giving
-  - Finacial Assistance
+  - Poverty
   - Disaster Relief
   - Youth Services
   - Homelessness
@@ -210,7 +209,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/kirksville-part-day-head-start-center
   name: Kirksville Part Day Head Start Center
@@ -231,7 +230,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/kirksville-va-clinic
   name: Kirksville VA Clinic
@@ -271,29 +270,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-09-05'
-    method: api
-- id: mo/kirksville/kirksville-veteran-s-clinic
-  name: Kirksville Veteran's Clinic
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address:
-    street: 506 Rosewood Dr
-    city: Kirksville
-    state: mo
-    zip: '63501'
-  place: '2939026'
-  geo:
-    lat: 40.20901
-    lng: -92.57907
-  phone: 660-627-8387
-  external_ids:
-    bphc: BPS-H80-027389
-  sources:
-  - hrsa/health-center-sites
-  verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/kirksville-veteran-service-office
   name: Kirksville Veteran Service Office
@@ -315,7 +292,7 @@
   sources:
   - stateveterans/mo
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/mark-twain-behavioral-health
   name: Mark Twain Behavioral Health
@@ -329,25 +306,22 @@
     zip: '63501'
   place: '2939026'
   geo:
-    lat: 40.19475
-    lng: -92.55876
+    lat: 40.19386
+    lng: -92.55842
   phone: 660-665-4612
   website: https://www.mtbh.org
   services:
   - Outpatient
-  - Regular outpatient treatment
-  - Adolescents
-  - Young adults
-  - Adult women
-  - Adult men
-  - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/mobile-van-1
   name: Mobile Van 1
@@ -369,29 +343,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
-    method: api
-- id: mo/kirksville/northeast-dental
-  name: Northeast Dental
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address:
-    street: 402 W Jefferson St STE C
-    city: Kirksville
-    state: mo
-    zip: '63501'
-  place: '2939026'
-  geo:
-    lat: 40.19311
-    lng: -92.58627
-  phone: 660-665-2724
-  external_ids:
-    bphc: BPS-H80-012308
-  sources:
-  - hrsa/health-center-sites
-  verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/northeast-family-health
   name: Northeast Family Health
@@ -414,7 +366,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/northeast-family-health-annex
   name: Northeast Family Health Annex
@@ -436,7 +388,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/northeast-missouri-mobile-services
   name: Northeast Missouri Mobile Services
@@ -458,51 +410,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
-    method: api
-- id: mo/kirksville/northeast-pediatrics
-  name: Northeast Pediatrics
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address:
-    street: 402 W Jefferson St STE A
-    city: Kirksville
-    state: mo
-    zip: '63501'
-  place: '2939026'
-  geo:
-    lat: 40.19311
-    lng: -92.5863
-  phone: 660-627-2229
-  external_ids:
-    bphc: BPS-H80-012309
-  sources:
-  - hrsa/health-center-sites
-  verified:
-    'on': '2026-09-05'
-    method: api
-- id: mo/kirksville/ob-gyn-specialty-group
-  name: OB/GYN Specialty Group
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address:
-    street: 402 W Jefferson St STE B
-    city: Kirksville
-    state: mo
-    zip: '63501'
-  place: '2939026'
-  geo:
-    lat: 40.19311
-    lng: -92.58627
-  phone: 660-665-3555
-  external_ids:
-    bphc: BPS-H80-012307
-  sources:
-  - hrsa/health-center-sites
-  verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/pfeiffer-avenue-early-head-start-center
   name: Pfeiffer Avenue Early Head Start Center
@@ -523,7 +431,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/prenatal
   name: Prenatal
@@ -544,7 +452,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: mo/kirksville/still-caring-health-connection
   name: Still Caring Health Connection

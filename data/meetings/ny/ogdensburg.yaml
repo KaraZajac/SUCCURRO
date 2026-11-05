@@ -13,7 +13,7 @@
   external_ids: {bmlt: '3:3744'}
   sources:
   - bmlt/aggregator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/ogdensburg/just-for-today-group-2
   name: Just for Today Group
   program: na
@@ -29,4 +29,45 @@
   external_ids: {bmlt: '3:3745'}
   sources:
   - bmlt/aggregator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: ny/ogdensburg/smart-recovery-meeting-9503
+  name: 'SMART Recovery Meeting #9503'
+  program: smart
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: sun, time: '12:00', duration_min: 60}
+  format: in-person
+  types:
+  - 4-point-recovery
+  - adults
+  venue: {city: Ogdensburg, state: ny, zip: '13669'}
+  place: '3654485'
+  languages:
+  - en
+  url: https://meetings.smartrecovery.org/meetings/9503/
+  external_ids: {smart: '9503'}
+  sources:
+  - smart/meeting-finder
+  verified: {'on': '2026-11-05', method: scrape}
+- id: ny/ogdensburg/smart-recovery-meeting-9572
+  name: 'SMART Recovery Meeting #9572'
+  program: smart
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: sat, time: '14:00', duration_min: 60}
+  format: in-person
+  types:
+  - 4-point-recovery
+  - adults
+  venue_name: Citizens Advocate
+  venue: {street: 1003 Park Street, city: Ogdensburg, state: ny, zip: '13669'}
+  place: '3654485'
+  languages:
+  - en
+  url: https://meetings.smartrecovery.org/meetings/9572/
+  external_ids: {smart: '9572'}
+  sources:
+  - smart/meeting-finder
+  verified: {'on': '2026-11-05', method: scrape}

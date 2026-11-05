@@ -16,7 +16,7 @@
   sources:
   - foodbank/wi-feeding-america-eastern-wisconsin
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: wi/oconto/emplify-health-behavioral-health-oconto-hospital
   name: Emplify Health Behavioral Health Oconto Hospital and Medical Center
@@ -48,7 +48,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: wi/oconto/northlakes-oconto
   name: NorthLakes - Oconto
@@ -70,7 +70,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: wi/oconto/oconto-county-department-of-health-and-human-ser
   name: Oconto County Department of Health and Human Services
@@ -83,15 +83,16 @@
     zip: '54153'
   place: '5559350'
   phone: 920-834-7000
-  website: https://ocontocountywi.gov
+  website: https://www.ocontocountywi.gov/247/Health-Human-Services
   services:
   - Outpatient
+  - Regular outpatient treatment
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: wi/oconto/oconto-county-department-of-health-human-service
   name: Oconto County Department of Health & Human Services
@@ -109,9 +110,31 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
-  geo: {lat: 44.88911, lng: -87.86464}
+  geo: {lat: 44.8891, lng: -87.86464}
+- id: wi/oconto/oconto-elementary
+  name: Oconto Elementary
+  categories:
+  - community-health-center
+  cost: sliding-scale
+  address:
+    street: 810 Scherer Ave
+    city: Oconto
+    state: wi
+    zip: '54153'
+  place: '5559350'
+  geo:
+    lat: 44.87914
+    lng: -87.87199
+  phone: 888-834-4551
+  external_ids:
+    bphc: BPS-H80-042927
+  sources:
+  - hrsa/health-center-sites
+  verified:
+    'on': '2026-11-05'
+    method: api
 - id: wi/oconto/oconto-elementary-school
   name: Oconto Elementary School
   categories:
@@ -133,7 +156,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: wi/oconto/oconto-head-start
   name: Oconto Head Start
@@ -154,7 +177,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: wi/oconto/oconto-high-school
   name: Oconto High School
@@ -176,7 +199,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: wi/oconto/oconto-housing-authority
   name: Oconto Housing Authority
@@ -196,7 +219,7 @@
   sources:
   - hud/resource-locator
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: wi/oconto/oconto-middle-school
   name: Oconto Middle School
@@ -218,5 +241,5 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api

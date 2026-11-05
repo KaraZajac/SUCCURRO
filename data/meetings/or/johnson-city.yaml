@@ -155,14 +155,16 @@
   schedule:
   - {day: sun, time: '09:00', duration_min: 90}
   format: in-person
-  venue_name: Recovery Meeting Center
-  venue: {street: 16875 SE 82nd drive, city: Clackamas, state: or, zip: '97015'}
+  types:
+  - o
+  - wc
+  venue: {street: 16875 SE 82nd Dr, city: Clackamas, state: or, zip: '97015'}
   place: '4137650'
   geo: {lat: 45.40037, lng: -122.56952}
-  external_ids: {bmlt: '38:20812'}
+  external_ids: {bmlt: '38:20922'}
   sources:
   - bmlt/aggregator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/johnson-city/plinky-s
   name: Plinky's
   program: aa
@@ -198,4 +200,24 @@
   external_ids: {bmlt: '38:20790'}
   sources:
   - bmlt/aggregator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: or/johnson-city/wevival
+  name: WeVival
+  program: na
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: thu, time: '19:00', duration_min: 75}
+  format: in-person
+  types:
+  - o
+  - cs
+  - to
+  - wc
+  venue: {street: 16875 SE 82nd Dr, city: Clackamas, state: or, zip: '97015'}
+  place: '4137650'
+  geo: {lat: 45.40037, lng: -122.56952}
+  external_ids: {bmlt: '38:21393'}
+  sources:
+  - bmlt/aggregator
+  verified: {'on': '2026-11-05', method: api}

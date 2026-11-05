@@ -20,7 +20,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/bell-hill-academy
   name: Bell Hill Academy
   categories:
@@ -34,7 +34,7 @@
   external_ids: {usda_master: Cycle 04_CA_SSO_0662}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/chapa-de-grass-valley-clinic
   name: Chapa-De Grass Valley Clinic
   categories:
@@ -60,7 +60,7 @@
   external_ids: {asufac: '661011'}
   sources:
   - ihs/find-health-care
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/chapa-de-indian-health-program-inc-medication-as
   name: Chapa De Indian Health Program Inc Medication Assisted Treatment Services
   categories:
@@ -80,7 +80,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/common-goals-inc
   name: Common Goals Inc
   categories:
@@ -93,17 +93,53 @@
   website: https://www.commongoalsinc.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adolescents
+  languages:
+  - en
+  - es
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
-- id: ca/grass-valley/granite-wellness-centers-grass-valley-campus-inp
-  name: Granite Wellness Centers Grass Valley Campus/Inpatient
+  verified: {'on': '2026-11-05', method: api}
+- id: ca/grass-valley/granite-wellness-centers-op-iop-dui-mir
+  name: Granite Wellness Centers OP/IOP/DUI/MIR
   categories:
   - su-treatment
-  address: {city: Grass Valley, state: ca, zip: '95945'}
+  address: {street: 180 Sierra College Drive, city: Grass Valley, state: ca, zip: '95945'}
   place: 0630798
+  geo: {lat: 39.23235, lng: -121.0482}
+  phone: 530-273-9541 x227
+  website: https://www.granitewellness.org
+  services:
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-11-05', method: api}
+- id: ca/grass-valley/granite-wellness-centers-residential
+  name: Granite Wellness Centers Residential
+  categories:
+  - su-treatment
+  address: {street: 159 Brentwood Drive, city: Grass Valley, state: ca, zip: '95945'}
+  place: 0630798
+  geo: {lat: 39.23239, lng: -121.04887}
   phone: 530-271-1140 x247
   website: https://www.granitewellness.org
   services:
@@ -113,30 +149,16 @@
   - Adult women
   - Pregnant/postpartum women
   - Adult men
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
   eligibility: Serves young adults, adults, seniors.
-  cost: varies
+  cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
-- id: ca/grass-valley/granite-wellness-centers-outpt-dui-mothers-in-re
-  name: Granite Wellness Centers Outpt/DUI/Mothers in Recovery
-  categories:
-  - su-treatment
-  address: {city: Grass Valley, state: ca, zip: '95945'}
-  place: 0630798
-  phone: 530-273-9541 x227
-  website: https://www.granitewellness.org
-  services:
-  - Outpatient
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Adult women
-  - Pregnant/postpartum women
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/grass-valley-corps-community-center
   name: Grass Valley Corps Community Center
   categories:
@@ -161,7 +183,7 @@
   - Giving Back
   - Holiday Giving
   - Family Services
-  - Finacial Assistance
+  - Poverty
   - Hunger
   - Disaster Relief
   - Youth Services
@@ -169,7 +191,7 @@
   external_ids: {gdos: 8a808375559c116c0155becd2a71011e}
   sources:
   - salvationarmy/location-finder
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/grass-valley-library-royce-branch
   name: Grass Valley Library Royce Branch
   categories:
@@ -183,7 +205,7 @@
   external_ids: {usda_master: Cycle 03_CA_SSO_0539}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/grass-valley-little-learners
   name: Grass Valley Little Learners
   categories:
@@ -196,7 +218,7 @@
   phone: 530-274-9106
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/grass-valley-ymca
   name: Grass Valley Ymca
   categories:
@@ -210,7 +232,7 @@
   external_ids: {usda_master: Cycle 03_CA_SSO_0554}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/margaret-g-scotten-elementary
   name: Margaret G. Scotten Elementary
   categories:
@@ -224,7 +246,7 @@
   external_ids: {usda_master: Cycle 04_CA_SSO_0659}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/nevada-county-behavioral-health-adult-services
   name: Nevada County Behavioral Health Adult Services
   categories:
@@ -250,7 +272,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/nevada-union-high
   name: Nevada Union High
   categories:
@@ -264,7 +286,7 @@
   external_ids: {usda_master: Cycle 05_CA_SSO_0974}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/our-kids-place
   name: Our Kids Place
   categories:
@@ -277,7 +299,7 @@
   phone: 530-274-5350
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/sierra-college-child-development-center-child-ca
   name: Sierra College Child Development Center - Child Care Partner
   categories:
@@ -290,7 +312,7 @@
   phone: 530-274-5350
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/silver-springs-centerbased
   name: Silver Springs Centerbased
   categories:
@@ -303,7 +325,7 @@
   phone: 530-272-2635
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/stanford-sierra-youth-and-families-stanford-yout
   name: Stanford Sierra Youth and Families Stanford Youth Solutions
   categories:
@@ -330,7 +352,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/western-sierra-medical-clinic
   name: Western Sierra Medical Clinic
   categories:
@@ -343,7 +365,7 @@
   external_ids: {bphc: BPS-H80-014470}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/western-sierra-medical-clinic-litton-drive
   name: Western Sierra Medical Clinic - Litton Drive
   categories:
@@ -356,21 +378,21 @@
   external_ids: {bphc: BPS-H80-040807}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/western-sierra-medical-clinic-ophthalmology-serv
   name: Western Sierra Medical Clinic - Ophthalmology Services
   categories:
   - community-health-center
   cost: sliding-scale
-  address: {street: '400 Sierra College Dr # A1', city: Grass Valley, state: ca, zip: '95945'}
+  address: {street: 400 Sierra College Dr, city: Grass Valley, state: ca, zip: '95945'}
   place: 0630798
-  geo: {lat: 39.23647, lng: -121.05691}
+  geo: {lat: 39.23598, lng: -121.05723}
   phone: 530-274-9762
   website: https://www.wsmcmed.org
   external_ids: {bphc: BPS-H80-027902}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ca/grass-valley/western-sierra-medical-clinic-women-s-health-and
   name: Western Sierra Medical Clinic - Women's Health and Newborn Care
   categories:
@@ -384,4 +406,4 @@
   external_ids: {bphc: BPS-H80-037316}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

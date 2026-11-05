@@ -10,13 +10,12 @@
   phone: 907-772-4751
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ak/petersburg/petersburg-corps-community-center
   name: Petersburg Corps Community Center
   categories:
-  - food-pantry
   - seniors
-  - family-support
+  - food-pantry
   description: Salvation Army community center
   address: {street: 106 Fram Street, city: Petersburg, state: ak, zip: '99833'}
   geo: {lat: 56.81245, lng: -132.95222}
@@ -24,73 +23,30 @@
   phone: 907-772-4586
   website: https://www.salvationarmyusa.org/ak/petersburg/fram-street-corps/
   services:
+  - Adult Program Services
+  - Worship Services
+  - Senior Services
   - Giving Back
   - Holiday Giving
+  - Poverty
   - Hunger
-  - Finacial Assistance
-  - Senior Services
-  - Worship Services
-  - Adult Program Services
-  - Family Services
+  - Correctional Services
   external_ids: {gdos: 8a808375559c116c0155beccf34500ca}
   sources:
   - salvationarmy/location-finder
-  verified: {'on': '2026-09-05', method: api}
-- id: ak/petersburg/petersburg-mountainside-behavioral-searhc
-  name: Petersburg Mountainside Behavioral SEARHC
-  categories:
-  - su-treatment
-  - mh-treatment
-  address: {street: 100 Fram Street, city: Petersburg, state: ak, zip: '99833'}
-  place: '0260310'
-  geo: {lat: 56.81238, lng: -132.95571}
-  phone: 907-772-4963
-  website: https://www.searhc.org
-  services:
-  - Outpatient
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
-  cost: sliding-scale
-  sources:
-  - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
-- id: ak/petersburg/rae-c-stedman-elementary
-  name: Rae C. Stedman Elementary
-  categories:
-  - meal-program
-  address: {street: 303 Dolphin, city: Petersburg, state: ak, zip: '99833'}
-  description: Free summer meals for kids and teens (2026 season) — sponsored by Petersburg Borough School
-    District.
-  place: '0260310'
-  geo: {lat: 56.81402, lng: -132.9524}
-  phone: (907) 312-7588
-  external_ids: {usda_master: Cycle 01_AK_SFSP_0011}
-  sources:
-  - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
-- id: ak/petersburg/salvation-army-petersburg
-  name: Salvation Army Petersburg
-  org: ak/food-bank-of-alaska-inc
-  categories:
-  - food-pantry
-  address: {city: Petersburg, state: ak}
-  place: '0260310'
-  website: https://petersburg.salvationarmy.org/petersburg_corps_us_west/
-  external_ids: {ak-food-bank-of-alaska-inc: '186236358830'}
-  sources:
-  - foodbank/ak-food-bank-of-alaska-inc
-  verified: {'on': '2026-09-05', method: api}
-- id: ak/petersburg/search-petersburg-medical-center
-  name: SEARCH Petersburg Medical Center
+  verified: {'on': '2026-11-05', method: api}
+- id: ak/petersburg/petersburg-medical-center
+  name: Petersburg Medical Center
   categories:
   - health
-  description: Tribal hospital
+  description: Tribal health center
   address: {street: 103 Fram Street, city: Petersburg, state: ak, zip: '99833'}
   geo: {lat: 56.81281, lng: -107.61968}
   place: '0260310'
   phone: 907-772-4291
   website: https://www.pmcak.org/
   services:
-  - Critical Access Hospital
+  - Contract Care Hospital
   - Audiology
   - Chemotherapy
   - Diabetes Care
@@ -104,7 +60,56 @@
   external_ids: {asufac: '353658'}
   sources:
   - ihs/find-health-care
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: ak/petersburg/petersburg-mountainside-behavioral-searhc
+  name: Petersburg Mountainside Behavioral SEARHC
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 100 Fram Street, city: Petersburg, state: ak, zip: '99833'}
+  place: '0260310'
+  geo: {lat: 56.81238, lng: -132.95571}
+  phone: 907-772-4963
+  website: https://www.searhc.org
+  services:
+  - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced trauma
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-11-05', method: api}
+- id: ak/petersburg/rae-c-stedman-elementary
+  name: Rae C. Stedman Elementary
+  categories:
+  - meal-program
+  address: {street: 303 Dolphin, city: Petersburg, state: ak, zip: '99833'}
+  description: Free summer meals for kids and teens (2026 season) — sponsored by Petersburg Borough School
+    District.
+  place: '0260310'
+  geo: {lat: 56.81402, lng: -132.9524}
+  phone: (907) 312-7588
+  external_ids: {usda_master: Cycle 01_AK_SFSP_0011}
+  sources:
+  - usda/summer-meal-sites
+  verified: {'on': '2026-11-05', method: api}
+- id: ak/petersburg/salvation-army-petersburg
+  name: Salvation Army Petersburg
+  org: ak/food-bank-of-alaska-inc
+  categories:
+  - food-pantry
+  address: {city: Petersburg, state: ak}
+  place: '0260310'
+  website: https://petersburg.salvationarmy.org/petersburg_corps_us_west/
+  external_ids: {ak-food-bank-of-alaska-inc: '186236358830'}
+  sources:
+  - foodbank/ak-food-bank-of-alaska-inc
+  verified: {'on': '2026-11-05', method: api}
 - id: ak/petersburg/searhc-mountainside-behavioral-health-clinic
   name: SEARHC Mountainside Behavioral Health Clinic
   categories:
@@ -125,7 +130,7 @@
   external_ids: {asufac: '353644'}
   sources:
   - ihs/find-health-care
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ak/petersburg/searhc-oceanside-dental-clinic
   name: SEARHC Oceanside Dental Clinic
   categories:
@@ -153,7 +158,7 @@
   external_ids: {asufac: '353645'}
   sources:
   - ihs/find-health-care
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ak/petersburg/searhc-petersburg-community-family-services
   name: SEARHC Petersburg Community Family Services
   categories:
@@ -177,4 +182,4 @@
   external_ids: {asufac: '353602'}
   sources:
   - ihs/find-health-care
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

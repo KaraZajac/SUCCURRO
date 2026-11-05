@@ -1,16 +1,3 @@
-- id: mt/hamilton/administrative-offices
-  name: Administrative Offices
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address: {street: 210 South 3rd Street, city: Hamilton, state: mt, zip: '59840'}
-  place: '3033775'
-  geo: {lat: 46.24546, lng: -114.15836}
-  phone: 406-541-0032
-  external_ids: {bphc: BPS-H80-031849}
-  sources:
-  - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
 - id: mt/hamilton/bitterroot-valley-calvary-chapel
   name: Bitterroot Valley Calvary Chapel
   org: mt/montana-food-bank-network
@@ -22,7 +9,7 @@
   external_ids: {mt-montana-food-bank-network: '4906'}
   sources:
   - foodbank/mt-montana-food-bank-network
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: mt/hamilton/daly-school
   name: Daly School
   categories:
@@ -35,20 +22,27 @@
   external_ids: {usda_master: Cycle 02_MT_SFSP_0083}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
-- id: mt/hamilton/hamilton-high-school
-  name: Hamilton High School
+  verified: {'on': '2026-11-05', method: api}
+- id: mt/hamilton/hamilton-service-center
+  name: Hamilton Service Center
   categories:
-  - community-health-center
-  cost: sliding-scale
-  address: {street: 327 Fairgrounds Rd, city: Hamilton, state: mt, zip: '59840'}
+  - food-pantry
+  - emergency-shelter
+  description: Salvation Army service unit
+  address: {street: 217 North 3rd Street, city: Hamilton, state: mt, zip: '59840'}
+  geo: {lat: 46.24871, lng: -114.15938}
   place: '3033775'
-  geo: {lat: 46.25403, lng: -114.14137}
-  phone: 406-375-6060
-  external_ids: {bphc: BPS-H80-036282}
+  phone: 406-210-1453
+  website: https://www.salvationarmyusa.org/mt/hamilton/north-3rd-street/
+  services:
+  - Giving Back
+  - Hunger
+  - Holiday Giving
+  - Homelessness
+  external_ids: {gdos: 8a8083d56cf82b39016d937269690034}
   sources:
-  - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  - salvationarmy/location-finder
+  verified: {'on': '2026-11-05', method: api}
 - id: mt/hamilton/hamilton-va-clinic
   name: Hamilton VA Clinic
   categories:
@@ -74,7 +68,7 @@
   external_ids: {va: vha_436QA}
   sources:
   - va/facilities-api
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mt/hamilton/haven-house-food-bank
   name: Haven House Food Bank
   org: mt/montana-food-bank-network
@@ -86,7 +80,7 @@
   external_ids: {mt-montana-food-bank-network: '4908'}
   sources:
   - foodbank/mt-montana-food-bank-network
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: mt/hamilton/little-pantry
   name: Little Pantry
   categories:
@@ -97,7 +91,7 @@
   external_ids: {lfp: '4798'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: mt/hamilton/mobile-medical-unit
   name: Mobile Medical Unit
   categories:
@@ -111,7 +105,7 @@
   external_ids: {bphc: BPS-H80-036244}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mt/hamilton/ravalli-early-head-start
   name: Ravalli Early Head Start
   categories:
@@ -123,7 +117,7 @@
   phone: 406-406-1217
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mt/hamilton/ravalli-head-start
   name: Ravalli Head Start
   categories:
@@ -135,7 +129,7 @@
   phone: 406-363-1217
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mt/hamilton/sapphire-community-health
   name: Sapphire Community Health
   categories:
@@ -149,7 +143,7 @@
   external_ids: {bphc: BPS-H80-018847}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mt/hamilton/wmmhc-new-beginnings-adult-day-treatment
   name: WMMHC- New Beginnings Adult Day Treatment
   org: mt/montana-food-bank-network
@@ -161,27 +155,4 @@
   external_ids: {mt-montana-food-bank-network: '5392'}
   sources:
   - foodbank/mt-montana-food-bank-network
-  verified: {'on': '2026-09-05', method: scrape}
-- id: mt/hamilton/yellowstone-boys-and-girls-ranch-community-based
-  name: Yellowstone Boys and Girls Ranch Community Based Services
-  categories:
-  - su-treatment
-  - mh-treatment
-  - lgbtq-affirming
-  address: {street: 111 Baker Street, city: Hamilton, state: mt, zip: '59840'}
-  place: '3033775'
-  geo: {lat: 46.23941, lng: -114.15531}
-  phone: 406-655-2100
-  website: https://www.ybgr.org
-  services:
-  - Outpatient
-  - Regular outpatient treatment
-  - Adolescents
-  - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced trauma
-  eligibility: Serves children/adolescents, young adults, adults.
-  cost: sliding-scale
-  sources:
-  - samhsa/findtreatment
-  - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: scrape}

@@ -18,7 +18,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/atrium-health-union
   name: Atrium Health Union
@@ -41,7 +41,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/community-health-services-of-union-county-inc
   name: Community Health Services of Union County Inc
@@ -98,13 +98,25 @@
   website: https://www.daymarkrecovery.org
   services:
   - Hospital inpatient/24-hour hospital inpatient
+  - Residential/24-hour residential
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
+  - Residential detoxification
+  - Adult women
+  - Adult men
+  - Seniors or older adults
+  - Veterans
   - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/daymark-recovery-services-union-center
   name: Daymark Recovery Services Union Center
@@ -124,17 +136,24 @@
   website: https://www.daymarkrecovery.org
   services:
   - Outpatient
-  - Seniors or older adults
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
-  - Persons with post-traumatic stress disorder (PTSD)
-  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/dickerson-recreation-summer-camp
   name: Dickerson Recreation Summer Camp
@@ -156,7 +175,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/healthquest-of-union-county
   name: HealthQuest of Union County
@@ -207,6 +226,47 @@
   verified:
     'on': '2026-07-21'
     method: scrape
+- id: nc/monroe/humanworks-collective
+  name: HumanWorks Collective
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 1315 East Sunset Drive
+    city: Monroe
+    state: nc
+    zip: '28112'
+  place: '3743920'
+  geo:
+    lat: 34.96987
+    lng: -80.52736
+  phone: 704-900-0498
+  website: https://www.humanworkscollective.com
+  services:
+  - Outpatient
+  - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-11-05'
+    method: api
 - id: nc/monroe/icemorlee-apartments
   name: Icemorlee Apartments
   categories:
@@ -227,7 +287,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/kintegra-at-atrium-women-s-center-monroe
   name: Kintegra at Atrium Women's Center - Monroe
@@ -250,7 +310,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/little-gerald-services
   name: Little Gerald Services
@@ -285,22 +345,22 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
-- id: nc/monroe/mcleod-centers-for-wellbeing-monroe
-  name: McLeod Centers for Wellbeing Monroe
+- id: nc/monroe/mcleod-centers-for-wellbeing-monroe-otp
+  name: McLeod Centers for Wellbeing Monroe OTP
   categories:
   - su-treatment
   address:
-    street: 2208 West Roosevelt Boulevard
+    street: 1410 East Franklin Street
     city: Monroe
     state: nc
-    zip: '28110'
+    zip: '28112'
   place: '3743920'
   geo:
-    lat: 35.00853
-    lng: -80.56044
-  phone: 704-332-9001
+    lat: 34.97326
+    lng: -80.52237
+  phone: 704-289-9869
   website: https://www.mcleodcenters.org
   services:
   - Outpatient
@@ -311,7 +371,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/monroe-housing-authority
   name: Monroe Housing Authority
@@ -331,7 +391,7 @@
   sources:
   - hud/resource-locator
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/monroe-parks-rec-j-ray-shute
   name: Monroe Parks & Rec J. Ray Shute
@@ -353,7 +413,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/ncm-rocky-river-elementary
   name: Ncm Rocky River Elementary
@@ -375,7 +435,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/sutton-park-recreation-summer-camp
   name: Sutton Park Recreation Summer Camp
@@ -397,7 +457,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/the-salvation-army-of-greater-charlotte-monroe
   name: The Salvation Army of Greater Charlotte - Monroe
@@ -424,7 +484,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/union-county-department-of-social-services
   name: Union County Department of Social Services
@@ -442,9 +502,9 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
-  geo: {lat: 35.01225, lng: -80.54494}
+  geo: {lat: 35.01192, lng: -80.54542}
 - id: nc/monroe/walter-bickett-elementary
   name: Walter Bickett Elementary
   categories:
@@ -465,7 +525,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/winchester-center
   name: Winchester Center
@@ -486,7 +546,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nc/monroe/winchester-summer-organized-activity-program
   name: Winchester Summer Organized Activity Program
@@ -508,5 +568,5 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api

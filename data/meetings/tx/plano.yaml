@@ -1,3 +1,22 @@
+- id: tx/plano/honor-sangha
+  name: Honor Sangha
+  program: recovery-dharma
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: sun, time: '14:00', duration_min: 60}
+  format: in-person
+  types:
+  - o
+  venue_name: Honor Yoga Plano
+  venue: {street: 3020 Legacy Dr Ste 220, city: Plano, state: tx, zip: '75023'}
+  place: '4858016'
+  geo: {lat: 33.07052, lng: -96.75132}
+  url: https://recoverydharma.org/meetings/honor-sangha/
+  external_ids: {tsml: 'recoverydharma:258984'}
+  sources:
+  - aa/recoverydharma
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/plano/honor-sangha-dfw
   name: Honor Sangha DFW
   program: recovery-dharma
@@ -16,7 +35,7 @@
   external_ids: {tsml: 'recoverydharma:257605'}
   sources:
   - aa/recoverydharma
-  verified: {'on': '2026-09-15', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/plano/odaat-aca-group
   name: ODAAT ACA Group
   program: aca
@@ -24,7 +43,7 @@
   - recovery-meeting
   - family-support
   schedule:
-  - {day: sat, time: '13:30'}
+  - {day: fri, time: '18:15'}
   format: in-person
   types:
   - open
@@ -37,7 +56,7 @@
   external_ids: {aca: '5085', wso: TX0209}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/plano/plano-hope-nar-anon-family-group
   name: Plano Hope Nar-Anon Family Group
   program: nar-anon
@@ -56,7 +75,27 @@
   external_ids: {knack: 55f71e8211b108d13e6ad852, naranon: 128-007}
   sources:
   - naranon/group-database
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: tx/plano/plano-serenity-group
+  name: Plano Serenity Group
+  program: oa
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: fri, time: '12:00'}
+  format: hybrid
+  types:
+  - big-book
+  venue: {street: 3201 W 15th Street, city: Plano, state: tx, zip: '75023'}
+  place: '4858016'
+  notes: Central Time
+  languages:
+  - en
+  url: https://oa.org/meetings/38851/
+  external_ids: {oa: '38851'}
+  sources:
+  - oa/meeting-finder
+  verified: {'on': '2026-11-05', method: api}
 - id: tx/plano/rd-plano
   name: RD Plano
   program: recovery-dharma
@@ -66,8 +105,8 @@
   - {day: thu, time: '19:00', duration_min: 60}
   format: in-person
   types:
-  - nl
   - o
+  - en
   venue_name: ODAAT Building
   venue: {street: '2109 W Parker Rd #728', city: Plano, state: tx, zip: '75023'}
   place: '4858016'
@@ -76,4 +115,25 @@
   external_ids: {tsml: 'recoverydharma:249125'}
   sources:
   - aa/recoverydharma
-  verified: {'on': '2026-09-15', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: tx/plano/smart-recovery-meeting-9588
+  name: 'SMART Recovery Meeting #9588'
+  program: smart
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: mon, time: '19:00', duration_min: 60}
+  format: in-person
+  types:
+  - 4-point-recovery
+  - adults
+  venue_name: Holy Nativity Episcopal Church
+  venue: {street: 2200 18th Street, city: Plano, state: tx, zip: '75074'}
+  place: '4858016'
+  languages:
+  - en
+  url: https://meetings.smartrecovery.org/meetings/9588/
+  external_ids: {smart: '9588'}
+  sources:
+  - smart/meeting-finder
+  verified: {'on': '2026-11-05', method: scrape}

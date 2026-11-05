@@ -15,7 +15,7 @@
   external_ids: {bgca_site: '2814', bgca_org: '10550'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/carlsbad
   name: Carlsbad
   categories:
@@ -28,7 +28,20 @@
   phone: 575-887-3939
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: nm/carlsbad/cottonwood
+  name: Cottonwood
+  categories:
+  - family-youth
+  description: Boys & Girls Club
+  address: {street: 1609 West Lea Street, city: Carlsbad, state: nm, zip: '88220'}
+  geo: {lat: 32.41326, lng: -104.2479}
+  place: '3512150'
+  website: http://www.bgcarlsbad.com
+  external_ids: {bgca_site: '29741', bgca_org: '10550'}
+  sources:
+  - bgca/find-a-club
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/desert-willow-school-site
   name: Desert Willow School Site
   categories:
@@ -41,11 +54,12 @@
   external_ids: {bgca_site: '10922', bgca_org: '10550'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/lifehouse-carlsbad-villa-de-esperanza
   name: LifeHouse Carlsbad Villa de Esperanza
   categories:
   - su-treatment
+  - mh-treatment
   - lgbtq-affirming
   address: {street: 1900 Westridge Road, city: Carlsbad, state: nm, zip: '88220'}
   place: '3512150'
@@ -76,7 +90,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/permian-basin-counseling-and-guidance
   name: Permian Basin Counseling and Guidance
   categories:
@@ -95,7 +109,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/pms-carlsbad-family-health-center-behavioral-hea
   name: PMS - Carlsbad Family Health Center Behavioral Health
   categories:
@@ -109,7 +123,7 @@
   external_ids: {bphc: BPS-H80-014771}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/pms-carlsbad-family-hlth-ctr
   name: PMS - CARLSBAD FAMILY HLTH CTR
   categories:
@@ -123,7 +137,7 @@
   external_ids: {bphc: BPS-H80-004995}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/pms-carlsbad-school-based-hlth-ctr-the-cave
   name: PMS - CARLSBAD SCHOOL BASED HLTH CTR, THE CAVE
   categories:
@@ -137,20 +151,7 @@
   external_ids: {bphc: BPS-H80-002393}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
-- id: nm/carlsbad/pms-express-care-by-presbyterian-medical-service
-  name: PMS - Express Care by Presbyterian Medical Services
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address: {street: 202 E Church St, city: Carlsbad, state: nm, zip: '88220'}
-  place: '3512150'
-  geo: {lat: 32.42865, lng: -104.22469}
-  phone: 575-628-1081
-  external_ids: {bphc: BPS-H80-028346}
-  sources:
-  - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/presbyterian-medical-services-carlsbad-family-he
   name: Presbyterian Medical Services Carlsbad Family Health Center BH
   categories:
@@ -158,18 +159,18 @@
   - mh-treatment
   address: {street: 914 North Canal Street, city: Carlsbad, state: nm, zip: '88220'}
   place: '3512150'
-  geo: {lat: 32.43086, lng: -104.22825}
+  geo: {lat: 32.43086, lng: -104.22824}
   phone: 575-885-4836
   website: https://www.pmsnm.org
   services:
   - Outpatient
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/carlsbad/presbyterian-medical-services-school-based-healt
   name: Presbyterian Medical Services School Based Health Center
   categories:
@@ -177,13 +178,14 @@
   - mh-treatment
   address: {street: 3000 West Church Street, city: Carlsbad, state: nm, zip: '88220'}
   place: '3512150'
-  geo: {lat: 32.4319, lng: -104.2644}
+  geo: {lat: 32.43104, lng: -104.26212}
   phone: 575-234-3319
   website: https://www.pmsnm.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

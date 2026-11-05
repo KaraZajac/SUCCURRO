@@ -10,7 +10,7 @@
   external_ids: {ar-river-valley-regional-food-bank: '1681'}
   sources:
   - foodbank/ar-river-valley-regional-food-bank
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/healthy-connections-inc
   name: Healthy Connections, Inc.
   categories:
@@ -24,7 +24,7 @@
   external_ids: {bphc: BPS-H80-008887}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/healthy-connections-mobile-medical-unit
   name: Healthy Connections- Mobile Medical Unit
   categories:
@@ -37,7 +37,7 @@
   external_ids: {bphc: BPS-H80-032209}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/mena
   name: Mena
   categories:
@@ -50,7 +50,7 @@
   phone: 479-999-2950
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/mena-first-assembly-of-god
   name: Mena First Assembly of God
   org: ar/river-valley-regional-food-bank
@@ -63,7 +63,7 @@
   external_ids: {ar-river-valley-regional-food-bank: '1751'}
   sources:
   - foodbank/ar-river-valley-regional-food-bank
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/mena-high-school
   name: Mena High School
   categories:
@@ -76,7 +76,7 @@
   external_ids: {usda_master: Cycle 04_AR_SSO_0173}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/mena-regional-health-system-senior-behavioral-he
   name: Mena Regional Health System Senior Behavioral Health
   categories:
@@ -95,7 +95,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/mena-va-clinic
   name: Mena VA Clinic
   categories:
@@ -113,7 +113,6 @@
   - Audiology and speech
   - COVID-19 vaccines
   - Cardiology
-  - Dermatology
   - Mental health care
   - Nutrition, food, and dietary care
   - Primary care
@@ -123,11 +122,13 @@
   external_ids: {va: vha_598GD}
   sources:
   - va/facilities-api
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/polk-county-ar-mena-service-unit
   name: Polk County AR (Mena) Service Unit
   categories:
   - food-pantry
+  - family-youth
+  - emergency-shelter
   description: Salvation Army service unit
   address: {street: 401 Sherwood Ave, city: Mena, state: ar, zip: '71953'}
   geo: {lat: 34.58403, lng: -94.23512}
@@ -136,12 +137,15 @@
   website: https://www.salvationarmyusa.org/ar/mena/sherwood-ave-1/
   services:
   - Giving Back
-  - Finacial Assistance
+  - Poverty
   - Hunger
+  - Disaster Relief
+  - Youth Services
+  - Homelessness
   external_ids: {gdos: 8a8083185adc4fdb015d1475305902af}
   sources:
   - salvationarmy/location-finder
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/polk-county-housing-authority
   name: Polk County Housing Authority
   categories:
@@ -153,7 +157,7 @@
   phone: 479-394-1565
   sources:
   - hud/resource-locator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/rotary-club-of-polk-county-blessing-box
   name: Rotary Club of Polk County Blessing Box
   categories:
@@ -164,7 +168,7 @@
   external_ids: {lfp: '2210'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: ar/mena/saint-agnes-catholic-church
   name: Saint Agnes Catholic Church
   org: ar/river-valley-regional-food-bank
@@ -177,7 +181,7 @@
   external_ids: {ar-river-valley-regional-food-bank: '1991'}
   sources:
   - foodbank/ar-river-valley-regional-food-bank
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/st-agnes-catholic-church
   name: St. Agnes Catholic Church
   org: ar/river-valley-regional-food-bank
@@ -190,7 +194,7 @@
   external_ids: {ar-river-valley-regional-food-bank: '1796'}
   sources:
   - foodbank/ar-river-valley-regional-food-bank
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ar/mena/western-arkansas-csl-and-guidance-mena-clinic
   name: Western Arkansas Csl and Guidance Mena Clinic
   categories:
@@ -198,18 +202,24 @@
   - mh-treatment
   address: {street: 307 South Cherry Street, city: Mena, state: ar, zip: '71953'}
   place: '0545170'
-  geo: {lat: 34.58348, lng: -94.22739}
-  phone: 479-452-6650
+  geo: {lat: 34.58348, lng: -94.22738}
+  phone: 479-394-5277
   website: https://www.wacgc.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Adolescents
   - Young adults
+  - Adult women
+  - Adult men
+  - Seniors or older adults
   - Veterans
+  - Active duty military
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Children/adolescents with serious emotional disturbance (SED)
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

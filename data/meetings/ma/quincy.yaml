@@ -1,3 +1,22 @@
+- id: ma/quincy/first-presbyterian-church
+  name: First Presbyterian Church
+  program: oa
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: thu, time: '18:30'}
+  format: in-person
+  types:
+  - speaker
+  venue: {street: 270 Franklin St, city: Quincy, state: ma, zip: 02169}
+  place: '2555745'
+  languages:
+  - en
+  url: https://oa.org/meetings/53109/
+  external_ids: {oa: '53109'}
+  sources:
+  - oa/meeting-finder
+  verified: {'on': '2026-11-05', method: api}
 - id: ma/quincy/just-for-tuesday
   name: Just for Tuesday
   program: na
@@ -15,7 +34,7 @@
   external_ids: {bmlt: '21:1305'}
   sources:
   - bmlt/aggregator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ma/quincy/ladies-living-free
   name: Ladies Living Free
   program: na
@@ -23,18 +42,20 @@
   - recovery-meeting
   schedule:
   - {day: wed, time: '19:00', duration_min: 75}
-  format: in-person
+  format: hybrid
   types:
   - o
   - rf
   - w
+  - hy
   venue: {street: 85 Quincy Ave., city: Quincy, state: ma, zip: 02169}
   place: '2555745'
   geo: {lat: 42.24311, lng: -70.99712}
+  conference_url: https://us06web.zoom.us/launch/jc/84543657448
   external_ids: {bmlt: '21:205'}
   sources:
   - bmlt/aggregator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ma/quincy/point-of-freedom
   name: Point Of Freedom
   program: na
@@ -57,7 +78,7 @@
   external_ids: {bmlt: '21:341'}
   sources:
   - bmlt/aggregator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ma/quincy/quincy-g-a-friday
   name: Quincy G.A. - Friday
   program: ga
@@ -76,7 +97,7 @@
   url: https://gamblersanonymous.org/find-a-meeting/quincy-g-a-friday/
   sources:
   - gamblersanon/meeting-search
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: ma/quincy/quincy-g-a-saturday
   name: Quincy G.A. - Saturday
   program: ga
@@ -94,9 +115,9 @@
   url: https://gamblersanonymous.org/find-a-meeting/quincy-g-a-saturday-2/
   sources:
   - gamblersanon/meeting-search
-  verified: {'on': '2026-09-05', method: scrape}
-- id: ma/quincy/rd-quincy-new-way-recovery-center
-  name: RD Quincy @ New Way Recovery Center
+  verified: {'on': '2026-11-05', method: scrape}
+- id: ma/quincy/rd-quincy-a-new-way-peer-recovery-center
+  name: RD Quincy @ A New Way Peer Recovery Center
   program: recovery-dharma
   categories:
   - recovery-meeting
@@ -105,8 +126,8 @@
   format: in-person
   types:
   - o
-  - nl
-  venue_name: New Way Recovery Center
+  - en
+  venue_name: A New Way Peer Recovery Center
   venue: {street: '85 Quincy Ave #2', city: Quincy, state: ma, zip: 02169}
   place: '2555745'
   geo: {lat: 42.24311, lng: -70.99712}
@@ -114,7 +135,28 @@
   external_ids: {tsml: 'recoverydharma:248732'}
   sources:
   - aa/recoverydharma
-  verified: {'on': '2026-09-15', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: ma/quincy/rd-quincy-inquiries-meeting-a-new-way-peer-recov
+  name: RD Quincy Inquiries Meeting @ A New Way Peer Recovery Center
+  program: recovery-dharma
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: wed, time: '18:00', duration_min: 60}
+  format: in-person
+  types:
+  - fis
+  - o
+  - en
+  venue_name: A New Way Peer Recovery Center
+  venue: {street: '85 Quincy Ave #2', city: Quincy, state: ma, zip: 02169}
+  place: '2555745'
+  geo: {lat: 42.24311, lng: -70.99712}
+  url: https://recoverydharma.org/meetings/rd-quincy-inquiries/
+  external_ids: {tsml: 'recoverydharma:259491'}
+  sources:
+  - aa/recoverydharma
+  verified: {'on': '2026-11-05', method: api}
 - id: ma/quincy/rd-quincy-young-adult-meeting
   name: RD Quincy Young Adult Meeting
   program: recovery-dharma
@@ -126,8 +168,8 @@
   types:
   - pr
   - o
-  - nl
   - onl
+  - en
   venue: {street: 85 Quincy Ave, city: Quincy, state: ma, zip: 02169}
   place: '2555745'
   geo: {lat: 42.24311, lng: -70.99712}
@@ -136,7 +178,7 @@
   external_ids: {tsml: 'recoverydharma:248228'}
   sources:
   - aa/recoverydharma
-  verified: {'on': '2026-09-15', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ma/quincy/smart-recovery-meeting-2734
   name: 'SMART Recovery Meeting #2734'
   program: smart
@@ -157,7 +199,29 @@
   external_ids: {smart: '2734'}
   sources:
   - smart/meeting-finder
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
+- id: ma/quincy/smart-recovery-meeting-9597
+  name: 'SMART Recovery Meeting #9597'
+  program: smart
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: mon, time: '19:00', duration_min: 60}
+  format: hybrid
+  types:
+  - 4-point-recovery
+  - young-adults-18-30
+  venue_name: Massachusetts Young People in Recovery
+  venue: {street: 85 Quincy Ave Ste 2, city: Quincy, state: ma, zip: 02169}
+  place: '2555745'
+  conference_url: https://instance-us.pathcheck.net/j/Y6U4B4
+  languages:
+  - en
+  url: https://meetings.smartrecovery.org/meetings/9597/
+  external_ids: {smart: '9597'}
+  sources:
+  - smart/meeting-finder
+  verified: {'on': '2026-11-05', method: scrape}
 - id: ma/quincy/we-all-belong
   name: We All Belong
   program: na
@@ -179,4 +243,4 @@
   external_ids: {bmlt: '21:1146'}
   sources:
   - bmlt/aggregator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

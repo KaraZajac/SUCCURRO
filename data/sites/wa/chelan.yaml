@@ -10,7 +10,7 @@
   external_ids: {bgca_site: '29718', bgca_org: '10851'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: wa/chelan/columbia-valley-ch-chelan-wic-clinic
   name: Columbia Valley CH-Chelan WIC Clinic
   categories:
@@ -25,7 +25,7 @@
   external_ids: {wic: 'wa-doh:119'}
   sources:
   - wic/wa-doh
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: wa/chelan/cvch-chelan-clinic
   name: CVCH Chelan Clinic
   categories:
@@ -39,7 +39,7 @@
   external_ids: {bphc: BPS-H80-017089}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: wa/chelan/cvch-chelan-ms-hs-school-health-center
   name: CVCH Chelan MS/HS School Health Center
   categories:
@@ -47,13 +47,13 @@
   cost: sliding-scale
   address: {street: 215 Webster Ave, city: Chelan, state: wa, zip: '98816'}
   place: '5311615'
-  geo: {lat: 47.83581, lng: -120.0207}
+  geo: {lat: 47.83504, lng: -120.02075}
   phone: 509-662-6000
   website: https://www.cvch.org
   external_ids: {bphc: BPS-H80-022274}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: wa/chelan/lake-chelan-food-bank
   name: Lake Chelan Food Bank
   org: wa/second-harvest-inland-northwest
@@ -62,12 +62,18 @@
   address: {street: 417 S Bradley St, city: Chelan, state: wa, zip: '98816'}
   place: '5311615'
   geo: {lat: 47.83638, lng: -120.01261}
-  phone: 509-368-4151
-  website: https://www.lakechelanfoodbank.org/
-  hours:
-  - {days: [tue], open: '08:30', close: '10:00'}
-  - {days: [sat], open: '08:30', close: '10:00'}
   external_ids: {wa-second-harvest-inland-northwest: lake-chelan-food-bank}
   sources:
   - foodbank/wa-second-harvest-inland-northwest
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
+- id: wa/chelan/the-little-essentials-pantry-chelan-valley-hope
+  name: The Little Essentials Pantry - Chelan Valley Hope
+  categories:
+  - food-pantry
+  place: '5311615'
+  geo: {lat: 47.83639, lng: -120.01261}
+  website: https://mapping.littlefreepantry.org/pantry/6287
+  external_ids: {lfp: '6287'}
+  sources:
+  - littlefreepantry/map
+  verified: {'on': '2026-11-05', method: scrape}

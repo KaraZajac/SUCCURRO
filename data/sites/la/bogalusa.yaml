@@ -5,19 +5,29 @@
   - mh-treatment
   address: {street: 1640 South Columbia Street, city: Bogalusa, state: la, zip: '70427'}
   place: '2208150'
-  geo: {lat: 30.75781, lng: -89.84926}
+  geo: {lat: 30.75776, lng: -89.84922}
   phone: 985-735-1750
   website: https://www.beaconbh.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Seniors or older adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Persons  18 and older with serious mental illness (SMI)
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/blessing-boxes
   name: Blessing Boxes
   categories:
@@ -28,7 +38,7 @@
   external_ids: {lfp: '732'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: la/bogalusa/blessing-boxes-2
   name: Blessing Boxes
   categories:
@@ -39,7 +49,7 @@
   external_ids: {lfp: '729'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: la/bogalusa/blessing-boxes-3
   name: Blessing Boxes
   categories:
@@ -50,7 +60,7 @@
   external_ids: {lfp: '728'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: la/bogalusa/blessing-boxes-4
   name: Blessing Boxes
   categories:
@@ -61,7 +71,7 @@
   external_ids: {lfp: '727'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: la/bogalusa/bogalusa-head-start-early-head-start
   name: Bogalusa Head Start/Early Head Start
   categories:
@@ -74,7 +84,7 @@
   phone: 985-735-5668
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/bogalusa-high-school
   name: Bogalusa High School
   categories:
@@ -88,21 +98,7 @@
   external_ids: {usda_master: Cycle 02_LA_SFSP_0059}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
-- id: la/bogalusa/bogalusa-high-school-based-health-center
-  name: Bogalusa High School-Based Health Center
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address: {street: 100 M J Israel Dr, city: Bogalusa, state: la, zip: '70427'}
-  place: '2208150'
-  geo: {lat: 30.77952, lng: -89.86602}
-  phone: 504-575-3700
-  website: https://www.accesshealthla.org
-  external_ids: {bphc: BPS-H80-027688}
-  sources:
-  - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/bogalusa-housing-authority
   name: Bogalusa Housing Authority
   categories:
@@ -114,7 +110,7 @@
   phone: 985-735-6533
   sources:
   - hud/resource-locator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/bogalusa-va-clinic
   name: Bogalusa VA Clinic
   categories:
@@ -135,7 +131,7 @@
   external_ids: {va: vha_629GF}
   sources:
   - va/facilities-api
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/byrd-avenue-primary-school
   name: Byrd Avenue Primary School
   categories:
@@ -149,7 +145,7 @@
   external_ids: {usda_master: Cycle 02_LA_SFSP_0060}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/central-elementary-school
   name: Central Elementary School
   categories:
@@ -163,7 +159,7 @@
   external_ids: {usda_master: Cycle 02_LA_SFSP_0061}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/family-health-care-clinic-inc-bogalusa
   name: Family Health Care Clinic, Inc.-Bogalusa
   categories:
@@ -177,7 +173,7 @@
   external_ids: {bphc: BPS-H80-038284}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/florida-parishes-human-servs-authority-bogalusa
   name: Florida Parishes Human Servs Authority Bogalusa Behavioral Health Clinic
   categories:
@@ -191,25 +187,25 @@
   website: https://www.fphsa.org
   services:
   - Outpatient
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
+  - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/our-lady-of-the-angels-hospital-behavioral-healt
   name: Our Lady of the Angels Hospital Behavioral Health Unit
   categories:
@@ -231,7 +227,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/southeast-louisiana-va-hcs-va-outpatient-clinic
   name: Southeast Louisiana VA HCS VA Outpatient Clinic
   categories:
@@ -260,7 +256,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: la/bogalusa/washington-community-health-center
   name: Washington Community Health Center
   categories:
@@ -274,4 +270,4 @@
   external_ids: {bphc: BPS-H80-013542}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

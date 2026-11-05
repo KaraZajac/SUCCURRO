@@ -1,3 +1,24 @@
+- id: wi/madison/a-new-hope
+  name: A New Hope
+  program: aca
+  categories:
+  - recovery-meeting
+  - family-support
+  schedule:
+  - {day: tue, time: '12:00'}
+  format: in-person
+  types:
+  - open
+  - a-new-hope
+  venue: {street: 1017 Northport Drive, city: Madison, state: wi, zip: '53704'}
+  place: '5548000'
+  languages:
+  - en
+  url: https://s.wglaca.org/wi0181
+  external_ids: {aca: '8979', wso: WI0181}
+  sources:
+  - aca/meeting-search
+  verified: {'on': '2026-11-05', method: api}
 - id: wi/madison/aca-meeting-wi0178
   name: ACA Meeting WI0178
   program: aca
@@ -15,7 +36,7 @@
   external_ids: {aca: '8832', wso: WI0178}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: wi/madison/big-red-book-study
   name: Big Red Book Study
   program: aca
@@ -36,47 +57,26 @@
   external_ids: {aca: '8456', wso: WI0171}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
-- id: wi/madison/daily-affirmations-starts-nov-18-25
-  name: Daily Affirmations - Starts Nov 18, '25
-  program: aca
-  categories:
-  - recovery-meeting
-  - family-support
-  schedule:
-  - {day: tue, time: '12:00'}
-  format: in-person
-  types:
-  - open
-  - strengthening-my-recovery
-  venue: {street: 1017 Northport Drive, city: Madison, state: wi, zip: '53704'}
-  place: '5548000'
-  languages:
-  - en
-  url: https://s.wglaca.org/wi0181
-  external_ids: {aca: '8979', wso: WI0181}
-  sources:
-  - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
-- id: wi/madison/for-today
-  name: For Today
+  verified: {'on': '2026-11-05', method: api}
+- id: wi/madison/literature-study
+  name: Literature Study
   program: oa
   categories:
   - recovery-meeting
   schedule:
-  - {day: mon, time: '17:30'}
+  - {day: fri, time: '10:30', duration_min: 60}
   format: in-person
   types:
   - literature
-  venue: {street: 4933 Prairie Dock Dr, city: Madison, state: wi, zip: '53718'}
+  venue: {street: '4933 Prairie Dock Drive, Room 2', city: Madison, state: wi, zip: '53716'}
   place: '5548000'
   languages:
   - en
-  url: https://oa.org/meetings/49495/
-  external_ids: {oa: '49495'}
+  url: https://oa.org/meetings/57310/
+  external_ids: {oa: '57310'}
   sources:
   - oa/meeting-finder
-  verified: {'on': '2026-07-20', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: wi/madison/madison-g-a-tuesday
   name: Madison G.A. - Tuesday
   program: ga
@@ -94,7 +94,7 @@
   url: https://gamblersanonymous.org/find-a-meeting/madison-g-a-tuesday/
   sources:
   - gamblersanon/meeting-search
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: wi/madison/rd-open-air-madison-perennial-yoga-studio-no-min
   name: RD Open Air @ Madison Perennial Yoga Studio (No minors please)
   program: recovery-dharma
@@ -105,7 +105,7 @@
   format: in-person
   types:
   - o
-  - nl
+  - en
   venue_name: Madison Perennial Yoga Studio (Garver Feed Mill - 2nd Floor)
   venue: {street: 3241 Garver Green, city: Madison, state: wi, zip: '53704'}
   place: '5548000'
@@ -114,7 +114,7 @@
   external_ids: {tsml: 'recoverydharma:249239'}
   sources:
   - aa/recoverydharma
-  verified: {'on': '2026-09-15', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: wi/madison/saturday-morning-aca-group
   name: Saturday Morning ACA Group
   program: aca
@@ -141,7 +141,7 @@
   external_ids: {aca: '4426', wso: WI076}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: wi/madison/smart-recovery-meeting-184
   name: 'SMART Recovery Meeting #184'
   program: smart
@@ -161,7 +161,7 @@
   external_ids: {smart: '184'}
   sources:
   - smart/meeting-finder
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: wi/madison/smart-recovery-meeting-7382
   name: 'SMART Recovery Meeting #7382'
   program: smart
@@ -182,7 +182,28 @@
   external_ids: {smart: '7382'}
   sources:
   - smart/meeting-finder
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
+- id: wi/madison/smart-recovery-meeting-8789
+  name: 'SMART Recovery Meeting #8789'
+  program: smart
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: mon, time: '17:30', duration_min: 90}
+  format: in-person
+  types:
+  - 4-point-recovery
+  - adults
+  venue_name: East Madison Community Center
+  venue: {street: 8 Straubel Ct, city: Madison, state: wi, zip: '53704'}
+  place: '5548000'
+  languages:
+  - en
+  url: https://meetings.smartrecovery.org/meetings/8789/
+  external_ids: {smart: '8789'}
+  sources:
+  - smart/meeting-finder
+  verified: {'on': '2026-11-05', method: scrape}
 - id: wi/madison/west-side-naranon
   name: West side Naranon
   program: nar-anon
@@ -199,4 +220,4 @@
   external_ids: {knack: 58910d385536e9064825a71e, naranon: 130-017}
   sources:
   - naranon/group-database
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

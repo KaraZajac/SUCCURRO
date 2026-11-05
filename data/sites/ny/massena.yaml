@@ -1,21 +1,3 @@
-- id: ny/massena/citizen-advocates-outpatient-behavioral-health-c
-  name: Citizen Advocates Outpatient Behavioral Health Clinic
-  categories:
-  - su-treatment
-  - mh-treatment
-  address: {street: 16 Phillips Street, city: Massena, state: ny, zip: '13662'}
-  place: '3646019'
-  geo: {lat: 44.93268, lng: -74.89228}
-  phone: 315-764-8076
-  website: https://www.citizenadvocates.net
-  services:
-  - Outpatient
-  - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
 - id: ny/massena/jefferson-elementary-school
   name: Jefferson Elementary School
   categories:
@@ -28,7 +10,7 @@
   external_ids: {usda_master: Cycle 08_NY_SFSP_0666}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/massena/madison-elementary-school
   name: Madison Elementary School
   categories:
@@ -41,35 +23,28 @@
   external_ids: {usda_master: Cycle 08_NY_SFSP_0674}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/massena/massena-corps
   name: Massena Corps
   categories:
-  - family-support
   - food-pantry
-  - utility-assistance
-  - financial
-  - family-youth
+  - su-treatment
+  description: Salvation Army community center
   address: {street: 20 Russell Road, city: Massena, state: ny, zip: 13662-0107}
-  geo: {lat: 44.92837, lng: -74.87061}
+  geo: {lat: 44.92933, lng: -74.86842}
   place: '3646019'
   phone: 315-769-5154
   website: https://www.salvationarmyusa.org/ny/massena/russell-road-corps/
   services:
-  - Disaster Relief
-  - Family Services
-  - Giving Back
-  - Holiday Giving
-  - Hunger
-  - Finacial Assistance
   - Worship Services
-  - Utility Rent Assistance
-  - Adult Program Services
-  - Youth Services
+  - Giving Back
+  - Poverty
+  - Hunger
+  - Recovery
   external_ids: {gdos: 402818763d5b8722013d5b95a43603ae}
   sources:
   - salvationarmy/location-finder
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/massena/massena-head-start
   name: Massena Head Start
   categories:
@@ -82,7 +57,7 @@
   phone: 315-769-0925
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/massena/massena-housing-authority
   name: Massena Housing Authority
   categories:
@@ -94,11 +69,12 @@
   phone: 315-764-1706
   sources:
   - hud/resource-locator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/massena/massena-outpatient
   name: Massena Outpatient
   categories:
   - su-treatment
+  - mh-treatment
   address: {street: 16 Phillips Street, city: Massena, state: ny, zip: '13662'}
   place: '3646019'
   geo: {lat: 44.93268, lng: -74.89228}
@@ -123,7 +99,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/massena/massena-recreation
   name: Massena Recreation
   categories:
@@ -136,7 +112,7 @@
   external_ids: {usda_master: Cycle 05_NY_SFSP_0376}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/massena/massena-senior-high-school
   name: Massena Senior High School
   categories:
@@ -149,7 +125,7 @@
   external_ids: {usda_master: Cycle 05_NY_SFSP_0377}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: ny/massena/nightengale-elementary-school
   name: Nightengale Elementary School
   categories:
@@ -162,7 +138,18 @@
   external_ids: {usda_master: Cycle 08_NY_SFSP_0681}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: ny/massena/nny-fnb-little-free-pantry
+  name: NNY FNB Little Free Pantry
+  categories:
+  - food-pantry
+  place: '3646019'
+  geo: {lat: 44.93079, lng: -74.94318}
+  website: https://mapping.littlefreepantry.org/pantry/6314
+  external_ids: {lfp: '6314'}
+  sources:
+  - littlefreepantry/map
+  verified: {'on': '2026-11-05', method: scrape}
 - id: ny/massena/north-country-food-not-bombs-free-little-pantry
   name: North Country Food Not Bombs Free Little Pantry
   categories:
@@ -173,10 +160,11 @@
   external_ids: {lfp: '4542'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: ny/massena/saint-lawrence-psychiatric-center-massena-wellne
   name: Saint Lawrence Psychiatric Center Massena Wellness Center
   categories:
+  - su-treatment
   - mh-treatment
   address: {street: 23 Maple Street, city: Massena, state: ny, zip: '13662'}
   place: '3646019'
@@ -189,4 +177,4 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

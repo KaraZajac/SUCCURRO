@@ -9,11 +9,13 @@
   website: https://www.myarrowleaf.org
   services:
   - Outpatient
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves children/adolescents, young adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: il/metropolis/massac-county-housing-authority
   name: Massac County Housing Authority
   categories:
@@ -25,7 +27,7 @@
   phone: 618-524-8411
   sources:
   - hud/resource-locator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: il/metropolis/metropolis-early-learning-center
   name: Metropolis Early Learning Center
   categories:
@@ -38,20 +40,7 @@
   phone: 618-524-5222
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
-- id: il/metropolis/metropolis-medical-clinic
-  name: Metropolis Medical Clinic
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address: {street: 1003 E 5th St, city: Metropolis, state: il, zip: '62960'}
-  place: '1748645'
-  geo: {lat: 37.14583, lng: -88.71922}
-  phone: 618-524-7499
-  external_ids: {bphc: BPS-H80-018475}
-  sources:
-  - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: il/metropolis/rural-health-inc
   name: Rural Health Inc
   categories:
@@ -68,7 +57,20 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: il/metropolis/rural-health-inc-2
+  name: Rural Health, Inc.
+  categories:
+  - community-health-center
+  cost: sliding-scale
+  address: {street: 1521 E 5th St, city: Metropolis, state: il, zip: '62960'}
+  place: '1748645'
+  geo: {lat: 37.15171, lng: -88.71363}
+  phone: 618-524-7499
+  external_ids: {bphc: BPS-H80-042191}
+  sources:
+  - hrsa/health-center-sites
+  verified: {'on': '2026-11-05', method: api}
 - id: il/metropolis/southern-seven-building-blocks-daycare
   name: Southern Seven Building Blocks Daycare
   categories:
@@ -81,4 +83,4 @@
   phone: 618-524-7400
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

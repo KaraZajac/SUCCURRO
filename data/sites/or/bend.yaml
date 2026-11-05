@@ -19,7 +19,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/ariel-unit
   name: Ariel Unit
   categories:
@@ -36,7 +36,7 @@
   external_ids: {bgca_site: '5490', bgca_org: '10836'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/bend-branch
   name: Bend Branch
   categories:
@@ -54,7 +54,7 @@
   external_ids: {bgca_site: '4020', bgca_org: '10836'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/bend-corps-community-center
   name: Bend Corps Community Center
   categories:
@@ -75,29 +75,15 @@
   - Giving Back
   - Holiday Giving
   - Family Services
-  - Finacial Assistance
+  - Poverty
   - Hunger
   - Disaster Relief
   - Youth Services
   external_ids: {gdos: 8a808375559c116c0155beccfd2200d6}
   sources:
   - salvationarmy/location-finder
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/bend-high-school-based-health-center
-  name: Bend High School-Based Health Center
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address: {street: 230 NE 6th St, city: Bend, state: or, zip: '97701'}
-  place: '4105800'
-  geo: {lat: 44.05282, lng: -121.29719}
-  phone: 541-383-3005
-  website: https://www.mosaicmedical.org
-  external_ids: {bphc: BPS-H80-014540}
-  sources:
-  - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
-- id: or/bend/bend-high-school-based-health-center-2
   name: Bend High School-Based Health Center
   categories:
   - community-health-center
@@ -109,7 +95,7 @@
   external_ids: {bphc: BPS-H80-041466}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/bestcare-treatment-services-bend-outpatient
   name: BestCare Treatment Services Bend Outpatient
   categories:
@@ -123,22 +109,28 @@
   website: https://www.bestcaretreatment.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with HIV or AIDS
-  - Clients who have experienced trauma
-  - Persons with eating disorders
-  - Persons with post-traumatic stress disorder (PTSD)
-  - Persons  18 and older with serious mental illness (SMI)
+  languages:
+  - en
+  - es
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/boys-girls-club-ariel
   name: Boys & Girls Club - Ariel
   categories:
@@ -151,7 +143,7 @@
   external_ids: {usda_master: Cycle 04_OR_SFSP_0052}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/boys-girls-club-bend
   name: Boys & Girls Club - Bend
   categories:
@@ -164,7 +156,7 @@
   external_ids: {usda_master: Cycle 04_OR_SFSP_0053}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/central-oregon-regional-office
   name: Central Oregon Regional Office
   categories:
@@ -177,7 +169,7 @@
   external_ids: {lsc_office: '93800414'}
   sources:
   - lsc/office-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/central-oregon-vet-center
   name: Central Oregon Vet Center
   categories:
@@ -203,7 +195,7 @@
   external_ids: {va: vc_0622V}
   sources:
   - va/facilities-api
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/conners-health-center
   name: Conners Health Center
   categories:
@@ -216,7 +208,7 @@
   external_ids: {bphc: BPS-H80-032371}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/courtney-health-center
   name: Courtney Health Center
   categories:
@@ -230,7 +222,7 @@
   external_ids: {bphc: BPS-H80-021818}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/deschutes-co-health-department-wic-clinic
   name: Deschutes Co Health Department WIC Clinic
   categories:
@@ -245,7 +237,7 @@
   external_ids: {wic: 'or-wic:117'}
   sources:
   - wic/or-wic
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/deschutes-co-health-dept-wic-clinic
   name: Deschutes Co. Health Dept. WIC Clinic
   categories:
@@ -262,7 +254,7 @@
   external_ids: {wic: 'or-wic:34'}
   sources:
   - wic/or-wic
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/eagle-mountain-church
   name: Eagle Mountain Church
   org: or/oregon-food-bank
@@ -274,7 +266,7 @@
   external_ids: {or-oregon-food-bank: eagle-mountain}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/east-bend-head-start
   name: East Bend Head Start
   categories:
@@ -286,7 +278,7 @@
   phone: 541-385-5698
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/east-bend-health-center
   name: East Bend Health Center
   categories:
@@ -300,7 +292,7 @@
   external_ids: {bphc: BPS-H80-014832}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/embark-behavioral-health
   name: Embark Behavioral Health
   categories:
@@ -322,7 +314,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/family-kitchen
   name: Family Kitchen
   org: or/oregon-food-bank
@@ -334,7 +326,7 @@
   external_ids: {or-oregon-food-bank: family-kitchen}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/harriman-health-clinic
   name: Harriman Health Clinic
   categories:
@@ -348,7 +340,7 @@
   external_ids: {bphc: BPS-H80-010992}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/healy-heights-head-start
   name: Healy Heights Head Start
   categories:
@@ -360,7 +352,7 @@
   phone: 541-322-8994
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/lighthouse-navigation-center-shepherd-s-house-mi
   name: Lighthouse Navigation Center - Shepherd's House Ministries
   org: or/oregon-food-bank
@@ -371,7 +363,20 @@
   external_ids: {or-oregon-food-bank: lighthouse-navigation-center-shepherd-s-house-ministries}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
+- id: or/bend/mobile-2
+  name: Mobile 2
+  categories:
+  - community-health-center
+  cost: sliding-scale
+  address: {street: '20748 Carmen Loop, Suite 130', city: Bend, state: or, zip: '97702'}
+  place: '4105800'
+  geo: {lat: 44.03021, lng: -121.2898}
+  phone: 541-383-3005
+  external_ids: {bphc: BPS-H80-041684}
+  sources:
+  - hrsa/health-center-sites
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/mosaic-pharmacy-bend
   name: Mosaic Pharmacy - Bend
   categories:
@@ -385,7 +390,7 @@
   external_ids: {bphc: BPS-H80-032967}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/mountain-view-school-based-health-center
   name: Mountain View School-Based Health Center
   categories:
@@ -399,7 +404,7 @@
   external_ids: {bphc: BPS-H80-036487}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/nativity-food-pantry
   name: Nativity Food Pantry
   org: or/oregon-food-bank
@@ -411,7 +416,7 @@
   external_ids: {or-oregon-food-bank: nativity-food-pantry}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/new-priorities-family-services
   name: New Priorities Family Services
   categories:
@@ -433,7 +438,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/oregon-free-and-charitable-clinic-consortium
   name: Oregon Free and Charitable Clinic Consortium
   categories:
@@ -478,7 +483,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/ponderosa-elementary
   name: Ponderosa Elementary
   categories:
@@ -491,9 +496,9 @@
   external_ids: {usda_master: Cycle 04_OR_SFSP_0421}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
-- id: or/bend/recover-together-bend
-  name: Recover Together Bend
+  verified: {'on': '2026-11-05', method: api}
+- id: or/bend/recover-together-bend-recover-together-bend
+  name: Recover Together Bend Recover Together Bend
   categories:
   - su-treatment
   address: {street: 61667 Somerset Drive, city: Bend, state: or, zip: '97702'}
@@ -515,7 +520,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/rimrock-trails-treatment-services-bend-outpatien
   name: Rimrock Trails Treatment Services Bend Outpatient
   categories:
@@ -529,16 +534,23 @@
   website: https://www.rimrocktrails.org/
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adolescents
   - Young adults
-  - Seniors or older adults
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Persons with eating disorders
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  eligibility: Serves children/adolescents, young adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/robert-d-maxwell-department-of-veterans-affairs
   name: Robert D. Maxwell Department of Veterans Affairs Clinic
   categories:
@@ -570,7 +582,7 @@
   external_ids: {va: vha_648GA}
   sources:
   - va/facilities-api
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/salvation-army-bend
   name: Salvation Army Bend
   org: or/oregon-food-bank
@@ -582,7 +594,7 @@
   external_ids: {or-oregon-food-bank: salvation-army-bend}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/serenity-lane-bend
   name: Serenity Lane Bend
   categories:
@@ -595,13 +607,24 @@
   website: https://serenitylane.org
   services:
   - Outpatient
-  - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/shepherd-s-house
   name: Shepherd's House
   org: or/oregon-food-bank
@@ -613,7 +636,7 @@
   external_ids: {or-oregon-food-bank: shepherd-s-house}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/south-bend-head-start
   name: South Bend Head Start
   categories:
@@ -625,7 +648,7 @@
   phone: 541-330-9944
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/svdp-bend
   name: SVDP Bend
   org: or/oregon-food-bank
@@ -637,7 +660,7 @@
   external_ids: {or-oregon-food-bank: svdp-bend}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/the-giving-plate
   name: The Giving Plate
   org: or/oregon-food-bank
@@ -649,7 +672,7 @@
   external_ids: {or-oregon-food-bank: the-giving-plate}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/va-portland-hcs-bend-cboc
   name: VA Portland HCS Bend CBOC
   categories:
@@ -662,15 +685,14 @@
   website: https://www.va.gov/portland-health-care/locations/robert-d-maxwell-department-of-veterans-affairs-clinic/
   services:
   - Outpatient
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
   - Veterans
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves young adults, adults, seniors.
+  cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/vim-cascades
   name: VIM Cascades
   categories:
@@ -731,7 +753,7 @@
   external_ids: {or-oregon-food-bank: water-church}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/west-side-head-start
   name: West Side Head Start
   categories:
@@ -743,7 +765,7 @@
   phone: 541-330-9944
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: or/bend/westside-church-bend
   name: Westside Church Bend
   org: or/oregon-food-bank
@@ -754,7 +776,7 @@
   external_ids: {or-oregon-food-bank: westside-church-bend}
   sources:
   - foodbank/or-oregon-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: or/bend/westside-village-school
   name: Westside Village School
   categories:
@@ -767,4 +789,4 @@
   external_ids: {usda_master: Cycle 04_OR_SFSP_0586}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

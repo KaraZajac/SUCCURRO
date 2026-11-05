@@ -16,7 +16,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/attain-behavioral-health-beachwood
   name: Attain Behavioral Health Beachwood
   categories:
@@ -37,29 +37,26 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
-- id: oh/beachwood/beyond-healthcare-beachwood
-  name: Beyond Healthcare Beachwood
+  verified: {'on': '2026-11-05', method: api}
+- id: oh/beachwood/charak-mind-body-wellness-center
+  name: Charak Mind Body Wellness Center
   categories:
+  - su-treatment
   - mh-treatment
-  address: {street: 23366 Commerce Park, city: Beachwood, state: oh, zip: '44122'}
+  - lgbtq-affirming
+  address: {street: 29225 Chagrin Boulevard, city: Beachwood, state: oh, zip: '44122'}
   place: '3904500'
-  phone: 216-399-0201
-  website: https://www.beyondhc.com
+  geo: {lat: 41.4629, lng: -81.47214}
+  phone: 216-600-8006
+  website: https://
   services:
   - Outpatient
-  - Partial hospitalization/day treatment
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced trauma
-  - Persons with post-traumatic stress disorder (PTSD)
-  - Children/adolescents with serious emotional disturbance (SED)
-  eligibility: Serves children/adolescents, young adults, adults.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
-  geo: {lat: 41.46098, lng: -81.5139}
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/cleveland-clinic-south-pointe
   name: Cleveland Clinic South Pointe
   org: oh/greater-cleveland-food-bank
@@ -72,7 +69,7 @@
   external_ids: {oh-greater-cleveland-food-bank: '14'}
   sources:
   - foodbank/oh-greater-cleveland-food-bank
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: oh/beachwood/glenbeigh-outpatient-center-beachwood
   name: Glenbeigh Outpatient Center Beachwood
   categories:
@@ -90,7 +87,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/highland-springs-hospital
   name: Highland Springs Hospital
   categories:
@@ -98,7 +95,7 @@
   - mh-treatment
   address: {street: 4199 Millpond Drive, city: Beachwood, state: oh, zip: '44122'}
   place: '3904500'
-  geo: {lat: 41.45036, lng: -81.52236}
+  geo: {lat: 41.4504, lng: -81.52228}
   phone: 216-302-3070
   website: https://www.highlandspringshealth.com/
   services:
@@ -108,7 +105,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/jewish-family-service-association-of-cleveland
   name: Jewish Family Service Association of Cleveland
   categories:
@@ -133,7 +130,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/kingdom-academy
   name: Kingdom Academy
   categories:
@@ -145,7 +142,7 @@
   geo: {lat: 41.46476, lng: -81.52437}
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/metrohealth-beachwood-health-center
   name: MetroHealth Beachwood Health Center
   categories:
@@ -163,7 +160,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/signature-health-beachwood-clinic
   name: Signature Health Beachwood Clinic
   categories:
@@ -176,7 +173,7 @@
   external_ids: {bphc: BPS-H80-041523}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/signature-health-inc
   name: Signature Health Inc
   categories:
@@ -197,7 +194,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/tal-behavioral-health
   name: Tal Behavioral Health
   categories:
@@ -218,7 +215,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/uh-ahuja-medical-center
   name: Uh Ahuja Medical Center
   categories:
@@ -232,7 +229,7 @@
   external_ids: {usda_master: Cycle 04_OH_SFSP_0435}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: oh/beachwood/your-recovery-counseling
   name: Your Recovery Counseling
   categories:
@@ -246,17 +243,22 @@
   website: https://www.yourrecoverystarts.com/
   services:
   - Outpatient
-  - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Persons with post-traumatic stress disorder (PTSD)
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

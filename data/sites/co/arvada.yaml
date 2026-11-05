@@ -9,7 +9,7 @@
   phone: 720-497-7900
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/arvada-housing-authority
   name: Arvada Housing Authority
   categories:
@@ -21,7 +21,7 @@
   phone: 720-898-7494
   sources:
   - hud/resource-locator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/arvada-west-high-school
   name: Arvada West High School
   categories:
@@ -34,7 +34,7 @@
   external_ids: {usda_master: Cycle 06_CO_SFSP_0253}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/arvada-wic-clinic
   name: Arvada WIC Clinic
   categories:
@@ -51,7 +51,7 @@
   external_ids: {wic: 'co-cdphe:28'}
   sources:
   - wic/co-cdphe
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/carin-clinic
   name: Carin’ Clinic
   categories:
@@ -109,11 +109,12 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/creative-treatment-options
   name: Creative Treatment Options
   categories:
   - su-treatment
+  - mh-treatment
   - lgbtq-affirming
   address: {street: 7585 West 66th Avenue, city: Arvada, state: co, zip: '80003'}
   place: 0803455
@@ -122,25 +123,17 @@
   website: https://creativetreatmentoptions.com
   services:
   - Outpatient
-  - Outpatient day treatment or partial hospitalization
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
-  - Seniors or older adults
+  - Partial hospitalization/day treatment
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced sexual abuse
-  - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/jefferson-center-for-mental-health-north-office
   name: Jefferson Center for Mental Health North Office
   categories:
@@ -170,7 +163,28 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: co/arvada/porch-light-health
+  name: Porch Light Health
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 8725 Wadsworth Boulevard, city: Arvada, state: co, zip: '80003'}
+  place: 0803455
+  geo: {lat: 39.85413, lng: -105.0829}
+  phone: 866-628-7828
+  website: https://porchlighthealth.com/
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/stride-chc-mobile-health-care-unit
   name: STRIDE CHC  -   Mobile Health Care Unit
   categories:
@@ -184,7 +198,7 @@
   external_ids: {bphc: BPS-H80-030201}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/tennyson-knolls
   name: Tennyson Knolls
   categories:
@@ -201,7 +215,7 @@
   external_ids: {bgca_site: '12423', bgca_org: '10525'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: co/arvada/university-of-colorado-denver-arts-westside-cent
   name: University of Colorado Denver/ARTS Westside Center for Change
   categories:
@@ -229,4 +243,4 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

@@ -14,7 +14,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/borderland-boys-girls-club
   name: Borderland Boys & Girls Club
   categories:
@@ -32,7 +32,20 @@
   external_ids: {bgca_site: '1536', bgca_org: '11011'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: nm/gallup/campus-clinic
+  name: Campus Clinic
+  categories:
+  - community-health-center
+  cost: sliding-scale
+  address: {street: 705 Gurley Ave, city: Gallup, state: nm, zip: '87301'}
+  place: '3528460'
+  geo: {lat: 35.50263, lng: -108.72583}
+  phone: 505-397-5172
+  external_ids: {bphc: BPS-LAL-041136}
+  sources:
+  - hrsa/health-center-sites
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/cedar-hills-apartments
   name: Cedar Hills Apartments
   categories:
@@ -46,7 +59,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0238}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/cliffside-apartments
   name: Cliffside Apartments
   categories:
@@ -60,7 +73,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0240}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/del-norte-elementary
   name: Del Norte Elementary
   categories:
@@ -74,7 +87,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0243}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/division-of-behavioral-and-mh-servs-gallup-outpa
   name: Division of Behavioral and MH Servs Gallup Outpatient Treatment Center
   categories:
@@ -82,7 +95,7 @@
   address: {street: 300 West Nizhoni Boulevard, city: Gallup, state: nm, zip: '87301'}
   place: '3528460'
   geo: {lat: 35.50899, lng: -108.74256}
-  phone: 505-722-9470
+  phone: 928-871-6240
   website: https://www.nndbmhs.org
   services:
   - Outpatient
@@ -90,14 +103,20 @@
   - Adolescents
   - Young adults
   - Adult women
+  - Pregnant/postpartum women
   - Adult men
   - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves children/adolescents, young adults, adults, seniors.
-  cost: varies
+  cost: free
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/four-corners-detox-recovery-center
   name: Four Corners Detox Recovery Center
   categories:
@@ -128,7 +147,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/gallup-community-health-center
   name: Gallup Community Health Center
   categories:
@@ -141,7 +160,7 @@
   external_ids: {bphc: BPS-LAL-038648}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/gallup-head-start
   name: Gallup Head Start
   categories:
@@ -154,7 +173,7 @@
   phone: 505-722-7418
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/gallup-indian-medical-center
   name: Gallup Indian Medical Center
   categories:
@@ -183,7 +202,7 @@
   external_ids: {asufac: '808401'}
   sources:
   - ihs/find-health-care
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/gallup-law-office
   name: Gallup Law Office
   categories:
@@ -196,20 +215,7 @@
   external_ids: {lsc_office: '73201009'}
   sources:
   - lsc/office-locations
-  verified: {'on': '2026-09-05', method: api}
-- id: nm/gallup/gch-gurley
-  name: GCH - Gurley
-  categories:
-  - community-health-center
-  cost: sliding-scale
-  address: {street: 705 Gurley Ave, city: Gallup, state: nm, zip: '87301'}
-  place: '3528460'
-  geo: {lat: 35.50263, lng: -108.72583}
-  phone: 505-397-5172
-  external_ids: {bphc: BPS-LAL-041136}
-  sources:
-  - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/hiroshi-hershey-miyamura-va-clinic
   name: Hiroshi "Hershey" Miyamura VA Clinic
   categories:
@@ -235,7 +241,7 @@
   external_ids: {va: vha_501GD}
   sources:
   - va/facilities-api
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/hooghan-nozho-apartments
   name: Hooghan Nozho Apartments
   categories:
@@ -249,7 +255,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0244}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/housing-authority-of-the-city-of-gallup
   name: Housing Authority Of The City Of Gallup
   categories:
@@ -261,7 +267,7 @@
   phone: 505-722-4388
   sources:
   - hud/resource-locator
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/hozho-academy
   name: Hozho Academy
   categories:
@@ -274,7 +280,7 @@
   external_ids: {usda_master: Cycle 03_NM_SFSP_0040}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/indian-hills-elementary
   name: Indian Hills Elementary
   categories:
@@ -288,7 +294,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0245}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/isd-field-office
   name: ISD Field Office
   categories:
@@ -299,7 +305,7 @@
   phone: 800-283-4465
   sources:
   - acf/liheap-clearinghouse
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: nm/gallup/jefferson-elementary
   name: Jefferson Elementary
   categories:
@@ -313,7 +319,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0246}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/lincoln-elementary
   name: Lincoln Elementary
   categories:
@@ -327,7 +333,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0247}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/miyamura-high-school
   name: Miyamura High School
   categories:
@@ -341,7 +347,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0248}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/na-nizhoozhi-center-inc-a-bridge-to-recovery
   name: Na Nizhoozhi Center Inc A Bridge to Recovery
   categories:
@@ -360,7 +366,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/pinon-hills-apartments
   name: Pinon Hills Apartments
   categories:
@@ -374,7 +380,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0250}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/pms-western-nm-med-grp-bh-gallup
   name: PMS - WESTERN NM MED GRP-BH - GALLUP
   categories:
@@ -388,7 +394,7 @@
   external_ids: {bphc: BPS-H80-002255}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/pms-western-nm-medical-group-gallup-psr
   name: PMS - Western NM Medical Group - Gallup PSR
   categories:
@@ -401,7 +407,7 @@
   external_ids: {bphc: BPS-H80-036071}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/pms-western-nm-medical-grp-gallup
   name: PMS - WESTERN NM MEDICAL GRP - GALLUP
   categories:
@@ -415,7 +421,7 @@
   external_ids: {bphc: BPS-H80-003727}
   sources:
   - hrsa/health-center-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/presbyterian-medical-services-gallup-family-coun
   name: Presbyterian Medical Services Gallup Family Counseling
   categories:
@@ -432,7 +438,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/red-hills-recreation-center
   name: Red Hills Recreation Center
   categories:
@@ -446,7 +452,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0252}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/red-rock
   name: Red Rock
   categories:
@@ -459,7 +465,7 @@
   phone: 505-905-2436
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/stagecoach-elementary
   name: Stagecoach Elementary
   categories:
@@ -473,7 +479,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0253}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/sun-valley-apartments
   name: Sun Valley Apartments
   categories:
@@ -487,7 +493,7 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0254}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: nm/gallup/turpen-elementary
   name: Turpen Elementary
   categories:
@@ -501,4 +507,4 @@
   external_ids: {usda_master: Cycle 06_NM_SFSP_0257}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}

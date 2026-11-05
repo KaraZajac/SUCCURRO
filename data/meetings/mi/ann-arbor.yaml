@@ -16,27 +16,108 @@
   url: https://gamblersanonymous.org/find-a-meeting/ann-arbor-g-a-wednesday/
   sources:
   - gamblersanon/meeting-search
-  verified: {'on': '2026-09-05', method: scrape}
-- id: mi/ann-arbor/in-person-hybrid
-  name: In Person/Hybrid
-  program: oa
+  verified: {'on': '2026-11-05', method: scrape}
+- id: mi/ann-arbor/end-of-the-road
+  name: End of the Road
+  program: na
   categories:
   - recovery-meeting
   schedule:
-  - {day: mon, time: '18:30'}
-  format: hybrid
+  - {day: sat, time: '18:00', duration_min: 60}
+  format: in-person
   types:
-  - literature
-  venue: {street: 2145 Independence Blvd, city: Ann Arbor, state: mi, zip: '48104'}
+  - c
+  - jt
+  - wc
+  venue_name: Alano Club
+  venue: {street: 995 N Maple Rd, city: Ann Arbor, state: mi, zip: '48103'}
   place: '2603000'
-  notes: Eastern Time
-  languages:
-  - en
-  url: https://oa.org/meetings/01081/
-  external_ids: {oa: 01081}
+  geo: {lat: 42.28955, lng: -83.78119}
+  external_ids: {bmlt: '17:613'}
   sources:
-  - oa/meeting-finder
-  verified: {'on': '2026-07-20', method: api}
+  - bmlt/aggregator
+  verified: {'on': '2026-11-05', method: api}
+- id: mi/ann-arbor/get-real
+  name: Get Real
+  program: na
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: mon, time: '19:00', duration_min: 75}
+  format: in-person
+  types:
+  - c
+  - bt
+  - wc
+  venue_name: Trinity Evangelical Lutheran Church
+  venue: {street: 1400 W Stadium Blvd, city: Ann Arbor, state: mi, zip: '48103'}
+  place: '2603000'
+  geo: {lat: 42.26431, lng: -83.76402}
+  notes: Enter on the north side of building (Back)
+  external_ids: {bmlt: '17:1742'}
+  sources:
+  - bmlt/aggregator
+  verified: {'on': '2026-11-05', method: api}
+- id: mi/ann-arbor/miracles-on-west-huron
+  name: Miracles on West Huron
+  program: na
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: wed, time: '19:00', duration_min: 60}
+  format: in-person
+  types:
+  - c
+  - jt
+  - wc
+  venue_name: Dawn Farm Spera Center
+  venue: {street: 502 W Huron St, city: Ann Arbor, state: mi, zip: '48103'}
+  place: '2603000'
+  geo: {lat: 42.28196, lng: -83.75415}
+  notes: Open Speaker 4th Wednesday of each Month
+  external_ids: {bmlt: '17:594'}
+  sources:
+  - bmlt/aggregator
+  verified: {'on': '2026-11-05', method: api}
+- id: mi/ann-arbor/new-hope
+  name: New Hope
+  program: na
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: thu, time: '19:00', duration_min: 90}
+  format: in-person
+  types:
+  - o
+  - wc
+  - ls
+  venue_name: St Luke Lutheran Church
+  venue: {street: 4205 Washtenaw Ave, city: Ann Arbor, state: mi, zip: '48108'}
+  place: '2603000'
+  geo: {lat: 42.25394, lng: -83.67648}
+  external_ids: {bmlt: '17:598'}
+  sources:
+  - bmlt/aggregator
+  verified: {'on': '2026-11-05', method: api}
+- id: mi/ann-arbor/primary-porpoise
+  name: Primary Porpoise
+  program: na
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: fri, time: '19:00', duration_min: 60}
+  format: in-person
+  types:
+  - o
+  - wc
+  venue_name: Peace Neighborhood Center
+  venue: {street: 1111 N Maple Rd, city: Ann Arbor, state: mi, zip: '48103'}
+  place: '2603000'
+  geo: {lat: 42.29233, lng: -83.78141}
+  external_ids: {bmlt: '17:1451'}
+  sources:
+  - bmlt/aggregator
+  verified: {'on': '2026-11-05', method: api}
 - id: mi/ann-arbor/rd-ann-arbor
   name: RD Ann Arbor
   program: recovery-dharma
@@ -46,9 +127,9 @@
   - {day: sun, time: '12:00', duration_min: 60}
   format: hybrid
   types:
-  - nl
   - o
   - onl
+  - en
   venue_name: Zen Buddhist Temple
   venue: {street: 1214 Packard St, city: Ann Arbor, state: mi, zip: '48104'}
   place: '2603000'
@@ -58,7 +139,7 @@
   external_ids: {tsml: 'recoverydharma:247954'}
   sources:
   - aa/recoverydharma
-  verified: {'on': '2026-09-15', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mi/ann-arbor/rd-wrap
   name: RD WRAP
   program: recovery-dharma
@@ -77,7 +158,7 @@
   external_ids: {tsml: 'recoverydharma:247982'}
   sources:
   - aa/recoverydharma
-  verified: {'on': '2026-09-15', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mi/ann-arbor/smart-recovery-meeting-4709
   name: 'SMART Recovery Meeting #4709'
   program: smart
@@ -98,7 +179,7 @@
   external_ids: {smart: '4709'}
   sources:
   - smart/meeting-finder
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
 - id: mi/ann-arbor/smart-recovery-meeting-8263
   name: 'SMART Recovery Meeting #8263'
   program: smart
@@ -119,7 +200,28 @@
   external_ids: {smart: '8263'}
   sources:
   - smart/meeting-finder
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
+- id: mi/ann-arbor/smart-recovery-meeting-9539
+  name: 'SMART Recovery Meeting #9539'
+  program: smart
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: wed, time: '19:00', duration_min: 60}
+  format: in-person
+  types:
+  - 4-point-recovery
+  - adults
+  venue_name: Delonis Center
+  venue: {street: 312 W Huron St, city: Ann Arbor, state: mi, zip: '48103'}
+  place: '2603000'
+  languages:
+  - en
+  url: https://meetings.smartrecovery.org/meetings/9539/
+  external_ids: {smart: '9539'}
+  sources:
+  - smart/meeting-finder
+  verified: {'on': '2026-11-05', method: scrape}
 - id: mi/ann-arbor/steps-to-prosperity
   name: Steps to Prosperity
   program: da
@@ -142,7 +244,47 @@
   external_ids: {damid: '3517', da: DA-404}
   sources:
   - debtorsanon/meeting-search
-  verified: {'on': '2026-09-05', method: scrape}
+  verified: {'on': '2026-11-05', method: scrape}
+- id: mi/ann-arbor/surrender-on-sunday
+  name: Surrender on Sunday
+  program: na
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: sun, time: '13:00', duration_min: 80}
+  format: in-person
+  types:
+  - c
+  - jt
+  - wc
+  venue_name: Alano Club
+  venue: {street: 995 N Maple Rd, city: Ann Arbor, state: mi, zip: '48103'}
+  place: '2603000'
+  geo: {lat: 42.28955, lng: -83.78119}
+  notes: Outside meeting when warm enough
+  external_ids: {bmlt: '17:559'}
+  sources:
+  - bmlt/aggregator
+  verified: {'on': '2026-11-05', method: api}
+- id: mi/ann-arbor/tea-fellowship-and-the-promises
+  name: Tea, Fellowship and the Promises
+  program: oa
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: fri, time: '17:30'}
+  format: in-person
+  types:
+  - meditation
+  venue: {street: 1420 Hill Street, city: Ann Arbor, state: mi, zip: '48104'}
+  place: '2603000'
+  languages:
+  - en
+  url: https://oa.org/meetings/58350/
+  external_ids: {oa: '58350'}
+  sources:
+  - oa/meeting-finder
+  verified: {'on': '2026-11-05', method: api}
 - id: mi/ann-arbor/the-solution
   name: The Solution
   program: aca
@@ -165,7 +307,7 @@
   external_ids: {aca: '4753', wso: MI0173}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mi/ann-arbor/true-self
   name: True Self
   program: aca
@@ -185,7 +327,7 @@
   external_ids: {aca: '2194', wso: MI055}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
 - id: mi/ann-arbor/tuesday-night-aca
   name: Tuesday Night ACA
   program: aca
@@ -206,4 +348,43 @@
   external_ids: {aca: '2182', wso: MI0169}
   sources:
   - aca/meeting-search
-  verified: {'on': '2026-09-05', method: api}
+  verified: {'on': '2026-11-05', method: api}
+- id: mi/ann-arbor/west-side-methodist-church
+  name: West Side Methodist Church
+  program: oa
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: thu, time: '18:30'}
+  format: in-person
+  types:
+  - big-book
+  venue: {street: 900 S Seventh St, city: Ann Arbor, state: mi, zip: '48103'}
+  place: '2603000'
+  languages:
+  - en
+  url: https://oa.org/meetings/57508/
+  external_ids: {oa: '57508'}
+  sources:
+  - oa/meeting-finder
+  verified: {'on': '2026-11-05', method: api}
+- id: mi/ann-arbor/work-the-steps-or-die
+  name: Work the Steps or Die
+  program: na
+  categories:
+  - recovery-meeting
+  schedule:
+  - {day: tue, time: '19:00', duration_min: 90}
+  format: in-person
+  types:
+  - c
+  - st
+  - wc
+  venue_name: Peace Neighborhood Center
+  venue: {street: 1111 N Maple Rd, city: Ann Arbor, state: mi, zip: '48103'}
+  place: '2603000'
+  geo: {lat: 42.29232, lng: -83.78144}
+  external_ids: {bmlt: '17:576'}
+  sources:
+  - bmlt/aggregator
+  verified: {'on': '2026-11-05', method: api}

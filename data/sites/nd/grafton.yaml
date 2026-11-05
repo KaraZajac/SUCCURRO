@@ -18,7 +18,7 @@
   sources:
   - hrsa/health-center-sites
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nd/grafton/grafton
   name: Grafton
@@ -39,7 +39,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nd/grafton/grafton-va-clinic
   name: Grafton VA Clinic
@@ -70,18 +70,16 @@
   services:
   - Audiology and speech
   - Cardiology
-  - Dermatology
   - Laboratory and pathology
   - Mental health care
   - Nutrition, food, and dietary care
   - Primary care
-  - Urology
   external_ids:
     va: vha_437GA
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
 - id: nd/grafton/northeast-human-service-center-outreach-office
   name: Northeast Human Service Center Outreach Office
@@ -112,8 +110,26 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
+- id: nd/grafton/northern-valley-human-services
+  name: Northern Valley Human Services
+  categories:
+  - utility-assistance
+  description: LIHEAP intake office serving Walsh County
+  address:
+    street: Chase Building, 2nd Floor, 516 Cooper Ave
+    city: Grafton
+    state: nd
+    zip: '58237'
+  place: '3831820'
+  phone: 701-265-8441
+  sources:
+  - acf/liheap-clearinghouse
+  verified:
+    'on': '2026-11-05'
+    method: scrape
+  geo: {lat: 48.41935, lng: -97.40543}
 - id: nd/grafton/people-first-pantry-grafton
   name: People First Pantry - Grafton
   categories:
@@ -128,7 +144,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: scrape
 - id: nd/grafton/walsh-county-housing-authority
   name: Walsh County Housing Authority
@@ -148,23 +164,5 @@
   sources:
   - hud/resource-locator
   verified:
-    'on': '2026-09-05'
+    'on': '2026-11-05'
     method: api
-- id: nd/grafton/walsh-county-social-services-board
-  name: Walsh County Social Services Board
-  categories:
-  - utility-assistance
-  description: LIHEAP intake office serving Walsh County
-  address:
-    street: Chase Building, 2nd Floor, 516 Cooper Ave
-    city: Grafton
-    state: nd
-    zip: '58237'
-  place: '3831820'
-  phone: 701-352-5111
-  sources:
-  - acf/liheap-clearinghouse
-  verified:
-    'on': '2026-09-05'
-    method: scrape
-  geo: {lat: 48.41935, lng: -97.40543}
