@@ -75,6 +75,10 @@ Core rules inherited from the family:
     make verify        # validation gate (schema conformance + referential integrity)
     make install-hooks # pre-commit gate on data/ changes
 
+## Community
+
+Questions and ideas are welcome in this project's thread in [The Abyss](https://discord.gg/TGh8Ww2acj), my Discord server for cybersecurity, geopolitics, elections and privacy.
+
 ## License
 
 Code is MIT (`LICENSE`). The dataset is CC BY-NC 4.0, with rights layered per
