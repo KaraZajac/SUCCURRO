@@ -261,7 +261,7 @@ SUCCURRO ids, so they are stable across releases.
 
 ## Rights
 
-Dataset: **CC BY-NC 4.0**. Code: MIT. Rights are layered per source — federal
+Dataset: **CC BY-NC 4.0**. Code: BSD-3-Clause. Rights are layered per source — federal
 datasets are public domain, community feeds and directories are re-expressed
 as facts with per-record citation. See `DATA-RIGHTS.md` in the repository for
 the full table, including the sources deliberately **not** collected because

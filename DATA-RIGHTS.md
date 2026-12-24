@@ -11,7 +11,7 @@ copyrightable) plus URL, archive URL, and retrieval date for every claim.
 |---|---|---|---|
 | `data/orgs`, `data/sites`, `data/meetings` | Curated factual records | Original curation over sources below | CC BY-NC 4.0 |
 | `data/places` | Place registry | US Census Bureau gazetteer | Public domain (US federal) |
-| `data/taxonomy`, `docs/`, `schemas/` | Original work | This project | CC BY-NC 4.0 / MIT (code) |
+| `data/taxonomy`, `docs/`, `schemas/` | Original work | This project | CC BY-NC 4.0 / BSD-3-Clause (code) |
 | `data/sources` | Provenance metadata (URLs, dates, hashes) | Original | CC BY-NC 4.0 |
 | `sources/` (gitignored) | Raw downloads, scrape caches | Upstream | Upstream terms; never redistributed |
 
@@ -39,7 +39,7 @@ copyrightable) plus URL, archive URL, and retrieval date for every claim.
 
 ## Umbrella license
 
-Dataset (`data/`): **CC BY-NC 4.0**. Code (`pipeline/`, `site/`, `schemas/`): **MIT**.
+Dataset (`data/`): **CC BY-NC 4.0**. Code (`pipeline/`, `site/`, `schemas/`): **BSD-3-Clause**.
 
 ## Safety and ethics posture
 

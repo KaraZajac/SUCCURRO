@@ -1,7 +1,7 @@
 # Changelog
 
 Counts are from `stats.json` in each release bundle. Dataset is CC BY-NC 4.0,
-code MIT; see DATA-RIGHTS.md.
+code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
 
 ## v1.1 — 2026-09-15
 

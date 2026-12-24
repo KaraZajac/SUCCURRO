@@ -151,7 +151,7 @@ Distributed as a GitHub repository (canonical YAML) and as a citable release
 bundle (JSONL + Open Referral HSDS 3.0 CSV tables + schema + statistics +
 integrity manifest), archived on Zenodo with a DOI.
 
-**License:** dataset CC BY-NC 4.0; code MIT. Upstream rights are layered per
+**License:** dataset CC BY-NC 4.0; code BSD-3-Clause. Upstream rights are layered per
 source and documented in `DATA-RIGHTS.md`. Federal components are US
 government works in the public domain.
 

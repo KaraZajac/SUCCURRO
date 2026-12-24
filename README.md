@@ -81,5 +81,5 @@ Questions and ideas are welcome in this project's thread in [The Abyss](https://
 
 ## License
 
-Code is MIT (`LICENSE`). The dataset is CC BY-NC 4.0, with rights layered per
+Code is BSD-3-Clause (`LICENSE`). The dataset is CC BY-NC 4.0, with rights layered per
 source — see `DATA-RIGHTS.md`.
