@@ -37,7 +37,7 @@ const dots = places
   style={`max-width:34rem;width:100%;height:auto;${color ? `--dot:${color}` : ""}`}>
   <path class="outline" d={geo.path} />
   {dots.map((d) => (
-    <a href={`${base}/${state}/${d.slug}${frag}`} aria-label={`${d.name} — ${d.total} listings`}>
+    <a href={`${base}/${state}/${d.slug}${frag}`} aria-label={`${d.name} — ${d.total} ${d.total === 1 ? "listing" : "listings"}`}>
       <circle cx={d.cx.toFixed(1)} cy={d.cy.toFixed(1)} r={d.r.toFixed(1)}>
         <title>{d.name} — {d.total} listing{d.total === 1 ? "" : "s"}</title>
       </circle>

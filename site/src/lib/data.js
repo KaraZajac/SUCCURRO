@@ -34,6 +34,11 @@ export function loadFresh(rel) {
   return fs.existsSync(file) ? parse(fs.readFileSync(file, "utf8")) : undefined;
 }
 
+// A build reads every place's records three times: for its page, for the search
+// index and for the counts. Reading them once saves most of the build's time.
+// The dev server reads them anew, so that changes show.
+const records = (rel) => (import.meta.env?.PROD ? load(rel) : loadFresh(rel));
+
 export const meta = () => load("meta.yaml");
 export const taxonomy = () => load("taxonomy/services.yaml");
 
@@ -89,14 +94,14 @@ function suppressStale(records, kind) {
 }
 
 export const sitesFor = (state, slug) =>
-  suppressStale(loadFresh(`sites/${state}/${slug}.yaml`) || [], "sites");
+  suppressStale(records(`sites/${state}/${slug}.yaml`) || [], "sites");
 export const meetingsFor = (state, slug) =>
-  suppressStale(loadFresh(`meetings/${state}/${slug}.yaml`) || [], "meetings");
+  suppressStale(records(`meetings/${state}/${slug}.yaml`) || [], "meetings");
 
 export function orgsFor(state) {
   const base = path.join(DATA, "orgs", state);
   if (!fs.existsSync(base)) return [];
-  return fs.readdirSync(base).map((f) => loadFresh(`orgs/${state}/${f}`));
+  return fs.readdirSync(base).map((f) => records(`orgs/${state}/${f}`));
 }
 
 export const source = (id) => loadFresh(`sources/${id}.yaml`);
@@ -133,15 +138,80 @@ export const nationalGeometry = () => load("geometry/national.yaml");
 export const stateGeometry = (st) => load(`geometry/${st}.yaml`);
 export const zipCentroids = () => load("crosswalk/zips.yaml") || {};
 
-// Served places with registry geo, plus a half-degree grid for nearest lookups.
+const registry = (state) => {
+  const key = `_registry/${state}`;
+  if (!cache.has(key)) cache.set(key, new Map(placesFor(state).map((p) => [p.slug, p])));
+  return cache.get(key);
+};
+
+// "st-michaels" -> "St. Michaels", "mckees-rocks" -> "McKees Rocks",
+// "mata-de-platano" -> "Mata de Platano"
+const SMALL = new Set(["of", "the", "and", "on", "in", "by", "de", "del", "du"]);
+const SHORT = { st: "St.", ste: "Ste.", ft: "Ft.", mt: "Mt." };
+function nameFrom(slug, state) {
+  const words = slug.split("-").filter(Boolean);
+  return words.map((w, i) => {
+    const last = i === words.length - 1;
+    if (i > 0 && last && w === state) return w.toUpperCase();
+    if (i > 0 && (SMALL.has(w) || (/^(?:la|las|los)$/.test(w) && words[i - 1] === "de"))) return w;
+    if (SHORT[w] && !last) return SHORT[w];
+    if (/^mc[a-z]{2}/.test(w)) return `Mc${w[2].toUpperCase()}${w.slice(3)}`;
+    return w[0].toUpperCase() + w.slice(1);
+  }).join(" ");
+}
+
+// The part of the map a state's places are in, half a degree more on each side
+function around(state) {
+  const key = `_around/${state}`;
+  if (!cache.has(key)) {
+    const at = placesFor(state).map((p) => p.geo).filter(Boolean);
+    const span = (ns) => [Math.min(...ns) - 0.5, Math.max(...ns) + 0.5];
+    cache.set(key, at.length ? { lat: span(at.map((g) => g.lat)), lng: span(at.map((g) => g.lng)) } : null);
+  }
+  return cache.get(key);
+}
+const within = (geo, area) => !area || ["lat", "lng"].every((k) => geo[k] >= area[k][0] && geo[k] <= area[k][1]);
+
+const middle = (numbers) => numbers.sort((a, b) => a - b)[Math.floor(numbers.length / 2)];
+// Two towns whose ñ got lost in a directory: Añasco and Cataño
+const LOST_LETTER = { aasco: "anasco", catao: "catano" };
+
+// What a served place is called, and where it is. The Census registry knows most
+// of them. About 2,400 are not in it: parts of cities (Brooklyn, Van Nuys), cities
+// that the Census lists under a longer name (Nashville, Indianapolis), all towns
+// of Puerto Rico ("Bayamón zona urbana"), and slips in the directories. Those get
+// their name from the address and the middle of their listings as position.
+// Without one they are missing from the maps, from "near me" and from ZIP searches.
+export function placeInfo(state, slug) {
+  const key = `_place/${state}/${slug}`;
+  if (cache.has(key)) return cache.get(key);
+  let info = registry(state).get(slug);
+  if (!info && state === "pr") {
+    const town = LOST_LETTER[slug] || slug;
+    const rec = registry(state).get(`${town}-zona-urbana`) || registry(state).get(`${town}-comunidad`);
+    if (rec) info = { ...rec, name: rec.name.replace(/ (?:zona urbana|comunidad)$/, "") };
+  }
+  if (!info) {
+    info = { slug, state, name: nameFrom(slug, state) };
+    const at = slug === "online" || slug === "unknown" ? []
+      : [...sitesFor(state, slug), ...meetingsFor(state, slug)].map((r) => r.geo).filter((g) => g?.lat && g?.lng);
+    // a listing filed under the wrong state would put its town there
+    const geo = at.length && { lat: middle(at.map((g) => g.lat)), lng: middle(at.map((g) => g.lng)) };
+    if (geo && within(geo, around(state))) info.geo = geo;
+  }
+  cache.set(key, info);
+  return info;
+}
+
+// Served places that have a position, plus a half-degree grid for nearest lookups.
 export function servedGeo() {
   if (cache.has("_servedGeo")) return cache.get("_servedGeo");
   const list = [];
   const grid = new Map();
   for (const { state, slug } of servedPlaces()) {
     if (slug === "online" || slug === "unknown") continue;
-    const rec = placesFor(state).find((p) => p.slug === slug);
-    if (!rec?.geo) continue;
+    const rec = placeInfo(state, slug);
+    if (!rec.geo) continue;
     const entry = { state, slug, name: rec.name, lat: rec.geo.lat, lng: rec.geo.lng };
     list.push(entry);
     const cell = `${Math.floor(entry.lat * 2)}:${Math.floor(entry.lng * 2)}`;

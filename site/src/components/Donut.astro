@@ -54,7 +54,7 @@ const fmt = (n) => n.toLocaleString();
       {arcs.map((a) => (
         <li>
           <span class="swatch" style={`background:${a.color}`}></span>
-          {a.label} — {fmt(a.value)} ({a.pct}%)
+          <span>{a.label}</span> — {fmt(a.value)} ({a.pct}%)
         </li>
       ))}
     </ul>

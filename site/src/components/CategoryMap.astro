@@ -36,7 +36,7 @@ const ranges = MIX.map((_, k) => {
     const v = values[st] || 0;
     const shape = (
       <path d={d} style={`fill:${fill(v)}`}>
-        <title>{STATE_NAMES[st] || st.toUpperCase()} — {v.toLocaleString()} listing{v === 1 ? "" : "s"} &amp; orgs</title>
+        <title>{STATE_NAMES[st] || st.toUpperCase()} — {v.toLocaleString()} {v === 1 ? "listing" : "listings & orgs"}</title>
       </path>
     );
     return v > 0

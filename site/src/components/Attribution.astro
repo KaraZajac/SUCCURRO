@@ -1,0 +1,5 @@
+---
+// "via <publisher>", with the day the record was last checked against it
+const { source, on } = Astro.props;
+---
+via {source.url ? <a href={source.url}><bdi translate="no">{source.name}</bdi></a> : <bdi translate="no">{source.name}</bdi>}{on && `, verified ${on}`}

@@ -15,8 +15,8 @@ const sources = allSources();
     <tbody>
       {sources.map((s) => (
         <tr>
-          <td>{s.publisher}</td>
-          <td>{s.url ? <a href={s.url}>{s.title}</a> : s.title}</td>
+          <td><bdi translate="no">{s.publisher}</bdi></td>
+          <td>{s.url ? <a href={s.url}><bdi translate="no">{s.title}</bdi></a> : <bdi translate="no">{s.title}</bdi>}</td>
           <td>{s.tier}</td>
           <td>{s.retrieved_on}</td>
           <td>{s.archive_url && <a href={s.archive_url}>snapshot</a>}</td>

@@ -44,6 +44,10 @@ body {
 }
 .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1rem; }
 
+/* <bdi> gives names, addresses and phone numbers a direction of their own on
+   pages written from right to left. Everywhere else they are plain text. */
+:root:not([dir="rtl"]) bdi { unicode-bidi: normal; }
+
 a { color: var(--accent-strong); font-weight: 500; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 

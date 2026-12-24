@@ -1,0 +1,13 @@
+---
+// A record's description. Names stand apart, because no language translates
+// them, and so does each sentence: see lib/describe.js.
+import { describe } from "../lib/describe.js";
+const { text } = Astro.props;
+const pieces = describe(text);
+const plain = pieces.length === 1 && !pieces[0].own;
+---
+{pieces.map((piece) => {
+  if (typeof piece === "string") return piece;
+  const words = piece.parts.map((x) => (typeof x === "string" ? x : <bdi translate="no">{x.name}</bdi>));
+  return plain ? words : <span data-record={piece.own}>{words}</span>;
+})}

@@ -18,9 +18,9 @@ const { national } = categoryCounts();
   </p>
 
   <div class="crisis-band">
-    <strong>In crisis right now?</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7)
-    {" · "}text <strong>HOME</strong> to <strong>741741</strong> (Crisis Text Line)
-    {" · "}call <strong>1-800-799-7233</strong> (Domestic Violence Hotline).
+    <span><strong>In crisis right now?</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7)</span>
+    {" · "}<span>text <strong translate="no">HOME</strong> to <strong>741741</strong> (Crisis Text Line)</span>
+    {" · "}<span>call <strong dir="ltr">1-800-799-7233</strong> (Domestic Violence Hotline).</span>
   </div>
 
   <form action={`${base}/search`} method="get" class="card" role="search">
@@ -44,12 +44,12 @@ const { national } = categoryCounts();
   </div>
 
   <h2>What do you need?</h2>
-  <p>
+  <p><span>
     {roots.map((t) => (
       <a class="chip cat" style={`--cat:${catColor(t.id)}`}
          href={`${base}/category/${t.id}`}>{t.label}</a>
     ))}
-  </p>
+  </span></p>
 
   <h2>Where are you?</h2>
   <p class="meta">Click your state, then your city or town.</p>

@@ -3,7 +3,7 @@
 // "town + need" without loading anything else. AUSPEX pattern — works in dev
 // and prod (Pagefind only exists after a build).
 import {
-  servedPlaces, placesFor, sitesFor, meetingsFor, taxonomyIndex,
+  servedPlaces, placeInfo, sitesFor, meetingsFor, taxonomyIndex,
 } from "../../lib/data.js";
 
 export async function GET() {
@@ -12,14 +12,6 @@ export async function GET() {
     let t = tax.get(token);
     while (t?.parent) t = tax.get(t.parent);
     return t?.id || token;
-  };
-
-  const recCache = new Map();
-  const placeRec = (state, slug) => {
-    if (!recCache.has(state)) {
-      recCache.set(state, new Map(placesFor(state).map((p) => [p.slug, p])));
-    }
-    return recCache.get(state).get(slug);
   };
 
   const entries = [];
@@ -31,14 +23,14 @@ export async function GET() {
     }
     const meetings = meetingsFor(state, slug).length;
     if (meetings) counts.meetings = meetings;
-    const rec = placeRec(state, slug);
+    const rec = placeInfo(state, slug);
     const entry = {
-      n: rec?.name || slug.replace(/-/g, " "),
+      n: rec.name,
       st: state,
       p: slug,
       c: counts,
     };
-    if (rec?.geo) entry.g = [rec.geo.lat, rec.geo.lng];
+    if (rec.geo) entry.g = [rec.geo.lat, rec.geo.lng];
     entries.push(entry);
   }
   entries.sort((a, b) => a.n.localeCompare(b.n));

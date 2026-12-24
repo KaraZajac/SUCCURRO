@@ -33,19 +33,22 @@ const states = [...stateSet]
     orgs: (orgStates[st] || []).length,
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
-const total = states.reduce((a, s) => a + s.listings + s.orgs, 0) + national;
+const total = states.reduce((a, s) => a + s.listings + s.orgs, 0);
+// D.C. and Puerto Rico are among them
+const kind = states.length === 1 ? "state"
+  : states.some((s) => s.st === "dc" || s.st === "pr") ? "states and territories" : "states";
 ---
 <Base title={`${entry.label} — SUCCURRO`}>
   <h1 class="cat" style={`--cat:${color};border-left:4px solid var(--cat);padding-left:0.5rem`}>{entry.label}</h1>
   {children.length > 0 && (
-    <p>
+    <p><span>
       {children.map((c) => (
         <a class="chip cat" style={`--cat:${color}`}
            href={`${base}/category/${c.id}`}>{c.label}</a>
       ))}
-    </p>
+    </span></p>
   )}
-  {total === 0 ? (
+  {total + national === 0 ? (
     <p>
       No listings under this need yet — coverage grows with every data refresh.
       Try the <a href={`${base}/category/${rootOf(token)}`}>broader category</a>
@@ -53,12 +56,14 @@ const total = states.reduce((a, s) => a + s.listings + s.orgs, 0) + national;
     </p>
   ) : (
     <>
-      <p>
-        {total.toLocaleString()} listings and organizations
-        {states.length > 0 && ` across ${states.length} state${states.length === 1 ? "" : "s"}`}
-        {national > 0 && `, plus ${national} national resource${national === 1 ? "" : "s"}`}.
-        Pick your state:
-      </p>
+      {states.length > 0 && (
+        <p>
+          {total.toLocaleString()} listings and organizations
+          {` across ${states.length} ${kind}`}
+          {national > 0 && `, plus ${national} national resource${national === 1 ? "" : "s"}`}.
+          Pick your state:
+        </p>
+      )}
       {national > 0 && (
         <p><a class="chip cat" style={`--cat:${color}`}
               href={`${base}/category/${token}/us`}>National &amp; online resources ({national})</a></p>

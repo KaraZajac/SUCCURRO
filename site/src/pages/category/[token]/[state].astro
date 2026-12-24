@@ -1,8 +1,10 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import Attribution from "../../../components/Attribution.astro";
+import Description from "../../../components/Description.astro";
 import StateOutline from "../../../components/StateOutline.astro";
 import {
-  taxonomy, STATE_NAMES, placesFor, categoryCounts, catColor, rootOf, label,
+  taxonomy, STATE_NAMES, placeInfo, categoryCounts, catColor, rootOf, label,
   orgsFor, taxonomyIndex, sourceIndex,
 } from "../../../lib/data.js";
 
@@ -27,14 +29,12 @@ const color = catColor(rootOf(token));
 const anchor = rootOf(token) === "recovery" && token === "recovery-meeting"
   ? "meetings" : rootOf(token);
 
-const placeIndex = new Map(placesFor(state).map((p) => [p.slug, p]));
 const tokenCounts = categoryCounts().tokenPlaces[token]?.[state] || {};
 const places = Object.entries(tokenCounts)
   .map(([slug, n]) => ({
     slug, n,
-    name: slug === "online" ? `Online (${stateName})`
-      : placeIndex.get(slug)?.name || slug.replace(/-/g, " "),
-    geo: placeIndex.get(slug)?.geo,
+    name: slug === "online" ? `Online (${stateName})` : placeInfo(state, slug).name,
+    geo: placeInfo(state, slug).geo,
   }))
   .filter((p) => p.slug !== "unknown")
   .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
@@ -62,10 +62,12 @@ const attribution = (rec) => {
 ---
 <Base title={`${label(token)} in ${stateName} — SUCCURRO`}>
   <p class="meta">
-    <a href={`${base}/category/${token}`}>{label(token)}</a> → {stateName}
+    <span><a href={`${base}/category/${token}`}>{label(token)}</a> → <span>{stateName}</span></span>
   </p>
   <h1 class="cat" style={`--cat:${color};border-left:4px solid var(--cat);padding-left:0.5rem`}>
-    {label(token)}{state === "us" ? " — national & online resources" : ` in ${stateName}`}
+    {state === "us"
+      ? <span><span>{label(token)}</span>{" — "}<span>national &amp; online resources</span></span>
+      : `${label(token)} in ${stateName}`}
   </h1>
 
   {mappable.length > 0 && state !== "us" && (
@@ -78,25 +80,23 @@ const attribution = (rec) => {
       <h2>Organizations{state !== "us" && ` in ${stateName}`} ({orgs.length})</h2>
       {orgs.map((o) => (
         <div class="card">
-          <h3>{o.website ? <a href={o.website}>{o.name}</a> : o.name}</h3>
+          <h3>{o.website ? <a href={o.website}><bdi translate="no">{o.name}</bdi></a> : <bdi translate="no">{o.name}</bdi>}</h3>
           <div class="meta">
             {(o.categories || []).map((c) => (
               <span class="chip cat" style={`--cat:${catColor(rootOf(c))}`}>{label(c)}</span>
             ))}
           </div>
           <div class="meta">
-            {o.address?.city && `${o.address.city}${o.address.state ? ", " + o.address.state.toUpperCase() : ""}`}
-            {o.address?.city && o.phone && " · "}
-            {o.phone && o.phone}
+            {(o.address?.city || o.phone) && (
+              <bdi translate="no">
+                {o.address?.city && `${o.address.city}${o.address.state ? ", " + o.address.state.toUpperCase() : ""}`}
+                {o.address?.city && o.phone && " · "}
+                {o.phone && o.phone}
+              </bdi>
+            )}
           </div>
-          {o.description && <div class="meta">{o.description}</div>}
-          {attribution(o) && (
-            <div class="meta">
-              via {attribution(o).url
-                ? <a href={attribution(o).url}>{attribution(o).name}</a>
-                : attribution(o).name}, verified {o.verified?.on}
-            </div>
-          )}
+          {o.description && <div class="meta"><Description text={o.description} /></div>}
+          {attribution(o) && <div class="meta"><Attribution source={attribution(o)} on={o.verified?.on} /></div>}
         </div>
       ))}
     </>
@@ -107,7 +107,7 @@ const attribution = (rec) => {
       <h2>Communities with local listings ({listingTotal.toLocaleString()} listings)</h2>
       {places.map((p) => (
         <div class="card">
-          <h3><a href={`${base}/${state}/${p.slug}#${anchor}`}>{p.name}</a></h3>
+          <h3><a href={`${base}/${state}/${p.slug}#${anchor}`}>{p.slug === "online" ? p.name : <bdi translate="no">{p.name}</bdi>}</a></h3>
           <div class="meta">{p.n} listing{p.n === 1 ? "" : "s"}</div>
         </div>
       ))}
