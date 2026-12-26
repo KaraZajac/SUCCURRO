@@ -22,6 +22,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema
+      - name: install pdftotext (eoir, fvpsa, warmlines and cvso read PDFs)
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils \
+            || echo "::warning::pdftotext not installed; the PDF modules will fail"
       - name: re-pull all sources
         run: |
           python3 -m pipeline.places --force || echo "::warning::places failed"
