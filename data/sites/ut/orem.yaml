@@ -17,23 +17,29 @@
   website: https://
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
+  - Adult women
+  - Adult men
   - Seniors or older adults
   - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
-  - Persons with post-traumatic stress disorder (PTSD)
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/addiction-and-psychological-services
   name: Addiction and Psychological Services
@@ -53,28 +59,17 @@
   website: https://
   services:
   - Outpatient
-  - Outpatient day treatment or partial hospitalization
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Adolescents
-  - Young adults
-  - Adult women
-  - Adult men
-  - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Persons with post-traumatic stress disorder (PTSD)
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/arise-society
   name: Arise Society
@@ -99,7 +94,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/aspen
   name: Aspen
@@ -120,7 +115,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/aspen-grove-behavioral-hospital
   name: Aspen Grove Behavioral Hospital
@@ -140,34 +135,25 @@
   website: https://www.aspengrovehospital.com/
   services:
   - Hospital inpatient/24-hour hospital inpatient
-  - Hospital inpatient detoxification
-  - Hospital inpatient treatment
-  - Adolescents
+  - Outpatient
+  - Partial hospitalization/day treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
+  - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
-  languages:
-  - en
-  - es
-  - fr
-  - de
-  - it
-  - ja
-  - ko
-  - pt
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/avy-counseling-services-adva-counseling
   name: AVY Counseling Services Adva Counseling
@@ -205,7 +191,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/bonneville-elementary
   name: Bonneville Elementary
@@ -229,7 +215,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/cascade-elementary
   name: Cascade Elementary
@@ -252,8 +238,45 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
+- id: ut/orem/center-for-change
+  name: Center for Change
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 1790 North State Street
+    city: Orem
+    state: ut
+    zip: '84057'
+  place: '4957300'
+  phone: 888-224-8250
+  website: https://centerforchange.com
+  services:
+  - Hospital inpatient/24-hour hospital inpatient
+  - Outpatient
+  - Partial hospitalization/day treatment
+  - Residential/24-hour residential
+  - Young adults
+  - Active duty military
+  - Members of military families
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  languages:
+  - en
+  - es
+  - fa
+  - it
+  - ja
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
+    method: api
+  geo: {lat: 40.32991, lng: -111.71026}
 - id: ut/orem/cherry-hill-elementary
   name: Cherry Hill Elementary
   categories:
@@ -274,7 +297,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/cherry-hill-elementary-2
   name: Cherry Hill Elementary
@@ -301,7 +324,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/cirque-lodge
   name: Cirque Lodge
@@ -317,15 +340,19 @@
   phone: 801-222-9200 x119
   website: https://www.cirquelodge.com
   services:
-  - Partial hospitalization/day treatment
   - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
+  - Adult women
+  - Adult men
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   geo: {lat: 40.31083, lng: -111.66497}
 - id: ut/orem/cirque-lodge-studio
@@ -353,7 +380,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/city-center-park-orem
   name: City Center Park-Orem
@@ -376,7 +403,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/col-gail-s-halvorsen-candy-bomber-veterans-cente
   name: Col. Gail S. Halvorsen 'Candy Bomber' Veterans Center
@@ -422,7 +449,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/connections-counseling-services
   name: Connections Counseling Services
@@ -442,28 +469,29 @@
   website: https://www.connectionscs.com
   services:
   - Outpatient
+  - Regular outpatient treatment
+  - Adolescents
   - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
-  - Persons with eating disorders
-  - Persons with post-traumatic stress disorder (PTSD)
-  - Children/adolescents with serious emotional disturbance (SED)
-  - Persons  18 and older with serious mental illness (SMI)
+  - Clients with co-occurring pain and substance use disorders
   languages:
   - en
   - es
   - pt
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/family-haven
   name: Family Haven
@@ -493,7 +521,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/hillcrest-park
   name: Hillcrest Park
@@ -515,7 +543,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/institute-for-cognitive-therapy-inc
   name: Institute for Cognitive Therapy Inc
@@ -552,7 +580,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/judicial-supervision-services-llc
   name: Judicial Supervision Services LLC
@@ -573,26 +601,29 @@
   website: https://sites.google.com/judicialsupervision.com/jss/home
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with HIV or AIDS
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
-  - Persons with traumatic brain injury (TBI)
-  - Persons with eating disorders
-  - Persons experiencing first-episode psychosis
+  languages:
+  - en
+  - es
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/jwalker-intensive-outpatient
   name: JWalker Intensive Outpatient
@@ -632,7 +663,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/kids-on-the-move
   name: Kids On The Move
@@ -652,7 +683,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/life-launch-centers-atd-treatment-center
   name: Life Launch Centers ATD Treatment Center
@@ -680,7 +711,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/mountain-view-high-school
   name: Mountain View High School
@@ -702,7 +733,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/nexstep-medical-detox-rightway-recovery
   name: Nexstep Medical Detox Rightway Recovery
@@ -739,7 +770,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/orem
   name: Orem
@@ -760,7 +791,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/orem-jr-high
   name: Orem Jr High
@@ -782,7 +813,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/orem-jr-high-2
   name: Orem Jr. High
@@ -805,7 +836,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/orem-junior-high
   name: Orem Junior High
@@ -832,7 +863,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/orem-va-clinic
   name: Orem VA Clinic
@@ -871,7 +902,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/papilion-integrated-recovery-center-recovery-cen
   name: Papilion Integrated Recovery Center Recovery Center (PIRC)
@@ -904,7 +935,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/parkside-elementary
   name: Parkside Elementary
@@ -927,7 +958,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/parkside-elementary-2
   name: Parkside Elementary
@@ -954,7 +985,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/pomarri-outpatient-services
   name: Pomarri Outpatient Services
@@ -992,7 +1023,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/silver-creek-clinic
   name: Silver Creek Clinic
@@ -1019,7 +1050,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/steps-recovery-center-orem-outpatient-services
   name: Steps Recovery Center Orem Outpatient Services
@@ -1033,8 +1064,8 @@
     zip: '84058'
   place: '4957300'
   geo:
-    lat: 40.28053
-    lng: -111.6895
+    lat: 40.28054
+    lng: -111.68949
   phone: 801-427-0416
   website: https://www.stepsrc.com
   services:
@@ -1058,7 +1089,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/timpanogos-child-development-center
   name: Timpanogos Child Development Center
@@ -1079,7 +1110,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/true-north-recovery-and-wellness-ctr
   name: True North Recovery and Wellness Ctr
@@ -1112,7 +1143,34 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: ut/orem/utah-therapy-works
+  name: Utah Therapy Works
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 491 South Orem Boulevard
+    city: Orem
+    state: ut
+    zip: '84058'
+  place: '4957300'
+  geo:
+    lat: 40.28783
+    lng: -111.69344
+  phone: 801-810-9438
+  website: https://utahtherapyworks.com
+  services:
+  - Outpatient
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/utah-valley-university-community-mental-health-c
   name: Utah Valley University Community Mental Health Clinic
@@ -1139,7 +1197,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/wasatch-behavioral-health-aspire-academy
   name: Wasatch Behavioral Health Aspire Academy
@@ -1168,7 +1226,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/wasatch-bh-special-servs-district
   name: Wasatch BH Special Servs District
@@ -1208,7 +1266,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/westmore-elementary
   name: Westmore Elementary
@@ -1231,7 +1289,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/westmore-elementary-2
   name: Westmore Elementary
@@ -1253,7 +1311,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/westmore-elementary-3
   name: Westmore Elementary
@@ -1277,7 +1335,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/windsor-elementary
   name: Windsor Elementary
@@ -1300,7 +1358,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/windsor-elementary-2
   name: Windsor Elementary
@@ -1322,7 +1380,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ut/orem/windsor-elementary-3
   name: Windsor Elementary
@@ -1346,5 +1404,5 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api

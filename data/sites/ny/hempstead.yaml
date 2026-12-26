@@ -18,7 +18,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/academy-charter-school
   name: Academy Charter School
@@ -40,28 +40,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
-    method: api
-- id: ny/hempstead/agape-ministries-food-pantry
-  name: Agape Ministries Food Pantry
-  org: ny/long-island-cares-inc
-  categories:
-  - food-pantry
-  address:
-    street: 50 Fulton Avenue
-    city: Hempstead
-    state: ny
-    zip: '11550'
-  place: '3633139'
-  geo:
-    lat: 40.70549
-    lng: -73.63471
-  external_ids:
-    ny-long-island-cares-inc: '1000'
-  sources:
-  - foodbank/ny-long-island-cares-inc
-  verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/center-for-rapid-recovery-inc-outpatient-clinic
   name: Center for Rapid Recovery Inc Outpatient Clinic
@@ -103,7 +82,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/church-of-god-of-prophecy-hempstead-fp
   name: Church of God of Prophecy Hempstead FP
@@ -124,7 +103,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/community-service-sda
   name: Community Service SDA
@@ -145,7 +124,39 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: ny/hempstead/community-service-seventh-day-adventist
+  name: Community Service - Seventh Day Adventist
+  org: ny/island-harvest
+  categories:
+  - food-pantry
+  address:
+    street: 265 Belmont Parkway
+    city: Hempstead
+    state: ny
+    zip: '11550'
+  place: '3633139'
+  geo:
+    lat: 40.69672
+    lng: -73.60828
+  phone: 516-603-6596
+  website: https://hempsteadsda.org/events/month/?tribe_eventcategory%5B0%5D=85&hide_subsequent_recurrences=1
+  hours:
+  - days:
+    - tue
+    open: 09:00
+    close: '10:00'
+  - days:
+    - sun
+    open: 09:00
+    close: '11:00'
+  external_ids:
+    ny-island-harvest: '36331962'
+  sources:
+  - foodbank/ny-island-harvest
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/counseling-service-of-edny-hempstead-outpatient
   name: Counseling Service of EDNY Hempstead Outpatient Clinic 3
@@ -185,7 +196,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/eac-inc
   name: EAC Inc.
@@ -202,7 +213,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
   geo: {lat: 40.70751, lng: -73.6295}
 - id: ny/hempstead/eac-meals-on-wheels
@@ -224,7 +235,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/eac-network-new-path-treatment-center
   name: EAC Network New Path Treatment Center
@@ -253,39 +264,41 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
-- id: ny/hempstead/family-children-s-assoc-hempstead-c-d-t-c
-  name: Family & Children's Assoc - Hempstead C.D.T.C.
-  org: ny/island-harvest
+- id: ny/hempstead/family-and-childrens-association-hempstead-satel
+  name: Family and Childrens Association Hempstead Satellite office
   categories:
-  - food-pantry
+  - su-treatment
+  - mh-treatment
   address:
     street: 126 North Franklin Street
     city: Hempstead
     state: ny
     zip: '11550'
   place: '3633139'
-  geo:
-    lat: 40.71021
-    lng: -73.62773
   phone: 516-486-7200
-  hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '20:00'
-  external_ids:
-    ny-island-harvest: '9108980'
+  website: https://www.fcali.org
+  services:
+  - Outpatient
+  - Young adults
+  - Seniors or older adults
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: varies
   sources:
-  - foodbank/ny-island-harvest
+  - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
+  geo: {lat: 40.71022, lng: -73.62796}
 - id: ny/hempstead/harmony-healthcare
   name: Harmony Healthcare
   org: ny/long-island-cares-inc
@@ -305,7 +318,30 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: ny/hempstead/harmony-healthcare-li-hempstead
+  name: Harmony Healthcare LI- Hempstead
+  org: ny/island-harvest
+  categories:
+  - food-pantry
+  address:
+    street: 619 Fulton Ave
+    city: Hempstead
+    state: ny
+    zip: '11550'
+  place: '3633139'
+  geo:
+    lat: 40.71176
+    lng: -73.61093
+  phone: 516-572-1740
+  website: https://www.hhli.org/
+  external_ids:
+    ny-island-harvest: '36331986'
+  sources:
+  - foodbank/ny-island-harvest
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/harmony-healthcare-long-island-at-hempstead
   name: Harmony Healthcare Long Island at Hempstead
@@ -357,7 +393,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/hempstead-aog-open-arms-food-pantry
   name: Hempstead AOG/Open Arms Food Pantry
@@ -378,7 +414,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/hempstead-assembly-of-god
   name: Hempstead Assembly of God
@@ -386,27 +422,31 @@
   categories:
   - food-pantry
   address:
-    street: 622 Front Street
+    street: 660 Front Street
     city: Hempstead
     state: ny
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.70899
-    lng: -73.6099
-  phone: 516-489-7337
+    lat: 40.70921
+    lng: -73.60824
+  phone: 516-408-6095
+  website: https://assemblyofgodchurchofhempstead.snappages.site/
   hours:
   - days:
+    - mon
+    - tue
+    - wed
     - thu
     - fri
-    open: '14:00'
-    close: '17:00'
+    open: 09:45
+    close: '14:00'
   external_ids:
-    ny-island-harvest: '9109011'
+    ny-island-harvest: '36331990'
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/hempstead-citadel-corps-community-center
   name: Hempstead Citadel Corps Community Center
@@ -429,7 +469,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/hempstead-head-start
   name: Hempstead Head Start
@@ -450,7 +490,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/hispanic-counseling-center-inc
   name: Hispanic Counseling Center, Inc.
@@ -471,7 +511,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/hispanic-counseling-center-inc-outpatient-clinic
   name: Hispanic Counseling Center Inc Outpatient Clinic
@@ -513,7 +553,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/iglesia-long-island-para-cristo-inc
   name: Iglesia Long Island Para Cristo, Inc.
@@ -534,10 +574,38 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
-- id: ny/hempstead/inn-mary-brennan
-  name: INN - Mary Brennan
+- id: ny/hempstead/inn-mary-brennan-fp
+  name: INN - Mary Brennan - FP
+  org: ny/island-harvest
+  categories:
+  - food-pantry
+  address:
+    street: 88 Madison Avenue
+    city: Hempstead
+    state: ny
+    zip: '11550'
+  place: '3633139'
+  geo:
+    lat: 40.7021
+    lng: -73.62842
+  phone: 516-486-8506
+  website: https://the-inn.org/
+  hours:
+  - days:
+    - sat
+    open: '14:00'
+    close: '16:00'
+  external_ids:
+    ny-island-harvest: '36331997'
+  sources:
+  - foodbank/ny-island-harvest
+  verified:
+    'on': '2026-12-26'
+    method: api
+- id: ny/hempstead/inn-mary-brennan-sk
+  name: INN - Mary Brennan - SK
   org: ny/island-harvest
   categories:
   - food-pantry
@@ -548,9 +616,10 @@
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.702
-    lng: -73.62777
-  phone: 516-486-6243
+    lat: 40.70203
+    lng: -73.6278
+  phone: 516-486-8506
+  website: https://the-inn.org/
   hours:
   - days:
     - mon
@@ -561,11 +630,11 @@
     open: 09:00
     close: '14:00'
   external_ids:
-    ny-island-harvest: '9109024'
+    ny-island-harvest: '36331998'
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/jackson-main-elementary-school
   name: Jackson Main Elementary School
@@ -587,7 +656,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/joseph-mcneil-school
   name: Joseph Mcneil School
@@ -609,7 +678,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/kennedy-memorial-park
   name: Kennedy Memorial Park
@@ -631,7 +700,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/mary-brennan-inn-soup-kitchen
   name: Mary Brennan Inn Soup Kitchen
@@ -652,7 +721,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/mental-health-assoc-of-nassau-cnty-inc-pros
   name: Mental Health Assoc of Nassau Cnty Inc PROS
@@ -688,7 +757,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/millennium-toyota
   name: Millennium Toyota
@@ -709,7 +778,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/nassau-suffolk-law-services-hempstead
   name: Nassau/Suffolk Law Services Hempstead
@@ -731,34 +800,34 @@
   sources:
   - lsc/office-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
-- id: ny/hempstead/national-council-of-negro-women
-  name: National Council of Negro Women
+- id: ny/hempstead/national-council-of-negro-women-ncnw
+  name: National Council of Negro Women (NCNW)
   org: ny/island-harvest
   categories:
   - food-pantry
   address:
-    street: 60 Peninsula Blvd
+    street: 60 Peninsula Boulevard
     city: Hempstead
     state: ny
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.70798
+    lat: 40.70797
     lng: -73.61809
-  phone: 516-225-5242
+  phone: 516-483-2724
   hours:
   - days:
     - tue
     open: '11:00'
     close: '13:00'
   external_ids:
-    ny-island-harvest: '9109052'
+    ny-island-harvest: '36332017'
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/new-jerusalem-church-sda
   name: New Jerusalem Church SDA
@@ -766,26 +835,30 @@
   categories:
   - food-pantry
   address:
-    street: 181 Greenwich Street
+    street: 181 Greenwich St.
     city: Hempstead
     state: ny
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.7008
-    lng: -73.61816
+    lat: 40.70078
+    lng: -73.61819
   phone: 516-967-3700
   hours:
+  - days:
+    - sat
+    open: 09:00
+    close: '10:00'
   - days:
     - sun
     open: '11:00'
     close: '13:00'
   external_ids:
-    ny-island-harvest: '9109056'
+    ny-island-harvest: '36332019'
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/new-jerusalem-seventh-day-adventist
   name: New Jerusalem Seventh Day Adventist
@@ -806,7 +879,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/new-life-ministries
   name: New Life Ministries
@@ -820,20 +893,20 @@
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.70756
-    lng: -73.63021
+    lat: 40.70759
+    lng: -73.63026
   phone: 516-481-1103
   hours:
   - days:
     - sat
-    open: 09:30
-    close: '11:30'
+    open: '10:00'
+    close: '12:00'
   external_ids:
     ny-island-harvest: '9109057'
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/new-life-ministries-hempstead
   name: New Life Ministries/Hempstead
@@ -854,7 +927,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/rehoboth-fellowship-center
   name: Rehoboth Fellowship Center
@@ -871,6 +944,7 @@
     lat: 40.70516
     lng: -73.62688
   phone: 516-505-0514
+  website: https://rfcny.org/
   hours:
   - days:
     - mon
@@ -881,7 +955,7 @@
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/rehoboth-fellowship-center-2
   name: Rehoboth Fellowship Center
@@ -902,7 +976,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/salvation-army-hempstead
   name: Salvation Army - Hempstead
@@ -910,52 +984,48 @@
   categories:
   - food-pantry
   address:
-    street: 65 Atlantic Avenue
+    street: 65 Atlantic Ave.
     city: Hempstead
     state: ny
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.71337
-    lng: -73.63164
+    lat: 40.7134
+    lng: -73.63158
   phone: 516-485-4900
+  website: https://www.salvationarmyusa.org/ny/hempstead/
   external_ids:
-    ny-island-harvest: '9109091'
+    ny-island-harvest: '36332037'
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
-    method: api
-- id: ny/hempstead/seventh-day-adventist
-  name: Seventh Day Adventist
-  org: ny/island-harvest
-  categories:
-  - food-pantry
-  address:
-    street: 265 Belmont Parkway
-    city: Hempstead
-    state: ny
-    zip: '11550'
-  place: '3633139'
-  geo:
-    lat: 40.69671
-    lng: -73.60825
-  phone: 516-603-6596
-  hours:
-  - days:
-    - sun
-    open: 09:00
-    close: '11:30'
-  external_ids:
-    ny-island-harvest: '9109094'
-  sources:
-  - foodbank/ny-island-harvest
-  verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/south-hempstead-baptist-church
   name: South Hempstead Baptist Church
   org: ny/island-harvest
+  categories:
+  - food-pantry
+  address:
+    street: 81 Maple Ave
+    city: Hempstead
+    state: ny
+    zip: '11550'
+  place: '3633139'
+  geo:
+    lat: 40.69955
+    lng: -73.62747
+  phone: 516-481-7090
+  external_ids:
+    ny-island-harvest: '36332045'
+  sources:
+  - foodbank/ny-island-harvest
+  verified:
+    'on': '2026-12-26'
+    method: api
+- id: ny/hempstead/south-hempstead-baptist-church-2
+  name: South Hempstead Baptist Church
+  org: ny/long-island-cares-inc
   categories:
   - food-pantry
   address:
@@ -965,20 +1035,14 @@
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.69946
-    lng: -73.62751
-  phone: 516-481-7090
-  hours:
-  - days:
-    - thu
-    open: '10:00'
-    close: '14:00'
+    lat: 40.69981
+    lng: -73.62715
   external_ids:
-    ny-island-harvest: '9109102'
+    ny-long-island-cares-inc: '727'
   sources:
-  - foodbank/ny-island-harvest
+  - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/spanish-hempstead-sda-church
   name: Spanish Hempstead SDA Church
@@ -999,7 +1063,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/st-george-church
   name: St. George Church
@@ -1007,7 +1071,7 @@
   categories:
   - food-pantry
   address:
-    street: 319 Front Street
+    street: 319 Front St
     city: Hempstead
     state: ny
     zip: '11550'
@@ -1019,14 +1083,14 @@
   hours:
   - days:
     - wed
-    open: '12:00'
-    close: '14:00'
+    open: '10:30'
+    close: '12:30'
   external_ids:
-    ny-island-harvest: '9109117'
+    ny-island-harvest: '36332053'
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/st-george-s-church
   name: St. George's Church
@@ -1047,7 +1111,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/the-hempstead-community-action-program
   name: The Hempstead Community Action Program
@@ -1068,7 +1132,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/the-mary-brennan-inn-fp
   name: The Mary Brennan Inn FP
@@ -1089,7 +1153,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/the-salvation-army-hempstead-food-pantry
   name: The Salvation Army/Hempstead Food Pantry
@@ -1110,7 +1174,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/union-baptist-church
   name: Union Baptist Church
@@ -1124,8 +1188,8 @@
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.70068
-    lng: -73.62534
+    lat: 40.70081
+    lng: -73.62515
   phone: 516-483-3088
   hours:
   - days:
@@ -1137,7 +1201,7 @@
   sources:
   - foodbank/ny-island-harvest
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/united-way-of-long-island-youth-build
   name: United Way of Long Island - Youth Build
@@ -1158,7 +1222,7 @@
   sources:
   - foodbank/ny-long-island-cares-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/victory-recovery-partners-outpatient-clinic-4
   name: Victory Recovery Partners Outpatient Clinic 4
@@ -1173,25 +1237,24 @@
     zip: '11550'
   place: '3633139'
   geo:
-    lat: 40.70737
-    lng: -73.62613
+    lat: 40.70758
+    lng: -73.62622
   phone: 631-696-4357
   website: https://victoryrp.com
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -1201,7 +1264,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ny/hempstead/village-of-hempstead-ha
   name: Village Of Hempstead Ha

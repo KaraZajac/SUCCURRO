@@ -21,7 +21,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/chs-kc-ehs
   name: CHS-KC-EHS
@@ -41,7 +41,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/culpeper-county-human-services
   name: Culpeper County Human Services
@@ -59,7 +59,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
   geo: {lat: 38.4521, lng: -77.98817}
 - id: va/culpeper/culpeper-food-closet
@@ -76,33 +76,12 @@
   geo:
     lat: 38.47324
     lng: -77.99343
-  phone: 540-825-1177
-  website: https://www.ststephensculpeper.net/culpeper-food-closet/
-  hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    open: 09:00
-    close: '12:00'
-  - days:
-    - fri
-    open: 09:00
-    close: '12:00'
-  - days:
-    - thu
-    open: 09:00
-    close: '12:00'
-  - days:
-    - thu
-    open: '16:00'
-    close: '18:00'
   external_ids:
     va-blue-ridge-area-food-bank: culpeper-food-closet
   sources:
   - foodbank/va-blue-ridge-area-food-bank
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: va/culpeper/culpeper-hope-food-pantry
   name: Culpeper Hope Food Pantry
@@ -113,22 +92,12 @@
   geo:
     lat: 38.45452
     lng: -78.00181
-  phone: 571-405-7556
-  hours:
-  - days:
-    - tue
-    open: '12:00'
-    close: '14:00'
-  - days:
-    - fri
-    open: '12:00'
-    close: '14:00'
   external_ids:
     va-blue-ridge-area-food-bank: hope-culpeper-church-of-the-nazarene
   sources:
   - foodbank/va-blue-ridge-area-food-bank
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: va/culpeper/culpeper-human-services-head-start
   name: Culpeper Human Services Head Start
@@ -149,7 +118,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/culpeper-treatment-services
   name: Culpeper Treatment Services
@@ -178,7 +147,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/empowering-culpeper
   name: Empowering Culpeper
@@ -194,20 +163,12 @@
   geo:
     lat: 38.46411
     lng: -78.0038
-  phone: 540-727-0372
-  website: https://www.foodpantries.org/li/impowering_culpeper_22701
-  hours:
-  - days:
-    - sat
-    open: 09:00
-    close: '11:00'
-    note: <p>Third Saturday of the month</p>
   external_ids:
     va-blue-ridge-area-food-bank: empowering-culpeper
   sources:
   - foodbank/va-blue-ridge-area-food-bank
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: va/culpeper/empowering-families-program
   name: Empowering Families Program
@@ -232,7 +193,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/encompass-comm-supports-culpeper-behavioral-heal
   name: Encompass Comm Supports Culpeper Behavioral Health
@@ -252,16 +213,51 @@
   website: https://www.encompasscommunitysupports.org
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Clients who have experienced trauma
+  - Young adults
+  - Persons experiencing first-episode psychosis
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: va/culpeper/encompass-community-supports-boxwood-treatment-c
+  name: Encompass Community Supports Boxwood Treatment Center
+  categories:
+  - su-treatment
+  address:
+    street: P.O. Box 1568
+    city: Culpeper
+    state: va
+    zip: '22701'
+  place: '5120752'
+  phone: 540-547-2760
+  website: https://
+  services:
+  - Residential/24-hour residential
+  - Short-term residential
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/piedmont-corps
   name: Piedmont Corps
@@ -298,34 +294,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
-    method: api
-- id: va/culpeper/rappahannock-rapidan-community-service-boxwood-t
-  name: Rappahannock Rapidan Community Service Boxwood Treatment Center
-  categories:
-  - su-treatment
-  address:
-    street: P.O. Box 1568
-    city: Culpeper
-    state: va
-    zip: '22701'
-  place: '5120752'
-  phone: 540-547-2760
-  website: https://
-  services:
-  - Residential/24-hour residential
-  - Short-term residential
-  - Adult women
-  - Adult men
-  languages:
-  - en
-  - es
-  eligibility: Serves young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/reformation-lutheran
   name: Reformation Lutheran
@@ -347,7 +316,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/reva-mobile-food-pantry
   name: Reva Mobile Food Pantry
@@ -363,19 +332,12 @@
   geo:
     lat: 38.45169
     lng: -78.0964
-  phone: 540-213-8400
-  website: https://www.brafb.org/about-us/how-we-work/programs/mobile-food-pantry/
-  hours:
-  - days:
-    - wed
-    open: 09:30
-    close: '11:00'
   external_ids:
     va-blue-ridge-area-food-bank: reva-mobile-food-pantry
   sources:
   - foodbank/va-blue-ridge-area-food-bank
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: va/culpeper/savida-health-culpeper
   name: SaVida Health Culpeper
@@ -401,7 +363,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: va/culpeper/the-free-clinic-of-culpeper
   name: The Free Clinic of Culpeper
@@ -460,5 +422,5 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api

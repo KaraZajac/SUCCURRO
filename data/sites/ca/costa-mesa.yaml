@@ -34,7 +34,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/akua-behavioral-health
   name: Akua Behavioral Health
@@ -47,16 +47,10 @@
     state: ca
     zip: '92627'
   place: '0616532'
-  geo:
-    lat: 33.65798
-    lng: -117.88974
   phone: 949-777-2283
   website: https://akuamindbody.com
   services:
-  - Hospital inpatient/24-hour hospital inpatient
   - Residential/24-hour residential
-  - Hospital inpatient detoxification
-  - Hospital inpatient treatment
   - Residential detoxification
   - Long-term residential
   - Short-term residential
@@ -67,14 +61,18 @@
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
+  geo: {lat: 33.65763, lng: -117.88949}
 - id: ca/costa-mesa/akua-behavioral-health-akua-mind-and-body
   name: Akua Behavioral Health Akua Mind and Body
   categories:
@@ -87,10 +85,7 @@
   phone: 949-777-2283
   website: https://akuamindbody.com
   services:
-  - Hospital inpatient/24-hour hospital inpatient
   - Residential/24-hour residential
-  - Hospital inpatient detoxification
-  - Hospital inpatient treatment
   - Residential detoxification
   - Long-term residential
   - Short-term residential
@@ -101,77 +96,15 @@
   - Veterans
   - Active duty military
   - Members of military families
-  eligibility: Serves young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ca/costa-mesa/akua-behavioral-health-inc-akua-mind-and-body
-  name: Akua Behavioral Health Inc Akua Mind and Body
-  categories:
-  - su-treatment
-  address:
-    city: Costa Mesa
-    state: ca
-    zip: '92627'
-  place: '0616532'
-  phone: 949-777-2283
-  website: https://akuamindbody.com
-  services:
-  - Residential/24-hour residential
-  - Long-term residential
-  - Short-term residential
-  - Young adults
-  - Adult men
-  - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
-  - Clients with HIV or AIDS
-  - Clients who have experienced sexual abuse
-  eligibility: Serves young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ca/costa-mesa/akua-mens-mental-health-akua-mind-and-body
-  name: Akua Mens Mental Health Akua Mind and Body
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    city: Costa Mesa
-    state: ca
-    zip: '92627'
-  place: '0616532'
-  phone: 949-777-2348
-  website: https://akuamindbody.com
-  services:
-  - Residential/24-hour residential
-  - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with HIV or AIDS
-  - Clients who have experienced trauma
-  - Persons with traumatic brain injury (TBI)
-  - Persons with eating disorders
-  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/boys-girls-club-of-costa-mesa
   name: Boys & Girls Club of Costa Mesa
@@ -198,7 +131,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/breakaway-health-corporation
   name: Breakaway Health Corporation
@@ -241,7 +174,40 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: ca/costa-mesa/changes-treatment-center-changes-mh-llc
+  name: Changes Treatment Center Changes MH LLC
+  categories:
+  - su-treatment
+  address:
+    street: 2787 Bristol Street
+    city: Costa Mesa
+    state: ca
+    zip: '92626'
+  place: '0616532'
+  geo:
+    lat: 33.67449
+    lng: -117.88961
+  phone: 949-227-0412
+  website: https://changestreatment.com
+  services:
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Young adults
+  - Adult women
+  - Adult men
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/clchc-bridge-shelter
   name: CLCHC-Bridge Shelter
@@ -323,7 +289,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/cool-water-ministries-at-christ-lutheran-church
   name: Cool Water Ministries at Christ Lutheran Church
@@ -344,7 +310,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/costa-mesa-senior-center
   name: Costa Mesa Senior Center
@@ -365,7 +331,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/county-of-orange-healthcare-agency-children-and
   name: County of Orange Healthcare Agency Children and Youth Services Central
@@ -399,7 +365,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/dallas-mental-health
   name: Dallas Mental Health
@@ -423,7 +389,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/damore-healthcare-bristol
   name: DAmore Healthcare Bristol
@@ -450,7 +416,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/damore-healthcare-cheyenne
   name: DAmore Healthcare Cheyenne
@@ -473,7 +439,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   geo: {lat: 33.67602, lng: -117.88799}
 - id: ca/costa-mesa/damore-healthcare-deegan
@@ -497,7 +463,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   geo: {lat: 33.67602, lng: -117.88799}
 - id: ca/costa-mesa/damore-healthcare-el-rubi
@@ -521,7 +487,31 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+  geo: {lat: 33.67602, lng: -117.88799}
+- id: ca/costa-mesa/damore-healthcare-grant
+  name: DAmore Healthcare Grant
+  categories:
+  - mh-treatment
+  address:
+    street: 2900 Bristol Street
+    city: Costa Mesa
+    state: ca
+    zip: '92626'
+  place: '0616532'
+  phone: 714-375-1110
+  website: https://www.damorementalhealth.com
+  services:
+  - Residential/24-hour residential
+  - Clients with co-occurring mental and substance use disorders
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
   geo: {lat: 33.67602, lng: -117.88799}
 - id: ca/costa-mesa/damore-healthcare-rene
@@ -545,7 +535,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   geo: {lat: 33.67602, lng: -117.88799}
 - id: ca/costa-mesa/lifestance-health
@@ -575,7 +565,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/lonestar-mental-health
   name: Lonestar Mental Health
@@ -599,7 +589,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/matt-kline-center
   name: Matt Kline Center
@@ -620,7 +610,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/new-directions-for-women-inc
   name: New Directions for Women Inc
@@ -653,7 +643,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/newport-academy-teen-and-adolescent-residential
   name: Newport Academy Teen and Adolescent Residential
@@ -689,7 +679,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/opus-health-llc
   name: Opus Health LLC
@@ -722,7 +712,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/orange-coast-college-occ
   name: Orange Coast College (OCC)
@@ -743,7 +733,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/safe-and-sound-treatment-mending-minds
   name: Safe and Sound Treatment Mending Minds
@@ -773,7 +763,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/saint-youstina-costa-mesa
   name: Saint Youstina - Costa Mesa
@@ -816,7 +806,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/share-our-selves-at-the-besst-center
   name: Share Our Selves at the BESST Center
@@ -883,7 +873,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/share-ourselves-at-costa-mesa
   name: Share Ourselves at Costa Mesa
@@ -927,7 +917,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/someone-cares-soup-kitchen
   name: Someone Cares Soup Kitchen
@@ -948,7 +938,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/someone-cares-soup-kitchen-2
   name: Someone Cares Soup Kitchen
@@ -969,7 +959,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/sonora-elementary-school
   name: Sonora Elementary School
@@ -992,7 +982,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/south-coast-community-services
   name: South Coast Community Services
@@ -1026,7 +1016,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/south-coast-counseling-inc
   name: South Coast Counseling Inc
@@ -1061,7 +1051,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/tree-house-recovery
   name: Tree House Recovery
@@ -1100,7 +1090,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/western-pacific-re-hab-western-pacific-costa-mes
   name: Western Pacific Re Hab Western Pacific Costa Mesa RH
@@ -1147,7 +1137,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/wic-costa-mesa
   name: WIC Costa Mesa
@@ -1168,7 +1158,7 @@
   sources:
   - foodbank/ca-second-harvest-food-bank-of-orange-county
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ca/costa-mesa/yellowstone-recovery-boston-house
   name: Yellowstone Recovery Boston House
@@ -1191,7 +1181,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   geo: {lat: 33.6463, lng: -117.91051}
 - id: ca/costa-mesa/yellowstone-recovery-womens-first-step-house-inc
@@ -1216,6 +1206,31 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+  geo: {lat: 33.6463, lng: -117.91051}
+- id: ca/costa-mesa/yellowstone-womens-first-step-house-the-yellowst
+  name: Yellowstone Womens First Step House The Yellowstone Bridge
+  categories:
+  - su-treatment
+  address:
+    street: 154 East Bay Street
+    city: Costa Mesa
+    state: ca
+    zip: '92627'
+  place: '0616532'
+  phone: 888-418-4188
+  website: https://www.yellowstonerecovery.com
+  services:
+  - Residential/24-hour residential
+  - Residential detoxification
+  - Long-term residential
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
   geo: {lat: 33.6463, lng: -117.91051}

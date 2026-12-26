@@ -27,7 +27,7 @@
   sources:
   - foodbank/ky-gods-pantry-food-bank-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ky/winchester/bluegrass-community-health-center-clark-county-s
   name: Bluegrass Community Health Center- Clark County School Clinic
@@ -123,7 +123,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/clark-county-comm-serv-csfp
   name: Clark County Comm Serv CSFP
@@ -145,7 +145,7 @@
   sources:
   - foodbank/ky-gods-pantry-food-bank-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ky/winchester/clark-county-community-service
   name: Clark County Community Service
@@ -179,7 +179,7 @@
   sources:
   - foodbank/ky-gods-pantry-food-bank-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ky/winchester/clark-county-ky-winchester-service-unit
   name: Clark County KY (Winchester) Service Unit
@@ -209,7 +209,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/clark-county-preschool
   name: Clark County Preschool
@@ -230,7 +230,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/clark-county-public-library
   name: Clark County Public Library
@@ -252,7 +252,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/conkwright-elementary
   name: Conkwright Elementary
@@ -274,7 +274,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/first-baptist-church
   name: First Baptist Church
@@ -302,7 +302,7 @@
   sources:
   - foodbank/ky-gods-pantry-food-bank-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ky/winchester/first-christian-church-disciples-of-christ-littl
   name: First Christian Church (Disciples of Christ) Little Free Pantry
@@ -318,7 +318,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ky/winchester/george-rogers-clark-high-school
   name: George Rogers Clark High School
@@ -340,7 +340,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/grace-bible-church-winchester
   name: Grace Bible Church Winchester
@@ -377,7 +377,7 @@
   sources:
   - foodbank/ky-gods-pantry-food-bank-inc
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ky/winchester/homeplace-clinic-winchester
   name: HomePlace Clinic - Winchester
@@ -438,7 +438,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
   geo: {lat: 38.00154, lng: -84.18739}
 - id: ky/winchester/mountain-comprehensive-care-center
@@ -460,26 +460,47 @@
   website: https://www.mtcomp.org/
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: ky/winchester/new-day-recovery-center
+  name: New Day Recovery Center
+  categories:
+  - su-treatment
+  address:
+    street: 19 Wainscott Avenue
+    city: Winchester
+    state: ky
+    zip: '40391'
+  place: '2183676'
+  geo:
+    lat: 37.99439
+    lng: -84.18291
+  phone: 859-385-5011
+  website: https://www.newdaycenter.com/
+  services:
+  - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
+  - Adult women
+  - Adult men
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/new-vista-clark-county-outpatient-clinic
   name: New Vista Clark County Outpatient Clinic
@@ -493,22 +514,22 @@
     zip: '40391'
   place: '2183676'
   geo:
-    lat: 37.99787
-    lng: -84.19977
+    lat: 37.99728
+    lng: -84.19994
   phone: 859-744-2562
   website: https://www.newvista.org
   services:
   - Outpatient
-  - Regular outpatient treatment
-  - Adolescents
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients who have experienced trauma
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Persons experiencing first-episode psychosis
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/pain-to-purpose-llc
   name: Pain to Purpose LLC
@@ -524,7 +545,7 @@
     lat: 38.01566
     lng: -84.22947
   phone: 859-345-1339
-  website: https://paintopurposellc.com
+  website: https://
   services:
   - Outpatient
   - Regular outpatient treatment
@@ -545,7 +566,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/pain-to-purpose-llc-2
   name: Pain to Purpose LLC
@@ -561,7 +582,7 @@
     lat: 37.99266
     lng: -84.17706
   phone: 859-345-1339
-  website: https://paintopurposellc.com
+  website: https://
   services:
   - Outpatient
   - Outpatient day treatment or partial hospitalization
@@ -582,7 +603,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/quick-shop-trailer-park
   name: Quick Shop Trailer Park
@@ -604,7 +625,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ky/winchester/sterling-health-care-winchester
   name: Sterling Health Care - Winchester
@@ -655,5 +676,5 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api

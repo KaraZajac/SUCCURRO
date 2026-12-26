@@ -24,7 +24,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: in/noblesville/cleanslate-centers-noblesville
   name: CleanSlate Centers Noblesville
   categories:
@@ -41,7 +41,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: in/noblesville/hamilton-county
   name: Hamilton County
   categories:
@@ -54,14 +54,18 @@
   phone: 317-219-3839
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-11-05', method: api}
-- id: in/noblesville/hamilton-county-service-extension
-  name: Hamilton County Service Extension
+  verified: {'on': '2026-12-26', method: api}
+- id: in/noblesville/hamilton-county-social-services
+  name: Hamilton County Social Services
   categories:
   - utility-assistance
   - financial
-  description: Salvation Army service extension
-  address: {street: Noblesville Township Trustee, city: Noblesville, state: in, zip: '46060'}
+  - emergency-shelter
+  - counseling
+  description: Salvation Army service center
+  address: {street: 'Noblesville Township Trustee
+
+      836 Division St., Noblesville, IN 46060', city: Noblesville, state: in, zip: '46060'}
   geo: {lat: 40.04758, lng: -85.99872}
   place: '1854180'
   phone: 317-691-2454
@@ -69,10 +73,13 @@
   services:
   - Giving Back
   - Utility Rent Assistance
+  - Poverty
+  - Homelessness
+  - Family Counseling
   external_ids: {gdos: 402818763d5b8722013d5b8ac20500cf}
   sources:
   - salvationarmy/location-finder
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: in/noblesville/ihc-hamilton-county-wic
   name: IHC Hamilton County WIC
   categories:
@@ -115,4 +122,4 @@
   external_ids: {bgca_site: '4365', bgca_org: '10424'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}

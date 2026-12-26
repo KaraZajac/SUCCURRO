@@ -18,7 +18,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/abby-ridge
   name: Abby Ridge
@@ -40,7 +40,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/adams-park-recreation-center
   name: Adams Park Recreation Center
@@ -62,7 +62,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/adamsville-collier-heights-library
   name: Adamsville-Collier Heights Library
@@ -84,7 +84,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/al-farooq-free-clinic
   name: Al Farooq Free Clinic
@@ -131,7 +131,7 @@
   sources:
   - lsc/office-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/alderwood-trails
   name: Alderwood Trails
@@ -154,7 +154,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/amani-place-apartments
   name: Amani Place Apartments
@@ -176,7 +176,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/anchor-hospital-behavioral-health-hospital
   name: Anchor Hospital Behavioral Health Hospital
@@ -196,18 +196,25 @@
   website: https://www.anchorhospital.com
   services:
   - Hospital inpatient/24-hour hospital inpatient
-  - Partial hospitalization/day treatment
+  - Outpatient
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
   - Young adults
+  - Adult women
+  - Adult men
   - Seniors or older adults
-  - Clients with co-occurring mental and substance use disorders
-  - Children/adolescents with serious emotional disturbance (SED)
-  - Persons  18 and older with serious mental illness (SMI)
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ancs-little-free-pantry
   name: ANCS Little Free Pantry
@@ -223,7 +230,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ga/atlanta/anderson
   name: Anderson
@@ -245,7 +252,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/anderson-pool
   name: Anderson Pool
@@ -267,7 +274,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/andrew-walter-young-ymca
   name: ANDREW & WALTER YOUNG YMCA
@@ -288,7 +295,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/anthony-flanagan-recreation-center
   name: Anthony Flanagan Recreation Center
@@ -310,7 +317,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/arlington
   name: Arlington
@@ -332,7 +339,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/arthur-blank-family-ymca
   name: ARTHUR BLANK FAMILY YMCA
@@ -353,7 +360,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/arthur-m-blank-at-e-a-ware
   name: ARTHUR M. BLANK at E. A. WARE
@@ -374,7 +381,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ascensa-health-day-outpatient-program
   name: Ascensa Health Day Outpatient Program
@@ -395,90 +402,14 @@
   website: https://www.ascensahealth.org
   services:
   - Outpatient
-  - Residential/24-hour residential
-  - Outpatient day treatment or partial hospitalization
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Long-term residential
-  - Short-term residential
-  - Adult women
-  - Adult men
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
+  - Partial hospitalization/day treatment
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
-    method: api
-- id: ga/atlanta/ascensa-health-detox
-  name: Ascensa Health Detox
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    city: Atlanta
-    state: ga
-    zip: '30308'
-  place: '1304000'
-  phone: 404-874-2224
-  website: https://www.ascensahealth.org
-  services:
-  - Outpatient
-  - Partial hospitalization/day treatment
-  eligibility: Serves young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ga/atlanta/ascensa-health-mens-residence
-  name: Ascensa Health Mens Residence
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    city: Atlanta
-    state: ga
-    zip: '30308'
-  place: '1304000'
-  phone: 404-874-2224
-  website: https://www.ascensahealth.org
-  services:
-  - Outpatient
-  - Partial hospitalization/day treatment
-  eligibility: Serves young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ga/atlanta/ascensa-health-womens-residence
-  name: Ascensa Health Womens Residence
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    city: Atlanta
-    state: ga
-    zip: '30308'
-  place: '1304000'
-  phone: 404-874-2224 x242
-  website: https://www.ascensahealth.org
-  services:
-  - Outpatient
-  - Partial hospitalization/day treatment
-  eligibility: Serves young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ashley-cascade
   name: Ashley Cascade
@@ -500,7 +431,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/at-promise-mlk
   name: At Promise - MLK
@@ -523,7 +454,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/at-promise-south-boys-girls-club
   name: At-Promise South Boys & Girls Club
@@ -550,7 +481,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/at-promise-southwest-boys-girls-club
   name: At-Promise Southwest Boys & Girls Club
@@ -577,7 +508,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-adult-rehabilitation-center
   name: Atlanta Adult Rehabilitation Center
@@ -612,7 +543,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-bulldogs-academy
   name: Atlanta Bulldogs Academy
@@ -635,7 +566,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-inner-city-ministry-inc
   name: Atlanta Inner-City Ministry Inc.
@@ -658,7 +589,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-kroc-corps-community-center
   name: Atlanta Kroc Corps Community Center
@@ -695,7 +626,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-legal-aid-society-inc
   name: Atlanta Legal Aid Society Inc
@@ -718,7 +649,7 @@
   sources:
   - lsc/office-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-mission
   name: Atlanta Mission
@@ -741,7 +672,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-morning-center
   name: Atlanta Morning Center
@@ -787,7 +718,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-police-foundation-site-1
   name: Atlanta Police Foundation Site 1
@@ -810,7 +741,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-police-foundation-site-2
   name: Atlanta Police Foundation Site 2
@@ -833,7 +764,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-police-foundation-site-3
   name: Atlanta Police Foundation Site 3
@@ -856,7 +787,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-recovery-place
   name: Atlanta Recovery Place
@@ -892,7 +823,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-red-shield-harbor-light-corps
   name: Atlanta Red Shield Harbor Light Corps
@@ -930,7 +861,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/atlanta-treatment-center-atc
   name: Atlanta Treatment Center (ATC)
@@ -950,19 +881,19 @@
   website: https://www.atlantatreatmentcenter.org
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
+  - Seniors or older adults
+  - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
   - fr
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/barack-h-obama-elementary-magnet-school-of-techn
   name: Barack H. Obama Elementary Magnet School Of Technology
@@ -984,7 +915,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/barack-michelle-obama-center
   name: Barack & Michelle Obama Center
@@ -1004,7 +935,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ben-massell-dental-clinic
   name: Ben Massell Dental Clinic
@@ -1045,28 +976,29 @@
   geo:
     lat: 33.90452
     lng: -84.43289
-  phone: 866-693-1772
+  phone: 866-922-2089
   website: https://bermancenteratl.com/
   services:
   - Outpatient
-  - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Adolescents
   - Young adults
-  - Seniors or older adults
-  - Veterans
-  - Members of military families
+  - Adult women
+  - Adult men
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   - Clients who have experienced trauma
-  - Persons with eating disorders
-  - Persons with post-traumatic stress disorder (PTSD)
-  - Children/adolescents with serious emotional disturbance (SED)
-  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/bessie-branham
   name: Bessie Branham
@@ -1088,7 +1020,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/bessie-branham-cbf
   name: Bessie Branham/Cbf
@@ -1110,7 +1042,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/booker-t-washington-high-school-football
   name: Booker T. Washington High School Football
@@ -1133,7 +1065,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/boyd-elementary-school-aps
   name: BOYD ELEMENTARY SCHOOL - APS
@@ -1154,7 +1086,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/boys-girls-club-at-the-at-promise-youth-center
   name: Boys & Girls Club at the At-Promise Youth Center
@@ -1181,7 +1113,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/bridges-at-landrum
   name: Bridges At Landrum
@@ -1203,7 +1135,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/buford-highway
   name: Buford Highway
@@ -1216,7 +1148,7 @@
   sources:
   - mutualaidhub/firestore
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   categories:
   - community-fridge
@@ -1239,7 +1171,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/camp-buzz
   name: Camp Buzz
@@ -1262,7 +1194,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/camp-hbcyouth-morehouse
   name: Camp Hbcyouth Morehouse
@@ -1284,7 +1216,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/care-center-at-dobbs-elementary
   name: Care Center at Dobbs Elementary
@@ -1332,7 +1264,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/carver-high-school
   name: Carver High School
@@ -1355,7 +1287,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/cary-reynolds-elementary-school
   name: Cary Reynolds Elementary School
@@ -1377,7 +1309,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/center-for-a-new-generation-cng-connally
   name: Center for a New Generation (CNG Connally)
@@ -1403,7 +1335,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/center-of-hope-thomasville
   name: Center Of Hope Thomasville
@@ -1425,7 +1357,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/central-park
   name: Central Park
@@ -1447,7 +1379,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/central-park-recreation-center-cbf
   name: Central Park Recreation Center (Cbf)
@@ -1469,7 +1401,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/chattahoochee-hs-academy
   name: CHATTAHOOCHEE HS ACADEMY
@@ -1490,7 +1422,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/chris-180-fulton-co-bh-adamsville-center
   name: CHRIS 180 Fulton Co BH Adamsville Center
@@ -1522,7 +1454,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/chris-180-fulton-co-bh-north-service-center
   name: CHRIS 180 Fulton Co BH North Service Center
@@ -1554,7 +1486,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/chris-180-inc
   name: CHRIS 180 Inc
@@ -1581,7 +1513,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/city-of-atlanta-dept-of-housing-and-community-de
   name: City Of Atlanta, Dept. Of Housing And Community Development
@@ -1634,7 +1566,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/claratel-behavioral-health-the-kirkwood-center
   name: Claratel Behavioral Health The Kirkwood Center
@@ -1654,22 +1586,16 @@
   website: https://www.claratel.org
   services:
   - Outpatient
-  - Outpatient day treatment or partial hospitalization
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
-  - Members of military families
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced trauma
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/cleveland-ave-library
   name: Cleveland Ave Library
@@ -1691,7 +1617,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/cleveland-avenue-aps
   name: Cleveland Avenue- APS
@@ -1712,7 +1638,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/clover-apartments
   name: Clover Apartments
@@ -1735,7 +1661,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/coan
   name: Coan
@@ -1757,7 +1683,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/coan-therapeutics-cbf
   name: Coan Therapeutics (Cbf)
@@ -1779,7 +1705,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/collective-atl-free-pantry-emma-millican-park
   name: Collective ATL Free Pantry - Emma Millican Park
@@ -1795,7 +1721,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ga/atlanta/collective-atl-free-pantry-pittsburgh-neighborho
   name: Collective ATL Free Pantry - Pittsburgh neighborhood
@@ -1811,7 +1737,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ga/atlanta/collier-park
   name: Collier Park
@@ -1833,7 +1759,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/collier-park-rec-center-cbf
   name: Collier Park Rec. Center/Cbf
@@ -1855,7 +1781,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/community-advanced-practice-nurses-inc
   name: Community Advanced Practice Nurses Inc.
@@ -1990,7 +1916,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/cowart-family-ymca
   name: Cowart Family Ymca
@@ -2013,7 +1939,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/create-your-dreams-inc
   name: Create Your Dreams Inc.
@@ -2036,7 +1962,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/crystal-townhomes
   name: Crystal Townhomes
@@ -2059,7 +1985,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ct-martin
   name: Ct Martin
@@ -2081,7 +2007,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/dean-rusk-hs-academy
   name: DEAN RUSK HS ACADEMY
@@ -2102,7 +2028,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/defying-the-odds-inc-counseling-and-rehabilitati
   name: Defying the Odds Inc Counseling and Rehabilitative Servs
@@ -2133,7 +2059,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/dobbs-aps
   name: DOBBS - APS
@@ -2154,7 +2080,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/dogwood-branch-library
   name: Dogwood Branch Library
@@ -2176,7 +2102,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/doraville-united-elementary-school
   name: Doraville United Elementary School
@@ -2198,7 +2124,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/draw-change
   name: Draw Change
@@ -2221,7 +2147,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/druid-hills
   name: Druid Hills
@@ -2244,7 +2170,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/druid-hills-high-school
   name: Druid Hills High School
@@ -2266,7 +2192,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/dunbar-recreation-center-cbf
   name: Dunbar Recreation Center /Cbf
@@ -2288,7 +2214,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/dunwoody-behavioral-health-center
   name: Dunwoody Behavioral Health Center
@@ -2325,7 +2251,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/dunwoody-recovery-place
   name: Dunwoody Recovery Place
@@ -2362,7 +2288,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/east-atlanta-kids-club
   name: East Atlanta Kids Club
@@ -2384,7 +2310,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/east-lake-atlanta
   name: East Lake - Atlanta
@@ -2397,7 +2323,7 @@
   sources:
   - mutualaidhub/firestore
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   categories:
   - community-fridge
@@ -2422,7 +2348,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/easter-seals-cdc-at-guice
   name: Easter Seals CDC at Guice
@@ -2443,7 +2369,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/easter-seals-cdc-at-premier-academy-minnie-howel
   name: Easter Seals CDC at Premier Academy-Minnie Howell
@@ -2464,7 +2390,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/easter-seals-cdc-at-sylvan-hills
   name: Easter Seals CDC at Sylvan Hills
@@ -2485,7 +2411,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/easter-seals-child-development-center-at-sylvan
   name: Easter Seals Child Development Center at Sylvan Hills
@@ -2505,7 +2431,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/embark-behavioral-health
   name: Embark Behavioral Health
@@ -2536,7 +2462,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/emory-healthcare-veterans-program
   name: Emory Healthcare Veterans Program
@@ -2568,7 +2494,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/empowerment-resource-center-inc
   name: Empowerment Resource Center Inc
@@ -2589,26 +2515,21 @@
   website: https://www.erc-inc.org
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
-  - Active duty military
-  - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ethos-classical-charter-school
   name: Ethos Classical Charter School
@@ -2631,7 +2552,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/etowah-recovery-center
   name: Etowah Recovery Center
@@ -2658,7 +2579,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/fernbank-elementary-school
   name: Fernbank Elementary School
@@ -2680,7 +2601,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/fickett-rn-aps
   name: FICKETT, RN - APS
@@ -2701,7 +2622,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/finch-elementary-aps
   name: FINCH ELEMENTARY - APS
@@ -2722,7 +2643,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/fort-mcpherson-va-clinic
   name: Fort McPherson VA Clinic
@@ -2768,7 +2689,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/frederick-douglass-high-school
   name: Frederick Douglass High School
@@ -2791,7 +2712,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/free99-fridge
   name: Free99 Fridge
@@ -2803,7 +2724,7 @@
   sources:
   - mutualaidhub/firestore
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   categories:
   - community-fridge
@@ -2828,7 +2749,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/fulton-atlanta-community-action-authority-inc
   name: Fulton Atlanta Community Action Authority Inc.
@@ -2846,7 +2767,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
   geo: {lat: 33.74495, lng: -84.38053}
 - id: ga/atlanta/future-seekers-creel-park
@@ -2870,7 +2791,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/georgia-charitable-care-network-inc
   name: Georgia Charitable Care Network Inc.
@@ -2921,7 +2842,7 @@
   sources:
   - lsc/office-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/georgia-residential-finance
   name: Georgia Residential Finance
@@ -2964,7 +2885,7 @@
   sources:
   - lsc/office-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/global-learning
   name: Global Learning
@@ -2987,7 +2908,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/gpa-treatment-inc
   name: GPA Treatment Inc
@@ -3026,30 +2947,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
-    method: api
-- id: ga/atlanta/grady-memorial-hospital-corporation
-  name: Grady Memorial Hospital Corporation
-  categories:
-  - mh-treatment
-  address:
-    city: Atlanta
-    state: ga
-    zip: '30303'
-  place: '1304000'
-  phone: 404-616-1782
-  website: https://www.gradyhealth.org/
-  services:
-  - Hospital inpatient/24-hour hospital inpatient
-  - Outpatient
-  - Clients with co-occurring mental and substance use disorders
-  - Persons experiencing first-episode psychosis
-  eligibility: Serves young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/grant-park-family-health-center
   name: Grant Park Family Health Center
@@ -3096,7 +2994,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/grove
   name: Grove
@@ -3118,7 +3016,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/grove-park-rec-center-cbf
   name: Grove Park Rec. Center /Cbf
@@ -3140,7 +3038,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/harper-archer-elementary-aps
   name: HARPER ARCHER ELEMENTARY - APS
@@ -3161,7 +3059,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/heal-hollis-innovation-academy
   name: HEAL @ Hollis Innovation Academy
@@ -3274,7 +3172,7 @@
   sources:
   - lsc/office-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/henderson-mill-va-clinic
   name: Henderson Mill VA Clinic
@@ -3311,7 +3209,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/heritage-academy-aps
   name: Heritage Academy- APS
@@ -3332,7 +3230,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/hollis-academy-ymca
   name: HOLLIS ACADEMY YMCA
@@ -3353,7 +3251,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/hollis-innovation-academy-aps
   name: HOLLIS INNOVATION ACADEMY - APS
@@ -3374,7 +3272,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/horizons-georgia-tech
   name: Horizons Georgia Tech
@@ -3396,7 +3294,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/horizons-national-cau
   name: Horizons National Cau
@@ -3418,7 +3316,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/horizons-national-clark-atlanta-university
   name: Horizons National (Clark Atlanta University
@@ -3440,7 +3338,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/housing-authority-of-fulton-county
   name: Housing Authority Of Fulton County
@@ -3517,7 +3415,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/humphries-aps
   name: HUMPHRIES - APS
@@ -3538,7 +3436,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/hutchinson-aps
   name: HUTCHINSON - APS
@@ -3559,7 +3457,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/im-sewfantastic-camp
   name: Im Sewfantastic Camp
@@ -3582,7 +3480,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/imhotep-academy
   name: Imhotep Academy
@@ -3605,7 +3503,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ivy-prep-sso
   name: Ivy Prep Sso
@@ -3628,7 +3526,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/j-d-sims
   name: J.D. Sims
@@ -3650,7 +3548,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/john-a-white-pool
   name: John A. White Pool
@@ -3672,7 +3570,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/john-h-harland-boys-girls-club
   name: John H. Harland Boys & Girls Club
@@ -3699,7 +3597,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/jones-ma-aps
   name: JONES, MA - APS
@@ -3720,7 +3618,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/joseph-b-whitehead-memorial-boys-girls-club
   name: Joseph B. Whitehead Memorial Boys & Girls Club
@@ -3747,7 +3645,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/jr-da-mechanicsville-library
   name: Jr Da - Mechanicsville Library
@@ -3770,7 +3668,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/kidazzle-a-f-c
   name: Kidazzle (A.F.C.)
@@ -3791,7 +3689,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/kidazzle-summit
   name: KIDAZZLE (SUMMIT)
@@ -3813,7 +3711,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/kidazzle-york-st
   name: KIDAZZLE (YORK ST)
@@ -3834,7 +3732,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/kipp-atlanta-collegiate-summer
   name: Kipp Atlanta Collegiate - Summer
@@ -3857,7 +3755,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/kipp-soul-academy
   name: KIPP Soul Academy
@@ -3880,7 +3778,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/l-o-kimberly-aps
   name: L.O. KIMBERLY - APS
@@ -3901,7 +3799,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/l-p-miles-aps
   name: L.P. MILES - APS
@@ -3922,7 +3820,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/la-amistad
   name: La Amistad
@@ -3945,7 +3843,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/lacota-apartments
   name: Lacota Apartments
@@ -3968,7 +3866,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/lakeside-high-school
   name: Lakeside High School
@@ -3990,7 +3888,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/lang-carson
   name: Lang Carson
@@ -4012,7 +3910,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/laurel-heights-hospital
   name: Laurel Heights Hospital
@@ -4038,7 +3936,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/little-scholar-academy
   name: Little Scholar Academy
@@ -4061,7 +3959,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/maddox-pool
   name: Maddox Pool
@@ -4083,7 +3981,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/magnolia-park-apartment
   name: Magnolia Park Apartment
@@ -4106,7 +4004,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/marr-mens-recovery-center
   name: MARR Mens Recovery Center
@@ -4143,7 +4041,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/marr-right-side-up-dekalb-and-fulton-centers
   name: MARR Right Side Up DeKalb and Fulton Centers
@@ -4178,7 +4076,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/marr-womens-recovery-center
   name: MARR Womens Recovery Center
@@ -4215,7 +4113,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/martin
   name: Martin
@@ -4238,7 +4136,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/martin-luther-king-jr-recreation-aquatic-center
   name: Martin Luther King Jr. Recreation Aquatic Center
@@ -4260,7 +4158,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/mary-hall-freedom-village-inc
   name: Mary Hall Freedom Village Inc
@@ -4294,7 +4192,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/math-n-more-clark-atlanta
   name: Math N' More Clark Atlanta
@@ -4316,7 +4214,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/math-n-more-inspiredu
   name: Math N' More Inspiredu
@@ -4338,7 +4236,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/mcnair-high-school
   name: Mcnair High School
@@ -4360,7 +4258,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/meadows-outpatient-center-georgia
   name: Meadows Outpatient Center Georgia
@@ -4387,7 +4285,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/medcura-buckhead
   name: MedCura Buckhead
@@ -4773,7 +4671,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/mobile-medical-and-dental-unit
   name: Mobile Medical and Dental Unit
@@ -4863,7 +4761,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/murray-medical-and-wellness-center-cascade
   name: Murray Medical and Wellness Center Cascade
@@ -4906,7 +4804,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/national-aids-education-and-services-for-minorit
   name: National AIDS Education and Services for Minorities Inc.
@@ -4955,7 +4853,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/new-progressions-llc
   name: New Progressions LLC
@@ -4971,32 +4869,24 @@
   geo:
     lat: 33.60485
     lng: -84.47053
-  phone: 336-254-6770
-  website: https://www.newprogressions.com
+  phone: 404-565-2249
+  website: https://newprogressions.com
   services:
   - Outpatient
   - Young adults
   - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with HIV or AIDS
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
-  - Persons with traumatic brain injury (TBI)
-  - Persons with Alzheimer's or dementia
-  - Persons with eating disorders
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
+  - ja
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/newport-academy-teen-and-adolescent-outpatient
   name: Newport Academy Teen and Adolescent Outpatient
@@ -5029,7 +4919,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/north-clayton-high-school
   name: North Clayton High School
@@ -5051,7 +4941,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/north-clayton-middle-school
   name: North Clayton Middle School
@@ -5073,7 +4963,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/north-springs-high-school
   name: North Springs High School
@@ -5095,7 +4985,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/northside-hospital-behav-hlth-services
   name: Northside Hospital Behav Hlth Services
@@ -5116,21 +5006,14 @@
   website: https://www.northside.com
   services:
   - Outpatient
-  - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
   - Clients with co-occurring mental and substance use disorders
-  - Clients with HIV or AIDS
-  - Clients who have experienced trauma
-  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/northwest-branch-scotts-crossing
   name: Northwest Branch @ Scotts Crossing
@@ -5152,7 +5035,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/odyssey-family-counseling-center
   name: Odyssey Family Counseling Center
@@ -5180,7 +5063,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/operation-defrost
   name: Operation Defrost
@@ -5202,7 +5085,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/optimum-glow-treatment-center-llc
   name: Optimum Glow Treatment Center LLC
@@ -5236,7 +5119,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ormewood-park
   name: Ormewood Park
@@ -5249,7 +5132,7 @@
   sources:
   - mutualaidhub/firestore
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   categories:
   - community-fridge
@@ -5273,7 +5156,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/our-house-central
   name: Our House Central
@@ -5293,7 +5176,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/our-house-genesis
   name: Our House Genesis
@@ -5313,7 +5196,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/our-house-inc
   name: Our House, Inc.
@@ -5374,7 +5257,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/peachtree-hills-recreation-center
   name: Peachtree Hills Recreation Center
@@ -5396,7 +5279,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/pentagon-properties-chattahoochee
   name: Pentagon Properties- Chattahoochee
@@ -5419,7 +5302,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/perkerson
   name: Perkerson
@@ -5441,7 +5324,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/perkerson-elementary-aps
   name: PERKERSON ELEMENTARY - APS
@@ -5462,7 +5345,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/perkerson-park-cbf
   name: Perkerson Park/Cbf
@@ -5484,7 +5367,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/peyton-forest-elementary-aps
   name: PEYTON FOREST ELEMENTARY - APS
@@ -5505,7 +5388,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/pittman
   name: Pittman
@@ -5527,7 +5410,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/pittman-park-recreation-center-cbf
   name: Pittman Park Recreation Center (Cbf)
@@ -5549,7 +5432,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/pittsburgh-atlanta
   name: Pittsburgh - Atlanta
@@ -5562,7 +5445,7 @@
   sources:
   - mutualaidhub/firestore
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   categories:
   - community-fridge
@@ -5580,7 +5463,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ga/atlanta/precision-inc-summer-band-camp
   name: Precision Inc Summer Band Camp
@@ -5603,7 +5486,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/premier-academy-inc-minnie-howell
   name: PREMIER ACADEMY, INC MINNIE HOWELL
@@ -5624,7 +5507,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/premier-academy-minnie-howell
   name: Premier Academy - Minnie Howell
@@ -5644,7 +5527,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/premier-academy-minnie-howell-partnership
   name: Premier Academy - Minnie Howell Partnership
@@ -5664,7 +5547,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/premier-academy-renaissance-cdc
   name: Premier Academy- Renaissance CDC
@@ -5684,7 +5567,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/premieracademy-inc-renaissance
   name: PREMIERACADEMY, INC. RENAISSANCE
@@ -5705,7 +5588,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/proactive-management
   name: ProActive Management
@@ -5732,7 +5615,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/purpose-built-price-middle-school-boys-girls-clu
   name: Purpose Built - Price Middle School Boys & Girls Club
@@ -5759,7 +5642,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/purpose-built-schools-slater-elementary
   name: PURPOSE BUILT SCHOOLS - SLATER ELEMENTARY
@@ -5780,7 +5663,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/purpose-built-ts-slater-elementary-boys-girls-cl
   name: Purpose Built - TS Slater Elementary Boys & Girls Club
@@ -5806,7 +5689,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/red-shield-youth-centers-of-greater-atlanta-bell
   name: Red Shield Youth Centers of Greater Atlanta - Bellwood
@@ -5831,7 +5714,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/restoration-atlanta-mission-inc-ratl
   name: Restoration Atlanta Mission Inc. (Ratl)
@@ -5854,7 +5737,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ridgeview-charter-school
   name: Ridgeview Charter School
@@ -5876,7 +5759,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/road-to-recovery-inc-atlanta
   name: Road to Recovery Inc Atlanta
@@ -5910,7 +5793,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/rodney-cook-sr-park
   name: Rodney Cook, Sr. Park
@@ -5932,7 +5815,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/rosel-fann
   name: Rosel Fann
@@ -5954,12 +5837,117 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: ga/atlanta/saint-joseph-s-mercy-care-services-inc-chamblee
+  name: Saint Joseph's Mercy Care Services Inc Chamblee
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 5134 Peachtree Road
+    city: Atlanta
+    state: ga
+    zip: '30341'
+  place: '1304000'
+  geo:
+    lat: 33.88698
+    lng: -84.30975
+  phone: 678-843-8820
+  website: https://mercyatlanta.org
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
+    method: api
+- id: ga/atlanta/saint-joseph-s-mercy-care-services-inc-gateway-c
+  name: Saint Joseph's Mercy Care Services Inc Gateway Center
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 275 Pryor Street SW
+    city: Atlanta
+    state: ga
+    zip: '30303'
+  place: '1304000'
+  geo:
+    lat: 33.74799
+    lng: -84.39461
+  phone: 678-843-8820
+  website: https://mercyatlanta.org
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
+    method: api
+- id: ga/atlanta/saint-joseph-s-mercy-care-services-inc-heritage
+  name: Saint Joseph's Mercy Care Services Inc Heritage Village
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 239 West Lake Avenue NW
+    city: Atlanta
+    state: ga
+    zip: '30314'
+  place: '1304000'
+  geo:
+    lat: 33.7604
+    lng: -84.44205
+  phone: 678-843-8820
+  website: https://mercyatlanta.org
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
+    method: api
+- id: ga/atlanta/saint-joseph-s-mercy-care-services-inc-salvation
+  name: Saint Joseph's Mercy Care Services Inc Salvation Army
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 740 Marietta Street NW
+    city: Atlanta
+    state: ga
+    zip: '30318'
+  place: '1304000'
+  geo:
+    lat: 33.77228
+    lng: -84.40242
+  phone: 678-843-8820
+  website: https://mercyatlanta.org
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/saint-josephs-mercy-care-services-inc
   name: Saint Josephs Mercy Care Services Inc
   categories:
   - su-treatment
+  - mh-treatment
   address:
     street: 424 Decatur Street SE
     city: Atlanta
@@ -5980,7 +5968,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/sandtown
   name: Sandtown
@@ -6002,7 +5990,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/sandtown-middle-school
   name: Sandtown Middle School
@@ -6024,7 +6012,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/sandtown-tennis-center
   name: Sandtown Tennis Center
@@ -6047,7 +6035,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/scott-elementary-school-aps
   name: SCOTT ELEMENTARY SCHOOL - APS
@@ -6068,7 +6056,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/seed-of-faith
   name: Seed Of Faith
@@ -6090,7 +6078,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/sewa-americorp-dresden
   name: Sewa Americorp Dresden
@@ -6112,7 +6100,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/sheltering-arms-east-lake-center-ehs-phs
   name: Sheltering Arms East Lake Center - EHS & PHS
@@ -6132,7 +6120,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/sheltering-arms-educare-atlanta-ehs-phs
   name: Sheltering Arms Educare Atlanta EHS & PHS
@@ -6152,7 +6140,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/sheltering-arms-elaine-p-draeger-model-teaching
   name: Sheltering Arms Elaine P. Draeger Model Teaching Center - EHS & PHS
@@ -6172,7 +6160,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/skyland-trail
   name: Skyland Trail
@@ -6208,7 +6196,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/slow-psychiatric-services
   name: SLOW Psychiatric Services
@@ -6246,7 +6234,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/south-bend-recreation
   name: South Bend Recreation
@@ -6268,7 +6256,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/south-fulton-tennis-center
   name: South Fulton Tennis Center
@@ -6291,7 +6279,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/southeast-branch
   name: Southeast Branch
@@ -6313,7 +6301,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/southeast-branch-atlanta-fulton-public-library-s
   name: Southeast Branch (Atlanta- Fulton Public Library System)
@@ -6335,7 +6323,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/southern-live-oak-wellness
   name: Southern Live Oak Wellness
@@ -6356,26 +6344,26 @@
   website: https://www.southernliveoakwellness.com
   services:
   - Outpatient
-  - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
   - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Seniors or older adults
   - Veterans
+  - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with HIV or AIDS
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
-  - Persons with eating disorders
-  - Persons experiencing first-episode psychosis
-  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/southside-medical-center-east-point-clinic
   name: SOUTHSIDE MEDICAL CENTER - East Point Clinic
@@ -6512,7 +6500,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/springview-apt
   name: Springview Apt
@@ -6534,7 +6522,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/st-vincent-de-paul-georgia
   name: St. Vincent de Paul Georgia
@@ -6580,7 +6568,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/summerhiill-community-ministries
   name: Summerhiill Community Ministries
@@ -6603,7 +6591,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/summit-wellness-group-summit-midtown-atl
   name: Summit Wellness Group Summit Midtown ATL
@@ -6633,7 +6621,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/sweet-auburn
   name: Sweet Auburn
@@ -6646,7 +6634,7 @@
   sources:
   - mutualaidhub/firestore
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   categories:
   - community-fridge
@@ -6670,7 +6658,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/talbott-recovery-campus
   name: Talbott Recovery Campus
@@ -6708,7 +6696,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/tangu-recovery
   name: Tangu Recovery
@@ -6728,25 +6716,24 @@
   website: https://tangurecovery.com
   services:
   - Outpatient
-  - Outpatient day treatment or partial hospitalization
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Adult men
+  - Partial hospitalization/day treatment
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/test-site-2-for-gms
   name: 'Test Site #2 for GMS'
@@ -6768,7 +6755,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/the-bluefield-little-free-pantry
   name: The Bluefield Little Free Pantry
@@ -6784,7 +6771,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ga/atlanta/the-center-for-black-womens-wellness
   name: The Center for Black Women’s Wellness
@@ -7054,7 +7041,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/the-indigo
   name: The Indigo
@@ -7077,7 +7064,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/the-salvation-army-red-shield-youth-center-bellw
   name: The Salvation Army Red Shield Youth Center-Bellwood
@@ -7100,7 +7087,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/the-trenches-global-impact-center
   name: The Trenches Global Impact Center
@@ -7123,7 +7110,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/the-urban-clinic-of-atlanta
   name: The Urban Clinic of Atlanta
@@ -7170,7 +7157,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/time-wellness-georgia
   name: Time Wellness Georgia
@@ -7208,7 +7195,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/towne-at-lakewood-heights-apartments
   name: Towne At Lakewood Heights Apartments
@@ -7231,7 +7218,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/trammell-crow
   name: Trammell Crow
@@ -7254,7 +7241,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/trammell-crow-2
   name: Trammell Crow
@@ -7277,7 +7264,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/tsa-kroc-center
   name: Tsa Kroc Center
@@ -7300,7 +7287,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/tucker-va-clinic
   name: Tucker VA Clinic
@@ -7341,7 +7328,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/tuskegee-airmen-global-academy-aps
   name: TUSKEGEE AIRMEN GLOBAL ACADEMY - APS
@@ -7362,7 +7349,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/united-church
   name: United Church
@@ -7385,7 +7372,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/universal-karate-fitness
   name: Universal Karate & Fitness
@@ -7408,7 +7395,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/usher-aps
   name: USHER - APS
@@ -7429,7 +7416,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/vbs-stem-camp
   name: Vbs Stem Camp
@@ -7452,7 +7439,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/villas-de-las-colinas-1
   name: Villas De Las Colinas 1
@@ -7475,7 +7462,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/villas-de-las-colinas-4
   name: Villas De Las Colinas 4
@@ -7498,7 +7485,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/villas-de-solana
   name: Villas De Solana
@@ -7521,7 +7508,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/warren-boys-girls-club
   name: Warren Boys & Girls Club
@@ -7548,7 +7535,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/washington-natatorium
   name: Washington Natatorium
@@ -7570,7 +7557,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/west-end-atlanta
   name: West End Atlanta
@@ -7583,7 +7570,7 @@
   sources:
   - mutualaidhub/firestore
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   categories:
   - community-fridge
@@ -7621,7 +7608,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/westlake-high-school
   name: Westlake High School
@@ -7644,7 +7631,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/william-walker
   name: William Walker
@@ -7666,7 +7653,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/woodland-heights
   name: Woodland Heights
@@ -7689,7 +7676,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/woodson-park-academy
   name: WOODSON PARK ACADEMY
@@ -7710,7 +7697,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ymca-andrew-walter-young
   name: Ymca- Andrew Walter Young
@@ -7733,7 +7720,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ymca-carl-e-sanders
   name: Ymca Carl E. Sanders
@@ -7756,7 +7743,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/ymca-the-villages-at-carver-family
   name: Ymca The Villages At Carver Family
@@ -7779,7 +7766,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ga/atlanta/zaban-recreation-center
   name: Zaban Recreation Center
@@ -7801,5 +7788,5 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api

@@ -39,7 +39,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/bags-foundation
   name: Bags Foundation
@@ -60,7 +60,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/boys-and-girls-club-seamless-summer
   name: Boys And Girls Club Seamless Summer
@@ -81,7 +81,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/boys-girls-club-of-greater-waterbury
   name: Boys & Girls Club of Greater Waterbury
@@ -109,7 +109,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/brass-city-school-sbhc
   name: Brass City School SBHC
@@ -152,7 +152,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/catholic-charities-family-services-center
   name: Catholic Charities Family Services Center
@@ -186,7 +186,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/catholic-charities-inc-family-services-center
   name: Catholic Charities Inc Family Services Center
@@ -217,7 +217,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/child-and-family-guidance-center
   name: Child and Family Guidance Center
@@ -253,7 +253,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/children-s-community-school
   name: Children'S Community School
@@ -275,7 +275,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/cjr-waterbury
   name: CJR Waterbury
@@ -295,21 +295,22 @@
   website: https://www.cjrimpact.org
   services:
   - Outpatient
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Adolescents
+  - Residential/24-hour residential
   - Young adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/community-health-center-of-waterbury
   name: COMMUNITY HEALTH CENTER OF WATERBURY
@@ -375,7 +376,78 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: ct/waterbury/connecticut-counseling-centers-inc-midland-clini
+  name: Connecticut Counseling Centers Inc Midland Clinic
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 4 Midland Road
+    city: Waterbury
+    state: ct
+    zip: '06705'
+  place: 0980000
+  geo:
+    lat: 41.54543
+    lng: -72.98789
+  phone: 203-755-8874
+  website: https://www.ctcounseling.org
+  services:
+  - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
+    method: api
+- id: ct/waterbury/connecticut-renaissance-inc-waterbury-west
+  name: Connecticut Renaissance Inc Waterbury West
+  categories:
+  - su-treatment
+  - mh-treatment
+  - lgbtq-affirming
+  address:
+    street: 466 West Main Street
+    city: Waterbury
+    state: ct
+    zip: '06702'
+  place: 0980000
+  geo:
+    lat: 41.55836
+    lng: -73.04888
+  phone: 203-336-5225
+  website: https://www.ctrenaissance.org
+  services:
+  - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/crosby-high-school-sbhc
   name: Crosby High School SBHC
@@ -398,6 +470,42 @@
   - hrsa/health-center-sites
   verified:
     'on': '2026-11-05'
+    method: api
+- id: ct/waterbury/deeper-view-counseling-pllc
+  name: Deeper View Counseling PLLC
+  categories:
+  - mh-treatment
+  address:
+    street: 228 Meadow Street
+    city: Waterbury
+    state: ct
+    zip: '06702'
+  place: 0980000
+  geo:
+    lat: 41.55289
+    lng: -73.0446
+  phone: 860-510-3959 x1
+  website: https://www.deeperviewcounseling.com/
+  services:
+  - Outpatient
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/driggs-elementary-school-sbhc
   name: Driggs Elementary School SBHC
@@ -440,7 +548,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/family-intervention-center-inc-primary-preventio
   name: Family Intervention Center Inc Primary Prevention
@@ -483,7 +591,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/gilmartin-school
   name: Gilmartin School
@@ -504,7 +612,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/judah-family-christian-center
   name: Judah Family Christian Center
@@ -525,7 +633,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/kaynor-technical-high-school-sbhc
   name: Kaynor Technical High School SBHC
@@ -616,7 +724,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/mccall-behavioral-health-network-renato-outpatie
   name: McCall Behavioral Health Network Renato Outpatient Clinic
@@ -648,7 +756,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/new-opportunities-inc-waterbury-area
   name: New Opportunities, Inc.(Waterbury area)
@@ -666,7 +774,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ct/waterbury/nhs-of-wtby-885-n-main
   name: NHS of Wtby - 885 N Main
@@ -682,7 +790,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ct/waterbury/nhs-of-wtby-bishop-st
   name: NHS of Wtby - Bishop St.
@@ -698,7 +806,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ct/waterbury/nhs-of-wtby-sarsfield-hill
   name: NHS of Wtby - Sarsfield & Hill
@@ -714,7 +822,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: ct/waterbury/north-end-middle-school
   name: North End Middle School
@@ -735,7 +843,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/patrick-f-mcauliffe-center-co-occurring-treatmen
   name: Patrick F McAuliffe Center Co Occurring Treatment Center
@@ -755,17 +863,16 @@
   website: https://www.ctrenaissance.org
   services:
   - Residential/24-hour residential
-  - Short-term residential
-  - Adult men
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced trauma
-  eligibility: Serves young adults, adults, seniors; men only.
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/reed-school
   name: Reed School
@@ -786,7 +893,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/rivera-memorial-foundation-seamless-summer
   name: Rivera Memorial Foundation Seamless Summer
@@ -807,7 +914,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/rotella-interdistrict-magnet-school
   name: Rotella Interdistrict Magnet School
@@ -828,7 +935,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/shekinah-christian-church
   name: Shekinah Christian Church
@@ -849,7 +956,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/slocum-school
   name: Slocum School
@@ -869,7 +976,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/staywell-health-care-inc
   name: STAYWELL HEALTH CARE, INC.
@@ -1001,7 +1108,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/staywell-health-center-behavioral-health-departm
   name: StayWell Health Center Behavioral Health Department
@@ -1043,7 +1150,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/staywell-health-center-oasis
   name: StayWell Health Center OASIS
@@ -1080,7 +1187,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/staywell-south-end-health-center
   name: StayWell South End Health Center
@@ -1166,7 +1273,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-duggan-school
   name: WATERBURY – Duggan School
@@ -1187,7 +1294,7 @@
   sources:
   - foodbank/ct-connecticut-foodshare
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-family-emergency-shelter
   name: Waterbury Family Emergency Shelter
@@ -1212,7 +1319,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-health-wellness-center
   name: Waterbury Health & Wellness Center
@@ -1276,7 +1383,7 @@
   sources:
   - foodbank/ct-connecticut-foodshare
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-new-opportunities-inc
   name: WATERBURY – New Opportunities Inc
@@ -1297,7 +1404,7 @@
   sources:
   - foodbank/ct-connecticut-foodshare
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-our-lady-of-fatima
   name: WATERBURY – Our Lady of Fatima
@@ -1318,7 +1425,7 @@
   sources:
   - foodbank/ct-connecticut-foodshare
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-outpatient-servs-for-cmha-outpatient-t
   name: Waterbury Outpatient Servs for CMHA Outpatient Treatment Services
@@ -1359,7 +1466,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-pal
   name: Waterbury Pal
@@ -1380,7 +1487,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-pal-enlightenment
   name: Waterbury – PAL Enlightenment
@@ -1401,7 +1508,7 @@
   sources:
   - foodbank/ct-connecticut-foodshare
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-uconn-with-united-way
   name: WATERBURY – UConn with United Way
@@ -1422,7 +1529,7 @@
   sources:
   - foodbank/ct-connecticut-foodshare
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-va-clinic
   name: Waterbury VA Clinic
@@ -1451,7 +1558,6 @@
     open: 08:00
     close: '16:30'
   services:
-  - Dermatology
   - Mental health care
   - Primary care
   external_ids:
@@ -1459,7 +1565,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/waterbury-washington-park
   name: Waterbury – Washington Park
@@ -1480,7 +1586,7 @@
   sources:
   - foodbank/ct-connecticut-foodshare
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/wellmore-inc-standard-outpatient
   name: Wellmore Inc Standard Outpatient
@@ -1514,7 +1620,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/wendell-l-cross-school
   name: Wendell L. Cross School
@@ -1535,7 +1641,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/wilby-high-school
   name: Wilby High School
@@ -1556,7 +1662,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ct/waterbury/wilby-high-school-sbhc
   name: Wilby High School SBHC
@@ -1599,5 +1705,5 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api

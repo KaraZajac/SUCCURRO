@@ -34,7 +34,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
   geo: {lat: 41.08866, lng: -81.54125}
 - id: oh/akron/akron-urban-minority-alc-drug-abuse-outreach-pro
@@ -72,7 +72,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/akron-va-clinic
   name: Akron VA Clinic
@@ -128,7 +128,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/akron-west-va-clinic
   name: Akron West VA Clinic
@@ -161,7 +161,33 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: oh/akron/armada-recovery-akron-outpatient
+  name: Armada Recovery Akron Outpatient
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 323 South Main Street
+    city: Akron
+    state: oh
+    zip: '44308'
+  place: '3901000'
+  geo:
+    lat: 41.07687
+    lng: -81.52155
+  phone: 888-202-4232
+  website: https://armadarecovery.com/
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/armada-recovery-detoxification-residential
   name: Armada Recovery Detoxification / Residential
@@ -187,7 +213,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/axesspointe-community-health-center-arlington
   name: AxessPointe Community Health Center/Arlington
@@ -285,7 +311,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/beyond-healthcare-fairlawn
   name: Beyond Healthcare Fairlawn
@@ -314,7 +340,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
   geo: {lat: 41.14009, lng: -81.64626}
 - id: oh/akron/bf-empowerment-center-llc
@@ -330,32 +356,26 @@
     zip: '44311'
   place: '3901000'
   geo:
-    lat: 41.0719
-    lng: -81.527
+    lat: 41.07194
+    lng: -81.52698
   phone: 330-368-2400
-  website: https://www.bfempowerment.com
+  website: https://
   services:
   - Outpatient
-  - Outpatient day treatment or partial hospitalization
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Adolescents
-  - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
-  - Seniors or older adults
+  - Partial hospitalization/day treatment
   - Veterans
   - Active duty military
-  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/chc-addiction-services-community-drug-board-inc
   name: CHC Addiction Services Community Drug Board Inc
@@ -375,21 +395,13 @@
   website: https://www.chcakron.org
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
-  - Clients who have experienced sexual abuse
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/chc-addiction-services-ramar-residential-treatme
   name: CHC Addiction Services RAMAR Residential Treatment Center
@@ -410,15 +422,20 @@
   services:
   - Outpatient
   - Residential/24-hour residential
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
+  - Adult men
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced sexual abuse
   - Clients who have experienced trauma
-  - Persons with post-traumatic stress disorder (PTSD)
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/chc-addiction-services-womens-recovery-program
   name: CHC Addiction Services Womens Recovery Program
@@ -438,22 +455,15 @@
   website: https://www.chcakron.org
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Adult women
-  - Pregnant/postpartum women
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
-  - Clients who have experienced sexual abuse
-  - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
-  eligibility: Serves children/adolescents, young adults, adults, seniors; women only.
+  - Persons with post-traumatic stress disorder (PTSD)
+  eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/child-guidance-and-family-solutions
   name: Child Guidance and Family Solutions
@@ -493,7 +503,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/community-legal-aid-services-inc
   name: Community Legal Aid Services, Inc.
@@ -515,7 +525,7 @@
   sources:
   - lsc/office-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/community-support-services
   name: Community Support Services
@@ -573,7 +583,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/equitas-health-akron-health-center
   name: Equitas Health Akron Health Center
@@ -617,7 +627,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/faithful-servants-care-center
   name: Faithful Servants Care Center
@@ -777,7 +787,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/head-start-at-arlington
   name: Head Start at Arlington
@@ -798,7 +808,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/head-start-at-cedar
   name: Head Start at Cedar
@@ -819,7 +829,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/head-start-at-five-points-i
   name: Head Start at Five Points I
@@ -840,7 +850,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/head-start-at-five-points-ii
   name: Head Start at Five Points II
@@ -861,7 +871,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/head-start-at-oak-creek
   name: Head Start at Oak Creek
@@ -882,7 +892,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/head-start-at-summit-lake
   name: Head Start at Summit Lake
@@ -903,7 +913,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/head-start-at-waterloo
   name: Head Start at Waterloo
@@ -924,7 +934,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/health-and-wellness-akron
   name: Health and Wellness - Akron
@@ -969,7 +979,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/here-for-you-enterprise
   name: Here for You Enterprise
@@ -1008,7 +1018,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/ibh-addiction-recovery-outpatient-and-aftercare
   name: IBH Addiction Recovery Outpatient and Aftercare
@@ -1041,7 +1051,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/ichc-akron
   name: ICHC - Akron
@@ -1077,26 +1087,21 @@
     zip: '44319'
   place: '3901000'
   geo:
-    lat: 40.99478
-    lng: -81.51958
+    lat: 40.99376
+    lng: -81.52007
   phone: 330-644-4095
   website: https://www.ibh.org
   services:
   - Residential/24-hour residential
-  - Long-term residential
-  - Short-term residential
-  - Adult women
-  - Adult men
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced sexual abuse
-  - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/lane-field
   name: Lane Field
@@ -1118,7 +1123,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/lebron-james-clubhouse
   name: LeBron James Clubhouse
@@ -1146,7 +1151,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/ne-glory-hallelujah-childcare
   name: Ne - Glory Hallelujah Childcare
@@ -1168,7 +1173,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/new-season-of-ohio-lp-new-season-akron
   name: New Season of Ohio LP New Season Akron
@@ -1199,7 +1204,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/open-m
   name: Open M
@@ -1256,10 +1261,10 @@
     zip: '44310'
   place: '3901000'
   geo:
-    lat: 41.09788
-    lng: -81.51596
+    lat: 41.09801
+    lng: -81.51588
   phone: 330-996-7730
-  website: https://www.orianahouse.org
+  website: https://
   services:
   - Residential/24-hour residential
   - Residential detoxification
@@ -1268,7 +1273,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/pastoral-counseling-serv-summit-county-dba-red-o
   name: Pastoral Counseling Serv/Summit County DBA Red Oak Behav Health
@@ -1292,7 +1297,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/portage-path-behavioral-health-akron-clinic
   name: Portage Path Behavioral Health Akron Clinic
@@ -1313,25 +1318,18 @@
   website: https://www.portagepath.org
   services:
   - Outpatient
-  - Outpatient day treatment or partial hospitalization
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Adult women
-  - Adult men
+  - Partial hospitalization/day treatment
+  - Veterans
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
-  languages:
-  - en
-  - es
-  - ja
+  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/portage-path-behavioral-health-psychiatric-emerg
   name: Portage Path Behavioral Health Psychiatric Emergency Services
@@ -1351,15 +1349,17 @@
   website: https://www.portagepath.org/
   services:
   - Outpatient
-  - Residential/24-hour residential
-  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Outpatient detoxification
   - Clients with co-occurring mental and substance use disorders
+  languages:
+  - en
+  - fa
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/pregnancy-support-center-dba-eva-womens-clinic
   name: Pregnancy Support Center dba Eva Women’s Clinic
@@ -1434,7 +1434,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/rigel-recovery-services
   name: Rigel Recovery Services
@@ -1468,7 +1468,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/shelter-care-inc-safe-landing-youth-shelter
   name: Shelter Care Inc Safe Landing Youth Shelter
@@ -1493,7 +1493,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/steve-wise-club
   name: Steve Wise Club
@@ -1521,7 +1521,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/summa-health-outpatient-services-addiction-medic
   name: Summa Health Outpatient Services Addiction Medicine IOP
@@ -1541,16 +1541,16 @@
   website: https://www.summahealth.org/behavioral
   services:
   - Outpatient
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
+  - Partial hospitalization/day treatment
   - Clients with co-occurring mental and substance use disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/summit-county-va-clinic
   name: Summit County VA Clinic
@@ -1585,7 +1585,7 @@
   sources:
   - va/facilities-api
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/summit-psychological-associates-inc
   name: Summit Psychological Associates Inc
@@ -1605,13 +1605,14 @@
   website: https://www.summit-psychological.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/urban-ounce-of-prevention-behavioral-health-serv
   name: Urban Ounce of Prevention Behavioral Health Services Inc
@@ -1642,7 +1643,61 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: oh/akron/viaquest-inc-psychiatric-and-behavioral-solution
+  name: ViaQuest Inc Psychiatric and Behavioral Solutions
+  categories:
+  - mh-treatment
+  address:
+    street: 260 Springside Drive
+    city: Akron
+    state: oh
+    zip: '44333'
+  place: '3901000'
+  geo:
+    lat: 41.14294
+    lng: -81.64295
+  phone: 330-576-9700
+  website: https://www.viaquestinc.com
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
+    method: api
+- id: oh/akron/viaquest-inc-psychiatric-and-behavioral-solution-2
+  name: ViaQuest Inc Psychiatric and Behavioral Solutions
+  categories:
+  - mh-treatment
+  - lgbtq-affirming
+  address:
+    street: 525 Wolf Ledges Parkway
+    city: Akron
+    state: oh
+    zip: '44311'
+  place: '3901000'
+  geo:
+    lat: 41.06964
+    lng: -81.52004
+  phone: 330-750-7962
+  website: https://www.viaquestinc.com/core-services/behavioral-menta
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/vincent-house
   name: Vincent House
@@ -1664,7 +1719,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: oh/akron/wilbeth-arlington-homes
   name: Wilbeth-Arlington Homes
@@ -1686,5 +1741,5 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api

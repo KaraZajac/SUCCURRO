@@ -28,7 +28,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/applegate-recovery-kokomo
   name: AppleGate Recovery Kokomo
@@ -57,7 +57,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/area-five-agency-on-aging-community-services-inc
   name: Area Five Agency on Aging & Community Services, Inc.
@@ -76,7 +76,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
   geo: {lat: 40.48922, lng: -86.13139}
 - id: in/kokomo/bowen-health-kokomo
@@ -120,7 +120,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/cleanslate-centers-kokomo
   name: CleanSlate Centers Kokomo
@@ -145,7 +145,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/community-fairbanks-behavioral-health-behavioral
   name: Community Fairbanks Behavioral Health Behavioral Health Services
@@ -170,7 +170,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/community-howard-regional-health-behavioral-heal
   name: Community Howard Regional Health Behavioral Health Inpatient
@@ -190,25 +190,15 @@
   website: https://www.ecommunity.com/howard
   services:
   - Hospital inpatient/24-hour hospital inpatient
-  - Hospital inpatient detoxification
-  - Hospital inpatient treatment
-  - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
-  - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
-  - Clients with HIV or AIDS
+  - Persons experiencing first-episode psychosis
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/darrough-chapel-early-learning-center
   name: Darrough Chapel Early Learning Center
@@ -229,7 +219,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/elevate-recovery
   name: Elevate Recovery
@@ -264,7 +254,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/first-city-recovery-center
   name: First City Recovery Center
@@ -278,17 +268,11 @@
     state: in
     zip: '46901'
   place: '1840392'
-  geo:
-    lat: 40.49069
-    lng: -86.13449
   phone: 765-614-3580
   website: https://firstcityrecoverycenter.com
   services:
-  - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
   - Residential/24-hour residential
-  - Hospital inpatient detoxification
-  - Hospital inpatient treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
@@ -298,13 +282,52 @@
   - Short-term residential
   - Adult women
   - Pregnant/postpartum women
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+  geo: {lat: 40.49084, lng: -86.13392}
+- id: in/kokomo/first-city-recovery-center-2
+  name: First City Recovery Center
+  categories:
+  - su-treatment
+  - lgbtq-affirming
+  address:
+    city: Kokomo
+    state: in
+    zip: '46901'
+  place: '1840392'
+  phone: 765-614-3580
+  website: https://firstcityrecoverycenter.com
+  services:
+  - Residential/24-hour residential
+  - Residential detoxification
+  - Long-term residential
+  - Short-term residential
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified:
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/gilead-house
   name: Gilead House
@@ -324,24 +347,15 @@
   website: https://www.gileadhousekokomo.com
   services:
   - Outpatient
-  - Residential/24-hour residential
-  - Intensive outpatient treatment
-  - Regular outpatient treatment
-  - Long-term residential
-  - Adult women
+  - Young adults
   - Seniors or older adults
-  - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced sexual abuse
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
-  eligibility: Serves young adults, adults, seniors; women only.
+  eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/groups-recover-together
   name: Groups Recover Together
@@ -367,7 +381,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/ihc-at-kokomo
   name: IHC at Kokomo
@@ -493,7 +507,7 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
 - id: in/kokomo/kokomo-housing-authority
   name: Kokomo Housing Authority
@@ -519,6 +533,7 @@
   name: Meridian Health Services
   categories:
   - su-treatment
+  - mh-treatment
   address:
     street: 424 East Southway Boulevard
     city: Kokomo
@@ -550,7 +565,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/meridian-health-services-corp
   name: Meridian Health Services Corp
@@ -593,7 +608,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/pinnacle-treatment-centers-in-iii-llc
   name: Pinnacle Treatment Centers IN III LLC
@@ -606,8 +621,8 @@
     zip: '46902'
   place: '1840392'
   geo:
-    lat: 40.45318
-    lng: -86.1137
+    lat: 40.45327
+    lng: -86.11355
   phone: 765-558-2014
   website: https://pinnacletreatment.com
   services:
@@ -630,7 +645,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/restored-life
   name: Restored Life
@@ -659,7 +674,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/saint-vincent-kokomo
   name: Saint Vincent Kokomo
@@ -680,12 +695,19 @@
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/still-waters-on-the-wildcat-recovery
   name: Still Waters on The Wildcat Recovery
@@ -718,7 +740,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/taylor-elementary
   name: Taylor Elementary
@@ -740,7 +762,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/the-salvation-army-of-kokomo-corps-community-cen
   name: The Salvation Army of Kokomo Corps Community Center
@@ -774,7 +796,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: in/kokomo/turning-point-system-of-care
   name: Turning Point System of Care
@@ -794,21 +816,16 @@
   website: https://www.turningpointsoc.org/
   services:
   - Outpatient
-  - Residential/24-hour residential
-  - Outpatient detoxification
-  - Intensive outpatient treatment
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Residential detoxification
-  - Short-term residential
-  - Adult women
-  - Adult men
-  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Young adults
+  - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api

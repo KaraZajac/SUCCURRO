@@ -25,7 +25,7 @@
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ne/nebraska-city/hayward-school
   name: Hayward School
@@ -47,7 +47,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ne/nebraska-city/nebraska-city-head-start
   name: Nebraska City Head Start
@@ -69,7 +69,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ne/nebraska-city/nebraska-city-head-start-part-day
   name: Nebraska City Head Start - Part Day
@@ -90,7 +90,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ne/nebraska-city/nebraska-city-housing-authority
   name: Nebraska City Housing Authority
@@ -143,7 +143,7 @@
   sources:
   - salvationarmy/location-finder
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ne/nebraska-city/nebraska-city-wic-clinic
   name: Nebraska City WIC Clinic
@@ -168,15 +168,15 @@
   sources:
   - wic/ne-dhhs
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
-- id: ne/nebraska-city/nebraska-department-of-health-and-human-services
-  name: Nebraska Department of Health and Human Services
+- id: ne/nebraska-city/nebraska-deparment-of-health-and-human-services
+  name: Nebraska Deparment of Health and Human Services
   categories:
   - utility-assistance
-  description: LIHEAP intake office serving Otoe County
+  description: LIHEAP intake office serving Nuckolls County
   address:
-    street: 917 Wildwood Lane Suite A
+    street: 917 Wildwood Lane Ste A
     city: Nebraska City
     state: ne
     zip: '68410'
@@ -185,6 +185,24 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: scrape
+  geo: {lat: 40.66952, lng: -95.88398}
+- id: ne/nebraska-city/nebraska-department-of-health-and-human-services
+  name: Nebraska Department of Health and Human Services
+  categories:
+  - utility-assistance
+  description: LIHEAP intake office serving Nemaha, Otoe Counties
+  address:
+    street: 917 Wildwood Lane Ste A
+    city: Nebraska City
+    state: ne
+    zip: '68410'
+  place: '3133705'
+  phone: 402-873-6671
+  sources:
+  - acf/liheap-clearinghouse
+  verified:
+    'on': '2026-12-26'
     method: scrape
   geo: {lat: 40.66952, lng: -95.88398}

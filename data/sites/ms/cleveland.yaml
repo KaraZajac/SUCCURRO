@@ -14,7 +14,7 @@
   sources:
   - acf/liheap-clearinghouse
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
   geo: {lat: 33.74731, lng: -90.71027}
 - id: ms/cleveland/bolivar-medical-center
@@ -51,7 +51,7 @@
   sources:
   - samhsa/findtreatment
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ms/cleveland/boys-and-girls-club-of-cleveland
   name: Boys And Girls Club Of Cleveland
@@ -73,7 +73,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ms/cleveland/cleveland-center-1
   name: 'Cleveland Center #1'
@@ -94,7 +94,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ms/cleveland/cleveland-center-2
   name: 'Cleveland Center #2'
@@ -115,7 +115,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ms/cleveland/cleveland-center-3
   name: 'Cleveland Center #3'
@@ -136,7 +136,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ms/cleveland/cleveland-head-start-center-2
   name: Cleveland Head Start Center 2
@@ -157,7 +157,7 @@
   sources:
   - acf/head-start-locations
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ms/cleveland/cleveland-unit
   name: Cleveland Unit
@@ -180,7 +180,7 @@
   sources:
   - bgca/find-a-club
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ms/cleveland/d-m-smith-elementary-school
   name: D.M. Smith Elementary School
@@ -202,7 +202,7 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: api
 - id: ms/cleveland/delta-health-center-searcy-medical-center-satell
   name: Delta Health Center Searcy Medical Center Satellite
@@ -240,40 +240,24 @@
   sources:
   - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
     method: scrape
-- id: ms/cleveland/liberty-county-tx-cleveland-service-unit
-  name: Liberty County TX (Cleveland) Service Unit
+- id: ms/cleveland/little-free-pantry
+  name: Little Free Pantry
   categories:
   - food-pantry
-  - family-youth
-  - emergency-shelter
-  description: Salvation Army service unit
-  address:
-    street: 121 S Davis Ave
-    city: Cleveland
-    state: ms
-    zip: '38732'
-  geo:
-    lat: 33.74225
-    lng: -90.71505
   place: '2814260'
-  phone: 936-414-8991
-  website: https://www.salvationarmyusa.org/ms/cleveland/s-davis-ave/
-  services:
-  - Giving Back
-  - Poverty
-  - Hunger
-  - Disaster Relief
-  - Youth Services
-  - Homelessness
+  geo:
+    lat: 33.74368
+    lng: -90.72686
+  website: https://mapping.littlefreepantry.org/pantry/6416
   external_ids:
-    gdos: 8a8281118872f813018b37158e1d0083
+    lfp: '6416'
   sources:
-  - salvationarmy/location-finder
+  - littlefreepantry/map
   verified:
-    'on': '2026-11-05'
-    method: api
+    'on': '2026-12-26'
+    method: scrape
 - id: ms/cleveland/parks-elementary-school
   name: Parks Elementary School
   categories:
@@ -294,5 +278,30 @@
   sources:
   - usda/summer-meal-sites
   verified:
-    'on': '2026-11-05'
+    'on': '2026-12-26'
+    method: api
+- id: ms/cleveland/region-6-life-help-bolivar-county-office
+  name: Region 6 Life Help Bolivar County Office
+  categories:
+  - su-treatment
+  - mh-treatment
+  address:
+    street: 113-A South Davis Avenue
+    city: Cleveland
+    state: ms
+    zip: '38732'
+  place: '2814260'
+  geo:
+    lat: 33.74259
+    lng: -90.71546
+  phone: 662-843-9445
+  website: https://region6-lifehelp.org
+  services:
+  - Outpatient
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified:
+    'on': '2026-12-26'
     method: api

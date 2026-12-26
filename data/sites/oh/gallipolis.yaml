@@ -10,7 +10,7 @@
   phone: 740-367-7283
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/evans-hts-blessing-box
   name: Evans Hts. Blessing Box
   categories:
@@ -21,7 +21,7 @@
   external_ids: {lfp: '803'}
   sources:
   - littlefreepantry/map
-  verified: {'on': '2026-11-05', method: scrape}
+  verified: {'on': '2026-12-26', method: scrape}
 - id: oh/gallipolis/gallia-adult-crisis-stabilization-unit
   name: Gallia Adult Crisis Stabilization Unit
   categories:
@@ -45,7 +45,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/gallia-adult-crisis-stabilization-unit-2
   name: Gallia Adult Crisis Stabilization Unit
   categories:
@@ -87,7 +87,6 @@
   hours:
   - {days: [mon, tue, wed, thu, fri], open: '08:00', close: '16:30'}
   services:
-  - Dermatology
   - Mental health care
   - My HealtheVet coordinator
   - Nutrition, food, and dietary care
@@ -97,7 +96,7 @@
   external_ids: {va: vha_581GG}
   sources:
   - va/facilities-api
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/grab-and-go-court-street-ministries
   name: Grab And Go Court Street Ministries
   categories:
@@ -111,7 +110,7 @@
   external_ids: {usda_master: Cycle 05_OH_SFSP_0197}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/grab-and-go-oasis-christian-tabernacle
   name: Grab And Go Oasis Christian Tabernacle
   categories:
@@ -125,7 +124,7 @@
   external_ids: {usda_master: Cycle 05_OH_SFSP_0210}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/green-elementary
   name: Green Elementary
   categories:
@@ -138,7 +137,7 @@
   phone: 740-446-3236
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/health-recovery-services-inc-gallipolis-outpatie
   name: Health Recovery Services Inc Gallipolis Outpatient
   categories:
@@ -152,24 +151,22 @@
   website: https://www.hrs.org
   services:
   - Outpatient
-  - Outpatient detoxification
-  - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
-  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced sexual abuse
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with post-traumatic stress disorder (PTSD)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/hopewell-health-centers-gallipolis
   name: Hopewell Health Centers - Gallipolis
   categories:
@@ -210,7 +207,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/ovp-health-care-inc-gallipolis-oh
   name: OVP Health Care Inc. - Gallipolis, OH
   categories:
@@ -224,6 +221,36 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-11-05', method: api}
+- id: oh/gallipolis/ovp-health-gallipolis
+  name: OVP Health Gallipolis
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 936 State Route 160, city: Gallipolis, state: oh, zip: '45631'}
+  place: '3929204'
+  geo: {lat: 38.83131, lng: -82.20796}
+  phone: 740-446-4600
+  website: https://
+  services:
+  - Outpatient
+  - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/smith-family-healthcare
   name: Smith Family Healthcare
   categories:
@@ -249,7 +276,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/steps-of-recovery
   name: STEPS of Recovery
   categories:
@@ -270,7 +297,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/tasc-of-southeast-ohio-tasc-of-southeast-ohio-ad
   name: TASC of Southeast Ohio TASC of Southeast Ohio Administrative
   categories:
@@ -292,7 +319,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/gallipolis/washington-elementary
   name: Washington Elementary
   categories:
@@ -305,4 +332,4 @@
   phone: 740-446-3213
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}

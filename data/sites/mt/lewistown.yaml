@@ -11,19 +11,7 @@
   external_ids: {usda_master: Cycle 02_MT_SFSP_0100}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-11-05', method: api}
-- id: mt/lewistown/boys-girls-club-of-lewistown-2
-  name: Boys & Girls Club of Lewistown
-  org: mt/montana-food-bank-network
-  categories:
-  - meal-program
-  address: {street: 134 Park Street, city: Lewistown, state: mt, zip: '59457'}
-  place: '3043375'
-  geo: {lat: 47.06137, lng: -109.44173}
-  external_ids: {mt-montana-food-bank-network: '4833'}
-  sources:
-  - foodbank/mt-montana-food-bank-network
-  verified: {'on': '2026-11-05', method: scrape}
+  verified: {'on': '2026-12-26', method: api}
 - id: mt/lewistown/central-montana-community-cupboard
   name: Central Montana Community Cupboard
   org: mt/montana-food-bank-network
@@ -35,7 +23,7 @@
   external_ids: {mt-montana-food-bank-network: '4834'}
   sources:
   - foodbank/mt-montana-food-bank-network
-  verified: {'on': '2026-11-05', method: scrape}
+  verified: {'on': '2026-12-26', method: scrape}
 - id: mt/lewistown/cmhs-lewistown
   name: CMHS-Lewistown
   categories:
@@ -47,7 +35,7 @@
   geo: {lat: 47.07007, lng: -109.38141}
   sources:
   - acf/head-start-locations
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: mt/lewistown/fergus-county-council-on-aging
   name: Fergus County Council on Aging
   org: mt/montana-food-bank-network
@@ -59,7 +47,7 @@
   external_ids: {mt-montana-food-bank-network: '4835'}
   sources:
   - foodbank/mt-montana-food-bank-network
-  verified: {'on': '2026-11-05', method: scrape}
+  verified: {'on': '2026-12-26', method: scrape}
 - id: mt/lewistown/king-colony-school
   name: King Colony School
   categories:
@@ -72,7 +60,7 @@
   external_ids: {usda_master: Cycle 02_MT_SFSP_0023}
   sources:
   - usda/summer-meal-sites
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: mt/lewistown/lewistown-unit
   name: Lewistown Unit
   categories:
@@ -90,7 +78,7 @@
   external_ids: {bgca_site: '5769', bgca_org: '26686'}
   sources:
   - bgca/find-a-club
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: mt/lewistown/lewistown-va-clinic
   name: Lewistown VA Clinic
   categories:
@@ -107,7 +95,6 @@
   services:
   - Audiology and speech
   - Cardiology
-  - Dermatology
   - Laboratory and pathology
   - Nutrition, food, and dietary care
   - Podiatry
@@ -116,7 +103,7 @@
   external_ids: {va: vha_436GM}
   sources:
   - va/facilities-api
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
 - id: mt/lewistown/one-health-lewistown
   name: One Health - Lewistown
   categories:
@@ -143,9 +130,31 @@
   website: https://bridgemontmt.com/
   services:
   - Outpatient
-  - Persons  18 and older with serious mental illness (SMI)
+  - Regular outpatient treatment
+  - Adult women
+  - Adult men
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-11-05', method: api}
+  verified: {'on': '2026-12-26', method: api}
+- id: mt/lewistown/yellowstone-boys-and-girls-ranch-community-based
+  name: Yellowstone Boys and Girls Ranch Community Based Services
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {city: Lewistown, state: mt, zip: '59457'}
+  place: '3043375'
+  phone: 406-655-2100
+  website: https://yellowstonefoundation.org/
+  services:
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  eligibility: Serves children/adolescents.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-26', method: api}
