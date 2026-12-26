@@ -140,6 +140,10 @@ everywhere. Never delete a token; deprecate with `superseded_by`.
   (the org's own feed/site or an official government dataset) supersedes one built
   from an aggregator. Provisional records carry `provisional: true` until verified.
 - **Newest wins** within a source (TOCSIN pattern): re-pulls replace by upstream id.
+- **Hand corrections win over every source.** An entry in
+  `pipeline/curated/corrections.yaml` replaces the upstream row it names. The listing
+  keeps its id, and its `verified.on` stays at the day it was checked until someone
+  checks it again.
 
 ## Freshness
 

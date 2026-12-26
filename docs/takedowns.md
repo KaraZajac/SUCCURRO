@@ -7,9 +7,42 @@ alone does not survive the next refresh.
 
 Entries record the request and the remedy, never the withheld value or the
 requester's identity. Suppressed contact values live as hashes in
-`pipeline/curated/suppressed.yaml`; see DATA-RIGHTS.md for the mechanism.
+`pipeline/curated/suppressed.yaml`, corrected listings in
+`pipeline/curated/corrections.yaml`; see DATA-RIGHTS.md for both mechanisms.
 
 ---
+
+## 2026-12-26 — Head Start listing for a school that no longer runs one (ACF)
+
+**Request.** Issue #1, opened 2026-09-14 on behalf of the school, asked that the
+Joyful Tots listing in Roseville, MI drop its Head Start program, slots and
+operator, show the free Pre-K it offers under GSRP instead, and carry a new
+phone number and website.
+
+**Cause.** Upstream, not ours. ACF's Head Start Center Locations layer, last
+edited 2026-05-02, still carries the site, and `pipeline/headstart.py` copies
+it. The 2026-11-05 refresh stamped the old listing as verified again while the
+request was open.
+
+**Checked.** The January 2026 preschool flyer from Macomb ISD and Macomb
+Community Action marks the school for GSRP and not for Head Start; the 2025
+editions marked both. Macomb ISD's 2026-27 dashboard lists it with 13 GSRP
+slots. The phone number asked for was on the school's website until at least
+2026-09-06. The website has since changed the numbers of all three campuses, so
+the listing carries the one it shows now.
+
+**Honored.** `mi/roseville/joyful-tots` is corrected, under the same id and with
+the old name as an alias. Re-ingestion is prevented by
+`pipeline/curated/corrections.yaml`, introduced in the same commit: the feed's
+row is withheld at `emit.replace_records`, and the validation gate fails if it
+returns — verified by running the Head Start module with and without the entry,
+which withheld that one row and changed no other listing.
+
+**Outstanding.**
+- The phone number is to be confirmed with the requester on issue #1.
+- ACF has not been asked to correct its row. Until it does, the entry in
+  `corrections.yaml` is what keeps the old listing out on each refresh.
+- v1.0 and v1.1 on Zenodo carry the old listing; the next release will not.
 
 ## 2026-09-15 — personal number published as a site contact (USDA SFSP)
 

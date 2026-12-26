@@ -395,7 +395,8 @@ addresses, even where published).
 
 57. **Head Start locations (ACF)** — **in-use** (`pipeline/headstart.py`,
     16,096 sites). Public ArcGIS layer, paged by OBJECTID; "Closed" rows
-    dropped, "Open"/"Not Reported" kept (both funded). Public domain.
+    dropped, "Open"/"Not Reported" kept (both funded). Rows known to be outdated
+    are withheld (`pipeline/curated/corrections.yaml`). Public domain.
 58. **Boys & Girls Clubs (~4,700) / YMCA (~2,600)** — **probe**. Both need headless
     XHR capture of their map locators.
 59. **Big Brothers Big Sisters** — **probe**. Legacy ASP.NET ZIP lookup (~230

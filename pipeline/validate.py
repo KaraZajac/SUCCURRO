@@ -1,7 +1,8 @@
 """Validation gate. Hard errors exit 1; soft findings are reported but non-fatal.
 
 Hard: id/path mismatch, missing required fields, unknown taxonomy tokens, dangling
-foreign keys, malformed dates/geo, confidential-DV records carrying an address.
+foreign keys, malformed dates/geo, confidential-DV records carrying an address,
+hand corrections that data/ does not carry.
 Soft: stale verification stamps, sites/meetings missing geo or place.
 
 If the `jsonschema` package is installed, full JSON Schema conformance
@@ -15,6 +16,7 @@ import json
 import re
 import sys
 
+from .corrections import entries as corrections, withheld
 from .suppress import CONTACT_FIELDS, denylist
 from .util import DATA, ROOT, load_yaml
 
@@ -138,12 +140,24 @@ def main(argv):
                         err(f"{rel}: {rec.get('id')} carries a suppressed {field} "
                             f"(pipeline/curated/suppressed.yaml) — "
                             f"run python3 -m pipeline.suppress")
+                if withheld(rec):
+                    err(f"{rel}: {rec.get('id')} is a feed row that was corrected by hand "
+                        f"(pipeline/curated/corrections.yaml) — "
+                        f"run python3 -m pipeline.corrections")
                 check_verified(rel, rec, kind, today)
                 if kind in ("sites", "meetings") and rec.get("format") != "online":
                     if "geo" not in rec:
                         soft(f"{rel}: no geo coordinates")
                     if "place" not in rec:
                         soft(f"{rel}: not assigned to a place")
+
+    if not conformance_only:
+        sites = {rec.get("id"): rec for _, _, rec in records_by_kind["sites"]}
+        for entry in corrections():
+            rec = sites.get(entry["id"], {})
+            if {**rec, **entry["record"]} != rec:
+                err(f"corrections.yaml: data/ does not carry {entry['id']} as corrected — "
+                    f"run python3 -m pipeline.corrections")
 
     try:
         import jsonschema
@@ -161,7 +175,8 @@ def main(argv):
     counted = sum(len(v) for v in records_by_kind.values())
     print(f"checked {counted} entity records, {len(source_ids)} sources, "
           f"{len(places)} places, {len(tokens)} taxonomy tokens, "
-          f"{len(deny.by_hash)} suppressed contact values")
+          f"{len(deny.by_hash)} suppressed contact values, "
+          f"{len(corrections())} hand corrections")
     for f in findings:
         print(f"FINDING: {f}")
     if findings:

@@ -36,6 +36,7 @@ copyrightable) plus URL, archive URL, and retrieval date for every claim.
 | NAFC (nafcclinics.org) | Only terms page is a GDPR privacy notice — no anti-scrape/reuse restrictions; robots.txt allows all paths for `*` (verified 2026-07-21) | Facts-only re-expression, attributed; throttled cached crawl |
 | BGCA (bgca.org) | No published website ToS (only SMS terms); robots.txt explicitly allows all agents (verified 2026-07-21) | Facts-only re-expression of find-a-club feed, attributed |
 | YMCA of the USA (ymca.org) | Terms & Conditions: personal use only; publish/display/exploit requires prior written consent (verified 2026-07-21) | **Not ingested.** Link-out only; partnership ask |
+| Pages cited in `pipeline/curated/corrections.yaml` | The listed organization's own site, or the public body that runs the program | Facts-only, one listing at a time, cited per record; never crawled |
 
 ## Umbrella license
 
@@ -65,6 +66,12 @@ This dataset describes services for people in crisis. Accordingly:
   store a SHA-256 of the normalized value, never the value itself. Upstream is
   asked to correct its own record; until it does, the suppression is what keeps
   the value out of this dataset.
+- **Corrected listings.** A source can also go on describing a service that has
+  changed. `pipeline/curated/corrections.yaml` withholds the source's row on
+  every write and publishes a listing checked against the organization's own
+  pages, or those of the public body that runs the program. The validation gate
+  fails if the row returns. A refresh does not renew the `verified` date on such
+  a listing, because it checks nothing.
 
 ## Citation
 

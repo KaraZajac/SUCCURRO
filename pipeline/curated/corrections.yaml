@@ -1,0 +1,61 @@
+# Listings corrected by hand, because the feed they came from is wrong.
+#
+# A feed can go on publishing something that has stopped being true, and an edit
+# to data/ does not outlast the next refresh: every module re-emits its records
+# from the upstream pull (pipeline/emit.py replace_records). An edit that keeps
+# the feed as its source is overwritten. One that cites something else survives,
+# and the wrong listing comes back beside it under a second id.
+#
+# So an entry does two things. `replaces` names the upstream rows to withhold,
+# on every write, for as long as the entry stands. `record` is the listing to
+# publish in their place. `python3 -m pipeline.corrections` puts it in data/,
+# and the validation gate fails if the two disagree or a withheld row returns.
+#
+#   id          the listing's existing id. Ids are permanent: keep it when the
+#               name changes, and put the old name in `aliases`.
+#   checked_on  the day the facts were checked against `sources`. It becomes
+#               verified.on, and a refresh does not move it: nothing re-checks a
+#               hand correction, so it goes stale and has to be looked at again.
+#   replaces    source and address of the upstream rows. The street matches on
+#               its leading words: "25235 Gratiot" covers Ave, Avenue and a suite.
+#   sources     source records for what the facts were checked against. The site
+#               links the first one as "via".
+#   record      the listing, in the site schema (docs/data-model.md).
+#
+# Log the request in docs/takedowns.md, and leave out who made it. When the feed
+# has caught up, delete the entry here and its record in data/ together.
+
+- id: mi/roseville/joyful-tots
+  requested_on: '2026-09-14'
+  checked_on: '2026-12-26'
+  reason: >-
+    The school no longer runs Head Start; it offers free Pre-K under GSRP. ACF's
+    Head Start layer still lists it, with 8 funded slots, Macomb Community Action
+    as operator and an outdated phone number.
+  replaces:
+  - {source: acf/head-start-locations, street: 25235 Gratiot, city: Roseville, state: mi}
+  sources:
+  - id: joyfultots/roseville
+    kind: org-website
+    publisher: Joyful Tots Early Learning Schools
+    title: Joyful Tots – Roseville
+    url: https://joyfultots.com/joyful-tots-roseville/
+    tier: primary
+  - id: misd/gsrp-dashboard-2026-27
+    kind: dataset
+    publisher: Macomb Intermediate School District
+    title: GSRP-PreK for All Dashboard 2026-2027
+    url: https://docs.google.com/spreadsheets/d/1Ny2t8ZM6MwlXBt41Q3esUXZAs2aXgqzaF6p760d6dFw/edit?usp=sharing
+    tier: primary
+  record:
+    name: Joyful Tots-Roseville
+    aliases: [Joyful Tots]
+    categories: [child-care]
+    address: {street: 25235 Gratiot Ave, city: Roseville, state: mi, zip: '48066'}
+    description: >-
+      Child care center with free Pre-K for four-year-olds through Michigan's
+      Great Start Readiness Program (GSRP / PreK for All).
+    place: '2669800'
+    geo: {lat: 42.48163, lng: -82.94731}
+    phone: 586-701-7807
+    website: https://joyfultots.com/

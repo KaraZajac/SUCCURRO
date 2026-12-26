@@ -15,6 +15,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from .corrections import withheld
 from .suppress import denylist
 from .util import DATA, Flow, dump_yaml, load_yaml, slugify
 
@@ -158,6 +159,12 @@ def replace_records(kind: str, source_id: str, records: list[dict]):
     for rec in records:
         scrubbed += len(dl.scrub(rec))
 
+    # So does a correction: the row it replaces is withheld on every write, or the
+    # wrong listing would come back beside the corrected one under a second id
+    # (pipeline/curated/corrections.yaml).
+    pulled = len(records)
+    records = [rec for rec in records if not withheld(rec)]
+
     grouped: dict[Path, list[dict]] = defaultdict(list)
     for rec in sorted(records, key=lambda r: (r["_state"], r["_place_slug"], r["_name"])):
         state, place_slug = rec.pop("_state"), rec.pop("_place_slug")
@@ -187,4 +194,9 @@ def replace_records(kind: str, source_id: str, records: list[dict]):
             dump_yaml(sorted(recs, key=lambda r: r["id"]), path)
 
     msg = f"{kind}: wrote {len(records)} records for {source_id}"
-    print(f"{msg} ({scrubbed} suppressed values stripped)" if scrubbed else msg)
+    notes = []
+    if scrubbed:
+        notes.append(f"{scrubbed} suppressed values stripped")
+    if pulled > len(records):
+        notes.append(f"{pulled - len(records)} withheld, corrected by hand")
+    print(f"{msg} ({', '.join(notes)})" if notes else msg)
