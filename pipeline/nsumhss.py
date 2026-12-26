@@ -19,25 +19,38 @@ missing flag, since someone acts on it by walking through the door. About 69%
 of flagged directory rows match a locator record; the rest are mostly drift
 between the 2024 survey and the current locator. The flag is a lower bound.
 
-Usage: python3 -m pipeline.nsumhss [--force]
+The directories are annual and pinned by digest, so there is nothing for --force
+to re-pull; the refresh passes it to every module and it is ignored here.
+
+Usage: python3 -m pipeline.nsumhss
 """
 import hashlib
 import re
-import sys
+import time
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import defaultdict
+from http.client import HTTPException
 
 from .emit import _reflow, today, write_source
 from .util import DATA, SOURCES, dump_yaml, fetch, load_yaml
 
 YEAR = 2024
 BASE = "https://www.samhsa.gov/data/sites/default/files/reports"
+# samhsa.gov began refusing automated clients between the 2026-11 and 2026-12
+# refreshes: a 403, or an empty 202 for a browser User-Agent. So the Internet
+# Archive's copy is asked for first. Each entry carries its snapshot and the
+# digest of the file samhsa.gov itself served; a new YEAR needs new ones.
+ARCHIVE = "https://web.archive.org/web/{}id_/{}"
 DIRECTORIES = {
     "su": (f"{BASE}/rpt53015/National%20Directory%20SU%20{YEAR}_Final.xlsx",
-           f"National Directory of Drug and Alcohol Use Treatment Facilities ({YEAR})"),
+           f"National Directory of Drug and Alcohol Use Treatment Facilities ({YEAR})",
+           "20250126160829",
+           "85f0b2f0a65d3a823b0ca0118c8979feaee6e8600c4dfa274346488c68ba5327"),
     "mh": (f"{BASE}/rpt53016/National%20Directory%20MH%20{YEAR}_Final.xlsx",
-           f"National Directory of Mental Health Treatment Facilities ({YEAR})"),
+           f"National Directory of Mental Health Treatment Facilities ({YEAR})",
+           "20250126160837",
+           "4206bb52db186d3e36d5de8b908cf4cd95dd7d00a608bd3e27803dbdfe1ce148"),
 }
 TOKEN = "lgbtq-affirming"
 GL_RE = re.compile(r"\bGL\b")  # unique across all 224 codes in the legend
@@ -87,12 +100,37 @@ def sheet_rows(path, sheet="xl/worksheets/sheet1.xml"):
         yield dict(zip(header, cells + [""] * (len(header) - len(cells))))
 
 
-def flagged_rows(force):
+def download(key):
+    """The directory file, from whichever host returns it intact. Failing here
+    discards the whole refresh, hours in, so a hiccup gets two more rounds."""
+    url, _, snapshot, sha256 = DIRECTORIES[key]
+    cache = SOURCES / "samhsa" / "nsumhss" / f"{key}-{YEAR}.xlsx"
+
+    def intact():
+        return (cache.exists()
+                and hashlib.sha256(cache.read_bytes()).hexdigest() == sha256)
+
+    if intact():
+        return cache
+    for pause in (0, 30, 300):
+        time.sleep(pause)
+        for candidate in (ARCHIVE.format(snapshot, url), url):
+            try:
+                fetch(candidate, cache, force=True)
+            except (SystemExit, OSError, HTTPException) as e:
+                print(f"nsumhss: {e or type(e).__name__}")
+                continue
+            if intact():
+                return cache
+            print(f"nsumhss: not the {YEAR} {key} directory: {candidate}")
+    raise SystemExit(f"nsumhss: no host returned the {YEAR} {key} directory intact")
+
+
+def flagged_rows():
     """Every directory row whose service codes include GL, plus file digests."""
     rows, digests = [], {}
-    for key, (url, title) in DIRECTORIES.items():
-        cache = SOURCES / "samhsa" / "nsumhss" / f"{key}-{YEAR}.xlsx"
-        path = fetch(url, cache, force=force)
+    for key in DIRECTORIES:
+        path = download(key)
         digests[key] = hashlib.sha256(path.read_bytes()).hexdigest()
         found = [r for r in sheet_rows(path)
                  if GL_RE.search(r.get("service_code_info", ""))]
@@ -105,9 +143,8 @@ def flagged_rows(force):
     return rows, digests
 
 
-def main(argv):
-    force = "--force" in argv
-    rows, digests = flagged_rows(force)
+def main():
+    rows, digests = flagged_rows()
 
     source_id = write_source(
         "samhsa", "nsumhss-directory",
@@ -123,7 +160,9 @@ def main(argv):
                "to flag facilities already carried from the findtreatment.gov "
                "locator; no records are created from this file, because a 2024 "
                "survey row absent from the current locator may be a closed "
-               "facility."),
+               "facility. Downloaded from the Internet Archive's copies, whose "
+               "digests match the files samhsa.gov served before it began "
+               "refusing automated clients."),
     )
 
     # index the locator records this pass may touch
@@ -189,4 +228,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()

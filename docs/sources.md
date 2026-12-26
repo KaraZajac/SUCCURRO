@@ -506,8 +506,9 @@ addresses, even where published).
     lower bound rather than fuzzy-matched upward, because a false positive
     sends someone to a facility expecting affirming care that was never
     claimed. No records are created from the 2024 survey — a row absent from
-    the current locator may be a closed facility. Public domain. Gap reported
-    by Randy Palmer (docs/acknowledgements.md).
+    the current locator may be a closed facility. Both files come from the
+    Internet Archive, pinned by SHA-256, because samhsa.gov refuses automated
+    clients. Public domain. Gap reported by Randy Palmer (docs/acknowledgements.md).
 75. **findhelp.org (Aunt Bertha)** — **rejected**: proprietary, ToS forbids
     scraping.
 
