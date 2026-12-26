@@ -782,33 +782,50 @@ COALITIONS = {
 FETCHERS = {"nc": fetch_nc}
 
 
+def refresh(st, force):
+    """Re-pull one coalition. Nothing is written until its page has parsed and
+    every record has passed the DV policy checks."""
+    pub, url, publisher, title, parse, floor = COALITIONS[st]
+    source_id = f"{pub}/program-directory"
+    if st in FETCHERS:
+        page = FETCHERS[st](url, force)
+    else:
+        page = fetch(url, SOURCES / "dvcoalitions" / f"{st}.html",
+                     force=force).read_text(errors="replace")
+    records = parse(page, source_id)
+    if len(records) < floor:
+        raise SystemExit(
+            f"{st}: only {len(records)} programs — floor is {floor}")
+    for rec in records:
+        # DV policy: hotline-safe fields only, never an address — no
+        # address-typed fields and nothing address-shaped in descriptions
+        extra = set(rec) - ALLOWED_KEYS
+        assert not extra, f"{st}: disallowed fields {extra} on {rec['_name']}"
+        assert "address" not in rec
+        assert not re.search(r"\b\d{5}(?:-\d{4})?\b|\bP\.?O\.? ?Box\b",
+                             rec.get("description", "")), \
+            f"{st}: address-shaped description on {rec['_name']}"
+    write_source(pub, "program-directory", kind="directory",
+                 publisher=publisher, title=title, url=url, tier="primary")
+    replace_records("orgs", source_id, records)
+
+
 def main(argv):
     force = "--force" in argv
     states = [a for a in argv if not a.startswith("-")] or sorted(COALITIONS)
+    failed = []
     for st in states:
-        pub, url, publisher, title, parse, floor = COALITIONS[st]
-        if st in FETCHERS:
-            page = FETCHERS[st](url, force)
-        else:
-            page = fetch(url, SOURCES / "dvcoalitions" / f"{st}.html",
-                         force=force).read_text(errors="replace")
-        source_id = write_source(pub, "program-directory", kind="directory",
-                                 publisher=publisher, title=title, url=url,
-                                 tier="primary")
-        records = parse(page, source_id)
-        if len(records) < floor:
-            raise SystemExit(
-                f"{st}: only {len(records)} programs — floor is {floor}")
-        for rec in records:
-            # DV policy: hotline-safe fields only, never an address — no
-            # address-typed fields and nothing address-shaped in descriptions
-            extra = set(rec) - ALLOWED_KEYS
-            assert not extra, f"{st}: disallowed fields {extra} on {rec['_name']}"
-            assert "address" not in rec
-            assert not re.search(r"\b\d{5}(?:-\d{4})?\b|\bP\.?O\.? ?Box\b",
-                                 rec.get("description", "")), \
-                f"{st}: address-shaped description on {rec['_name']}"
-        replace_records("orgs", source_id, records)
+        # One coalition's site refusing us must not leave the others unchecked:
+        # ky did that to fourteen of them from 2026-08 to 2026-12. The one that
+        # fails keeps its records and their old verified.on.
+        try:
+            refresh(st, force)
+        except (SystemExit, Exception) as e:  # noqa: BLE001 — skip-and-report
+            print(f"dvcoalitions: {st} FAILED, existing records kept ({e})")
+            failed.append(st)
+    if failed:
+        raise SystemExit(f"dvcoalitions: {len(failed)} of {len(states)} "
+                         f"coalitions not refreshed: {', '.join(failed)}")
 
 
 if __name__ == "__main__":
