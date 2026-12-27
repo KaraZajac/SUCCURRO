@@ -23,7 +23,7 @@ from collections import Counter
 from .anonymity import withhold_people
 from .contacts import tidy
 from .corrections import entries as corrections, withheld
-from .emit import MERGED, merged_orgs
+from .emit import MERGED, NEIGHBORHOODS, merged_orgs, norm
 from .suppress import CONTACT_FIELDS, denylist, withhold_location
 from .util import DATA, ROOT, load_yaml
 
@@ -97,6 +97,17 @@ def main(argv):
             places[rec.get("id")] = rec
             if rec.get("state") != path.stem:
                 err(f"{rel}: place {rec.get('id')} state {rec.get('state')} != file {path.stem}")
+
+    # pipeline/curated/neighborhoods.yaml says which city a neighborhood is in
+    slugs = {(p.get("state"), p.get("slug")) for p in places.values()}
+    names = {(p.get("state"), norm(p.get("name", ""))) for p in places.values()}
+    for key, parts in load_yaml(NEIGHBORHOODS).items():
+        state, slug = key.split("/")
+        if (state, slug) not in slugs:
+            err(f"neighborhoods.yaml: {key} is not in data/places")
+        for name in parts:
+            if (state, norm(name)) in names:
+                err(f"neighborhoods.yaml: Census has {name}, {state.upper()} itself")
 
     source_ids = set()
     for rel, path, rec in load_all("sources"):

@@ -422,8 +422,8 @@ def build(card, geo, detail, places, state_hint, in_state, unknown_langs):
         rec["geo"] = Flow(lat=round(geo[0], 5), lng=round(geo[1], 5))
     geoid, _ = places.resolve(state, addr.get("city", ""))
     if not geoid and rec.get("geo"):
-        # NYC boroughs and other neighborhood-level "cities" don't match the
-        # registry by name; the marker coordinate settles them
+        # neighborhood-level "cities" don't match the registry by name; the
+        # marker coordinate settles them
         near = places.nearest(rec["geo"]["lat"], rec["geo"]["lng"])
         if near and near[0] == state:
             geoid = near[1]

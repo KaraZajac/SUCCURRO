@@ -173,23 +173,19 @@ function around(state) {
 const within = (geo, area) => !area || ["lat", "lng"].every((k) => geo[k] >= area[k][0] && geo[k] <= area[k][1]);
 
 const middle = (numbers) => numbers.sort((a, b) => a - b)[Math.floor(numbers.length / 2)];
-// Two towns whose ñ got lost in a directory: Añasco and Cataño
-const LOST_LETTER = { aasco: "anasco", catao: "catano" };
 
 // What a served place is called, and where it is. The Census registry knows most
-// of them. About 2,400 are not in it: parts of cities (Brooklyn, Van Nuys), cities
-// that the Census lists under a longer name (Nashville, Indianapolis), all towns
-// of Puerto Rico ("Bayamón zona urbana"), and slips in the directories. Those get
-// their name from the address and the middle of their listings as position.
-// Without one they are missing from the maps, from "near me" and from ZIP searches.
+// of them. About 2,000 are not in it: parts of cities (Flushing, Van Nuys), townships
+// (Upper Darby, Pennsylvania), and slips in the directories. Those get their name from
+// the address and the middle of their listings as position. Without one they are
+// missing from the maps, from "near me" and from ZIP searches.
 export function placeInfo(state, slug) {
   const key = `_place/${state}/${slug}`;
   if (cache.has(key)) return cache.get(key);
   let info = registry(state).get(slug);
   if (!info && state === "pr") {
-    const town = LOST_LETTER[slug] || slug;
-    const rec = registry(state).get(`${town}-zona-urbana`) || registry(state).get(`${town}-comunidad`);
-    if (rec) info = { ...rec, name: rec.name.replace(/ (?:zona urbana|comunidad)$/, "") };
+    const rec = registry(state).get(`${slug}-comunidad`);
+    if (rec) info = { ...rec, name: rec.name.replace(/ comunidad$/, "") };
   }
   if (!info) {
     info = { slug, state, name: nameFrom(slug, state) };

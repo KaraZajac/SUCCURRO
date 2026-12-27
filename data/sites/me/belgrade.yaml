@@ -10,7 +10,18 @@
   sources:
   - usda/summer-meal-sites
   verified: {'on': '2026-12-26', method: api}
-  place: '2354525'
+  place: '2301104020'
+- id: me/belgrade/belgrade-community-cupboard
+  name: Belgrade Community Cupboard
+  categories:
+  - food-pantry
+  place: '2301104020'
+  geo: {lat: 44.46968, lng: -69.8348}
+  website: https://mapping.littlefreepantry.org/pantry/3539
+  external_ids: {lfp: '3539'}
+  sources:
+  - littlefreepantry/map
+  verified: {'on': '2026-12-26', method: scrape}
 - id: me/belgrade/belgrade-regional-health-center
   name: BELGRADE REGIONAL HEALTH CENTER
   categories:
@@ -24,4 +35,31 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-12-26', method: api}
-  place: '2354525'
+  place: '2301104020'
+- id: me/belgrade/belgrade-regional-health-center-2
+  name: Belgrade Regional Health Center
+  org: me/good-shepherd-food-bank
+  categories:
+  - food-pantry
+  address: {street: '4 Clement Way #27', city: Belgrade, state: me}
+  place: '2301104020'
+  geo: {lat: 44.5041, lng: -69.86623}
+  website: http://belgradechc.org
+  external_ids: {me-good-shepherd-food-bank: '29044'}
+  sources:
+  - foodbank/me-good-shepherd-food-bank
+  verified: {'on': '2026-12-27', method: api}
+- id: me/belgrade/belgrade-rome-special-needs
+  name: Belgrade – Rome Special Needs
+  org: me/good-shepherd-food-bank
+  categories:
+  - food-pantry
+  address: {street: 508 Smithfield Road, city: Belgrade, state: me, zip: 04917}
+  place: '2301104020'
+  geo: {lat: 44.53516, lng: -69.792}
+  phone: 207-495-2258
+  website: https://www.romemaine.com/community-resources/pages/belgraderome-special-needs-food-pantry
+  external_ids: {me-good-shepherd-food-bank: '28733'}
+  sources:
+  - foodbank/me-good-shepherd-food-bank
+  verified: {'on': '2026-12-27', method: api}

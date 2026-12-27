@@ -1,0 +1,82 @@
+# Neighborhoods and villages that stand in an address in place of the city or town they
+# are in: "Flushing, NY 11354".
+#
+# Census does not list them, and the place nearest to them is often another town: until
+# December 2026 half of Flushing's meetings were filed under a village on Long Island. A
+# listing with one of these names has a page of that name, and the city or town as its
+# `place` (pipeline/emit.py). The borough or town is written as in data/places: state/slug.
+#
+# A name that Census has itself, like Floral Park, does not belong here; the validation
+# gate fails on one.
+
+ny/manhattan: [Chinatown, Roosevelt Island]
+ny/queens: [Arverne, Astoria, Bayside, Belle Harbor, Breezy Point, Briarwood, Cambria Heights,
+  College Point, Corona, Douglaston, East Elmhurst, Elmhurst, Far Rockaway, Flushing,
+  Forest Hills, Fresh Meadows, Glen Oaks, Glendale, Hollis, Howard Beach, Jackson Heights,
+  Jamaica, Kew Gardens, Laurelton, Little Neck, Long Island City, Maspeth, Middle Village,
+  Oakland Gardens, Ozone Park, Queens Village, Rego Park, Richmond Hill, Ridgewood,
+  Rochdale, Rockaway Beach, Rockaway Park, Rosedale, Saint Albans, South Ozone Park,
+  South Richmond Hill, Springfield Gardens, Sunnyside, Whitestone, Woodhaven, Woodside]
+
+ct/essex: [Centerbrook]
+ct/farmington: [Unionville]
+ct/glastonbury: [South Glastonbury]
+ct/montville: [Oakdale, Uncasville]
+ct/norwich: [Taftville]
+ct/plainfield: [Central Village]
+ct/redding: [Redding Ridge]
+ct/sterling: [Oneco]
+ct/waterford: [Quaker Hill]
+ct/windham: [North Windham]
+
+ma/agawam: [Feeding Hills]
+ma/attleboro: [South Attleboro]
+ma/barnstable: [Centerville, Cotuit, Hyannis, Marstons Mills, Osterville, West Barnstable]
+ma/billerica: [North Billerica]
+ma/boston: [Allston, Back Bay, Brighton, Charlestown, Dorchester, Dorchester Center,
+  East Boston, Hyde Park, Jamaica Plain, Mattapan, Roslindale, Roxbury, Roxbury Crossing,
+  South Boston, South End, West Roxbury]
+ma/dartmouth: [North Dartmouth, South Dartmouth]
+ma/freetown: [Assonet]
+ma/harwich: [West Harwich]
+ma/leicester: [Rochdale]
+ma/needham: [Needham Heights]
+ma/newbury: [Byfield]
+ma/newton: [Chestnut Hill, Newton Highlands, Newton Upper Falls]
+ma/northampton: [Florence, Leeds]
+ma/springfield: [Indian Orchard, Liberty Heights]
+ma/wareham: [East Wareham]
+ma/weymouth: [East Weymouth, South Weymouth]
+
+me/baldwin: [East Baldwin]
+me/china: [South China]
+me/enfield: [West Enfield]
+me/eustis: [Stratton]
+me/farmington: [Farmington Falls]
+me/gardiner: [South Gardiner]
+me/gouldsboro: [Prospect Harbor]
+me/indian-township: [Peter Dana Point]
+me/newfield: [West Newfield]
+me/portland: [Peaks Island]
+me/sanford: [Springvale]
+me/st-george: [Tenants Harbor]
+me/wilton: [East Wilton]
+
+nh/concord: [Penacook]
+nh/lebanon: [West Lebanon]
+
+ri/east-providence: [Riverside]
+ri/new-shoreham: [Block Island]
+ri/north-kingstown: [Saunderstown]
+ri/scituate: [North Scituate]
+ri/south-kingstown: [Peace Dale, Wakefield]
+
+vt/castleton: [Bomoseen]
+vt/charleston: [West Charleston]
+vt/corinth: [East Corinth]
+vt/dover: [East Dover]
+vt/shrewsbury: [Cuttingsville]
+vt/st-albans: [Saint Albans Bay]
+vt/strafford: [South Strafford]
+vt/thetford: [Thetford Center]
+vt/weathersfield: [Perkinsville]

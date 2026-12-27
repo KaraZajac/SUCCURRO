@@ -1,13 +1,15 @@
 """Build the national place registry from Census Bureau gazetteer files.
 
 Places (incorporated places + CDPs) give city/town resolution nationwide; county
-subdivisions cover the New England states where towns, not places, are the operative
-municipal unit. Output: data/places/<state>.yaml, one list per state, sorted by slug.
+subdivisions add the towns of New England, where the town, not the place, is the
+operative municipal unit, and the boroughs of New York City.
+Output: data/places/<state>.yaml, one list per state, sorted by slug.
 
 A city goes by its everyday name, the one that stands in addresses: Census has Nashville
-as "Nashville-Davidson metropolitan government (balance)", and until December 2026 its
-meetings were filed under the towns around it. A slug that a place had before is kept in
-`aliases`; the site leads from there to the new page.
+as "Nashville-Davidson metropolitan government (balance)". Until December 2026 its
+meetings were filed under the towns around it, as were those of Westport, Connecticut,
+and half of Brooklyn's. A slug that a place had before is kept in `aliases`; the site
+leads from there to the new page.
 
 Usage: python3 -m pipeline.places [--year 2025] [--force]
 """
@@ -30,16 +32,16 @@ LSAD_KIND = {
 # suffixes the NAME column appends per LSAD, to strip for display names
 SUFFIXES = (
     " city (balance)", " city and borough", " city", " town", " village", " borough",
-    " CDP", " township", " municipality", " corporation", " zona urbana",
+    " CDP", " township", " municipality", " corporation", " zona urbana", " plantation",
 )
-# GEOID -> everyday name, former slug. "Balance" is what Census calls a city that has
+# GEOID -> everyday name, former slugs. "Balance" is what Census calls a city that has
 # merged with its county, less the towns in it that did not.
 EVERYDAY = {
     "0236400": ("Juneau", "juneau-city-and"),
     "0270540": ("Sitka", "sitka-city-and"),
     "0286380": ("Wrangell", "wrangell-city-and"),
-    "1303440": ("Athens", None),
-    "1304204": ("Augusta", None),
+    "1303440": ("Athens",),
+    "1304204": ("Augusta",),
     "1321017": ("Cusseta", "cusseta-chattahoochee-county-unified-government"),
     "1326156": ("Echols County", "echols-county-consolidated-government"),
     "1332528": ("Georgetown-Quitman County",
@@ -48,18 +50,28 @@ EVERYDAY = {
     "1381128": ("Webster County", "webster-county-unified-government"),
     "1571550": ("Honolulu", "urban-honolulu"),
     "1608830": ("Boise", "boise-city"),
-    "2028412": ("Greeley County", None),
+    "2028412": ("Greeley County",),
     "2146027": ("Lexington", "lexington-fayette-urban-county"),
+    "2301957936": ("Indian Island",),
+    "2302957082": ("Indian Township",),
+    "2302957090": ("Pleasant Point",),
+    "2502340850": ("Middleborough", "middleboro"),
+    "2546598": ("North Attleborough", "north-attleborough-town", "north-attleboro"),
     "3001675": ("Anaconda", "anaconda-deer-lodge-county"),
-    "3011397": ("Butte", None),
+    "3011397": ("Butte",),
+    "3600508510": ("Bronx", "the-bronx"),
+    "3651000": ("New York", "new-york-city"),
     "4732742": ("Hartsville", "hartsville-trousdale-county"),
     "4744382": ("Lynchburg", "lynchburg-moore-county-metropolitan-government"),
-    "4752006": ("Nashville", None),
+    "4752006": ("Nashville",),
 }
 SKIP = {"2148006"}  # Louisville, which is there as a city too
 
 # states where county subdivisions (towns) are the operative municipal layer
 COUSUB_STATES = {"ct", "ma", "me", "nh", "ri", "vt"}
+# the kinds of them that govern themselves, by the last word of the name: their file has
+# no LSAD. The rest is woodland (grants, gores, purchases, unorganized territories).
+COUSUB_KIND = {"town": "town", "plantation": "other", "Reservation": "other"}
 
 
 def clean_name(name: str) -> str:
@@ -72,9 +84,12 @@ def clean_name(name: str) -> str:
 def names(row: dict) -> tuple[str, list[str]]:
     """The everyday name of a place, and the slugs of its other ones."""
     if row["GEOID"] in EVERYDAY:
-        name, former = EVERYDAY[row["GEOID"]]
-        return name, [former] if former else []
+        name, *former = EVERYDAY[row["GEOID"]]
+        return name, former
     name = clean_name(row["NAME"])
+    # "Agawam Town city": what Massachusetts calls a town that has a city council
+    if row["USPS"] == "MA" and name.endswith(" Town"):
+        return name.removesuffix(" Town"), [slugify(name)]
     # "Bath (Berkeley Springs)": the second is the one on the map and on the mail
     both = re.fullmatch(r"(.+) \((.+)\)", name)
     if both and row.get("LSAD") != "57":
@@ -101,39 +116,53 @@ def read_gazetteer(year: int, kind: str, force: bool) -> list[dict]:
     return rows
 
 
+def kind_of(row: dict, kind_source: str) -> str | None:
+    """The kind of a place, or None if it does not belong in the registry."""
+    if kind_source == "cousubs":
+        if row["USPS"] == "NY" and row["FUNCSTAT"] == "G":
+            return "borough"  # governed as a part of New York City
+        # the tribal towns of Maine have no status of their own, and are in the list above
+        if (row["USPS"].lower() in COUSUB_STATES
+                and (row["FUNCSTAT"] in ("A", "C") or row["GEOID"] in EVERYDAY)):
+            return COUSUB_KIND.get(row["NAME"].rsplit(" ", 1)[-1])
+        return None
+    # keep active/consolidated governments, statistical entities (CDPs), nonfunctioning-
+    # but-real ones (Washington DC is coded N), and the balance of a consolidated city (F)
+    if row["FUNCSTAT"] not in ("A", "S", "B", "C", "N", "F") or row["GEOID"] in SKIP:
+        return None
+    return "city" if row["FUNCSTAT"] == "F" else LSAD_KIND.get(row["LSAD"], "other")
+
+
 def build_records(rows: list[dict], kind_source: str) -> dict[str, list[dict]]:
     by_state: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
-        # keep active/consolidated governments, statistical entities (CDPs),
-        # nonfunctioning-but-real ones (Washington DC is coded N), and the balance of
-        # a consolidated city (F)
-        if row.get("FUNCSTAT") not in ("A", "S", "B", "C", "N", "F"):
+        kind = kind_of(row, kind_source)
+        if not kind:
             continue
-        if row["GEOID"] in SKIP or kind_source == "cousubs" and row["FUNCSTAT"] == "F":
-            continue
-        state = row["USPS"].lower()
-        if kind_source == "cousubs" and state not in COUSUB_STATES:
-            continue
-        lsad = row.get("LSAD", "00")
-        kind = LSAD_KIND.get(lsad, "other")
-        if kind_source == "cousubs" and kind == "other":
-            continue  # skip unorganized territories / undefined cousubs
         name, aliases = names(row)
         try:
             geo = Flow(lat=round(float(row["INTPTLAT"]), 5),
                        lng=round(float(row["INTPTLONG"]), 5))
         except (KeyError, ValueError):
             continue
-        by_state[state].append({
+        by_state[row["USPS"].lower()].append({
             "id": row["GEOID"],
             "slug": slugify(name),
             "name": name,
-            "state": state,
-            "kind": "city" if row["FUNCSTAT"] == "F" else kind,
+            "state": row["USPS"].lower(),
+            "kind": kind,
             "geo": geo,
             **({"aliases": aliases} if aliases else {}),
         })
     return by_state
+
+
+def add_towns(by_state: dict[str, list[dict]], towns: dict[str, list[dict]]):
+    """Census calls the middle of many towns a place, by the name of the town. An address
+    does not tell the two apart, so that place stands for the town."""
+    for state, records in towns.items():
+        known = {rec["slug"] for rec in by_state[state]}
+        by_state[state] += [rec for rec in records if rec["slug"] not in known]
 
 
 def dedupe_slugs(records: list[dict]):
@@ -155,17 +184,13 @@ def main(argv):
     if "--year" in argv:
         year = int(argv[argv.index("--year") + 1])
 
-    by_state: dict[str, list[dict]] = defaultdict(list)
-    for kind_source in ("place", "cousubs"):
-        for state, recs in build_records(
-                read_gazetteer(year, kind_source, force), kind_source).items():
-            by_state[state].extend(recs)
+    by_state = build_records(read_gazetteer(year, "place", force), "place")
+    add_towns(by_state, build_records(read_gazetteer(year, "cousubs", force), "cousubs"))
 
     total = 0
     out_dir = DATA / "places"
     for state, records in sorted(by_state.items()):
-        # a town and a CDP can share a GEOID-distinct footprint with the same name;
-        # keep both, disambiguate slugs
+        # two places of one state can have the same name; keep both, disambiguate slugs
         records.sort(key=lambda r: (r["slug"], r["id"]))
         dedupe_slugs(records)
         dump_yaml(records, out_dir / f"{state}.yaml")

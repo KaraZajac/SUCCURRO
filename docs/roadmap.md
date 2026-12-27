@@ -11,7 +11,7 @@ governance files (DATA-RIGHTS, CITATION, hooks, Makefile).
 ## Phase 1 — Geo backbone
 
 - `pipeline/places.py`: Census gazetteer → `data/places/<state>.yaml` (places +
-  county subdivisions where operative). ~32k records nationally.
+  county subdivisions where operative). ~33k records nationally.
 - ZIP→place crosswalk (Census ZCTA relationship files) for search-by-zip later.
 
 ## Phase 2 — Federal skeleton coverage (public domain, bulk downloads)

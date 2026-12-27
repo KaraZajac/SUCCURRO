@@ -41,6 +41,11 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   place registry. 860 meetings and 202 other listings had been filed under the towns
   around them: Nashville's under Berry Hill, Indianapolis' under Warren Park and 15 more.
   These listings have new ids; `docs/moved-2026-12.csv` has the old ones.
+- **The towns of New England and the boroughs of New York City do, too.** The registry
+  had left out all 976 of them. 1,567 meetings and 1,205 other listings were filed under
+  their neighbors: 761 of Brooklyn's under New York, most of Queens' under villages on
+  Long Island, and those of Westport, Connecticut, under six parts of the town. They have
+  new ids as well, in the same list. A page that this left empty leads to the new one.
 - **Two organizations are withdrawn** because nothing shows that they still exist:
   Career Gear (New York) and Lotus Rising (Las Vegas).
 - **North Carolina's veteran offices** were read from an archived guide of June 2024,
@@ -93,12 +98,16 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   an empty list, and the map positions of 4,400 places no longer depend on one request
   to the Census geocoder, or on what it knows that day.
 - Every organization whose address names a city that Census knows has the `place` of it,
-  2,214 more than before.
+  2,465 more than before.
 
 ### Known gaps
 
 - Some sites refuse the monthly refresh, or everyone; see *Sources that refuse
   GitHub* in `docs/sources.md`.
+- Up to 1,500 listings are on the page of a neighboring town, because the registry does
+  not know the name in their address: 455 in townships, most of them in Pennsylvania and
+  New Jersey, and others in neighborhoods, such as Madison in Nashville and North
+  Hollywood in Los Angeles.
 
 ## v1.1 — 2026-09-15
 

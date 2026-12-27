@@ -32,23 +32,37 @@ def norm(text: str) -> str:
     return _norm.sub("", text.lower())
 
 
+NEIGHBORHOODS = Path(__file__).parent / "curated" / "neighborhoods.yaml"
+# how the ZIP codes of New York City begin
+BOROUGHS = {"100": "manhattan", "101": "manhattan", "102": "manhattan",
+            "103": "staten-island", "104": "bronx", "11004": "queens", "11005": "queens",
+            "111": "queens", "112": "brooklyn", "113": "queens", "114": "queens",
+            "116": "queens"}
+
+
 class Places:
     """City-name and coordinate -> place lookup built from data/places/."""
 
     def __init__(self):
         self.by_state: dict[str, dict[str, tuple[str, str]]] = {}
         self._grid: dict[tuple[int, int], list] = {}
+        self._zips: list[tuple[float, float, str]] = []
+        parts = load_yaml(NEIGHBORHOODS)
         for path in sorted((DATA / "places").glob("*.yaml")):
-            index, former = {}, {}
+            index, former, within = {}, {}, {}
             for rec in load_yaml(path):
                 index.setdefault(norm(rec["name"]), (rec["id"], rec["slug"]))
                 for alias in rec.get("aliases", []):
                     former.setdefault(norm(alias), (rec["id"], rec["slug"]))
+                for name in parts.get(f"{path.stem}/{rec['slug']}", []):
+                    within[norm(name)] = (rec["id"], slugify(name))  # a page of its own
+                if path.stem == "ny" and rec["slug"] in BOROUGHS.values():
+                    continue  # the ZIP code finds them
                 lat, lng = rec["geo"]["lat"], rec["geo"]["lng"]
                 cell = (int(lat * 2), int(lng * 2))  # ~half-degree grid
                 self._grid.setdefault(cell, []).append(
                     (lat, lng, path.stem, rec["id"], rec["slug"]))
-            self.by_state[path.stem] = former | index  # a name comes before an alias
+            self.by_state[path.stem] = within | former | index  # a name comes first
 
     def resolve(self, state: str, city: str) -> tuple[str | None, str]:
         """Return (geoid or None, place path slug). Unmatched cities still get a
@@ -78,6 +92,9 @@ class Places:
         """Nearest registry place to a coordinate: (state, geoid, slug), or None
         if nothing within ~1.5 degrees. Approximate planar distance — fine for
         assigning a point to its town."""
+        borough = self._borough(lat, lng)
+        if borough:
+            return borough
         cy, cx = int(lat * 2), int(lng * 2)
         best, best_d2 = None, 9.0
         for dy in (-2, -1, 0, 1, 2):
@@ -87,6 +104,20 @@ class Places:
                     if d2 < best_d2:
                         best, best_d2 = (state, geoid, slug), d2
         return best
+
+    def _borough(self, lat: float, lng: float) -> tuple[str, str, str] | None:
+        """The borough of New York City that a coordinate is in, by the nearest ZIP code:
+        right for 99 listings in 100. The nearest place would be a village outside for half
+        of Queens, and the middle of the whole city is in Brooklyn."""
+        if not (40.49 < lat < 40.92 and -74.27 < lng < -73.69):
+            return None
+        if not self._zips:
+            zips = load_yaml(DATA / "crosswalk" / "zips.yaml")
+            self._zips = [(zlat, zlng, code) for code, (zlat, zlng) in zips.items()
+                          if 40.3 < zlat < 41.1 and -74.5 < zlng < -73.5]
+        code = min(self._zips, key=lambda z: hypot(z[0] - lat, (z[1] - lng) * 0.78))[2]
+        slug = BOROUGHS.get(code[:3]) or BOROUGHS.get(code)
+        return ("ny", *self.by_state["ny"][norm(slug)]) if slug else None
 
 
 def today() -> str:

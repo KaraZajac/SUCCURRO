@@ -19,6 +19,20 @@ for (const file of readdirSync(new URL("places/", data))) {
   }
 }
 
+// In December 2026 the listings of many cities and towns got a page of their own, away
+// from the towns around them. A page that this left empty leads to where most of its
+// listings went: /ct/staples to /ct/westport.
+const list = new URL("../docs/moved-2026-12.csv", import.meta.url);
+const went = {};
+for (const line of existsSync(list) ? readFileSync(list, "utf8").trim().split("\n").slice(1) : []) {
+  const [from, to] = line.split(",").slice(1).map((id) => id.split("/", 2).join("/"));
+  (went[from] ??= {})[to] = (went[from][to] || 0) + 1;
+}
+for (const [from, pages] of Object.entries(went)) {
+  const [to] = Object.keys(pages).sort((a, b) => pages[b] - pages[a]);
+  if (!served(...from.split("/")) && served(...to.split("/"))) redirects[`/${from}`] ??= `${base}/${to}/`;
+}
+
 // PAGES_SITE / PAGES_BASE allow subpath preview deploys (family convention)
 export default defineConfig({
   site: process.env.PAGES_SITE || "https://succurro.org",
