@@ -18,13 +18,18 @@ a field allowlist assert before emit. See DATA-RIGHTS.md.
 Usage: python3 -m pipeline.dvcoalitions [state ...] [--force]
 """
 import html
+import json
 import re
 import sys
+import time
+from urllib.parse import urlsplit
 
 from .emit import replace_records, today, write_source
-from .util import Flow, SOURCES, fetch
+from .util import BROWSER_UA, DATA, Flow, SOURCES, fetch, load_yaml, slugify
 
 PHONE_RE = re.compile(r"\(?\b(\d{3})\)?[-. ]\s*(\d{3})[-. ](\d{4})\b")
+LETTERS_RE = re.compile(r"\b(\d{3})\)?[-. ]\s*(\d{3})[-. ]([A-Z]{4})\b")
+KEYPAD = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "22233344455566677778889999")
 
 # the only keys a DV record may carry (address/geo deliberately absent)
 ALLOWED_KEYS = {"_state", "_place_slug", "_name", "categories", "description",
@@ -36,14 +41,15 @@ def strip_tags(fragment: str) -> str:
 
 
 def phone_fmt(text: str) -> str | None:
-    """First US phone in `text` as AAA-BBB-CCCC (tel: hrefs or display)."""
+    """First US phone in `text` as AAA-BBB-CCCC (tel: hrefs or display). One that
+    ends in letters, like 307-733-SAFE, counts when there is no plain number."""
     digits = re.sub(r"\D", "", text or "")
     if len(digits) == 11 and digits.startswith("1"):
         digits = digits[1:]
     if len(digits) == 10:
         return f"{digits[:3]}-{digits[3:6]}-{digits[6:]}"
-    m = PHONE_RE.search(text or "")
-    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else None
+    m = PHONE_RE.search(text or "") or LETTERS_RE.search(text or "")
+    return "-".join(m.groups()).translate(KEYPAD) if m else None
 
 
 def record(state: str, name: str, source_id: str, *, desc: str = "",
@@ -362,41 +368,65 @@ def parse_nj(page: str, source_id: str) -> list[dict]:
 
 
 # --- OH: ODVN find-help ---------------------------------------------------
-# One <li class="location"> per (program, county); merged by program.
+# FacetWP page: every view of it carries its programs as map data, one HTML
+# card each. The full view does not say which counties a program serves, so
+# fetch_oh adds one view per county from the page's own filter. The city and
+# zip on the card, and the map position, are not parsed.
+
+OH_VIEW_RE = re.compile(
+    r"window\.FWP_JSON\s*=\s*(\{.*?\});\s*(?:window|</script>)", re.S)
+
+
+def oh_views(page: str) -> list[dict]:
+    return [json.loads(m)["preload_data"] for m in OH_VIEW_RE.findall(page)]
+
+
+def fetch_oh(url: str, force: bool) -> str:
+    cache = SOURCES / "dvcoalitions"
+    parts = [fetch(url, cache / "oh.html", force=force).read_text(errors="replace")]
+    for view in oh_views(parts[0]):
+        for slug in re.findall(r'<option value="([^"]+)"',
+                               view["facets"]["location_county"]):
+            path = cache / f"oh-{slug}.html"
+            if force or not path.exists():
+                time.sleep(1.0)  # polite: one request per second
+            parts.append(fetch(f"{url}?_location_county={slug}", path,
+                               force=force).read_text(errors="replace"))
+    return "".join(parts)
+
 
 def parse_oh(page: str, source_id: str) -> list[dict]:
-    by_key: dict[tuple, dict] = {}
-    for li in re.findall(r'<li class="location.*?</li>', page, re.S):
-        name_m = re.search(r"<h3>(.*?)</h3>", li, re.S)
-        county_m = re.search(r'<div class="address">\s*<div>(.*?)</div>', li, re.S)
-        phone_m = re.search(r'<span class="phone">(.*?)</span>', li, re.S)
-        web_m = re.search(r'<a href="(https?://[^"]+)"[^>]*class="website"', li)
-        if not name_m or not county_m:
-            continue
-        name = strip_tags(name_m.group(1))
-        county = strip_tags(county_m.group(1))
-        phone = phone_fmt(strip_tags(phone_m.group(1))) if phone_m else None
-        key = (name.lower(), phone)
-        if key in by_key:
-            if county not in by_key[key]["_counties"]:
-                by_key[key]["_counties"].append(county)
-            continue
-        rec = record("oh", name, source_id, phone=phone,
-                     website=web_m.group(1) if web_m else None)
-        rec["_counties"] = [county]
-        by_key[key] = rec
+    views = oh_views(page)
+    served: dict[int, list[str]] = {}
+    for view in views[1:]:
+        county = re.search(r"<option[^>]* selected>([^<]+)<",
+                           view["facets"]["location_county"]).group(1)
+        if county == "Central Ohio":
+            county += " area"
+        for loc in view["settings"]["map"]["locations"]:
+            served.setdefault(loc["post_id"], []).append(county)
 
     records = []
-    for rec in by_key.values():
-        area, sa = county_desc(rec.pop("_counties"), "oh")
-        rec["description"] = area
-        if sa:
-            rec["service_area"] = sa
-        rec = {k: rec[k] for k in ("_state", "_place_slug", "_name",
-                                   "categories", "description", "phone",
-                                   "website", "service_area", "sources",
-                                   "verified") if k in rec}
-        records.append(rec)
+    for loc in views[0]["settings"]["map"]["locations"] if views else []:
+        card = loc["infoWindowContent"]
+        name = strip_tags(re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S).group(1))
+        items = re.findall(r'member-card--meta-item">(.*?)</div>', card, re.S)
+        phone = next(filter(None, (phone_fmt(strip_tags(i)) for i in items)), None)
+        # ODVN gives this program the hotline of Stark County's; the state Attorney
+        # General lists 216-249-1522. Left out until ODVN has a number of its own.
+        if (name, phone) == ("East Cleveland Domestic Violence Program",
+                             "330-453-7233"):
+            continue
+        web_m = re.search(r'<a href="(https?://[^"]+)"[^>]*class="member-card--link"',
+                          card)
+        counties = served.get(loc["post_id"], [])
+        if "Statewide" in counties:
+            desc, sa = "Serves Ohio statewide.", Flow(kind="state", state="oh")
+        else:
+            desc, sa = county_desc(counties, "oh") if counties else ("", None)
+        records.append(record("oh", name, source_id, desc=desc, phone=phone,
+                              website=web_m.group(1) if web_m else None,
+                              service_area=sa))
     return records
 
 
@@ -426,76 +456,99 @@ def parse_pa(page: str, source_id: str) -> list[dict]:
     return records
 
 
-# --- PR: Coordinadora Paz para las Mujeres directorio de ayuda ------------
-# Card grid: <div class="title-holder"><h4>NAME</h4><p><b>TYPE</b> phones
-# ...</p> + social icons; the fa-link icon anchor is the website. Phone
-# groups are spaced irregularly ("787-792- 6596").
+# --- PR: Coordinadora Paz para las Mujeres help directory ------------------
+# WordPress serves the directory as JSON. Its entries can also hold a street
+# address, a contact person and an email; the request names the fields it wants,
+# so those are never downloaded. The directory now keeps homeless shelters apart
+# from violence shelters, and they are recorded as what they are.
 
-PR_PHONE_RE = re.compile(r"(\d{3})[-. )]\s*(\d{3})[-. ]\s*(\d{4})")
+PR_KINDS = {"albergues-vd-as": "Domestic violence and sexual assault shelter",
+            "centros-servicios": "Service center",
+            "oficinas-mujer-municipales": "Municipal program for women",
+            "albergues-sin-hogar": "Homeless shelter or services"}
+PR_FIELDS = ("integrante", "telefonos", "web", "enfoque", "poblacion", "servicios")
+PR_SA_RE = re.compile(r"(?:agresión|violencia|abuso) sexual|violación", re.I)
+PR_DV_RE = re.compile(r"doméstica|género", re.I)
+
+
+def fetch_pr(url: str, force: bool) -> str:
+    api = url.replace("/directorio/", "/wp-json/wp/v2/")
+
+    def pull(name: str, query: str) -> list[dict]:
+        return json.loads(fetch(f"{api}{query}",
+                                SOURCES / "dvcoalitions" / f"pr-{name}.json",
+                                force=force).read_text())
+
+    kinds = {k["slug"]: k["id"] for k in pull(
+        "kinds", "cpm_dir_categoria?per_page=100&_fields=id,slug")}
+    if not PR_KINDS.keys() <= kinds.keys():
+        raise SystemExit(f"pr: directory categories changed to {sorted(kinds)}")
+    towns = {t["id"]: t["name"] for t in pull(
+        "towns", "cpm_pueblo?per_page=100&_fields=id,name")}
+    orgs = pull("orgs", "cpm_organizacion?per_page=100&cpm_dir_categoria="
+                + ",".join(str(kinds[k]) for k in PR_KINDS)
+                + "&_fields=title.rendered,cpm_dir_categoria,cpm_pueblo,"
+                + ",".join(f"meta._cpm_{f}" for f in PR_FIELDS))
+    if len(orgs) == 100:
+        raise SystemExit("pr: directory no longer fits in one request")
+    for org in orgs:
+        org["kinds"] = [k for k in PR_KINDS if kinds[k] in org["cpm_dir_categoria"]]
+        org["towns"] = [towns[t] for t in org["cpm_pueblo"] if t in towns]
+    return json.dumps(orgs)
 
 
 def parse_pr(page: str, source_id: str) -> list[dict]:
-    """One card per (org, service type); same org merged across cards."""
-    by_name: dict[str, dict] = {}
-    for block in re.split(r'<div class="title-holder">', page)[1:]:
-        name_m = re.search(r"<h4>(.*?)</h4>", block, re.S)
-        if not name_m:
-            continue
-        name = strip_tags(name_m.group(1))
-        kind_m = re.search(r"<b>(.*?)</b>", block, re.S)
-        pm = PR_PHONE_RE.search(strip_tags(block))
-        web_m = re.search(r'<a href="(https?://[^"]+)"[^>]*>\s*<i class="fa fa-link"',
-                          block)
-        kind = strip_tags(kind_m.group(1)).strip(" :") if kind_m else ""
-        phone = f"{pm.group(1)}-{pm.group(2)}-{pm.group(3)}" if pm else None
-        key = name.lower()
-        if key in by_name:
-            prev = by_name[key]
-            if kind and kind not in prev["_kinds"]:
-                prev["_kinds"].append(kind)
-            if phone and prev.get("phone") and phone != prev["phone"] \
-                    and phone not in prev["_extra"]:
-                prev["_extra"].append(phone)
-            continue
-        rec = record("pr", name, source_id, phone=phone,
-                     website=web_m.group(1) if web_m else None)
-        rec["_kinds"] = [kind] if kind else []
-        rec["_extra"] = []
-        by_name[key] = rec
-
     records = []
-    for rec in by_name.values():
-        kinds, extra = rec.pop("_kinds"), rec.pop("_extra")
-        desc = ("Member organization of Coordinadora Paz para las Mujeres "
-                "(Puerto Rico).")
-        if kinds:
-            desc += f" Listed as: {', '.join(kinds)}."
-        for p in extra:
-            desc += f" Additional number: {p}."
-        rec["description"] = desc
-        rec = {k: rec[k] for k in ("_state", "_place_slug", "_name",
-                                   "categories", "description", "phone",
-                                   "website", "service_area", "sources",
-                                   "verified") if k in rec}
+    for org in json.loads(page):
+        member, phones, web, *about = (org["meta"][f"_cpm_{f}"] for f in PR_FIELDS)
+        kinds, about = org["kinds"], " ".join(about)
+        desc = ". ".join(PR_KINDS[k] for k in kinds)
+        # a violence shelter's town stays out, even where it is published
+        if org["towns"] and "albergues-vd-as" not in kinds:
+            desc += f" in {strip_tags(', '.join(org['towns']))}"
+        desc += (f". {'Member' if member == '1' else 'In the directory'} of "
+                 "Coordinadora Paz para las Mujeres (Puerto Rico).")
+        # one "label | number" per line; a 24-hour line beats the office number,
+        # unless it is one of the regional legal-aid lines
+        lines = [ln.rpartition("|") for ln in phones.splitlines() if ln.strip()]
+        numbers = [num.strip() for _, _, num in lines]
+        main = next((num.strip() for label, _, num in lines
+                     if "24" in label and "legal" not in label.lower()),
+                    numbers[0] if numbers else "")
+        ext = re.search(r"\bexts?\b\.?\s*([\d, ]+)", main)
+        if ext:
+            desc += f" Extension: {ext.group(1).strip()}."
+        if numbers and main != numbers[0]:
+            desc += f" Office: {numbers[0]}."
+        rec = record("pr", strip_tags(org["title"]["rendered"]), source_id,
+                     desc=desc, phone=phone_fmt(main),
+                     website=web if web.startswith("http") else None)
+        if kinds == ["albergues-sin-hogar"]:
+            rec["categories"] = ["emergency-shelter"]
+        elif PR_SA_RE.search(about):
+            rec["categories"] = (["domestic-violence"] if PR_DV_RE.search(about)
+                                 else []) + ["sexual-assault"]
         records.append(rec)
     return records
 
 
-# --- TN: tncoalition help-in-your-area table ------------------------------
+# --- TN: tncoalition find-help table --------------------------------------
 # TablePress rows: region | name | DV/SA | office | hotline | counties | web.
+# The page repeats the table twice more, filtered to SA and to DV programs.
 
 def parse_tn(page: str, source_id: str) -> list[dict]:
-    records = []
+    records, seen = [], set()
     for row in re.findall(r'<tr class="row-\d+">(.*?)</tr>', page, re.S):
         tds = re.findall(r'<td class="column-\d+">(.*?)</td>', row, re.S)
         if len(tds) < 7:
             continue  # header row uses <th>
         region, name, kind = (strip_tags(t) for t in tds[:3])
-        if not name:
+        if not name or name.lower() in seen:
             continue
+        seen.add(name.lower())
         phone = phone_fmt(strip_tags(tds[4])) or phone_fmt(strip_tags(tds[3]))
         served = strip_tags(tds[5])
-        web_m = re.search(r'href="(https?://[^"]+)"', tds[6])
+        web = re.sub(r"^www\.", "https://www.", strip_tags(tds[6]))
         counties = [c.strip() for c in served.split(",") if c.strip()]
         plain = [c for c in counties if "(" not in c]
         sa = (Flow(kind="county", name=plain[0], state="tn")
@@ -507,7 +560,7 @@ def parse_tn(page: str, source_id: str) -> list[dict]:
                 f"({region} Tennessee). Counties served: {served}."
                 if served else kinds.get(kind, ""))
         records.append(record("tn", name, source_id, desc=desc, phone=phone,
-                              website=web_m.group(1) if web_m else None,
+                              website=web if web.startswith("http") else None,
                               service_area=sa))
     return records
 
@@ -692,25 +745,35 @@ def parse_wv(page: str, source_id: str) -> list[dict]:
 
 # --- WY: WCADVSA member programs by county --------------------------------
 # <h5 id="county-slug">Name</h5> blocks; a leading * marks shelters.
-# Crisis line preferred; the published street address is not parsed.
+# Crisis line preferred; the published street address is not parsed. Phones
+# come from the visible text: when two crisis lines changed in 2026, the
+# coalition updated the text and left the old numbers in the tel: links.
+
+def fetch_wy(url: str, force: bool) -> str:
+    # turns away agents that do not look like a browser
+    return fetch(url, SOURCES / "dvcoalitions" / "wy.html", force=force,
+                 ua=BROWSER_UA).read_text(errors="replace")
+
 
 def parse_wy(page: str, source_id: str) -> list[dict]:
     start = page.find('id="programs-listing"')
     if start < 0:
-        raise SystemExit("wy: programs-listing anchor not found — layout changed")
+        return []  # refresh() reports what came back instead
     sec = page[start:]
-    heads = list(re.finditer(r'<h5 id="([^"]+)">(.*?)</h5>', sec, re.S))
+    heads = list(re.finditer(r'<h5(?: id="([^"]+)")?[^>]*>(.*?)</h5>', sec, re.S))
     records = []
     for i, hm in enumerate(heads):
+        if not hm.group(1):  # the military programs at the end have no county
+            continue
         county = hm.group(1).replace("-", " ").title()
         raw_name = strip_tags(hm.group(2))
         shelter = raw_name.startswith("*")
         name = raw_name.lstrip("* ").strip()
         seg = sec[hm.end(): heads[i + 1].start() if i + 1 < len(heads)
                   else len(sec)]
-        crisis = re.search(r"Crisis Line:\s*<a href=\"tel:([^\"]+)\"", seg)
-        office = re.search(r"Office:\s*<a href=\"tel:([^\"]+)\"", seg)
-        tel = crisis or office or re.search(r'href="tel:([^"]+)"', seg)
+        crisis = re.search(r"Crisis Line:\s*<a href=\"tel:[^>]+>([^<]+)", seg)
+        office = re.search(r"Office:\s*<a href=\"tel:[^>]+>([^<]+)", seg)
+        tel = crisis or office or re.search(r'href="tel:[^>]+>([^<]+)', seg)
         web_m = re.search(r'<a href="(https?://[^"]+)"[^>]*>\s*(?:Website|Facebook)',
                           seg)
         area, sa = county_desc([county], "wy")
@@ -754,12 +817,12 @@ COALITIONS = {
     "pa": ("pcadv", "https://www.pcadv.org/find-help/find-your-local-domestic-violence-program/",
            "Pennsylvania Coalition Against Domestic Violence",
            "PCADV local program directory", parse_pa, 40),
-    "pr": ("pazparalasmujeres", "https://pazparalasmujeres.org/directorio-ayuda/",
+    "pr": ("pazparalasmujeres", "https://pazparalamujer.org/directorio/",
            "Coordinadora Paz para las Mujeres",
-           "Directorio de ayuda (member organizations)", parse_pr, 12),
-    "tn": ("tncoalition", "https://tncoalition.org/get-help/help-in-your-area/",
+           "Directorio de servicios", parse_pr, 25),
+    "tn": ("tncoalition", "https://tncoalition.org/find-help/",
            "Tennessee Coalition to End Domestic and Sexual Violence",
-           "Tennessee help-in-your-area program table", parse_tn, 40),
+           "Tennessee find-help program table", parse_tn, 40),
     "va": ("vsdvalliance", "https://vsdvalliance.org/get-help-ayuda/",
            "Virginia Sexual and Domestic Violence Action Alliance",
            "Action Alliance member agency directory", parse_va, 30),
@@ -778,8 +841,56 @@ COALITIONS = {
 }
 
 
-# coalitions whose directory spans several requests
-FETCHERS = {"nc": fetch_nc}
+# coalitions whose directory takes several requests, or a browser UA
+FETCHERS = {"nc": fetch_nc, "oh": fetch_oh, "pr": fetch_pr, "wy": fetch_wy}
+
+
+def likeness(a: dict, b: dict) -> float:
+    """How alike two listings are: up to 2 for the words of the name, 1 more if it
+    is letter for letter the same, 1 each for the phone, the website and a county
+    in common."""
+    def name(rec):
+        return rec.get("_name") or rec["name"]
+
+    def words(rec):
+        return set(slugify(name(rec), 200).split("-"))
+
+    def host(rec):
+        host = urlsplit(rec.get("website") or "").netloc.removeprefix("www.")
+        return "" if host == "facebook.com" else host
+
+    def counties(rec):
+        return set(re.findall(r"(?:Serves |, )([^,]+?) County", rec.get("description", "")))
+
+    return (2 * len(words(a) & words(b)) / len(words(a) | words(b))
+            + (name(a) == name(b))
+            + bool(a.get("phone") and a["phone"] == b.get("phone"))
+            + bool(host(a) and host(a) == host(b))
+            + bool(counties(a) & counties(b)))
+
+
+def keep_ids(st: str, source_id: str, records: list[dict]):
+    """Ids never change, but they start out as names, and a coalition that redoes
+    its site renames half its programs. A program that matches a listing on file by
+    name, or by two other details, keeps that listing's id; best matches first.
+    Listings that reconcile merged with another source are left to it."""
+    on_file = [load_yaml(p) for p in sorted((DATA / "orgs" / st).glob("*.yaml"))]
+    pairs = sorted((-likeness(rec, old), old["id"], i) for old in on_file
+                   if old["sources"] == [source_id]
+                   for i, rec in enumerate(records))
+    taken = {old["id"] for old in on_file if source_id not in old["sources"]}
+    for score, rid, i in pairs:
+        if -score >= 2 and rid not in taken and "id" not in records[i]:
+            records[i]["id"] = rid
+            taken.add(rid)
+    for rec in sorted(records, key=lambda r: r["_name"]):
+        if "id" not in rec:
+            rid = base = f"{st}/{slugify(rec['_name'])}"
+            n = 2
+            while rid in taken:
+                rid, n = f"{base}-{n}", n + 1
+            taken.add(rid)
+            rec["id"] = rid
 
 
 def refresh(st, force):
@@ -794,8 +905,12 @@ def refresh(st, force):
                      force=force).read_text(errors="replace")
     records = parse(page, source_id)
     if len(records) < floor:
+        # say what came back: a bot check and a new layout need different fixes
+        title = re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
         raise SystemExit(
-            f"{st}: only {len(records)} programs — floor is {floor}")
+            f"{st}: only {len(records)} programs — floor is {floor}; got "
+            f"{len(page):,} characters titled "
+            f"{strip_tags(title.group(1)) if title else None!r}")
     for rec in records:
         # DV policy: hotline-safe fields only, never an address — no
         # address-typed fields and nothing address-shaped in descriptions
@@ -805,6 +920,7 @@ def refresh(st, force):
         assert not re.search(r"\b\d{5}(?:-\d{4})?\b|\bP\.?O\.? ?Box\b",
                              rec.get("description", "")), \
             f"{st}: address-shaped description on {rec['_name']}"
+    keep_ids(st, source_id, records)
     write_source(pub, "program-directory", kind="directory",
                  publisher=publisher, title=title, url=url, tier="primary")
     replace_records("orgs", source_id, records)

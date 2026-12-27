@@ -231,15 +231,28 @@ addresses, even where published).
 *Added 2026-07:*
 
 87. **State DV-coalition program directories** — **in-use**
-    (`pipeline/dvcoalitions.py`, 785 orgs across 17 coalitions, one source
-    record + parser each): NY (nyscadv, 111), NC (92), WA (wscadv, 79), OH
-    (odvn, 78), VA (vsdvalliance, 75), PA (pcadv, 59), TN (tncoalition, 54),
-    AR (domesticpeace, 42), NJ (njcedv, 39), WY (33), MD (mnadv, 30), PR (paz
-    para las mujeres, 17), VT (16), DE (dcadv, 15), LA (lcadv, 15), WV (15),
-    KY (zerov, 15). The 2026-07 sweep covered all 56 NNEDV-listed coalitions;
+    (`pipeline/dvcoalitions.py`, 810 orgs across 17 coalitions, one source
+    record + parser each): NY (nyscadv, 111), NC (nccadv, 93), OH (odvn, 80), WA
+    (wscadv, 80), VA (vsdvalliance, 76), PA (pcadv, 59), TN (tncoalition, 54),
+    AR (domesticpeace, 42), NJ (njcedv, 39), PR (paz para las mujeres, 37), WY
+    (32), MD (mnadv, 30), DE (dcadv, 16), VT (16), KY (zerov, 15), LA (lcadv,
+    15), WV (15). The 2026-07 sweep covered all 56 NNEDV-listed coalitions;
     the rest are JS/map-driven, login-gated SaaS (Coalition Manager), or publish
     no local-program list — revisit opportunistically (CA's CPEDV: JS map, no
     XHR found).
+
+    KY, MD, NC and WV turn GitHub's runners away but answer an ordinary
+    connection, so the monthly refresh warns about them and keeps their listings
+    at the date of the last pull that worked (2026-12-26). The 180-day limit is
+    2027-06-24: before then, run this from a home or office connection and
+    commit the result.
+
+        python3 -m pipeline.dvcoalitions ky md nc wv --force
+        make reconcile meta verify
+
+    PR's directory also lists homeless shelters; those are recorded as
+    `emergency-shelter`. OH's names the counties a program serves only through
+    its county filter, so it takes 84 requests.
 
 ## Food & basic needs
 

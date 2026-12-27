@@ -48,7 +48,10 @@ def merge_org_duplicates():
     diaper-bank member; a legal-aid org that is also a DV program). Merge:
     the fuller record wins as base, categories/sources/external_ids union,
     missing scalars fill from the others, duplicates are deleted.
-    Deterministic, so module re-runs followed by reconcile converge."""
+    Deterministic, so module re-runs followed by reconcile converge.
+
+    A domestic violence program with a phone of its own is left alone: the base
+    keeps its phone, so merging would put an office line where a hotline was."""
     groups = {}
     base_dir = DATA / "orgs"
     for path in sorted(base_dir.rglob("*.yaml")):
@@ -64,6 +67,10 @@ def merge_org_duplicates():
         entries.sort(key=lambda pr: (-len(pr[1]), pr[1]["id"]))
         base_path, base = entries[0]
         for path, other in entries[1:]:
+            if (base.get("phone") and other.get("phone")
+                    and base["phone"] != other["phone"]
+                    and "domestic-violence" in base["categories"] + other["categories"]):
+                continue
             for cat in other.get("categories", []):
                 if cat not in base["categories"]:
                     base["categories"].append(cat)
