@@ -1,0 +1,20 @@
+---
+// What a day and a time leave out: which weeks of the month ("1st & 3rd Thursday"),
+// "by appointment", or whose clock an online meeting goes by. The pipeline writes
+// that last one as in "America/New_York".
+const US = {
+  "Eastern time": ["New_York", "Detroit", "Indiana/Indianapolis", "Kentucky/Louisville"],
+  "Central time": ["Chicago", "Indiana/Knox"],
+  "Mountain time": ["Denver", "Boise"],
+  "Pacific time": ["Los_Angeles"],
+  "Alaska time": ["Anchorage", "Juneau"],
+  "Arizona time": ["Phoenix"],
+};
+const { text = "" } = Astro.props;
+const [, region, place] = text.match(/^([A-Z]\w+)\/([\w/-]+)$/) || [];
+const zone = text === "Pacific/Honolulu" ? "Hawaii time"
+  : region === "America" && Object.keys(US).find((name) => US[name].includes(place));
+---
+{zone ? <>{" "}<span>{zone}</span></>
+  : place ? <>{" "}<span><bdi translate="no">{place.split("/").pop().replaceAll("_", " ")}</bdi> time</span></>
+  : text && <>{" ("}<span data-record="description">{text}</span>{")"}</>}

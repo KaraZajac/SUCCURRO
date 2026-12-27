@@ -31,6 +31,7 @@ import csv
 import datetime
 import html as htmllib
 import io
+import itertools
 import json
 import re
 import subprocess
@@ -226,21 +227,40 @@ def hours_from_pairs(pairs):
     return sorted(entries, key=lambda e: (DAY_TOKENS.index(e["days"][0]), e["open"])) or None
 
 
+# What narrows opening hours down
+LIMITS = re.compile(
+    r"\b(?:1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth|last|every other|bi-?weekly|"
+    r"month(?:ly|s)?|alternat\w+|appt|appointments?|closed|only|until|except|starting)\b", re.I)
+
+
+def limits(comment):
+    """The parts of a comment on opening hours that narrow them down, or "". A pantry
+    that opens on the 1st and 3rd Thursday must not look open every Thursday. The rest
+    of it, directions and whom to ask for, is left out."""
+    parts = map(strip_tags, re.split(
+        r"<br\s*/?>|</(?:p|li|div)>|[;\n]|(?<=[a-z0-9)][.!?])\s+(?=[A-Z*])", comment or ""))
+    found = "; ".join(dict.fromkeys(
+        p.strip(" .,") for p in parts if LIMITS.search(p) and "@" not in p))
+    return found if len(found) <= 160 else found[:160].rsplit(" ", 1)[0].rstrip(" ,;") + " …"
+
+
 # --- classification -----------------------------------------------------------
 
 MEAL_RE = re.compile(
     r"soup kitchen|meal site|meal program|hot meal|free meal|community meal|"
     r"congregate meal|community kitchen|meals?\b(?!s? ?on wheels)", re.I)
+PANTRY_RE = re.compile(r"pantry|groceries", re.I)
 DIST_RE = re.compile(r"distribution center|warehouse", re.I)
 
 
 def classify(bank, name: str, type_text: str) -> list[str]:
     """Category tokens: food-pantry default; meal-program when the record's
-    published type says meals; food-bank for the bank's own centers."""
+    published type says meals, and both when it says both; food-bank for the bank's
+    own centers."""
     if DIST_RE.search(f"{name} {type_text}") or norm(name).startswith(norm(bank["name"])):
         return ["food-bank"]
     if MEAL_RE.search(type_text) or re.search(r"soup kitchen|community kitchen", name, re.I):
-        return ["meal-program"]
+        return [*(["food-pantry"] if PANTRY_RE.search(type_text) else []), "meal-program"]
     return ["food-pantry"]
 
 
@@ -288,11 +308,12 @@ def frange(lo, hi, step):
 
 def row(name, *, street=None, street2=None, city=None, state=None, zip5=None,
         phone=None, email=None, website=None, lat=None, lng=None, hours=None,
-        type_text="", uid=None):
+        type_text="", uid=None, description=None):
     return {"name": clean(htmllib.unescape(str(name or ""))), "street": street,
             "street2": street2, "city": city, "state": state, "zip": zip5,
             "phone": phone, "email": email, "website": website, "lat": lat,
-            "lng": lng, "hours": hours, "type": type_text, "uid": uid}
+            "lng": lng, "hours": hours, "type": type_text, "uid": uid,
+            "description": description}
 
 
 # --- platform: WP Store Locator (wpsl) --------------------------------------------
@@ -590,12 +611,12 @@ def harvest_ssf(bank, force):
     return rows
 
 
-# --- platform: food-finder app (data-props inline JSON) --------------------------------------------
+# --- platform: food-finder app -----------------------------------------------------------------------
 
 FF_DAYS = ("sun", "mon", "tue", "wed", "thu", "fri", "sat")  # 0 = Sunday
 
 
-def foodfinder_hours(groups):
+def foodfinder_hours(groups, comment):
     entries = []
     for g in groups or []:
         days = [FF_DAYS[d] for d in g.get("days") or [] if 0 <= d <= 6]
@@ -606,8 +627,9 @@ def foodfinder_hours(groups):
             continue
         entry = Flow(days=sorted(set(days), key=FF_DAYS.index),
                      open=open_t, close=close_t)
-        note = clean((g.get("comment") or {}).get("en") or "")
-        if 0 < len(note) <= 80:
+        own = strip_tags(g.get("comment"))
+        note = limits(g.get("comment")) or limits(comment) or (own if len(own) <= 80 else "")
+        if note:
             entry["note"] = note
         entries.append(entry)
     return entries or None
@@ -618,35 +640,36 @@ def harvest_foodfinder(bank, force):
     m = re.search(r'data-props="([^"]*)"', page)
     if not m:
         raise SystemExit("no data-props JSON on page - layout changed")
-    data = json.loads(htmllib.unescape(m.group(1)))
-    rows = []
-    for r in data["allLocations"]:
-        name = clean(r.get("name"))
-        if not name:
-            continue
-        lines = [clean(x) for x in (r.get("address") or "").split("\n") if clean(x)]
-        street = ", ".join(lines[:-1]) or None
-        city = st = zip5 = None
-        if lines:
-            lm = re.match(r"^(.+?),\s*([A-Z]{2})\s*(\d{5})?", lines[-1])
-            if lm:
-                city, st, zip5 = lm.group(1), state_code(lm.group(2)), lm.group(3)
-            else:
-                street = ", ".join(lines) or None
-        cats = []
-        for c in r.get("location_categories") or []:
-            label = c.get("label") if isinstance(c, dict) else None
-            label = label.get("en") if isinstance(label, dict) else label
-            if label:
-                cats.append(label)
-        website = next((w for w in (r.get("website") or [])
-                        if isinstance(w, str) and w.startswith("http")), None)
-        rows.append(row(
-            name, street=street, city=city, state=st or bank["state"], zip5=zip5,
-            phone=clean_phone(r.get("phone")), website=website,
-            lat=r.get("latitude"), lng=r.get("longitude"),
-            hours=foodfinder_hours(r.get("grouped_location_hours")),
-            type_text=", ".join(cats), uid=r.get("id")))
+    labels = {c["id"]: clean(c.get("label"))
+              for c in json.loads(htmllib.unescape(m.group(1)))["categories"]}
+    rows, n, pages = [], 1, 1
+    while n <= pages:
+        data = fetch_json(bank, f"{bank['endpoint']}api/v1/locations?page={n}",
+                          f"p{n}.json", force)
+        pages, n = data["meta"]["pagination"]["total_pages"], n + 1
+        for r in data["locations"]:
+            name = clean(r.get("name"))
+            if not name or "phone" not in r:
+                continue  # page 1 names every place, and each page details 25 of them
+            lines = [clean(x) for x in (r.get("address") or "").split("\n") if clean(x)]
+            street = ", ".join(lines[:-1]) or None
+            city = st = zip5 = None
+            if lines:
+                lm = re.match(r"^(.+?),\s*([A-Z]{2})\s*(\d{5})?", lines[-1])
+                if lm:
+                    city, st, zip5 = lm.group(1), state_code(lm.group(2)), lm.group(3)
+                else:
+                    street = ", ".join(lines) or None
+            website = next((w for w in (r.get("website") or [])
+                            if isinstance(w, str) and w.startswith("http")), None)
+            rows.append(row(
+                name, street=street, city=city, state=st or bank["state"], zip5=zip5,
+                phone=clean_phone(r.get("phone")), website=website,
+                lat=r.get("latitude"), lng=r.get("longitude"),
+                hours=foodfinder_hours(r.get("grouped_location_hours"), r.get("hours_comment")),
+                type_text=", ".join(labels.get(c.get("id"), "")
+                                    for c in r.get("location_categories") or []),
+                uid=r.get("id")))
     return rows
 
 
@@ -1321,6 +1344,23 @@ def parse_sfmarin(bank, force):
 # "Cranston   02910 PANTRY   Comprehensive CAP Cranston   (401)562-2272   Mon-Tue-Fri"
 RI_ROW = re.compile(r"^(?P<city>[A-Z][A-Za-z. '-]+?)\s+(?P<zip>0\d{4})\s+"
                     r"(?P<service>PANTRY|MEAL SITE)\s+(?P<name>\S.*?)(?:\s{2,}(?P<rest>.*))?$")
+RI_WHEN = re.compile(r"\b(?:(?:Mon|Fri|Sun)(?:days?)?|Tue(?:s|sdays?)?|Wed(?:nesdays?)?|"
+                     r"Thu(?:rs|rsdays?)?|Sat(?:urdays?)?|call|closed|appts?|appointments?)\b|"
+                     r"\d ?[AP]M\b", re.I)
+
+
+def ri_when(line, below, col):
+    """When a program is open, in the words of the list: the sentences that the last
+    column starts with, before it goes on to whom the program serves."""
+    said = line[col:].strip()
+    for more in below:
+        if re.match(r"\S", more) or not more[col - 3:].strip():
+            break
+        said += ("" if said.endswith("-") else " ") + more[col - 3:].strip()
+    sentences = re.split(r"(?<!St\.)(?<!\b[A-Z]\.)(?<=[.;])\s+", said)
+    when = " ".join(itertools.takewhile(
+        lambda s: RI_WHEN.search(s) or LIMITS.search(s), sentences))
+    return re.sub(r"\s*\([^)]*$", "", when).rstrip("; ")
 
 
 def parse_ricfb(bank, force):
@@ -1337,17 +1377,22 @@ def parse_ricfb(bank, force):
     if out.returncode != 0:
         raise SystemExit(f"pdftotext failed: {out.stderr[:200]}")
     rows = []
-    lines = out.stdout.replace("\f", "\n").split("\n") + [""]
-    for line, below in zip(lines, lines[1:]):
+    lines = out.stdout.replace("\f", "\n").split("\n")
+    for i, line in enumerate(lines):
         m = RI_ROW.match(line)
         if not m:
             continue
-        col = m.start("name")
-        street = re.split(r"\s{2,}", below[col:])[0] if not below[:col].strip() else ""
+        below, col = lines[i + 1:i + 12], m.start("name")
+        street = re.split(r"\s{2,}", below[0][col:])[0] if not below[0][:col].strip() else ""
+        rest = m["rest"] or ""
+        phone = clean_phone(rest[:14])
+        last = re.compile(r"\s{2}(?=\S)").search(rest) if phone else None
+        when = ri_when(line, below, m.start("rest") + (last.end() if last else 0)) if rest else ""
+        if when == "CLOSED.":
+            continue  # for good, not over the holidays
         rows.append(row(
             m["name"], street=clean(street) or None, city=m["city"], state="ri",
-            zip5=m["zip"], phone=clean_phone(re.split(r"\s{2,}", m["rest"] or "")[0][:14]),
-            type_text=m["service"].lower()))
+            zip5=m["zip"], phone=phone, type_text=m["service"].lower(), description=when))
     return rows
 
 
@@ -1648,6 +1693,8 @@ def build_record(bank, raw, places, source_id):
         rec["website"] = website
     if raw.get("hours"):
         rec["hours"] = raw["hours"]
+    if raw.get("description"):
+        rec["description"] = raw["description"]
     if raw.get("uid") not in (None, ""):
         rec["external_ids"] = Flow({bank["id"]: str(raw["uid"])})
     rec["sources"] = [source_id]

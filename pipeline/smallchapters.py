@@ -9,7 +9,7 @@ records stay on disk untouched — while the others still run.
   (#affiliate-list), per-state panels of <p><strong>NAME</strong></p> +
   address/website/phone/email lines. family-support.
 - Glisten chapters (15): glisten.org/our-chapters/ accordion, h3 name +
-  mailto/external links. lgbtq / lgbtq-youth.
+  email/external links. lgbtq / lgbtq-youth.
 - Bereaved Parents of the USA chapters (~50): find-a-chapter accordion,
   h2 state headings + panel per chapter (tel/mailto inside). Leader person
   names are not copied. family-support / peer-support.
@@ -229,9 +229,9 @@ def glisten(places, force):
             "categories": ["lgbtq", "lgbtq-youth"],
             "parent_org": "us/glisten",
         }
-        em = re.search(r'href="mailto:([^"?]+)', item)
+        em = EMAIL_RE.search(strip_tags(item))
         if em:
-            rec["email"] = html.unescape(em.group(1)).strip()
+            rec["email"] = em.group(0)
         ext = re.search(r'href="(https?://(?!glisten\.org)[^"]+)"[^>]*class="buttons',
                         item)
         if ext:

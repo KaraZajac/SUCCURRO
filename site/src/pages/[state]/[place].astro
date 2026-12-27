@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Attribution from "../../components/Attribution.astro";
 import Description from "../../components/Description.astro";
+import Note from "../../components/Note.astro";
 import {
   servedPlaces, placeInfo, sitesFor, meetingsFor, taxonomyIndex, label,
   STATE_NAMES, sourceIndex, catColor, nearestServed, categoryCounts,
@@ -121,8 +122,8 @@ const cityLine = (a) => `${a?.street ? `${a.street}, ` : ""}${a?.city ?? ""}`;
           </div>
           {s.hours && (
             <div class="meta">
-              {s.hours.map((e, i) => (
-                <>{i > 0 && " · "}{e.days.map((d, j) => <>{j > 0 && "/"}<span>{DAY_LABELS[d] || d}</span></>)}{` ${e.open}–${e.close}`}</>
+              {s.hours.map((e, i, all) => (
+                <>{i > 0 && " · "}{e.days.map((d, j) => <>{j > 0 && "/"}<span>{DAY_LABELS[d] || d}</span></>)}{` ${e.open}–${e.close}`}{e.note !== all[i + 1]?.note && <Note text={e.note} />}</>
               ))}
             </div>
           )}
@@ -167,7 +168,7 @@ const cityLine = (a) => `${a?.street ? `${a.street}, ` : ""}${a?.city ?? ""}`;
                data-days={(m.schedule || []).map((e) => e.day).join(" ")}>
             <h3>{m.url ? <a href={m.url}><bdi translate="no">{m.name}</bdi></a> : <bdi translate="no">{m.name}</bdi>}</h3>
             <div class="meta">
-              {(m.schedule || []).map((e, i) => <>{i > 0 && ", "}<span>{DAY_LABELS[e.day] || e.day}</span>{` ${e.time}`}</>)}{" · "}<span>{m.format}</span>
+              {(m.schedule || []).map((e, i, all) => <>{i > 0 && ", "}<span>{DAY_LABELS[e.day] || e.day}</span>{` ${e.time}`}{e.note !== all[i + 1]?.note && <Note text={e.note} />}</>)}{" · "}<span>{m.format}</span>
               {m.venue_name && <>{" · "}<bdi translate="no">{m.venue_name}</bdi></>}
               {typeChips(m).map((t) => <span class="chip">{t}</span>)}
             </div>
