@@ -1,28 +1,56 @@
 """Web addresses and phone numbers that work, or none.
 
-Directories fill a blank with "https://", "n/a" or "999-999-9999", and a listing
-whose name links to nowhere is worse than one without a link. Every record passes
-through tidy() when it is written; the gate rejects what it would change.
+Directories fill a blank with "https://", "n/a" or "999-999-9999", and they go on naming
+a website after its domain was sold. A listing that links to nowhere, or to a casino, is
+worse than one without a link. Every record passes through tidy() when it is written;
+the gate rejects what it would change.
 """
+import functools
 import re
 
+from .util import DATA, load_yaml
+
 LINKS = ("website", "url", "conference_url")
+WEBSITES = DATA / "websites.yaml"  # {host: what became of it, or a host that works}
 LINK = re.compile(r"https?://\w[\w-]*(\.[\w-]+)+(:\d+)?([/?#]\S*)?", re.I)
 SHORT_CODES = {"211", "311", "411", "511", "711", "811", "911", "988"}
 
 
+@functools.cache
+def websites() -> dict[str, str]:
+    """What links.py found out about the websites that listings name."""
+    return load_yaml(WEBSITES) if WEBSITES.exists() else {}
+
+
+def host_of(url: str) -> str:
+    found = re.match(r"https?://(?:[^/?#@]*@)?([^/?#:]+)", url, re.I)
+    return found[1].lower() if found else ""
+
+
 def link(text: str) -> str | None:
     """The address as given if it can be opened, else mended ("http://http://a.org",
-    "http:///a.org"), else None."""
-    if LINK.fullmatch(text):
-        return text
+    "http:///a.org"), else None. None too if the site is not the organization's any more."""
+    url = text if LINK.fullmatch(text) else mended(text)
+    host = host_of(url or "")
+    now = websites().get(host)
+    then = websites().get(now)
+    if not now or then and "." in then:  # or each points to the other
+        return url
+    if then or "." not in now:
+        return None
+    if now.removeprefix("www.") == host.removeprefix("www."):
+        return re.sub(r"//[^/?#]*", f"//{now}", url, count=1)
+    return f"https://{now}/"
+
+
+def mended(text: str) -> str | None:
     scheme = "http://" if text.lower().startswith("http:") else "https://"
     rest = re.sub(r"^\s*(?:(?:www\.)?https?\s*[:/]+\s*)*", "", text, flags=re.I)
     rest = re.sub(r"([-./?&=])\s+", r"\1", rest)  # a line break inside the address
     rest = re.split(r"\s+(?:or |and |(?=https?:|www\.))", rest)[0].strip(" .,;")
     rest = re.sub(r"\s+", "%20", rest)
-    mended = scheme + re.sub(r"^([^/?#]*)\.(?=[/?#])", r"\1", rest)
-    return mended if LINK.fullmatch(mended) else None
+    url = scheme + re.sub(r"^([^/?#]*)\.(?=[/?#])", r"\1", rest)
+    return url if LINK.fullmatch(url) else None
 
 
 def phone(text: str) -> str | None:

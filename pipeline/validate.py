@@ -166,9 +166,9 @@ def main(argv):
                         f"where it is — emit withholds the street, zip and geo on every "
                         f"write (pipeline/suppress.py)")
                 for field in tidy(dict(rec)):
-                    err(f"{rel}: {rec.get('id')} has a {field} that cannot work, "
-                        f"{rec[field]!r} — emit mends or drops these on every write "
-                        f"(pipeline/contacts.py)")
+                    err(f"{rel}: {rec.get('id')} has a {field} that cannot work or leads "
+                        f"elsewhere, {rec[field]!r} — run python3 -m pipeline.links --rewrite "
+                        f"(pipeline/contacts.py, data/websites.yaml)")
                 for field in CONTACT_FIELDS:
                     if field in rec and deny.blocks(rec[field], field):
                         err(f"{rel}: {rec.get('id')} carries a suppressed {field} "

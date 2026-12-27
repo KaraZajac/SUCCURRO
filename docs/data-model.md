@@ -158,6 +158,12 @@ everywhere. Never delete a token; deprecate with `superseded_by`.
   `pipeline/curated/corrections.yaml` replaces the upstream row it names. The listing
   keeps its id, and its `verified.on` stays at the day it was checked until someone
   checks it again.
+- **A link leads to the organization or is left out.** The directories go on naming a
+  website after its domain was sold, often to a casino. Once a month `pipeline/links.py`
+  asks every listed site for one page and writes the lost ones down in
+  `data/websites.yaml`; a listing's link to one of them is left out, or replaced where
+  the file names a host that works. Entries can be made by hand, followed by
+  `python3 -m pipeline.links --rewrite`.
 
 ## Freshness
 

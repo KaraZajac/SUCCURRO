@@ -1,4 +1,4 @@
-.PHONY: help places build meta verify conformance install-hooks site site-dev suppress refresh-again refresh-home
+.PHONY: help places build meta verify conformance install-hooks site site-dev suppress links refresh-again refresh-home
 
 MODULES = findtreatment summermeals hrsa headstart hud bmlt nami pflag feedingamerica ndbn \
           mutualaidhub littlefreepantry va tsml nnedv lsc mha clubhouse ccusa eoir liheap fdpir wic lifeline988 centerlink dbsa compassionatefriends lllusa thearc afsp alz smallchapters teamrwb dvcoalitions warmlines afspgroups cvso lawhelpny rhy fvpsa discovered cils orr peerrespites sage standwithtrans lgbtqseed gamblersanon naranon oa debtorsanon gamanon aca oiaa salvationarmy mssociety psi lscoffices taps stateveterans foodbanklocators ihs nafc bgca \
@@ -19,6 +19,9 @@ refresh-again: ## re-pull the sources that turn GitHub away now and then
 	python3 -m pipeline.meta
 
 refresh-home: refresh-again verify ## the same at home, where they answer; then commit data/
+
+links: ## ask every listed website whether it is still the organization's
+	python3 -m pipeline.links
 
 places: ## build the national place registry from Census gazetteer
 	python3 -m pipeline.places

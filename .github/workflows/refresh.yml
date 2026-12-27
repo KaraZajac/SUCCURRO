@@ -68,6 +68,10 @@ jobs:
           # LGBTQ+-affirming flag from every one of them and nothing downstream
           # would notice. Fail the step instead and commit nothing.
           python3 -m pipeline.nsumhss --force
+          python3 -m pipeline.links || {
+            echo "::warning::links failed"
+            git checkout -q -- data/websites.yaml  # or the gate fails on half the work
+          }
           python3 -m pipeline.reconcile
           python3 -m pipeline.enrich
           python3 -m pipeline.meta

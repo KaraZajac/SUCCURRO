@@ -24,6 +24,16 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
 - **Times say when they do not hold every week.** 1,330 pantries are open on the 2nd
   Saturday, say, or by appointment, and 370 support groups meet once or twice a month;
   they looked weekly. 8,400 online meetings had no time zone. The site shows both.
+- **Links no longer lead to casinos.** Directories go on naming a website after its
+  domain was sold. 70 of the 21,000 addresses in the listings showed gambling, porn or a
+  fake check in place of a clinic, a food pantry or a children's club, 103 were for
+  sale, 18 belonged to somebody else, and 443 were gone: 1,029 links are out. Another
+  438 lead to the address that works. The refresh asks every site once a month and
+  keeps the list in `data/websites.yaml`.
+- **Two organizations are withdrawn** because nothing shows that they still exist:
+  Career Gear (New York) and Lotus Rising (Las Vegas).
+- **North Carolina's veteran offices** were read from an archived guide of June 2024,
+  and each refresh gave them its own date. They come from the state's own list now.
 - **Links and phone numbers work or are left out.** 1,490 treatment centers linked
   to an empty address; 64 other listings had one like `http://http://…`, or a number
   like 999-999-9999. The validation gate now fails on these.
@@ -50,11 +60,12 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   separately, and nothing noticed. Another 1,080 pantries, whose sites give no weekly
   hours, now have their opening times in words.
 - The **refugee-agency half of 41 organizations**, lost when their directory moved.
+- **28 more LGBTQ+ centers**, and new phone numbers for 8, from CenterLink's directory.
 - Hotlines for **16 domestic violence programs** in New York and Virginia that were
   listed without a number.
 - Sources that had stopped refreshing: SMART Recovery and LifeRing, the county
-  veteran offices of twenty states, Clubhouse International, AFSP, HUD, and four
-  small directories.
+  veteran offices of 21 states, Clubhouse International, AFSP, HUD, and four small
+  directories.
 - Modules that read many sites (food banks, WIC, NA, domestic violence coalitions,
   veteran offices) keep the records of one that fails. What a failed source had
   merged with another is kept in `data/merged.yaml`. Modules that read a page for each
