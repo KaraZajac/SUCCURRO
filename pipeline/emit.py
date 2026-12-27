@@ -313,6 +313,25 @@ def steady_ids(prefix_of, records: list[dict], before: dict[str, dict], taken: s
             taken.add(rid)
 
 
+def report_losses(before: list[dict], records: list[dict]):
+    """Warn when a detail that a source's listings had is gone from most of them. A
+    site that starts to load its phone numbers from somewhere else breaks no parser,
+    they are just missing: by December 2026, 1,600 pantries were without theirs."""
+    old, new = defaultdict(list), defaultdict(list)
+    for recs, by_source in ((before, old), (records, new)):
+        for rec in recs:
+            by_source[rec["sources"][0]].append(rec)
+    for sid in sorted(old.keys() & new.keys()):
+        # geo and place come later, from enrich
+        fields = {key for rec in old[sid] for key in rec} - {"id", "name", "geo", "place"}
+        for field in sorted(fields):
+            was, now = (sum(field in rec for rec in recs) / len(recs)
+                        for recs in (old[sid], new[sid]))
+            if len(old[sid]) >= 10 and was > .4 and now < was / 2:
+                print(f"::warning::{sid}: {field} was in {was:.0%} of the listings, "
+                      f"now in {now:.0%}")
+
+
 def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     """Replace all records of `kind` owned by `source_id` with `records`.
 
@@ -378,6 +397,7 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     pulled = len(records)
     records = [rec for rec in records if not withheld(rec)]
 
+    report_losses(list(before.values()), records)
     records.sort(key=lambda r: (r["_state"], r["_place_slug"], r["_name"]))
     steady_ids(lambda r: r["_state"] if kind == "orgs" else f"{r['_state']}/{r['_place_slug']}",
                records, before, taken)

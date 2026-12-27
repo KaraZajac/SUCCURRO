@@ -28,6 +28,7 @@ jobs:
             || echo "::warning::pdftotext not installed; the PDF modules will fail"
       - name: re-pull all sources
         run: |
+          exec > >(tee refresh.log) 2>&1  # for the summary at the end
           # GitHub stops a job after six hours, and at one request a second these two
           # take 100 minutes. They download in a second checkout while the others run,
           # and are built from that at the end; what it is missing is fetched then.
@@ -56,6 +57,12 @@ jobs:
           python3 -m pipeline.reconcile
           python3 -m pipeline.enrich
           python3 -m pipeline.meta
+      - name: list what could not be read or looks wrong
+        if: always()
+        run: |
+          # the run's page shows ten warnings at most, this shows all
+          grep -E '^::warning::|SKIPPING|FAILED|BROKEN|^WARNING' refresh.log \
+            | sed -E 's/^::warning:://; s/^/- /' >> "$GITHUB_STEP_SUMMARY" || true
       - name: validation gate
         run: python3 -m pipeline.validate
       - name: commit if changed
