@@ -46,10 +46,12 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
    more intergroups run TSML with *restricted* feeds — sharing-key request
    emails drafted (`docs/outreach.md` batch 2, not yet sent). The AAWS Meeting
    Guide aggregate itself remains **not publicly available**.
-5. **AA — OIAA online meetings** — **probe**. *Verified endpoint:*
-   `https://central-query.apps.code4recovery.org/api/v1/meetings` (rich JSON) but
-   responses window at ~51 records; pagination unresolved — ask in Code for
-   Recovery's public Slack.
+5. **AA — OIAA online meetings** — **in-use** (`pipeline/oiaa.py`, 7,910 meetings),
+   not read since 2026-11-05. The module asks Code for Recovery's demo server
+   (`central-query.apps.code4recovery.org`), which stopped answering in December 2026.
+   The intergroup runs the same software on a server of its own now; its address is in
+   `window.OIAA_CONFIG.apiUrl` on aa-intergroup.org/meetings, a page that only a browser
+   gets to see. Put it into `API` in the module if it may be used.
 6. **Al-Anon/Alateen — WSO locator dataset** — **held (permission clock)**; parser built and gated (`pipeline/alanon.py`, 9,895 US meetings verified by dry run; `pipeline/_gate.py` blocks writes until a grant or the fallback date).
    *Verified:* single 12.8 MB JSONP file behind their Store Locator Widgets embed
    — **14,472 US/CA meetings** with lat/lng, language, format. One GET. Not an
@@ -602,7 +604,7 @@ These refuse automated clients everywhere, so their records keep getting older u
 somebody checks them by hand or the site changes its mind: NAFC (2026-07-21),
 Gam-Anon (#75, 2026-07-20), Bereaved Parents of the USA (2026-07-20), the AA feed of
 southeastern Pennsylvania (2026-09-15), the online AA meetings of aa-intergroup.org
-(2026-11-05), the FL veteran offices (#48, 2026-07-20), and the food banks (#39) of north
+(#5, 2026-11-05), the FL veteran offices (#48, 2026-07-20), and the food banks (#39) of north
 Alabama, South Jersey, southeast Texas and northwest Pennsylvania (2026-07-21) and of
 northeastern New York (2026-09-05).
 
