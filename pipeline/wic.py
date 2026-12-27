@@ -171,7 +171,9 @@ def main(argv):
     if len(records) < 200:
         raise SystemExit(f"wic: only {len(records)} clinics total — not writing")
 
-    replace_records("sites", "wic/", records)
+    lost = {f"wic/{lid}" for lid in skipped}
+    replace_records("sites", "wic/", records,
+                    keep=lambda rec: not lost.isdisjoint(rec["sources"]))
 
 
 if __name__ == "__main__":

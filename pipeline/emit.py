@@ -122,29 +122,44 @@ def _cites(rec: dict, source_id: str) -> bool:
     return source_id in sources
 
 
-def replace_records(kind: str, source_id: str, records: list[dict]):
+def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     """Replace all records of `kind` owned by `source_id` with `records`.
 
     Incoming records carry `_state`, `_place_slug`, `_name` (and everything else
     final). Ids are assigned here, uniquified against records kept from other
     sources. Records already carrying `id` keep it.
+
+    A module that owns a whole family ("foodbank/") passes `keep`, a test for the
+    records of a source it could not pull this run. A failed download is not
+    evidence that a pantry closed, but without `keep` it deletes every listing
+    from that source. Records that pass stay as they are, old verified.on
+    included, so the staleness report still catches them.
     """
     base = DATA / kind
     kept: dict[Path, list[dict]] = defaultdict(list)
     taken: set[str] = set()
     dl = denylist()
-    scrubbed = 0
+    scrubbed = spared = 0
+
+    def replaced(rec: dict) -> bool:
+        nonlocal spared
+        if not _cites(rec, source_id):
+            return False
+        if keep and keep(rec):
+            spared += 1
+            return False
+        return True
 
     if kind == "orgs":
         for path in sorted(base.rglob("*.yaml")) if base.exists() else []:
             rec = load_yaml(path)
-            if _cites(rec, source_id):
+            if replaced(rec):
                 path.unlink()
             else:
                 taken.add(rec["id"])
     else:
         for path in sorted(base.rglob("*.yaml")) if base.exists() else []:
-            remaining = [r for r in load_yaml(path) or [] if not _cites(r, source_id)]
+            remaining = [r for r in load_yaml(path) or [] if not replaced(r)]
             if remaining:
                 for r in remaining:  # other sources' records are re-dumped here too
                     scrubbed += len(dl.scrub(r))
@@ -197,6 +212,8 @@ def replace_records(kind: str, source_id: str, records: list[dict]):
     notes = []
     if scrubbed:
         notes.append(f"{scrubbed} suppressed values stripped")
+    if spared:
+        notes.append(f"{spared} kept, source not pulled")
     if pulled > len(records):
         notes.append(f"{pulled - len(records)} withheld, corrected by hand")
     print(f"{msg} ({', '.join(notes)})" if notes else msg)

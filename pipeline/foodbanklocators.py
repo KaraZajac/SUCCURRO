@@ -1749,7 +1749,15 @@ def main(argv):
     if len(records) < 6000:
         raise SystemExit(f"foodbank: only {len(records)} records - floor is 6,000; "
                          "not writing")
-    replace_records("sites", "foodbank/", records)
+
+    lost = {f"foodbank/{bank_id}" for bank_id in skipped}
+
+    def keep(rec):
+        # unless a bank that did answer lists the same pantry
+        return (not lost.isdisjoint(rec["sources"])
+                and dedupe_key({**rec, "_name": rec["name"]}, None) not in seen)
+
+    replace_records("sites", "foodbank/", records, keep)
 
 
 if __name__ == "__main__":
