@@ -177,15 +177,9 @@
   name: BI Spotlight Re Entry Center DBA Geo Reentry Services Inc
   categories:
   - su-treatment
-  address:
-    street: 1330 East State Street
-    city: Rockford
-    state: il
-    zip: '61104'
+  address: {street: 1330 East State Street, city: Rockford, state: il, zip: '61104'}
   place: '1765000'
-  geo:
-    lat: 42.26722
-    lng: -89.07454
+  geo: {lat: 42.26722, lng: -89.07454}
   phone: 815-961-0281
   website: https://www.geogroup.com
   services:
@@ -203,13 +197,14 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: free
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/rockford/bloom-playground
   name: Bloom Playground
   categories:
@@ -1521,28 +1516,23 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2704 North Main Street
-    city: Rockford
-    state: il
-    zip: '61103'
+  address: {street: 2704 North Main Street, city: Rockford, state: il, zip: '61103'}
   place: '1765000'
-  geo:
-    lat: 42.30202
-    lng: -89.07868
+  geo: {lat: 42.30202, lng: -89.07868}
   phone: 815-391-1000
   website: https://www.rosecrance.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/rockford/rosecrance-ware-center
   name: Rosecrance Ware Center
   categories:
@@ -1557,6 +1547,26 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-12-26', method: api}
+- id: il/rockford/salvation-army-adult-rehabilitation-center
+  name: Salvation Army Adult Rehabilitation Center
+  categories:
+  - su-treatment
+  address: {street: 1706 18th Avenue, city: Rockford, state: il, zip: '61104'}
+  place: '1765000'
+  phone: 682-236-4357
+  website: https://centralusa.salvationarmy.org/rockford/comb
+  services:
+  - Residential/24-hour residential
+  - Adult men
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: free
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 42.24797, lng: -89.07027}
 - id: il/rockford/summerdale-early-education-center
   name: Summerdale Early Education Center
   categories:

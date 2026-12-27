@@ -36,29 +36,22 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 37990 Airport Road
-    city: Woodsfield
-    state: oh
-    zip: '43793'
+  address: {street: 37990 Airport Road, city: Woodsfield, state: oh, zip: '43793'}
   place: '3986436'
-  geo:
-    lat: 39.76257
-    lng: -81.11538
+  geo: {lat: 39.76257, lng: -81.11538}
   phone: 740-472-0753
   website: https://www.southeasthc.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/woodsfield/southeast-inc-woodsfield-health-center
   name: Southeast, Inc. - Woodsfield Health Center
   categories:
@@ -122,3 +115,18 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/woodsfield/woodsfield-manna-soma
+  name: Woodsfield Manna, SOMA
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 303 S MAIN ST, city: WOODSFIELD, state: oh, zip: '43793'}
+  place: '3986436'
+  geo: {lat: 39.75899, lng: -81.118}
+  phone: 740-472-0365
+  hours:
+  - {days: [wed], open: '10:00', close: '12:00'}
+  external_ids: {oh-mid-ohio-food-collective: '1300'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}

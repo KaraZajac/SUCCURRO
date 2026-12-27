@@ -18,7 +18,7 @@ import json
 import re
 import sys
 
-from .emit import Places, keep_upstream_ids, replace_records, today, write_source
+from .emit import Places, replace_records, today, write_source
 from .util import Flow, ROOT, SOURCES, get, slugify
 
 AGGREGATOR = "https://aggregator.bmltenabled.org/main_server"
@@ -271,7 +271,6 @@ def main(argv):
     print("top servers:", ", ".join(f"{k}: {v}" for k, v in top))
     if skipped_servers:
         print(f"skipped servers: {', '.join(skipped_servers)}")
-    keep_upstream_ids("meetings", source_id, "bmlt", records)
     replace_records("meetings", source_id, records, keep=lambda rec: rec[
         "external_ids"]["bmlt"].partition(":")[0] in unread)
 

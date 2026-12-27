@@ -183,39 +183,40 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 5454 Yorktowne Drive
-    city: Atlanta
-    state: ga
-    zip: '30349'
+  address: {street: 5454 Yorktowne Drive, city: Atlanta, state: ga, zip: '30349'}
   place: '1304000'
-  geo:
-    lat: 33.60674
-    lng: -84.45218
+  geo: {lat: 33.60674, lng: -84.45218}
   phone: 678-251-3200
   website: https://www.anchorhospital.com
   services:
   - Hospital inpatient/24-hour hospital inpatient
+  - Partial hospitalization/day treatment
   - Outpatient
   - Hospital inpatient detoxification
   - Hospital inpatient treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Young adults
+  - Seniors or older adults
+  - Clients with co-occurring mental and substance use disorders
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   - Adult women
   - Adult men
-  - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/ancs-little-free-pantry
   name: ANCS Little Free Pantry
   categories:
@@ -389,28 +390,31 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 139 Renaissance Parkway NE
-    city: Atlanta
-    state: ga
-    zip: '30308'
+  address: {street: 139 Renaissance Parkway NE, city: Atlanta, state: ga, zip: '30308'}
   place: '1304000'
-  geo:
-    lat: 33.76822
-    lng: -84.38292
+  geo: {lat: 33.76822, lng: -84.38292}
   phone: 404-874-2224
   website: https://www.ascensahealth.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Residential/24-hour residential
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/ashley-cascade
   name: Ashley Cascade
   categories:
@@ -868,19 +872,15 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1995 North Park Place
-    city: Atlanta
-    state: ga
-    zip: '30339'
+  address: {street: 1995 North Park Place, city: Atlanta, state: ga, zip: '30339'}
   place: '1304000'
-  geo:
-    lat: 33.90529
-    lng: -84.47936
+  geo: {lat: 33.90529, lng: -84.47936}
   phone: 404-333-8301
   website: https://www.atlantatreatmentcenter.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
@@ -892,9 +892,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/barack-h-obama-elementary-magnet-school-of-techn
   name: Barack H. Obama Elementary Magnet School Of Technology
   categories:
@@ -967,39 +965,39 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 6425 Powers Ferry Road
-    city: Atlanta
-    state: ga
-    zip: '30339'
+  address: {street: 6425 Powers Ferry Road, city: Atlanta, state: ga, zip: '30339'}
   place: '1304000'
-  geo:
-    lat: 33.90452
-    lng: -84.43289
-  phone: 866-922-2089
+  geo: {lat: 33.90452, lng: -84.43289}
+  phone: 866-693-1772
   website: https://bermancenteratl.com/
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
   - Adult women
   - Adult men
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced sexual abuse
-  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/bessie-branham
   name: Bessie Branham
   categories:
@@ -1524,62 +1522,60 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3807 Clairmont Road
-    city: Atlanta
-    state: ga
-    zip: '30341'
+  address: {street: 3807 Clairmont Road, city: Atlanta, state: ga, zip: '30341'}
   place: '1304000'
-  geo:
-    lat: 33.87173
-    lng: -84.30804
+  geo: {lat: 33.87173, lng: -84.30804}
   phone: 770-457-5867
   website: https://www.claratel.org
   services:
   - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Pregnant/postpartum women
+  - Adult men
+  - Members of military families
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/claratel-behavioral-health-the-kirkwood-center
   name: Claratel Behavioral Health The Kirkwood Center
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 23 Warren Street SE
-    city: Atlanta
-    state: ga
-    zip: '30317'
+  address: {street: 23 Warren Street SE, city: Atlanta, state: ga, zip: '30317'}
   place: '1304000'
-  geo:
-    lat: 33.75231
-    lng: -84.32726
+  geo: {lat: 33.75231, lng: -84.32726}
   phone: 404-370-7474
   website: https://www.claratel.org
   services:
   - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons  18 and older with serious mental illness (SMI)
+  - Pregnant/postpartum women
+  - Adult men
+  - Members of military families
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/cleveland-ave-library
   name: Cleveland Ave Library
   categories:
@@ -2253,15 +2249,9 @@
   name: Dunwoody Recovery Place
   categories:
   - su-treatment
-  address:
-    street: 4598 Barclay Drive
-    city: Atlanta
-    state: ga
-    zip: '30338'
+  address: {street: 4598 Barclay Drive, city: Atlanta, state: ga, zip: '30338'}
   place: '1304000'
-  geo:
-    lat: 33.92991
-    lng: -84.29992
+  geo: {lat: 33.92991, lng: -84.29992}
   phone: 770-238-2674
   website: https://dunwoodyrecoveryplace.com
   services:
@@ -2279,13 +2269,13 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/east-atlanta-kids-club
   name: East Atlanta Kids Club
   categories:
@@ -2498,19 +2488,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 230 Peachtree Street NW
-    city: Atlanta
-    state: ga
-    zip: '30303'
+  address: {street: 230 Peachtree Street NW, city: Atlanta, state: ga, zip: '30303'}
   place: '1304000'
-  geo:
-    lat: 33.76021
-    lng: -84.38805
+  geo: {lat: 33.76021, lng: -84.38805}
   phone: 404-526-1145
   website: https://www.erc-inc.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -2519,14 +2505,22 @@
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults, seniors.
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/ethos-classical-charter-school
   name: Ethos Classical Charter School
   categories:
@@ -2555,28 +2549,23 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1215 Hightower Trail
-    city: Atlanta
-    state: ga
-    zip: '30350'
+  address: {street: 1215 Hightower Trail, city: Atlanta, state: ga, zip: '30350'}
   place: '1304000'
-  geo:
-    lat: 33.98597
-    lng: -84.34694
+  geo: {lat: 33.98597, lng: -84.34694}
   phone: 404-640-5825
   website: https://www.etowahrecovery.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves young adults, adults.
+  eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/fernbank-elementary-school
   name: Fernbank Elementary School
   categories:
@@ -2903,15 +2892,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 4255 Chamblee Tucker Road
-    city: Atlanta
-    state: ga
-    zip: '30340'
+  address: {street: 4255 Chamblee Tucker Road, city: Atlanta, state: ga, zip: '30340'}
   place: '1304000'
-  geo:
-    lat: 33.88014
-    lng: -84.22271
+  geo: {lat: 33.88014, lng: -84.22271}
   phone: 770-493-1922
   website: https://www.gpatreatment.com
   services:
@@ -2929,14 +2912,32 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: ga/atlanta/grady-memorial-hospital-corporation
+  name: Grady Memorial Hospital Corporation
+  categories:
+  - mh-treatment
+  address: {city: Atlanta, state: ga, zip: '30303'}
+  place: '1304000'
+  phone: 404-616-1782
+  website: https://www.gradyhealth.org/
+  services:
+  - Hospital inpatient/24-hour hospital inpatient
+  - Outpatient
+  - Clients with co-occurring mental and substance use disorders
+  - Persons experiencing first-episode psychosis
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/grant-park-family-health-center
   name: Grant Park Family Health Center
   categories:
@@ -3320,17 +3321,10 @@
   name: HUGS Recovery Center Humanity United with God for Society
   categories:
   - su-treatment
-  address:
-    street: 2314 Sullivan Road
-    city: Atlanta
-    state: ga
-    zip: '30337'
+  address: {street: 2314 Sullivan Road, city: Atlanta, state: ga, zip: '30337'}
   place: '1304000'
-  geo:
-    lat: 33.62421
-    lng: -84.46518
+  geo: {lat: 33.62421, lng: -84.46518}
   phone: 404-228-2222
-  website: https://
   services:
   - Outpatient
   - Outpatient day treatment or partial hospitalization
@@ -3346,13 +3340,12 @@
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/humphries-aps
   name: HUMPHRIES - APS
   categories:
@@ -3946,15 +3939,9 @@
   name: MARR Mens Recovery Center
   categories:
   - su-treatment
-  address:
-    street: 53 Perimeter Center East
-    city: Atlanta
-    state: ga
-    zip: '30346'
+  address: {street: 53 Perimeter Center East, city: Atlanta, state: ga, zip: '30346'}
   place: '1304000'
-  geo:
-    lat: 33.92228
-    lng: -84.33145
+  geo: {lat: 33.92228, lng: -84.33145}
   phone: 678-805-5167
   website: https://www.marrinc.org
   services:
@@ -3972,13 +3959,14 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors; men only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/marr-right-side-up-dekalb-and-fulton-centers
   name: MARR Right Side Up DeKalb and Fulton Centers
   categories:
@@ -4018,15 +4006,9 @@
   name: MARR Womens Recovery Center
   categories:
   - su-treatment
-  address:
-    street: 53 Perimeter Center East
-    city: Atlanta
-    state: ga
-    zip: '30346'
+  address: {street: 53 Perimeter Center East, city: Atlanta, state: ga, zip: '30346'}
   place: '1304000'
-  geo:
-    lat: 33.92228
-    lng: -84.33145
+  geo: {lat: 33.92228, lng: -84.33145}
   phone: 678-805-5170
   website: https://www.marrinc.org
   services:
@@ -4044,13 +4026,14 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors; women only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/martin
   name: Martin
   categories:
@@ -4102,19 +4085,20 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 8995 Roswell Road
-    city: Atlanta
-    state: ga
-    zip: '30350'
+  address: {street: 8995 Roswell Road, city: Atlanta, state: ga, zip: '30350'}
   place: '1304000'
-  geo:
-    lat: 34.00247
-    lng: -84.34978
+  geo: {lat: 34.00247, lng: -84.34978}
   phone: 770-642-5500
   website: https://www.maryhallfreedomvillage.org/
   services:
   - Outpatient
+  - Residential/24-hour residential
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
   - Veterans
   - Members of military families
   - Clients with co-occurring mental and substance use disorders
@@ -4122,14 +4106,19 @@
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
-  eligibility: Serves young adults, adults, seniors.
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Seniors or older adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  eligibility: Serves young adults, adults, seniors; women only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/math-n-more-clark-atlanta
   name: Math N' More Clark Atlanta
   categories:
@@ -4533,15 +4522,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 920 Dannon View SW
-    city: Atlanta
-    state: ga
-    zip: '30331'
+  address: {street: 920 Dannon View SW, city: Atlanta, state: ga, zip: '30331'}
   place: '1304000'
-  geo:
-    lat: 33.72207
-    lng: -84.5086
+  geo: {lat: 33.72207, lng: -84.5086}
   phone: 404-549-9471
   website: https://www.murraymed.com
   services:
@@ -4559,6 +4542,8 @@
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -4568,9 +4553,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/national-aids-education-and-services-for-minorit
   name: National AIDS Education and Services for Minorities Inc.
   categories:
@@ -4625,22 +4608,32 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 5526 Old National Highway
-    city: Atlanta
-    state: ga
-    zip: '30349'
+  address: {street: 5526 Old National Highway, city: Atlanta, state: ga, zip: '30349'}
   place: '1304000'
-  geo:
-    lat: 33.60485
-    lng: -84.47053
-  phone: 404-565-2249
-  website: https://newprogressions.com
+  geo: {lat: 33.60485, lng: -84.47053}
+  phone: 336-254-6770
+  website: https://www.newprogressions.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
@@ -4650,42 +4643,38 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/newport-academy-teen-and-adolescent-outpatient
   name: Newport Academy Teen and Adolescent Outpatient
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 5180 Roswell Road
-    city: Atlanta
-    state: ga
-    zip: '30342'
+  address: {street: 5180 Roswell Road, city: Atlanta, state: ga, zip: '30342'}
   place: '1304000'
-  geo:
-    lat: 33.8958
-    lng: -84.38195
+  geo: {lat: 33.8958, lng: -84.38195}
   phone: 877-820-6371
   website: https://www.newportacademy.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
   - Residential/24-hour residential
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
-  eligibility: Serves children/adolescents.
+  - Adolescents
+  eligibility: Serves children/adolescents, young adults.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/north-clayton-high-school
   name: North Clayton High School
   categories:
@@ -4758,28 +4747,36 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 6105 Peachtree Dunwoody Road
-    city: Atlanta
-    state: ga
-    zip: '30328'
+  address: {street: 6105 Peachtree Dunwoody Road, city: Atlanta, state: ga, zip: '30328'}
   place: '1304000'
-  geo:
-    lat: 33.92055
-    lng: -84.34843
+  geo: {lat: 33.92055, lng: -84.34843}
   phone: 404-851-8960
   website: https://www.northside.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/northwest-branch-scotts-crossing
   name: Northwest Branch @ Scotts Crossing
   categories:
@@ -4807,19 +4804,16 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1919 John Wesley Avenue
-    city: Atlanta
-    state: ga
-    zip: '30337'
+  address: {street: 1919 John Wesley Avenue, city: Atlanta, state: ga, zip: '30337'}
   place: '1304000'
-  geo:
-    lat: 33.65107
-    lng: -84.45185
+  geo: {lat: 33.65107, lng: -84.45185}
   phone: 404-762-9190
   website: https://www.odysseycounseling.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adolescents
   languages:
   - en
   - es
@@ -4827,9 +4821,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/operation-defrost
   name: Operation Defrost
   categories:
@@ -4857,17 +4849,10 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2245 Godby Road
-    city: Atlanta
-    state: ga
-    zip: '30349'
+  address: {street: 2245 Godby Road, city: Atlanta, state: ga, zip: '30349'}
   place: '1304000'
-  geo:
-    lat: 33.61709
-    lng: -84.46341
+  geo: {lat: 33.61709, lng: -84.46341}
   phone: 470-452-4317
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -4883,9 +4868,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/ormewood-park
   name: Ormewood Park
   place: '1304000'
@@ -5360,28 +5343,21 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1830 Water Place
-    city: Atlanta
-    state: ga
-    zip: '30339'
+  address: {street: 1830 Water Place, city: Atlanta, state: ga, zip: '30339'}
   place: '1304000'
-  geo:
-    lat: 33.9083
-    lng: -84.48598
+  geo: {lat: 33.9083, lng: -84.48598}
   phone: 770-319-7468
-  website: https://
   services:
   - Outpatient
   - Regular outpatient treatment
+  - Seniors or older adults
+  - Veterans
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/purpose-built-price-middle-school-boys-girls-clu
   name: Purpose Built - Price Middle School Boys & Girls Club
   categories:
@@ -5532,22 +5508,30 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3155 Presidential Drive
-    city: Atlanta
-    state: ga
-    zip: '30340'
+  address: {street: 3155 Presidential Drive, city: Atlanta, state: ga, zip: '30340'}
   place: '1304000'
-  geo:
-    lat: 33.88639
-    lng: -84.26004
+  geo: {lat: 33.88639, lng: -84.26004}
   phone: 770-220-2885
   website: https://www.rdtorecovery.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
@@ -5557,9 +5541,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/rodney-cook-sr-park
   name: Rodney Cook, Sr. Park
   categories:
@@ -5713,28 +5695,21 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 424 Decatur Street SE
-    city: Atlanta
-    state: ga
-    zip: '30312'
+  address: {street: 424 Decatur Street SE, city: Atlanta, state: ga, zip: '30312'}
   place: '1304000'
-  geo:
-    lat: 33.75107
-    lng: -84.37441
+  geo: {lat: 33.75107, lng: -84.37441}
   phone: 678-843-8820
   website: https://mercyatlanta.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/sandtown
   name: Sandtown
   categories:
@@ -5968,15 +5943,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 4828 Ashford Dunwoody Road
-    city: Atlanta
-    state: ga
-    zip: '30338'
+  address: {street: 4828 Ashford Dunwoody Road, city: Atlanta, state: ga, zip: '30338'}
   place: '1304000'
-  geo:
-    lat: 33.93771
-    lng: -84.33849
+  geo: {lat: 33.93771, lng: -84.33849}
   phone: 770-238-2674
   website: https://www.southernliveoakwellness.com
   services:
@@ -5994,13 +5963,12 @@
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/south-bend-recreation
   name: South Bend Recreation
   categories:
@@ -6096,40 +6064,42 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1535 Mount Vernon Road
-    city: Atlanta
-    state: ga
-    zip: '30338'
+  address: {street: 1535 Mount Vernon Road, city: Atlanta, state: ga, zip: '30338'}
   place: '1304000'
-  geo:
-    lat: 33.94462
-    lng: -84.3361
+  geo: {lat: 33.94462, lng: -84.3361}
   phone: 770-238-2674
   website: https://www.southernliveoakwellness.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
-  - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Active duty military
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/southside-medical-center-east-point-clinic
   name: SOUTHSIDE MEDICAL CENTER - East Point Clinic
   categories:
@@ -6319,20 +6289,17 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 996 Huff Road NW
-    city: Atlanta
-    state: ga
-    zip: '30318'
+  address: {street: 996 Huff Road NW, city: Atlanta, state: ga, zip: '30318'}
   place: '1304000'
-  geo:
-    lat: 33.78879
-    lng: -84.42029
+  geo: {lat: 33.78879, lng: -84.42029}
   phone: 678-705-8762
   website: https://www.thesummitwellnessgroup.com/atlanta-rehab-center/
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
@@ -6340,9 +6307,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/sweet-auburn
   name: Sweet Auburn
   place: '1304000'
@@ -6385,58 +6350,55 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 5355 Hunter Road
-    city: Atlanta
-    state: ga
-    zip: '30349'
+  address: {street: 5355 Hunter Road, city: Atlanta, state: ga, zip: '30349'}
   place: '1304000'
-  geo:
-    lat: 33.61416
-    lng: -84.54277
+  geo: {lat: 33.61416, lng: -84.54277}
   phone: 678-251-3100
   website: https://www.talbottcampus.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/tangu-recovery
   name: Tangu Recovery
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1820 Water Place SE
-    city: Atlanta
-    state: ga
-    zip: '30339'
+  address: {street: 1820 Water Place SE, city: Atlanta, state: ga, zip: '30339'}
   place: '1304000'
-  geo:
-    lat: 33.90811
-    lng: -84.48572
+  geo: {lat: 33.90811, lng: -84.48572}
   phone: 404-220-7362
   website: https://tangurecovery.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Veterans
   - Active duty military
@@ -6448,35 +6410,14 @@
   - Clients who have experienced trauma
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: ga/atlanta/test-site-2-for-gms
-  name: 'Test Site #2 for GMS'
-  categories:
-  - family-youth
-  description: Boys & Girls Club
-  address:
-    street: 725 Ponce De Leon Avenue Northeast
-    city: Atlanta
-    state: ga
-    zip: '30306'
-  geo:
-    lat: 33.77162
-    lng: -84.36335
-  place: '1304000'
-  external_ids:
-    bgca_site: '29423'
-    bgca_org: '91336'
-  sources:
-  - bgca/find-a-club
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/the-bluefield-little-free-pantry
   name: The Bluefield Little Free Pantry
   categories:
@@ -6821,15 +6762,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1900 Century Place NE
-    city: Atlanta
-    state: ga
-    zip: '30345'
+  address: {street: 1900 Century Place NE, city: Atlanta, state: ga, zip: '30345'}
   place: '1304000'
-  geo:
-    lat: 33.84887
-    lng: -84.31111
+  geo: {lat: 33.84887, lng: -84.31111}
   phone: 404-491-0180
   website: https://timewellnessga.com/
   services:
@@ -6847,13 +6782,13 @@
   - Persons with traumatic brain injury (TBI)
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/towne-at-lakewood-heights-apartments
   name: Towne At Lakewood Heights Apartments
   categories:
@@ -7237,36 +7172,36 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    city: Atlanta
-    state: ga
-    zip: '30315'
+  address: {city: Atlanta, state: ga, zip: '30315'}
   place: '1304000'
   phone: 404-761-7485 x37100
   website: https://www.westcare.com
   services:
   - Outpatient
   - Regular outpatient treatment
-  - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
-  - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
-  cost: free
+  cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ga/atlanta/westlake-high-school
   name: Westlake High School
   categories:

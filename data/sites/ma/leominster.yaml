@@ -55,31 +55,30 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 196 Mechanic Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 196 Mechanic Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.52379
-    lng: -71.75068
+  geo: {lat: 42.52379, lng: -71.75068}
   phone: 508-754-1865
   website: https://www.ccworc.org
   services:
   - Residential/24-hour residential
   - Long-term residential
-  - Adult women
-  - Pregnant/postpartum women
   - Seniors or older adults
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
-  - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -89,41 +88,23 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/catholic-charities-north-county-food-pantry
   name: Catholic Charities North County | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 196 Mechanic Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 196 Mechanic Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.5237
-    lng: -71.75154
+  geo: {lat: 42.5237, lng: -71.75154}
   phone: 978-840-0696
   website: https://www.ccworc.org/locations/leominster-area-office/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 08:30
-    close: '16:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38819'
+  - {days: [mon, tue, wed, thu, fri], open: '08:30', close: '16:00'}
+  external_ids: {ma-worcester-county-food-bank: '38819'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/cleanslate-centers
   name: CleanSlate Centers
   categories:
@@ -154,32 +135,30 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 165 Mill Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 165 Mill Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.5321
-    lng: -71.74762
+  geo: {lat: 42.5321, lng: -71.74762}
   phone: 978-878-8100
   website: https://www.chcfhc.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Clients with co-occurring mental and substance use disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
   languages:
   - en
   - es
+  - ht
+  - pt
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/family-education-center
   name: Family Education Center
   categories:
@@ -206,28 +185,16 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 23 West Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 23 West Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.52677
-    lng: -71.76022
+  geo: {lat: 42.52677, lng: -71.76022}
   phone: 978-537-2685
   hours:
-  - days:
-    - sat
-    open: 09:00
-    close: '11:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38749'
+  - {days: [sat], open: '09:00', close: '11:00'}
+  external_ids: {ma-worcester-county-food-bank: '38749'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/fournier-park-leominster-sf-43-049
   name: Fournier Park-Leominster (Sf-43-049)
   categories:
@@ -256,41 +223,19 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 52 Mechanic Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 52 Mechanic Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.52607
-    lng: -71.75732
+  geo: {lat: 42.52607, lng: -71.75732}
   phone: 978-537-1387
-  hours:
-  - days:
-    - tue
-    - wed
-    - thu
-    - fri
-    - sat
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38821'
+  external_ids: {ma-worcester-county-food-bank: '38821'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/grove-recovery-center
   name: Grove Recovery Center
   categories:
   - su-treatment
-  address:
-    street: 68 Main Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 68 Main Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
   phone: 978-883-6432
   website: https://www.groverecoverycenter.com/
@@ -309,13 +254,18 @@
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   geo: {lat: 42.52779, lng: -71.75882}
 - id: ma/leominster/leominster-community-health-and-urgent-care-cent
   name: Leominster Community Health and Urgent Care Center
@@ -347,15 +297,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 80 Erdman Way
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 80 Erdman Way, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.54801
-    lng: -71.75902
+  geo: {lat: 42.54801, lng: -71.75902}
   phone: 508-301-7857
   website: https://www.mentorsouthbay.com
   services:
@@ -373,6 +317,10 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -381,9 +329,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/riverside-village-sf-43-003
   name: Riverside Village (Sf-43-003)
   categories:
@@ -412,29 +358,14 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 77 Hall Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 77 Hall Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.5348
-    lng: -71.77058
+  geo: {lat: 42.5348, lng: -71.77058}
   phone: 978-537-1356
-  hours:
-  - days:
-    - thu
-    - sat
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38822'
+  external_ids: {ma-worcester-county-food-bank: '38822'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/silver-leaf-terrace-sf-43-001
   name: Silver Leaf Terrace (Sf-43-001)
   categories:
@@ -486,65 +417,32 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 112 Spruce Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 112 Spruce Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.52638
-    lng: -71.75198
+  geo: {lat: 42.52638, lng: -71.75198}
   phone: 978-534-3145
   hours:
-  - days:
-    - tue
-    - fri
-    open: 07:30
-    close: 09:00
-  - days:
-    - wed
-    - thu
-    open: '15:00'
-    close: '16:30'
-  external_ids:
-    ma-worcester-county-food-bank: '38751'
+  - {days: [tue, fri], open: '07:30', close: '09:00'}
+  - {days: [wed, thu], open: '15:00', close: '16:30'}
+  external_ids: {ma-worcester-county-food-bank: '38751'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/spanish-american-center-food-pantry
   name: Spanish American Center | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 112 Spruce Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 112 Spruce Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.52612
-    lng: -71.75172
+  geo: {lat: 42.52612, lng: -71.75172}
   phone: 978-534-3145
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '12:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38823'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '12:00'}
+  external_ids: {ma-worcester-county-food-bank: '38823'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/spanish-american-ctr-block-party-sf-43-012
   name: Spanish American Ctr.(Block Party) (Sf-43-012)
   categories:
@@ -573,85 +471,48 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 297 Hamilton Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 297 Hamilton Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.54348
-    lng: -71.75406
+  geo: {lat: 42.54348, lng: -71.75406}
   phone: 978-466-3820
-  website: https://
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/st-leos-church-food-pantry
   name: St. Leo’s Church | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 108 Main Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 108 Main Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.52943
-    lng: -71.75743
+  geo: {lat: 42.52943, lng: -71.75743}
   phone: 978-786-7637
   hours:
-  - days:
-    - mon
-    open: '18:00'
-    close: '19:00'
-  - days:
-    - wed
-    open: '16:00'
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38824'
+  - {days: [mon], open: '18:00', close: '19:00'}
+  - {days: [wed], open: '16:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '38824'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/leominster/st-marks-house
   name: St. Mark’s House
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 62 West Street
-    city: Leominster
-    state: ma
-    zip: '01453'
+  address: {street: 62 West Street, city: Leominster, state: ma, zip: '01453'}
   place: '2535075'
-  geo:
-    lat: 42.52721
-    lng: -71.76404
+  geo: {lat: 42.52721, lng: -71.76404}
   phone: 978-790-3640
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '45647'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '45647'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}

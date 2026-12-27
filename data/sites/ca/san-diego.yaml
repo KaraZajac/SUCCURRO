@@ -201,15 +201,9 @@
   name: Amity Behavioral Health Network Amity San Diego
   categories:
   - su-treatment
-  address:
-    street: 3565 Del Rey Street
-    city: San Diego
-    state: ca
-    zip: '92109'
+  address: {street: 3565 Del Rey Street, city: San Diego, state: ca, zip: '92109'}
   place: '0666000'
-  geo:
-    lat: 32.80352
-    lng: -117.21397
+  geo: {lat: 32.80352, lng: -117.21397}
   phone: 888-666-4405
   website: https://www.amitysd.com
   services:
@@ -227,13 +221,15 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/any-body-can-youth-foundation
   name: Any Body Can Youth Foundation
   categories:
@@ -261,15 +257,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2810 Camino Del Rio South
-    city: San Diego
-    state: ca
-    zip: '92108'
+  address: {street: 2810 Camino Del Rio South, city: San Diego, state: ca, zip: '92108'}
   place: '0666000'
-  geo:
-    lat: 32.77394
-    lng: -117.13209
+  geo: {lat: 32.77394, lng: -117.13209}
   phone: 619-756-6424
   website: https://apexrecoveryca.com
   services:
@@ -287,6 +277,8 @@
   - Clients who have experienced trauma
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -297,9 +289,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/area-1-bay-point
   name: Area 1 - Bay Point
   categories:
@@ -1090,28 +1080,24 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 11720 El Camino Real
-    city: San Diego
-    state: ca
-    zip: '92130'
+  address: {street: 11720 El Camino Real, city: San Diego, state: ca, zip: '92130'}
   place: '0666000'
-  geo:
-    lat: 32.9301
-    lng: -117.23792
+  geo: {lat: 32.9301, lng: -117.23792}
   phone: 858-766-9685
   website: https://hazeldenbettyford.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/boardwalk-recovery-center
   name: Boardwalk Recovery Center
   categories:
@@ -1642,20 +1628,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 835 25th Street
-    city: San Diego
-    state: ca
-    zip: '92102'
+  address: {street: 835 25th Street, city: San Diego, state: ca, zip: '92102'}
   place: '0666000'
-  geo:
-    lat: 32.71452
-    lng: -117.13985
+  geo: {lat: 32.71452, lng: -117.13985}
   phone: 619-239-9691 x304
   website: https://crashinc.org/
   services:
   - Residential/24-hour residential
   - Long-term residential
+  - Clients with co-occurring mental and substance use disorders
   - Adult women
   - Pregnant/postpartum women
   - Adult men
@@ -1663,11 +1644,11 @@
   - Veterans
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1676,9 +1657,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/crash-inc-short-term-i
   name: CRASH Inc Short Term I
   categories:
@@ -1961,15 +1940,9 @@
   categories:
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 5414 Oberlin Drive
-    city: San Diego
-    state: ca
-    zip: '92124'
+  address: {street: 5414 Oberlin Drive, city: San Diego, state: ca, zip: '92124'}
   place: '0666000'
-  geo:
-    lat: 32.89194
-    lng: -117.20096
+  geo: {lat: 32.89194, lng: -117.20096}
   phone: 877-514-4723
   website: https://discoverymood.com
   services:
@@ -1987,14 +1960,13 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/dolores-magdaleno-memorial-recreation-center
   name: Dolores Magdaleno Memorial Recreation Center
   categories:
@@ -2240,39 +2212,38 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3750 Convoy Street
-    city: San Diego
-    state: ca
-    zip: '92111'
+  address: {street: 3750 Convoy Street, city: San Diego, state: ca, zip: '92111'}
   place: '0666000'
-  geo:
-    lat: 32.81215
-    lng: -117.15347
+  geo: {lat: 32.81215, lng: -117.15347}
   phone: 858-935-8314
   website: https://elementqhealingcenter.com/
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Young adults
-  - Adult women
-  - Adult men
+  - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
-  - Clients who have experienced sexual abuse
+  - Clients with HIV or AIDS
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/elm-street-family-health-center
   name: Elm Street Family Health Center
   categories:
@@ -3011,24 +2982,25 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 286 Euclid Avenue
-    city: San Diego
-    state: ca
-    zip: '92114'
+  address: {street: 286 Euclid Avenue, city: San Diego, state: ca, zip: '92114'}
   place: '0666000'
-  geo:
-    lat: 32.70715
-    lng: -117.08552
+  geo: {lat: 32.70715, lng: -117.08552}
   phone: 619-859-6270
   website: https://www.neighborhoodhouse.org/nha-programs/project-enable/
   services:
   - Outpatient
+  - Outpatient detoxification
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -3036,9 +3008,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/healthy-development-services-center-central-regi
   name: Healthy Development Services Center - Central Region
   categories:
@@ -3129,27 +3099,21 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 4017 42nd Street
-    city: San Diego
-    state: ca
-    zip: '92105'
+  address: {street: 4017 42nd Street, city: San Diego, state: ca, zip: '92105'}
   place: '0666000'
-  geo:
-    lat: 32.75012
-    lng: -117.10416
+  geo: {lat: 32.75012, lng: -117.10416}
   phone: 619-236-9492
   website: https://houseofmetamorphosis.org/
   services:
   - Residential/24-hour residential
   - Long-term residential
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
   - Young adults
   - Adult women
   - Adult men
   - Seniors or older adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -3157,9 +3121,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/housing-authority-of-the-county-of-san-diego
   name: Housing Authority Of The County Of San Diego
   categories:
@@ -3279,24 +3241,27 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 9486 Owl Court
-    city: San Diego
-    state: ca
-    zip: '92129'
+  address: {street: 9486 Owl Court, city: San Diego, state: ca, zip: '92129'}
   place: '0666000'
-  geo:
-    lat: 32.94806
-    lng: -117.12029
+  geo: {lat: 32.94806, lng: -117.12029}
   phone: 858-967-4140
   website: https://infinityrecoverygroup.com
   services:
   - Residential/24-hour residential
+  - Residential detoxification
+  - Short-term residential
   - Veterans
   - Active duty military
   - Members of military families
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
+  - Young adults
+  - Adult women
+  - Adult men
+  - Seniors or older adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
   languages:
   - en
   - es
@@ -3305,9 +3270,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/integrated-disability-evaluation-system-ides-sit
   name: Integrated Disability Evaluation System (IDES) Site at Naval Medical Center San Diego
   categories: &id002
@@ -4428,19 +4391,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1127 South 38th Street
-    city: San Diego
-    state: ca
-    zip: '92113'
+  address: {street: 1127 South 38th Street, city: San Diego, state: ca, zip: '92113'}
   place: '0666000'
-  geo:
-    lat: 32.69434
-    lng: -117.11229
+  geo: {lat: 32.69434, lng: -117.11229}
   phone: 619-262-4002 x0
   website: https://www.maacproject.org
   services:
   - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -4452,17 +4411,20 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Pregnant/postpartum women
+  - Members of military families
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves young adults, adults, seniors; women only.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/martin-luther-king-jr-rec-center
   name: Martin Luther King Jr Rec Center
   categories:
@@ -4513,15 +4475,9 @@
   name: McAlister Institute for Trt and Educ North Central Womens Recovery Center
   categories:
   - su-treatment
-  address:
-    street: 8665 Gibbs Drive
-    city: San Diego
-    state: ca
-    zip: '92123'
+  address: {street: 8665 Gibbs Drive, city: San Diego, state: ca, zip: '92123'}
   place: '0666000'
-  geo:
-    lat: 32.81029
-    lng: -117.14189
+  geo: {lat: 32.81029, lng: -117.14189}
   phone: 858-384-6284
   website: https://www.mcalisterinc.org
   services:
@@ -4539,6 +4495,7 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -4546,9 +4503,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/mcgill-school-of-success
   name: Mcgill School Of Success
   categories:
@@ -5037,39 +4992,39 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3760 Convoy Street
-    city: San Diego
-    state: ca
-    zip: '92111'
+  address: {street: 3760 Convoy Street, city: San Diego, state: ca, zip: '92111'}
   place: '0666000'
-  geo:
-    lat: 32.81247
-    lng: -117.15396
+  geo: {lat: 32.81247, lng: -117.15396}
   phone: 858-746-8891
   website: https://www.monimawellness.com/
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors; women only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/montgomery-middle
   name: Montgomery Middle
   categories:
@@ -5635,33 +5590,31 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 2859 El Cajon Boulevard
-    city: San Diego
-    state: ca
-    zip: '92104'
+  address: {street: 2859 El Cajon Boulevard, city: San Diego, state: ca, zip: '92104'}
   place: '0666000'
-  geo:
-    lat: 32.75486
-    lng: -117.13229
+  geo: {lat: 32.75486, lng: -117.13229}
   phone: 866-420-2524
   website: https://mentalhealthtreatmentsandiego.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults, seniors.
+  - Young adults
+  - Adult men
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/partnership-for-a-better-san-diego
   name: Partnership for a Better San Diego
   org: ca/feeding-san-diego
@@ -5886,15 +5839,15 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    city: San Diego
-    state: ca
-    zip: '92122'
+  address: {city: San Diego, state: ca, zip: '92122'}
   place: '0666000'
   phone: 619-848-5421
   website: https://www.rightpathrehab.com
   services:
   - Residential/24-hour residential
+  - Residential detoxification
+  - Long-term residential
+  - Short-term residential
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -5904,13 +5857,16 @@
   - Clients who have experienced trauma
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
-  eligibility: Serves young adults, adults.
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/rio-va-clinic
   name: Rio VA Clinic
   categories: *id001
@@ -6377,15 +6333,9 @@
   name: San Diego Comprehensive Treatment Center
   categories:
   - su-treatment
-  address:
-    street: 8898 Clairemont Mesa Boulevard
-    city: San Diego
-    state: ca
-    zip: '92123'
+  address: {street: 8898 Clairemont Mesa Boulevard, city: San Diego, state: ca, zip: '92123'}
   place: '0666000'
-  geo:
-    lat: 32.83262
-    lng: -117.137
+  geo: {lat: 32.83262, lng: -117.137}
   phone: 858-715-1211
   website: https://www.ctcprograms.com/location/san-diego-comprehensive-treatment-center/
   services:
@@ -6403,6 +6353,10 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -6427,9 +6381,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/san-diego-family-care
   name: San Diego Family Care
   categories:
@@ -6975,21 +6927,20 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 7850 Vista Hill Avenue
-    city: San Diego
-    state: ca
-    zip: '92123'
+  address: {street: 7850 Vista Hill Avenue, city: San Diego, state: ca, zip: '92123'}
   place: '0666000'
-  geo:
-    lat: 32.79508
-    lng: -117.15575
+  geo: {lat: 32.79508, lng: -117.15575}
   phone: 858-836-8434
   website: https://www.sharp.com/hospitals/mesa-vista/
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
   - Partial hospitalization/day treatment
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
+  - Outpatient detoxification
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
@@ -7003,9 +6954,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/sharp-mesa-vista-hospital-mid-city-outpatient
   name: Sharp Mesa Vista Hospital Mid City Outpatient
   categories:
@@ -7188,15 +7137,9 @@
   name: SOAP MAT LLC Central
   categories:
   - su-treatment
-  address:
-    street: 6425 University Avenue
-    city: San Diego
-    state: ca
-    zip: '92115'
+  address: {street: 6425 University Avenue, city: San Diego, state: ca, zip: '92115'}
   place: '0666000'
-  geo:
-    lat: 32.75441
-    lng: -117.05732
+  geo: {lat: 32.75441, lng: -117.05732}
   phone: 760-983-2222
   website: https://www.soapmat.com
   services:
@@ -7214,6 +7157,12 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -7221,29 +7170,25 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/sober-life-recovery-solutions-llc-dba-healthy-u
   name: Sober Life Recovery Solutions LLC DBA Healthy U Behavioral Health
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3930 4th Avenue
-    city: San Diego
-    state: ca
-    zip: '92103'
+  address: {street: 3930 4th Avenue, city: San Diego, state: ca, zip: '92103'}
   place: '0666000'
-  geo:
-    lat: 32.74895
-    lng: -117.162
+  geo: {lat: 32.74895, lng: -117.162}
   phone: 619-542-9542
   website: https://www.healthyubh.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -7255,14 +7200,20 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/sober-life-recovery-solutions-llc-dba-hidden-lea
   name: Sober Life Recovery Solutions LLC DBA Hidden Leaf Wellness
   categories:
@@ -7441,27 +7392,53 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-12-26', method: api}
+- id: ca/san-diego/st-vincent-de-paul-village-inc-father-joe-s-vill
+  name: St Vincent De Paul Village Inc Father Joe's Villages Detox Program
+  categories:
+  - su-treatment
+  address: {street: 1501 Imperial Avenue, city: San Diego, state: ca, zip: '92101'}
+  place: '0666000'
+  phone: 619-233-8500 x1412
+  website: https://my.neighbor.org
+  services:
+  - Residential/24-hour residential
+  - Residential detoxification
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 32.70622, lng: -117.15028}
 - id: ca/san-diego/stepping-stone-of-san-diego-inc-stepping-stone-r
   name: Stepping Stone of San Diego Inc Stepping Stone Residential
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3767 Central Avenue
-    city: San Diego
-    state: ca
-    zip: '92105'
+  address: {street: 3767 Central Avenue, city: San Diego, state: ca, zip: '92105'}
   place: '0666000'
-  geo:
-    lat: 32.74724
-    lng: -117.10792
+  geo: {lat: 32.74724, lng: -117.10792}
   phone: 619-278-0777 x100
   website: https://www.steppingstonesd.org
   services:
   - Residential/24-hour residential
   - Long-term residential
   - Short-term residential
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
   - Young adults
   - Adult women
   - Adult men
@@ -7470,9 +7447,10 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
-  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -7481,9 +7459,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/stockton-recreation-center
   name: Stockton Recreation Center
   categories:
@@ -7546,17 +7522,10 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 3505 Camino Del Rio South
-    city: San Diego
-    state: ca
-    zip: '92108'
+  address: {street: 3505 Camino Del Rio South, city: San Diego, state: ca, zip: '92108'}
   place: '0666000'
-  geo:
-    lat: 32.77706
-    lng: -117.11829
+  geo: {lat: 32.77706, lng: -117.11829}
   phone: 619-206-5503
-  website: https://
   services:
   - Outpatient
   - Regular outpatient treatment
@@ -7572,14 +7541,13 @@
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/sundance-head-start
   name: Sundance Head Start
   categories:
@@ -7764,6 +7732,88 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: ca/san-diego/twelfth-step-house-of-san-diego-dba-heartland-ho
+  name: Twelfth Step House of San Diego DBA Heartland House
+  categories:
+  - su-treatment
+  address: {street: 5855 Streamview Drive, city: San Diego, state: ca, zip: '92105'}
+  place: '0666000'
+  phone: 619-287-5460 x0
+  website: https://www.heartlandhouse.org
+  services:
+  - Residential/24-hour residential
+  - Long-term residential
+  - Young adults
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 32.744, lng: -117.07044}
+- id: ca/san-diego/union-of-pan-asian-communities
+  name: Union of Pan Asian Communities
+  categories:
+  - su-treatment
+  - lgbtq-affirming
+  address: {street: 3288 El Cajon Boulevard, city: San Diego, state: ca, zip: '92104'}
+  place: '0666000'
+  phone: 619-521-5720 x315
+  website: https://www.upacsd.org
+  services:
+  - Outpatient
+  - Regular outpatient treatment
+  - Adolescents
+  languages:
+  - en
+  - es
+  - ko
+  - tl
+  eligibility: Serves children/adolescents.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 32.75533, lng: -117.12274}
+- id: ca/san-diego/union-of-pan-asian-communities-upac-alba-communi
+  name: Union of Pan Asian Communities (UPAC) ALBA Community Day School
+  categories:
+  - su-treatment
+  - lgbtq-affirming
+  address: {street: 3288 El Cajon Boulevard, city: San Diego, state: ca, zip: '92104'}
+  place: '0666000'
+  phone: 619-521-5720
+  website: https://www.upacsd.com
+  services:
+  - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adolescents
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
+  - ko
+  eligibility: Serves children/adolescents.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 32.75533, lng: -117.12274}
 - id: ca/san-diego/union-of-pan-asian-communities-upac-expanding-ho
   name: Union of Pan Asian Communities (UPAC) Expanding Horizons
   categories:
@@ -7802,6 +7852,68 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: ca/san-diego/union-of-pan-asian-communities-upac-hoover-high
+  name: Union of Pan Asian Communities (UPAC) Hoover High School
+  categories:
+  - su-treatment
+  - lgbtq-affirming
+  address: {street: 3288 El Cajon Boulevard, city: San Diego, state: ca, zip: '92104'}
+  place: '0666000'
+  phone: 619-521-5720
+  website: https://www.upacsd.com
+  services:
+  - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adolescents
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
+  - ko
+  eligibility: Serves children/adolescents.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 32.75533, lng: -117.12274}
+- id: ca/san-diego/union-of-pan-asian-communities-upac-king-chavez
+  name: Union of Pan Asian Communities (UPAC) King Chavez Community
+  categories:
+  - su-treatment
+  - lgbtq-affirming
+  address: {street: 3288 El Cajon Boulevard, city: San Diego, state: ca, zip: '92104'}
+  place: '0666000'
+  phone: 619-521-5720
+  website: https://www.upacsd.com
+  services:
+  - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Adolescents
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
+  - ko
+  eligibility: Serves children/adolescents.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 32.75533, lng: -117.12274}
 - id: ca/san-diego/union-of-pan-asian-communities-upac-san-diego-hi
   name: Union of Pan Asian Communities (UPAC) San Diego High School
   categories:
@@ -8057,15 +8169,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 2516 A Street
-    city: San Diego
-    state: ca
-    zip: '92102'
+  address: {street: 2516 A Street, city: San Diego, state: ca, zip: '92102'}
   place: '0666000'
-  geo:
-    lat: 32.71917
-    lng: -117.13977
+  geo: {lat: 32.71917, lng: -117.13977}
   phone: 619-235-0592
   website: https://thewaybacksd.org
   services:
@@ -8083,6 +8189,8 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -8092,9 +8200,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/san-diego/webster-elementary
   name: Webster Elementary
   categories:

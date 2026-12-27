@@ -9,17 +9,16 @@ Storage layout:
 
 Each pipeline module owns exactly the records that cite its source id. Re-running
 a module drops its old records and writes the new pull (newest wins), leaving
-other sources' records untouched. Slugs are uniquified deterministically against
-everything already on disk.
+other sources' records untouched. A record that was there before keeps its id; a
+new one gets an id that no record on disk has.
 """
 import datetime
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import yaml
-
+from .contacts import tidy
 from .corrections import withheld
 from .suppress import denylist, withhold_location
 from .util import DATA, Flow, dump_yaml, load_yaml, slugify
@@ -92,12 +91,32 @@ def today() -> str:
 
 def write_source(pub_dir: str, slug: str, **fields) -> str:
     """Write/update a first-class source record under data/sources/<pub_dir>/;
-    `fields` must include the human-readable `publisher`. Returns the source id."""
+    `fields` must include the human-readable `publisher`. Returns the source id.
+    Modules call this before they download anything, so a source on file keeps its
+    retrieved_on until replace_records has new records from it. The archive link
+    that `make archive` found stays as long as the url does."""
     sid = f"{pub_dir}/{slug}"
+    path = DATA / "sources" / pub_dir / f"{slug}.yaml"
+    old = load_yaml(path) if path.exists() else {}
     rec = {"id": sid, **fields}
-    rec.setdefault("retrieved_on", today())
-    dump_yaml(rec, DATA / "sources" / pub_dir / f"{slug}.yaml")
+    rec.setdefault("retrieved_on", old.get("retrieved_on") or today())
+    if "archive_url" in old and old.get("url") == rec.get("url"):
+        rec.setdefault("archive_url", old["archive_url"])
+    dump_yaml(rec, path)
     return sid
+
+
+def date_sources(source_id: str, records: list[dict]):
+    """Set retrieved_on, which the site shows, to the day of the newest record."""
+    newest = {}
+    for rec in records:
+        for sid in rec["sources"]:
+            if _cites({"sources": [sid]}, source_id):
+                newest[sid] = max(newest.get(sid, ""), rec["verified"]["on"])
+    for sid, day in newest.items():
+        path = DATA / "sources" / f"{sid}.yaml"
+        if path.exists():
+            dump_yaml({**load_yaml(path), "retrieved_on": day}, path)
 
 
 FLOW_KEYS = ("geo", "verified", "address", "venue", "external_ids", "service_area")
@@ -206,50 +225,100 @@ def keep_ids(state: str, source_id: str, records: list[dict]) -> list[tuple[dict
             records[i]["id"] = rid
             taken.add(rid)
             matches.append((records[i], on_file[n]))
-    for rec in sorted(records, key=lambda r: r["_name"]):
-        if "id" not in rec:
-            rid = base = f"{state}/{slugify(rec['_name'])}"
-            n = 2
-            while rid in taken:
-                rid, n = f"{base}-{n}", n + 1
-            taken.add(rid)
-            rec["id"] = rid
     return matches
 
 
-def keep_upstream_ids(kind: str, source_id: str, key: str, records: list[dict]):
-    """keep_ids for sites or meetings that carry an id of the source's own, in
-    external_ids[key]: one that is on file keeps its id when its name changes, as
-    long as it stays in the same town."""
-    on_file = {}
-    for path in (DATA / kind).rglob("*.yaml"):
-        text = path.read_text()
-        if source_id in text:
-            for old in yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
-                if source_id in old["sources"] and key in old.get("external_ids", {}):
-                    on_file[old["external_ids"][key]] = old["id"]
-    taken = set()
+def _number(rec: dict) -> tuple:
+    """The source's own number for a listing."""
+    return rec["sources"][0], *sorted((rec.get("external_ids") or {}).items())
+
+
+def _traits(rec: dict) -> dict[str, set]:
+    """What tells records of one name in one town or state apart."""
+    spot, geo = rec.get("address") or rec.get("venue") or {}, rec.get("geo")
+    return {
+        "street": {norm(spot.get("street") or "")},
+        "schedule": {(e.get("day"), e.get("time")) for e in rec.get("schedule") or []},
+        "geo": {(round(geo["lat"], 3), round(geo["lng"], 3))} if geo else set(),
+        "url": {rec.get("url"), rec.get("conference_url")},
+        "service_area": {tuple((rec.get("service_area") or {}).values())} - {()},
+        **{key: {rec.get(key)} for key in ("venue_name", "phone", "website", "email")},
+    }
+
+
+WEIGHTS = {"street": 3, "schedule": 3, "geo": 2, "url": 2, "service_area": 2,
+           "venue_name": 2, "phone": 2, "website": 2, "email": 2}
+
+
+def _alike(old: dict, new: dict) -> tuple[int, int]:
+    """How much two records of one name have in common: what tells them apart, then
+    how many fields are the same, the full name (an id has 48 letters of it) too."""
+    a, b = _traits(old), _traits(new)
+    return (sum(w for key, w in WEIGHTS.items() if (a[key] & b[key]) - {"", None}),
+            sum(old[key] == new.get(key) for key in old) + (old["name"] == new["_name"]))
+
+
+def steady_ids(prefix_of, records: list[dict], before: dict[str, dict], taken: set[str]):
+    """Give every record its id: the one it came with, or had `before`, or a new one.
+
+    Ids never change, but they start out as names. A listing keeps its id when the
+    source renames it, as long as its town and the source's own number for it stay the
+    same, and one more thing: USDA numbers its sites anew every summer. And one name
+    in one town can stand for sixty meetings, told apart by a number that used to
+    follow the order of the source: one meeting that closed renumbered the rest, and a
+    source that shuffles its rows swapped two clinics. Those are matched with the
+    records on file by address and time, best match first."""
+    new = []
     for rec in records:
-        old = on_file.get(rec["external_ids"][key], "")
-        if old.startswith(f"{rec['_state']}/{rec['_place_slug']}/"):
-            rec["id"] = old
-            taken.add(old)
-    for rec in sorted(records, key=lambda r: r["_name"]):
-        if "id" not in rec:
-            rid = base = f"{rec['_state']}/{rec['_place_slug']}/{slugify(rec['_name']) or 'unnamed'}"
-            n = 2
-            while rid in taken:
-                rid, n = f"{base}-{n}", n + 1
-            taken.add(rid)
+        if rec.get("id") and rec["id"] not in taken:
+            taken.add(rec["id"])
+        else:
+            rec.pop("id", None)
+            new.append(rec)
+
+    numbers = Counter(map(_number, new)), Counter(map(_number, before.values()))
+    known = {_number(rec): rid for rid, rec in before.items()}
+    names = defaultdict(list)
+    for rec in new:
+        prefix, number = prefix_of(rec), _number(rec)
+        rid = known.get(number, "")
+        if (rid.rsplit("/", 1)[0] == prefix and rid not in taken and len(number) > 1
+                and numbers[0][number] == numbers[1][number] == 1
+                and (before[rid]["name"] == rec["_name"] or _alike(before[rid], rec)[0])):
             rec["id"] = rid
+            taken.add(rid)
+        else:
+            names[f"{prefix}/{slugify(rec['_name']) or 'unnamed'}"].append(rec)
+
+    on_file = defaultdict(dict)
+    for rid, rec in before.items():
+        base = f"{rid.rsplit('/', 1)[0]}/{slugify(rec['name']) or 'unnamed'}"
+        if base in names and rid not in taken:
+            on_file[base][rid] = rec
+    for base, recs in names.items():
+        old, left = on_file[base], dict(enumerate(recs))
+        pairs = [(_alike(was, rec), rid, i)
+                 for rid, was in old.items() for i, rec in enumerate(recs)]
+        for (much, _), rid, i in sorted(pairs, key=lambda p: p[0], reverse=True):
+            # nothing in common but the name: only if there is no other candidate
+            if rid in old and i in left and (much or len(old) == len(left) == 1):
+                left.pop(i)["id"] = rid
+                del old[rid]
+                taken.add(rid)
+        for rec in left.values():
+            rid, n = base, 2
+            while rid in taken or rid in before:
+                rid, n = f"{base}-{n}", n + 1
+            rec["id"] = rid
+            taken.add(rid)
 
 
 def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     """Replace all records of `kind` owned by `source_id` with `records`.
 
     Incoming records carry `_state`, `_place_slug`, `_name` (and everything else
-    final). Ids are assigned here, uniquified against records kept from other
-    sources. Records already carrying `id` keep it, unless another source has it.
+    final). Ids are assigned here (steady_ids). Records already carrying `id` keep
+    it, unless another source has it.
 
     A module that owns a whole family ("foodbank/") passes `keep`, a test for the
     records of a source it could not pull this run. A failed download is not
@@ -259,6 +328,7 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     """
     base = DATA / kind
     kept: dict[Path, list[dict]] = defaultdict(list)
+    before: dict[str, dict] = {}
     taken: set[str] = set()
     dl = denylist()
     scrubbed = spared = 0
@@ -270,6 +340,7 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
         if keep and keep(rec):
             spared += 1
             return False
+        before[rec["id"]] = rec
         return True
 
     if kind == "orgs":
@@ -295,10 +366,11 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     # value is stripped on every write, so re-running a module or the monthly
     # refresh cannot reintroduce it (pipeline/curated/suppressed.yaml). The place
     # where a domestic violence program is stays out in the same way.
-    hidden = 0
+    hidden = tidied = 0
     for rec in records:
         scrubbed += len(dl.scrub(rec))
         hidden += withhold_location(rec)
+        tidied += len(tidy(rec))
 
     # So does a correction: the row it replaces is withheld on every write, or the
     # wrong listing would come back beside the corrected one under a second id
@@ -306,19 +378,14 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     pulled = len(records)
     records = [rec for rec in records if not withheld(rec)]
 
+    records.sort(key=lambda r: (r["_state"], r["_place_slug"], r["_name"]))
+    steady_ids(lambda r: r["_state"] if kind == "orgs" else f"{r['_state']}/{r['_place_slug']}",
+               records, before, taken)
     grouped: dict[Path, list[dict]] = defaultdict(list)
-    for rec in sorted(records, key=lambda r: (r["_state"], r["_place_slug"], r["_name"])):
+    for rec in records:
         state, place_slug = rec.pop("_state"), rec.pop("_place_slug")
-        name = rec.pop("_name")
-        stem = slugify(name) or "unnamed"
-        prefix = f"{state}/{place_slug}" if kind != "orgs" else state
-        rid = rec.pop("id", None) or f"{prefix}/{stem}"
-        n = 2
-        while rid in taken:
-            rid = f"{prefix}/{stem}-{n}"
-            n += 1
-        taken.add(rid)
-        rec = {"id": rid, "name": name, **rec}
+        rid = rec.pop("id")
+        rec = {"id": rid, "name": rec.pop("_name"), **rec}
         if kind == "orgs":
             grouped[base / state / f"{rid.split('/')[-1]}.yaml"].append(rec)
         else:
@@ -333,6 +400,7 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
             merged[path].extend(recs)
         for path, recs in merged.items():
             dump_yaml(sorted(recs, key=lambda r: r["id"]), path)
+    date_sources(source_id, records)
 
     msg = f"{kind}: wrote {len(records)} records for {source_id}"
     notes = []
@@ -340,8 +408,10 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
         notes.append(f"{scrubbed} suppressed values stripped")
     if hidden:
         notes.append(f"{hidden} locations withheld")
+    if tidied:
+        notes.append(f"{tidied} unusable links or phones")
     if spared:
         notes.append(f"{spared} kept, source not pulled")
     if pulled > len(records):
-        notes.append(f"{pulled - len(records)} withheld, corrected by hand")
+        notes.append(f"{pulled - len(records)} withheld, made up or corrected by hand")
     print(f"{msg} ({', '.join(notes)})" if notes else msg)

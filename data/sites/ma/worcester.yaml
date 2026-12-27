@@ -17,34 +17,18 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 52 High St
-    city: Worcester
-    state: ma
-    zip: 01609
+  address: {street: 52 High St, city: Worcester, state: ma, zip: 01609}
   place: '2582000'
-  geo:
-    lat: 42.26132
-    lng: -71.80496
+  geo: {lat: 42.26132, lng: -71.80496}
   phone: 508-756-5486
   email: info@abbyshouse.org
   website: https://abbyshouse.org/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '44316'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '44316'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/academy-health-center
   name: Academy Health Center
   categories:
@@ -87,52 +71,42 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 107 Lincoln Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 107 Lincoln Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.27633
-    lng: -71.79484
+  geo: {lat: 42.27633, lng: -71.79484}
   phone: 508-799-9000
   website: https://www.adcare.com
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Hospital inpatient detoxification
   - Hospital inpatient treatment
+  - Seniors or older adults
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
   - Young adults
   - Adult women
   - Pregnant/postpartum women
   - Adult men
-  - Seniors or older adults
-  - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/adcare-outpatient-worcester
   name: AdCare Outpatient Worcester
   categories:
   - su-treatment
-  address:
-    street: 95 Lincoln Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 95 Lincoln Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.27542
-    lng: -71.79549
+  geo: {lat: 42.27542, lng: -71.79549}
   phone: 508-453-3294
   website: https://www.adcare.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Veterans
   - Clients with co-occurring mental and substance use disorders
@@ -142,13 +116,16 @@
   - Persons with traumatic brain injury (TBI)
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
+  - Young adults
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/advanced-psych-services
   name: Advanced Psych Services
   categories:
@@ -184,19 +161,15 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 29 East Mountain Street
-    city: Worcester
-    state: ma
-    zip: '01606'
+  address: {street: 29 East Mountain Street, city: Worcester, state: ma, zip: '01606'}
   place: '2582000'
-  geo:
-    lat: 42.32302
-    lng: -71.78993
+  geo: {lat: 42.32302, lng: -71.78993}
   phone: 508-766-0556
   website: https://advocates.org/
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -210,6 +183,16 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -219,87 +202,49 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/african-community-education-ace
   name: African Community Education (ACE)
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 51 Gage Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 51 Gage Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.26564
-    lng: -71.78975
+  geo: {lat: 42.26564, lng: -71.78975}
   phone: 508-459-2284
   website: https://www.africancommunityeducation.org/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '46148'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '46148'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/aids-project-worcester-food-pantry
   name: AIDS Project Worcester | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 165 Southbridge St.
-    city: Worcester
-    state: ma
-    zip: 01608
+  address: {street: 165 Southbridge St., city: Worcester, state: ma, zip: 01608}
   place: '2582000'
-  geo:
-    lat: 42.25806
-    lng: -71.79804
+  geo: {lat: 42.25806, lng: -71.79804}
   phone: 508-755-3773
   website: https://www.aidsprojectworcester.org/
-  hours:
-  - days:
-    - tue
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38773'
+  external_ids: {ma-worcester-county-food-bank: '38773'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/arbour-counseling-services
   name: Arbour Counseling Services
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 411 Chandler Street
-    city: Worcester
-    state: ma
-    zip: '01602'
+  address: {street: 411 Chandler Street, city: Worcester, state: ma, zip: '01602'}
   place: '2582000'
-  geo:
-    lat: 42.26394
-    lng: -71.83277
+  geo: {lat: 42.26394, lng: -71.83277}
   phone: 508-799-0688
-  website: https://
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Regular outpatient treatment
@@ -309,40 +254,25 @@
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - ht
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/auburn-youth-and-family-services-food-pantry
   name: Auburn Youth and Family Services|Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 21 Pheasant Court
-    city: Auburn
-    state: ma
-    zip: '01501'
+  address: {street: 21 Pheasant Court, city: Auburn, state: ma, zip: '01501'}
   place: '2582000'
-  geo:
-    lat: 42.2117
-    lng: -71.83527
+  geo: {lat: 42.2117, lng: -71.83527}
   phone: 508-832-5707
-  hours:
-  - days:
-    - tue
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38799'
+  external_ids: {ma-worcester-county-food-bank: '38799'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/autumn-woods-housing-sf-8-009
   name: Autumn Woods Housing (Sf-8-009)
   categories:
@@ -429,28 +359,24 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 474 Grove Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 474 Grove Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.28923
-    lng: -71.80995
+  geo: {lat: 42.28923, lng: -71.80995}
   phone: 508-403-7877
   website: https://bluehillsrecovery.com/
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/burncoat-school-based-health-center-507
   name: BURNCOAT SCHOOL BASED  HEALTH CENTER-507
   categories:
@@ -515,32 +441,16 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 114 Main Street
-    city: Worcester
-    state: ma
-    zip: 01608
+  address: {street: 114 Main Street, city: Worcester, state: ma, zip: 01608}
   place: '2582000'
-  geo:
-    lat: 42.26945
-    lng: -71.80079
+  geo: {lat: 42.26945, lng: -71.80079}
   website: https://www.wesleyworc.org/carty-cupboard-food-pantry/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '46176'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '46176'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/catholic-charities-crozier-house
   name: Catholic Charities Crozier House
   categories:
@@ -587,33 +497,17 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 10 Hammond Street
-    city: Worcester
-    state: ma
-    zip: '01610'
+  address: {street: 10 Hammond Street, city: Worcester, state: ma, zip: '01610'}
   place: '2582000'
-  geo:
-    lat: 42.25373
-    lng: -71.81382
+  geo: {lat: 42.25373, lng: -71.81382}
   phone: 508-860-2253
   website: https://www.ccworc.org/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: '11:30'
-    close: '14:30'
-  external_ids:
-    ma-worcester-county-food-bank: '38774'
+  - {days: [mon, tue, wed, thu, fri], open: '11:30', close: '14:30'}
+  external_ids: {ma-worcester-county-food-bank: '38774'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/cavn-church-sf-8-152
   name: Cavn Church (Sf-8-152)
   categories:
@@ -641,49 +535,32 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 11 Sycamore St
-    city: Worcester
-    state: ma
-    zip: 01608
+  address: {street: 11 Sycamore St, city: Worcester, state: ma, zip: 01608}
   place: '2582000'
-  geo:
-    lat: 42.25803
-    lng: -71.80607
+  geo: {lat: 42.25803, lng: -71.80607}
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    open: 09:00
-    close: '12:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38775'
+  - {days: [mon, tue, wed], open: '09:00', close: '12:00'}
+  external_ids: {ma-worcester-county-food-bank: '38775'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/choices-inc-choices
   name: Choices Inc Choices
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 108 Grove Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 108 Grove Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.27658
-    lng: -71.8013
+  geo: {lat: 42.27658, lng: -71.8013}
   phone: 508-455-5053
   website: https://4choices.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
@@ -692,6 +569,9 @@
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
+  - Young adults
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -703,14 +583,12 @@
   - pl
   - pt
   - ru
-  eligibility: Serves children/adolescents.
+  eligibility: Serves children/adolescents, young adults.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/church-of-pentecost-piwc-worcester-sf-8-163
   name: Church Of Pentecost (Piwc Worcester) (Sf-8-163)
   categories:
@@ -913,21 +791,19 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 19 Tacoma Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 19 Tacoma Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.30231
-    lng: -71.76613
+  geo: {lat: 42.30231, lng: -71.76613}
   phone: 508-595-1150
   website: https://www.kennedychc.org/
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Persons experiencing first-episode psychosis
   - Young adults
   - Adult women
   - Pregnant/postpartum women
@@ -936,9 +812,9 @@
   - Veterans
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
-  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -959,13 +835,11 @@
   - ru
   - tl
   - vi
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/edward-m-kennedy-community-health-center
   name: EDWARD M. KENNEDY COMMUNITY HEALTH CENTER
   categories:
@@ -985,63 +859,32 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 39 Piedmont St
-    city: Worcester
-    state: ma
-    zip: '01610'
+  address: {street: 39 Piedmont St, city: Worcester, state: ma, zip: '01610'}
   place: '2582000'
-  geo:
-    lat: 42.25817
-    lng: -71.8122
+  geo: {lat: 42.25817, lng: -71.8122}
   phone: 508-304-1501
   email: info@ebsamaritano.org
   website: https://ebsamaritano.org/
-  hours:
-  - days:
-    - tue
-    - fri
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38778'
+  external_ids: {ma-worcester-county-food-bank: '38778'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/el-buen-samaritano-food-program-lincoln
   name: El Buen Samaritano Food Program (Lincoln)
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 116 Country Club Boulevard
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 116 Country Club Boulevard, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.29883
-    lng: -71.77487
+  geo: {lat: 42.29883, lng: -71.77487}
   phone: 508-304-1501
   website: https://www.ebsamaritano.org/food-pantry
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '45698'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '45698'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/el-buen-samaritano-food-program-sf-258-194
   name: El Buen Samaritano Food Program (Sf-258-194)
   categories:
@@ -1107,28 +950,14 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 23 Coral Street
-    city: Worcester
-    state: ma
-    zip: '01604'
+  address: {street: 23 Coral Street, city: Worcester, state: ma, zip: '01604'}
   place: '2582000'
-  geo:
-    lat: 42.25613
-    lng: -71.79144
+  geo: {lat: 42.25613, lng: -71.79144}
   phone: 508-791-5555
-  hours:
-  - days:
-    - wed
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38787'
+  external_ids: {ma-worcester-county-food-bank: '38787'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/francis-a-and-jacquelyn-h-harrington-clubhouse
   name: Francis A. and Jacquelyn H. Harrington Clubhouse
   categories:
@@ -1161,31 +990,15 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 36 Wall Street
-    city: Worcester
-    state: ma
-    zip: '01604'
+  address: {street: 36 Wall Street, city: Worcester, state: ma, zip: '01604'}
   place: '2582000'
-  geo:
-    lat: 42.25846
-    lng: -71.78598
+  geo: {lat: 42.25846, lng: -71.78598}
   phone: 508-755-4362
   website: https://www.friendlyhousema.org/
-  hours:
-  - days:
-    - mon
-    - wed
-    - fri
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38790'
+  external_ids: {ma-worcester-county-food-bank: '38790'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/friendly-house-summer-sf-8-175
   name: Friendly House Summer (Sf-8-175)
   categories:
@@ -1454,32 +1267,31 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 27 Vernon Street
-    city: Worcester
-    state: ma
-    zip: '01610'
+  address: {street: 27 Vernon Street, city: Worcester, state: ma, zip: '01610'}
   place: '2582000'
-  geo:
-    lat: 42.25295
-    lng: -71.79621
+  geo: {lat: 42.25295, lng: -71.79621}
   phone: 508-459-1801
   website: https://www.lahaworc.org
   services:
   - Residential/24-hour residential
   - Long-term residential
-  - Young adults
-  - Adult men
   - Seniors or older adults
   - Veterans
-  - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
-  - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Young adults
+  - Adult men
+  - Active duty military
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -1487,9 +1299,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/helen-a-bowditch-health-center
   name: Helen A. Bowditch Health Center
   categories:
@@ -1531,35 +1341,18 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1059 Main Street
-    city: Worcester
-    state: ma
-    zip: '01603'
+  address: {street: 1059 Main Street, city: Worcester, state: ma, zip: '01603'}
   place: '2582000'
-  geo:
-    lat: 42.2451
-    lng: -71.83127
+  geo: {lat: 42.2451, lng: -71.83127}
   phone: 508-755-6403
   website: https://jeremiahsinn.com/
   hours:
-  - days:
-    - mon
-    open: 00:00
-    close: '15:30'
-  - days:
-    - tue
-    - thu
-    - fri
-    open: 09:00
-    close: '14:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38779'
+  - {days: [mon], open: '00:00', close: '15:30'}
+  - {days: [tue, thu, fri], open: '09:00', close: '14:00'}
+  external_ids: {ma-worcester-county-food-bank: '38779'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/jeremiahs-inn-inc-jeremiahs-inn
   name: Jeremiahs Inn Inc Jeremiahs Inn
   categories:
@@ -1597,68 +1390,36 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 43 John Street
-    city: Worcester
-    state: ma
-    zip: 01609
+  address: {street: 43 John Street, city: Worcester, state: ma, zip: 01609}
   place: '2582000'
-  geo:
-    lat: 42.26826
-    lng: -71.80738
+  geo: {lat: 42.26826, lng: -71.80738}
   phone: 508-753-4991
   hours:
-  - days:
-    - sat
-    open: '10:30'
-    close: '12:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38795'
+  - {days: [sat], open: '10:30', close: '12:00'}
+  external_ids: {ma-worcester-county-food-bank: '38795'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/john-street-baptist-church-food-pantry
   name: John Street Baptist Church | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 43 John Street
-    city: Worcester
-    state: ma
-    zip: 01609
+  address: {street: 43 John Street, city: Worcester, state: ma, zip: 01609}
   place: '2582000'
-  geo:
-    lat: 42.26826
-    lng: -71.80738
+  geo: {lat: 42.26826, lng: -71.80738}
   phone: 508-753-4991
-  hours:
-  - days:
-    - sat
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38780'
+  external_ids: {ma-worcester-county-food-bank: '38780'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/lake-avenue-recovery-llc
   name: Lake Avenue Recovery LLC
   categories:
   - su-treatment
-  address:
-    street: 425 Lake Avenue North
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 425 Lake Avenue North, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.24892
-    lng: -71.74923
+  geo: {lat: 42.24892, lng: -71.74923}
   phone: 508-794-4400
   website: https://www.lakeaverecovery.com
   services:
@@ -1676,13 +1437,16 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/learning-first-public-charter-school-sf-258-201
   name: Learning First Public Charter School (Sf-258-201)
   categories:
@@ -1711,28 +1475,14 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 759 Main Street
-    city: Leicester
-    state: ma
-    zip: '01524'
+  address: {street: 759 Main Street, city: Leicester, state: ma, zip: '01524'}
   place: '2582000'
-  geo:
-    lat: 42.24569
-    lng: -71.89671
+  geo: {lat: 42.24569, lng: -71.89671}
   phone: 508-859-8083
-  hours:
-  - days:
-    - tue
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38818'
+  external_ids: {ma-worcester-county-food-bank: '38818'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/lincoln-village-community-center-sf-8-034
   name: Lincoln Village Community Center (Sf-8-034)
   categories:
@@ -1760,52 +1510,34 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: P.O. Box 3490
-    city: Worcester
-    state: ma
-    zip: '01613'
+  address: {street: P.O. Box 3490, city: Worcester, state: ma, zip: '01613'}
   place: '2582000'
   phone: 508-471-5868
   website: https://safeexitinitiative.org/
   services:
   - Residential/24-hour residential
+  - Long-term residential
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
-  eligibility: Serves young adults, adults, seniors.
+  - Adult women
+  eligibility: Serves young adults, adults, seniors; women only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/loaves-and-fishes-food-pantry-food-pantry
   name: Loaves and Fishes Food Pantry | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 140 Shore Dr
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 140 Shore Dr, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.30522
-    lng: -71.81806
-  hours:
-  - days:
-    - sat
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38781'
+  geo: {lat: 42.30522, lng: -71.81806}
+  external_ids: {ma-worcester-county-food-bank: '38781'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/logan-field-park-sf-258-040
   name: Logan Field Park (Sf-258-040)
   categories:
@@ -1857,19 +1589,15 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 324 Clark Street
-    city: Worcester
-    state: ma
-    zip: '01606'
+  address: {street: 324 Clark Street, city: Worcester, state: ma, zip: '01606'}
   place: '2582000'
-  geo:
-    lat: 42.31182
-    lng: -71.77489
+  geo: {lat: 42.31182, lng: -71.77489}
   phone: 508-791-4976 x1253
   website: https://www.mentorsouthbay.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -1883,17 +1611,20 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
   - ht
+  - pt
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/mill-swan-a-b
   name: Mill Swan A & B
   categories:
@@ -1920,32 +1651,16 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1 River St
-    city: Millbury
-    state: ma
-    zip: '01535'
+  address: {street: 1 River St, city: Millbury, state: ma, zip: '01535'}
   place: '2582000'
-  geo:
-    lat: 42.1895
-    lng: -71.76505
+  geo: {lat: 42.1895, lng: -71.76505}
   phone: 508-865-9154
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '45252'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '45252'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/millbury-st
   name: Millbury St.
   categories:
@@ -1972,71 +1687,54 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 10 Winthrop Street
-    city: Worcester
-    state: ma
-    zip: '01604'
+  address: {street: 10 Winthrop Street, city: Worcester, state: ma, zip: '01604'}
   place: '2582000'
-  geo:
-    lat: 42.24952
-    lng: -71.79388
+  geo: {lat: 42.24952, lng: -71.79388}
   phone: 508-752-4665
   website: https://www.multiculturalwellness.org
   services:
   - Outpatient
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Clients with co-occurring mental and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced intimate partner violence, domestic violence
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult men
   - Clients who have experienced trauma
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - ar
+  - ht
+  - fr
+  - pt
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/mustard-seed-food-pantry
   name: Mustard Seed | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 93 Piedmont Street
-    city: Worcester
-    state: ma
-    zip: 01609
+  address: {street: 93 Piedmont Street, city: Worcester, state: ma, zip: 01609}
   place: '2582000'
-  geo:
-    lat: 42.26172
-    lng: -71.81262
+  geo: {lat: 42.26172, lng: -71.81262}
   phone: 508-754-7098
   website: http://mustardseedcw.org
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '43398'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '43398'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/mustard-seed-sf-8-156
   name: Mustard Seed (Sf-8-156)
   categories:
@@ -2087,20 +1785,17 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 33 Waldo Street
-    city: Worcester
-    state: ma
-    zip: 01608
+  address: {street: 33 Waldo Street, city: Worcester, state: ma, zip: 01608}
   place: '2582000'
-  geo:
-    lat: 42.26504
-    lng: -71.80005
+  geo: {lat: 42.26504, lng: -71.80005}
   phone: 508-762-9533
   website: https://www.newhopebehavioral.net/
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -2113,19 +1808,30 @@
   - Clients who have experienced trauma
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
   - ar
   - ht
   - fr
+  - pt
+  - vi
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/norrback-avenue-school-hlth-ctr
   name: NORRBACK AVENUE SCHOOL HLTH CTR
   categories:
@@ -2182,20 +1888,17 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 359 Main Street
-    city: Worcester
-    state: ma
-    zip: 01608
+  address: {street: 359 Main Street, city: Worcester, state: ma, zip: 01608}
   place: '2582000'
-  geo:
-    lat: 42.2651
-    lng: -71.80132
+  geo: {lat: 42.2651, lng: -71.80132}
   phone: 508-203-6770
   website: https://nulifebehavioralhealth.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Veterans
   - Active duty military
@@ -2208,40 +1911,30 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/orthodox-food-center-food-pantry
   name: Orthodox Food Center | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 102 Russell Street
-    city: Worcester
-    state: ma
-    zip: 01609
+  address: {street: 102 Russell Street, city: Worcester, state: ma, zip: 01609}
   place: '2582000'
-  geo:
-    lat: 42.26658
-    lng: -71.81463
+  geo: {lat: 42.26658, lng: -71.81463}
   phone: 508-841-5287
-  hours:
-  - days:
-    - sat
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38784'
+  external_ids: {ma-worcester-county-food-bank: '38784'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/our-lady-of-loreto-sf-8-108
   name: Our Lady Of Loreto (Sf-8-108)
   categories:
@@ -2269,34 +1962,18 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 237 Millbury Street
-    city: Worcester
-    state: ma
-    zip: '01610'
+  address: {street: 237 Millbury Street, city: Worcester, state: ma, zip: '01610'}
   place: '2582000'
-  geo:
-    lat: 42.24954
-    lng: -71.80078
+  geo: {lat: 42.24954, lng: -71.80078}
   phone: 508-755-1228
   website: http://www.pernetfamilyhealth.org
   hours:
-  - days:
-    - mon
-    open: '13:00'
-    close: '15:30'
-  - days:
-    - tue
-    - wed
-    open: '11:00'
-    close: '15:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38785'
+  - {days: [mon], open: '13:00', close: '15:30'}
+  - {days: [tue, wed], open: '11:00', close: '15:00'}
+  external_ids: {ma-worcester-county-food-bank: '38785'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/plantation-street-va-clinic
   name: Plantation Street VA Clinic
   categories: &id001
@@ -2388,71 +2065,55 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 200 Greenwood Street
-    city: Worcester
-    state: ma
-    zip: '01607'
+  address: {street: 200 Greenwood Street, city: Worcester, state: ma, zip: '01607'}
   place: '2582000'
-  geo:
-    lat: 42.23147
-    lng: -71.79418
+  geo: {lat: 42.23147, lng: -71.79418}
   phone: 508-755-7481
   hours:
-  - days:
-    - fri
-    open: 09:30
-    close: '11:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38786'
+  - {days: [fri], open: '09:30', close: '11:00'}
+  external_ids: {ma-worcester-county-food-bank: '38786'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/renewal-integrative-psychotherapies
   name: Renewal Integrative Psychotherapies
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 90 Madison Street
-    city: Worcester
-    state: ma
-    zip: 01608
+  address: {street: 90 Madison Street, city: Worcester, state: ma, zip: 01608}
   place: '2582000'
-  geo:
-    lat: 42.2583
-    lng: -71.8019
+  geo: {lat: 42.2583, lng: -71.8019}
   phone: 774-530-6363
   website: https://www.ripsy.net
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
+  - Seniors or older adults
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adolescents
   - Adult women
   - Pregnant/postpartum women
   - Adult men
-  - Seniors or older adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
   - ht
   - pt
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/roosevelt-school-health-center
   name: ROOSEVELT SCHOOL HEALTH CENTER
   categories:
@@ -2472,47 +2133,28 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 640 Main Street
-    city: Worcester
-    state: ma
-    zip: 01608
+  address: {street: 640 Main Street, city: Worcester, state: ma, zip: 01608}
   place: '2582000'
-  geo:
-    lat: 42.25992
-    lng: -71.80498
+  geo: {lat: 42.25992, lng: -71.80498}
   phone: 508-756-7191
-  hours:
-  - days:
-    - wed
-    - thu
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38789'
+  external_ids: {ma-worcester-county-food-bank: '38789'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/savida-health-worcester
   name: SaVida Health Worcester
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 299 Lincoln Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 299 Lincoln Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.28671
-    lng: -71.78978
+  geo: {lat: 42.28671, lng: -71.78978}
   phone: 508-890-0990
   website: https://www.savidahealth.com
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Veterans
   - Clients with co-occurring mental and substance use disorders
@@ -2520,13 +2162,14 @@
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/sever-square-apartments-sf-8-107-term-07-01-2026
   name: 'Sever Square Apartments (Sf-8-107) (Term: 07/01/2026)'
   categories:
@@ -2568,49 +2211,25 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 47 Camp Street
-    city: Worcester
-    state: ma
-    zip: '01603'
+  address: {street: 47 Camp Street, city: Worcester, state: ma, zip: '01603'}
   place: '2582000'
-  geo:
-    lat: 42.24247
-    lng: -71.81667
+  geo: {lat: 42.24247, lng: -71.81667}
   phone: 508-757-8344
   hours:
-  - days:
-    - mon
-    - tue
-    - thu
-    - fri
-    open: 09:30
-    close: '13:30'
-  - days:
-    - wed
-    open: '11:30'
-    close: '13:30'
-  external_ids:
-    ma-worcester-county-food-bank: '38738'
+  - {days: [mon, tue, thu, fri], open: '09:30', close: '13:30'}
+  - {days: [wed], open: '11:30', close: '13:30'}
+  external_ids: {ma-worcester-county-food-bank: '38738'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/spectrum-health-systems-inc-main-street
   name: Spectrum Health Systems Inc Main Street
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1023 Main Street
-    city: Worcester
-    state: ma
-    zip: '01603'
+  address: {street: 1023 Main Street, city: Worcester, state: ma, zip: '01603'}
   place: '2582000'
-  geo:
-    lat: 42.24669
-    lng: -71.82826
+  geo: {lat: 42.24669, lng: -71.82826}
   phone: 508-797-6100
   website: https://www.spectrumhealthsystems.org
   services:
@@ -2628,26 +2247,23 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/spectrum-health-systems-inc-outpatient-services
   name: Spectrum Health Systems Inc Outpatient Services
   categories:
   - su-treatment
-  address:
-    street: 585 Lincoln Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 585 Lincoln Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.29628
-    lng: -71.76895
+  geo: {lat: 42.29628, lng: -71.76895}
   phone: 508-854-3320
   website: https://www.spectrumhealthsystems.org
   services:
@@ -2665,6 +2281,11 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -2672,148 +2293,78 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/st-annes-human-services-food-pantry
   name: St. Anne’s Human Services | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 130 Boston Turnpike
-    city: Shrewsbury
-    state: ma
-    zip: '01545'
+  address: {street: 130 Boston Turnpike, city: Shrewsbury, state: ma, zip: '01545'}
   place: '2582000'
-  geo:
-    lat: 42.27386
-    lng: -71.74845
+  geo: {lat: 42.27386, lng: -71.74845}
   phone: 508-799-4169
-  external_ids:
-    ma-worcester-county-food-bank: '38762'
+  external_ids: {ma-worcester-county-food-bank: '38762'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/st-anthonys-pantry-food-pantry
   name: St. Anthony’s Pantry | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 596 Cambridge Street
-    city: Worcester
-    state: ma
-    zip: '01610'
+  address: {street: 596 Cambridge Street, city: Worcester, state: ma, zip: '01610'}
   place: '2582000'
-  geo:
-    lat: 42.24461
-    lng: -71.8067
+  geo: {lat: 42.24461, lng: -71.8067}
   phone: 508-753-2555
   hours:
-  - days:
-    - thu
-    open: 09:30
-    close: '14:30'
-  - days:
-    - sat
-    open: '10:00'
-    close: '13:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38740'
+  - {days: [thu], open: '09:30', close: '14:30'}
+  - {days: [sat], open: '10:00', close: '13:00'}
+  external_ids: {ma-worcester-county-food-bank: '38740'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/st-brigid-food-pantry
   name: St. Brigid | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 59 North Main Street
-    city: Millbury
-    state: ma
-    zip: '01527'
+  address: {street: 59 North Main Street, city: Millbury, state: ma, zip: '01527'}
   place: '2582000'
-  geo:
-    lat: 42.19484
-    lng: -71.76274
+  geo: {lat: 42.19484, lng: -71.76274}
   phone: 774-276-8915
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '40425'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '40425'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/st-oscar-romero-food-pantry
   name: St. Oscar Romero | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 19 Chatham Street
-    city: Worcester
-    state: ma
-    zip: 01609
+  address: {street: 19 Chatham Street, city: Worcester, state: ma, zip: 01609}
   place: '2582000'
-  geo:
-    lat: 42.26162
-    lng: -71.80415
-  hours:
-  - days:
-    - tue
-    - thu
-    - sat
-    open: 00:00
-    close: 00:00
-  external_ids:
-    ma-worcester-county-food-bank: '38788'
+  geo: {lat: 42.26162, lng: -71.80415}
+  external_ids: {ma-worcester-county-food-bank: '38788'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/st-peters-church-food-pantry
   name: St. Peter’s Church | Food Pantry
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 929 Main Street
-    city: Worcester
-    state: ma
-    zip: '01610'
+  address: {street: 929 Main Street, city: Worcester, state: ma, zip: '01610'}
   place: '2582000'
-  geo:
-    lat: 42.25066
-    lng: -71.82052
+  geo: {lat: 42.25066, lng: -71.82052}
   phone: 508-752-4674
   hours:
-  - days:
-    - wed
-    open: 09:00
-    close: '12:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38741'
+  - {days: [wed], open: '09:00', close: '12:00'}
+  external_ids: {ma-worcester-county-food-bank: '38741'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/stratton-hill-park-apartments-sf-8-007-term-07-0
   name: 'Stratton Hill Park Apartments (Sf-8-007) (Term: 07/01/2026)'
   categories:
@@ -2890,19 +2441,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1369 Grafton Street
-    city: Worcester
-    state: ma
-    zip: '01604'
+  address: {street: 1369 Grafton Street, city: Worcester, state: ma, zip: '01604'}
   place: '2582000'
-  geo:
-    lat: 42.23521
-    lng: -71.74733
+  geo: {lat: 42.23521, lng: -71.74733}
   phone: 833-616-1093
   website: https://havendetoxnow.com/locations/detox-massachusetts
   services:
   - Residential/24-hour residential
+  - Residential detoxification
+  - Short-term residential
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -2915,6 +2462,13 @@
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -2923,9 +2477,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/the-salvation-army-family-store-and-adult-rehabi
   name: The Salvation Army - Family Store and Adult Rehabilitation Center
   categories:
@@ -2997,33 +2549,17 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 100 Grove Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 100 Grove Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.2761
-    lng: -71.80084
+  geo: {lat: 42.2761, lng: -71.80084}
   phone: 508-485-4227
   website: https://www.icanthrive.org/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '46041'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '46041'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/tlk-summer-sports-clinic-at-the-cage-sf-258-182
   name: 'Tlk Summer Sports Clinic At The Cage (Sf-258-182) (Term: 06/23/2026)'
   categories:
@@ -3197,39 +2733,23 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 69 Grove Street
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {street: 69 Grove Street, city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
-  geo:
-    lat: 42.27394
-    lng: -71.80061
+  geo: {lat: 42.27394, lng: -71.80061}
   website: https://www.veteransinc.org/
   hours:
-  - days:
-    - thu
-    open: '10:00'
-    close: '14:00'
-  external_ids:
-    ma-worcester-county-food-bank: '38742'
+  - {days: [thu], open: '10:00', close: '14:00'}
+  external_ids: {ma-worcester-county-food-bank: '38742'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/veterans-inc-rrs-coe-womens-program
   name: Veterans Inc RRS COE Womens Program
   categories:
   - su-treatment
-  address:
-    city: Worcester
-    state: ma
-    zip: '01610'
+  address: {city: Worcester, state: ma, zip: '01610'}
   place: '2582000'
   phone: 508-791-1213
-  website: https://
   services:
   - Residential/24-hour residential
   - Long-term residential
@@ -3245,6 +2765,7 @@
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -3252,17 +2773,12 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/veterans-inc-rrs-grove
   name: Veterans Inc RRS Grove
   categories:
   - su-treatment
-  address:
-    city: Worcester
-    state: ma
-    zip: '01605'
+  address: {city: Worcester, state: ma, zip: '01605'}
   place: '2582000'
   phone: 800-482-2565
   website: https://www.recoverindependence.org
@@ -3281,6 +2797,7 @@
   - Clients who have experienced trauma
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -3288,29 +2805,38 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/washburn-house-outpatient-services
   name: Washburn House Outpatient Services
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1329 Main Street
-    city: Worcester
-    state: ma
-    zip: '01603'
+  address: {street: 1329 Main Street, city: Worcester, state: ma, zip: '01603'}
   place: '2582000'
-  geo:
-    lat: 42.24151
-    lng: -71.84817
+  geo: {lat: 42.24151, lng: -71.84817}
   phone: 508-834-8599
   website: https://www.washburnhouse.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -3318,9 +2844,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/wavvz-new-age-creative-lab-sf-8-168
   name: Wavvz New Age Creative Lab (Sf-8-168)
   categories:
@@ -3808,34 +3332,18 @@
   org: ma/worcester-county-food-bank
   categories:
   - food-pantry
-  address:
-    street: 55 Illinois Street
-    city: Worcester
-    state: ma
-    zip: '01610'
+  address: {street: 55 Illinois Street, city: Worcester, state: ma, zip: '01610'}
   place: '2582000'
-  geo:
-    lat: 42.24627
-    lng: -71.82021
+  geo: {lat: 42.24627, lng: -71.82021}
   phone: 508-754-4539
   email: yeswecare1@outlook.com
   website: https://www.yeswecarema.org/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 09:00
-    close: '17:00'
-  external_ids:
-    ma-worcester-county-food-bank: '41802'
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '17:00'}
+  external_ids: {ma-worcester-county-food-bank: '41802'}
   sources:
   - foodbank/ma-worcester-county-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/youth-grow-sf-8-040
   name: Youth Grow (Sf-8-040)
   categories:
@@ -3863,34 +3371,36 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 135 Gold Star Boulevard
-    city: Worcester
-    state: ma
-    zip: '01606'
+  address: {street: 135 Gold Star Boulevard, city: Worcester, state: ma, zip: '01606'}
   place: '2582000'
-  geo:
-    lat: 42.29369
-    lng: -71.80312
+  geo: {lat: 42.29369, lng: -71.80312}
   phone: 508-459-6400
   website: https://www.sevenhills.org/cfbh
   services:
   - Outpatient
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
+  - ar
+  - fr
+  - pl
+  - pt
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/worcester/youthconnect-friendly-house-sf-8-028
   name: Youthconnect/Friendly House (Sf-8-028)
   categories:

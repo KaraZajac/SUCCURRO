@@ -32,7 +32,8 @@
 # verify (api|scrape verified-method stamp). Optional: sweep {box:[latmin,latmax,
 # lngmin,lngmax], step, max_results, radius} for page-capped wpsl; fields/oid for
 # arcgis; state_field where the feed is multi-state; parser for custom; ua: browser;
-# keep (category allowlist); notes.
+# keep (category allowlist); center (a map position, for wpsl without a sweep and
+# slp); moved (why the bank is no longer read; its listings stay); notes.
 
 # --- WP Store Locator (wpsl) -------------------------------------------------
 - id: me-good-shepherd-food-bank
@@ -43,6 +44,7 @@
   endpoint: https://www.gsfb.org/wp-admin/admin-ajax.php
   url: https://www.gsfb.org/get-help/
   floor: 300
+  center: [45.2869936, -69.5011619]
 - id: ma-food-bank-of-western-massachusetts
   org: ma/food-bank-of-western-massachusetts
   name: Food Bank of Western Massachusetts
@@ -51,6 +53,7 @@
   endpoint: https://www.foodbankwma.org/wp-admin/admin-ajax.php
   url: https://www.foodbankwma.org/get-help/food-pantry-meal-program-schedule/
   floor: 120
+  center: [42.1753663, -72.5737187]
 - id: ma-worcester-county-food-bank
   org: ma/worcester-county-food-bank
   name: Worcester County Food Bank
@@ -59,6 +62,7 @@
   endpoint: https://foodbank.org/wp-admin/admin-ajax.php
   url: https://foodbank.org/find-food/
   floor: 40
+  center: [42.262593, -71.802293]
 - id: ga-second-harvest-of-coastal-georgia
   org: ga/second-harvest-of-coastal-georgia
   name: Second Harvest of Coastal Georgia
@@ -67,6 +71,7 @@
   endpoint: https://helpendhunger.org/wp-admin/admin-ajax.php
   url: https://helpendhunger.org/find-food/
   floor: 100
+  moved: to Vivery in autumn 2026, and its terms forbid scraping (DATA-RIGHTS)
 - id: ga-feeding-the-valley-food-bank
   org: ga/feeding-the-valley-food-bank
   name: Feeding the Valley Food Bank
@@ -75,6 +80,7 @@
   endpoint: https://feedingthevalley.org/wp-admin/admin-ajax.php
   url: https://feedingthevalley.org/locate-a-food-pantry-near-you/
   floor: 50
+  center: [32.4672737, -84.9920268]
 - id: la-food-bank-of-northeast-louisiana
   org: la/food-bank-of-northeast-louisiana
   name: Food Bank of Northeast Louisiana
@@ -83,6 +89,7 @@
   endpoint: https://www.foodbanknela.org/wp-admin/admin-ajax.php
   url: https://www.foodbanknela.org/find-food/
   floor: 20
+  center: [32.5093109, -92.1193012]
 - id: ca-los-angeles-regional-food-bank
   org: ca/los-angeles-regional-food-bank
   name: Los Angeles Regional Food Bank
@@ -132,15 +139,6 @@
   url: https://shfblv.org/find-food/
   floor: 60
   sweep: {box: [40.4, 41.6, -76.3, -74.9], step: 0.4, max_results: 100, radius: 50}
-- id: ri-rhode-island-community-food-bank
-  org: ri/rhode-island-community-food-bank
-  name: Rhode Island Community Food Bank
-  state: ri
-  platform: wpsl
-  endpoint: https://rifoodbank.org/wp-admin/admin-ajax.php
-  url: https://rifoodbank.org/find-food/
-  floor: 80
-  sweep: {box: [41.3, 42.05, -71.95, -71.1], step: 0.3, max_results: 100, radius: 30}
 - id: ny-regional-food-bank-of-northeastern-new-york
   org: ny/regional-food-bank-of-northeastern-new-york
   name: Regional Food Bank of Northeastern New York
@@ -320,6 +318,7 @@
   url: https://www.feedmorewny.org/programs-services/find-food/pantry-locator/
   floor: 80
   center: [42.9, -78.85]
+  moved: to Vivery in autumn 2026, and its terms forbid scraping (DATA-RIGHTS)
 
 # --- Storepoint ----------------------------------------------------------------
 - id: ne-food-bank-for-the-heartland
@@ -580,26 +579,6 @@
   endpoint: https://smfoodbank.org/getfood/findfood/
   url: https://smfoodbank.org/getfood/findfood/
   floor: 90
-- id: oh-mid-ohio-food-collective
-  org: oh/mid-ohio-food-collective
-  name: Mid-Ohio Food Collective
-  state: oh
-  platform: custom
-  parser: mofc
-  endpoint: https://mofc.org/get-help/
-  url: https://mofc.org/get-help/
-  floor: 4
-  notes: Mid-Ohio Market sites only; partner-agency finder is not statically reachable
-- id: wv-mountaineer-food-bank
-  org: wv/mountaineer-food-bank
-  name: Mountaineer Food Bank
-  state: wv
-  platform: custom
-  parser: mountaineer
-  endpoint: https://www.mountaineerfoodbank.org/mobilepantry
-  url: https://www.mountaineerfoodbank.org/mobilepantry
-  floor: 20
-  notes: mobile pantry stops (monthly schedule); the pantry directory needs headless Wix
 
 # --- 2026-07 headless-capture pass additions ----------------------------------
 # Survey "needs-headless" banks converted after a chromium XHR-capture pass;
@@ -674,7 +653,7 @@
   name: Akron-Canton Regional Foodbank
   state: oh
   platform: freshtrak
-  endpoint: https://pantry-finder-api.freshtrak.com/api/agencies
+  endpoint: https://pantry-finder-api-prod.freshtrak.com/api/agencies
   url: https://www.akroncantonfoodbank.org/find-help
   floor: 50
   zips: ['44305', '44702', '44266', '44256', '44691', '44654', '44663', '44615']
@@ -685,12 +664,24 @@
   name: SE Ohio Foodbank
   state: oh
   platform: freshtrak
-  endpoint: https://pantry-finder-api.freshtrak.com/api/agencies
+  endpoint: https://pantry-finder-api-prod.freshtrak.com/api/agencies
   url: https://hapcap.org/food/
   floor: 12
   zips: ['45701', '43138', '43764', '43756', '45750', '45769', '45631', '45638', '45640', '45651']
   distance: 30
   zip_prefixes: ['431', '437', '456', '457']
+- id: oh-mid-ohio-food-collective    # after se-ohio, which it shares ZIP prefixes with
+  org: oh/mid-ohio-food-collective
+  name: Mid-Ohio Food Collective
+  state: oh
+  platform: freshtrak
+  endpoint: https://pantry-finder-api-prod.freshtrak.com/api/agencies
+  url: https://mofc.org/get-involved/find-food/
+  floor: 100
+  zips: ['43215', '43015', '43302', '43338', '43050', '43055', '43130', '43140', '43040', '43113',
+         '43160', '45601', '43812', '43701', '43725', '43724', '43793', '43950', '43907', '43952']
+  distance: 30
+  zip_prefixes: ['430', '431', '432', '433', '437', '438', '439']
 
 # --- The Events Calendar venues REST (mobile-pantry / partner-site venues) ----
 - id: mi-food-gatherers
@@ -712,6 +703,16 @@
   type_text: mobile pantry stop
   notes: mobile-pantry stop venues only; the partner-pantry network map on the
     Duda main site exposes no data endpoint
+- id: wv-mountaineer-food-bank
+  org: wv/mountaineer-food-bank
+  name: Mountaineer Food Bank
+  state: wv
+  platform: tribevenues
+  endpoint: https://mountaineerfoodbank.org/wp-json/tribe/events/v1/venues
+  url: https://mountaineerfoodbank.org/food-pantries/
+  floor: 20
+  type_text: mobile pantry stop
+  notes: mobile pantry stops only; the site has no list of partner pantries
 
 # --- per-bank custom parsers (2026-07 pass) -----------------------------------
 - id: ca-second-harvest-of-silicon-valley
@@ -799,9 +800,17 @@
   endpoint: https://foodlocator.sfmfoodbank.org
   url: https://foodlocator.sfmfoodbank.org/
   floor: 40
-  counties: [sf, marin]
-  notes: Laravel XSRF cookie + POST /resource per county; neighborhood grocery
-    network pantries only
+  notes: neighborhood pantries and emergency food boxes
+- id: ri-rhode-island-community-food-bank
+  org: ri/rhode-island-community-food-bank
+  name: Rhode Island Community Food Bank
+  state: ri
+  platform: custom
+  parser: ricfb
+  endpoint: https://rifoodbank.org/find-food/
+  url: https://rifoodbank.org/find-food/
+  floor: 80
+  notes: monthly PDF; the map beside it is BatchGeo, which refuses automated clients
 - id: mo-southeast-missouri-food-bank
   org: mo/southeast-missouri-food-bank
   name: Southeast Missouri Food Bank

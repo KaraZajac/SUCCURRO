@@ -30,7 +30,7 @@ from html import unescape
 from urllib.parse import unquote
 
 from .bmlt import norm_state
-from .emit import Places, keep_upstream_ids, replace_records, today, write_source
+from .emit import Places, replace_records, today, write_source
 from .util import BROWSER_UA, Flow, SOURCES, fetch, slugify
 
 SITEMAP = "https://meetings.smartrecovery.org/sitemap.xml"
@@ -316,7 +316,6 @@ def main(argv):
     records = crawl(ids, cache_dir, places, source_id, force, brand=BRAND)
     if len(records) < 800:
         raise SystemExit(f"smart: only {len(records)} US meetings — expected 800+; aborting")
-    keep_upstream_ids("meetings", source_id, "smart", records)
     replace_records("meetings", source_id, records)
 
 

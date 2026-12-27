@@ -1,18 +1,16 @@
 - id: oh/bladensburg/mid-ohio-market-center-of-hope
-  name: Mid-Ohio Market Center of Hope
+  name: Mid-Ohio Market at Center of Hope
   org: oh/mid-ohio-food-collective
   categories:
   - food-pantry
-  address:
-    street: 25821 New Guilford Road
-    city: Bladensburg
-    state: oh
-    zip: '43005'
+  address: {street: 25821 New Guilford Rd, city: Bladensburg, state: oh, zip: '43005'}
   place: '3906740'
+  geo: {lat: 40.28433, lng: -82.2863}
   phone: 740-200-0689
+  hours:
+  - {days: [tue, thu], open: '10:00', close: '12:00'}
+  - {days: [tue], open: '17:00', close: '19:00'}
+  external_ids: {oh-mid-ohio-food-collective: '3411'}
   sources:
   - foodbank/oh-mid-ohio-food-collective
-  verified:
-    'on': '2026-11-05'
-    method: scrape
-  geo: {lat: 40.28463, lng: -82.28501}
+  verified: {'on': '2026-12-27', method: api}

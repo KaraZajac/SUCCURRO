@@ -80,32 +80,40 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 441 Putnam Avenue
-    city: Zanesville
-    state: oh
-    zip: '43701'
+  address: {street: 441 Putnam Avenue, city: Zanesville, state: oh, zip: '43701'}
   place: '3988084'
-  geo:
-    lat: 39.93207
-    lng: -82.00757
+  geo: {lat: 39.93207, lng: -82.00757}
   phone: 855-692-7247
   website: https://www.crbhs.org
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -114,9 +122,34 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/zanesville/christ-s-table
+  name: Christ's Table
+  org: oh/mid-ohio-food-collective
+  categories:
+  - meal-program
+  address: {street: 28 S 6TH ST, city: ZANESVILLE, state: oh, zip: '43701'}
+  place: '3988084'
+  geo: {lat: 39.93926, lng: -82.00509}
+  external_ids: {oh-mid-ohio-food-collective: '3558'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/zanesville/coburn-umc-food-pantry
+  name: Coburn UMC Food Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 3618 MAPLE AVE, city: ZANESVILLE, state: oh, zip: '43701'}
+  place: '3988084'
+  geo: {lat: 39.99051, lng: -82.02269}
+  phone: 740-454-0186
+  hours:
+  - {days: [wed], open: '09:30', close: '15:00'}
+  external_ids: {oh-mid-ohio-food-collective: '1279'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/durban-dr-head-start
   name: Durban Dr Head Start
   categories:
@@ -143,54 +176,62 @@
   org: oh/se-ohio-foodbank
   categories:
   - food-pantry
-  address:
-    street: 221 STILLWELL ST
-    city: ZANESVILLE
-    state: oh
-    zip: '43701'
+  address: {street: 221 STILLWELL ST, city: ZANESVILLE, state: oh, zip: '43701'}
   place: '3988084'
-  geo:
-    lat: 39.93576
-    lng: -82.00142
+  geo: {lat: 39.93604, lng: -82.00135}
   phone: 740-452-7519
-  external_ids:
-    oh-se-ohio-foodbank: '577'
+  hours:
+  - {days: [mon, tue, thu], open: '09:00', close: '11:45'}
+  - {days: [mon, tue, thu], open: '13:00', close: '15:00'}
+  external_ids: {oh-se-ohio-foodbank: '577'}
   sources:
   - foodbank/oh-se-ohio-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/zanesville/fellowship-of-christ-community-kitchen
+  name: Fellowship of Christ Community Kitchen
+  org: oh/mid-ohio-food-collective
+  categories:
+  - meal-program
+  address: {street: 40 N 6TH ST, city: ZANESVILLE, state: oh, zip: '43701'}
+  place: '3988084'
+  geo: {lat: 39.9411, lng: -82.00501}
+  hours:
+  - {days: [sun], open: '16:00', close: '17:30'}
+  external_ids: {oh-mid-ohio-food-collective: '3570'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/genesis-healthcare-system
   name: Genesis Healthcare System
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2951 Maple Avenue
-    city: Zanesville
-    state: oh
-    zip: '43701'
+  address: {street: 2951 Maple Avenue, city: Zanesville, state: oh, zip: '43701'}
   place: '3988084'
-  geo:
-    lat: 39.97477
-    lng: -82.01801
+  geo: {lat: 39.97477, lng: -82.01801}
   phone: 740-454-4021
   website: https://www.genesishcs.org/
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/grab-and-go-adams-lane
   name: Grab And Go Adams Lane
   categories:
@@ -630,25 +671,34 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/zanesville/mt-sterling-umc
+  name: Mt Sterling UMC
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 8185 Hopewell National Rd, city: ZANESVILLE, state: oh, zip: '43701'}
+  place: '3988084'
+  geo: {lat: 39.95684, lng: -82.14538}
+  phone: 740-454-8674
+  external_ids: {oh-mid-ohio-food-collective: '5025'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/muskingum-behavioral-health
   name: Muskingum Behavioral Health
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1127 West Main Street
-    city: Zanesville
-    state: oh
-    zip: '43701'
+  address: {street: 1127 West Main Street, city: Zanesville, state: oh, zip: '43701'}
   place: '3988084'
-  geo:
-    lat: 39.94007
-    lng: -82.01971
+  geo: {lat: 39.94007, lng: -82.01971}
   phone: 740-454-1266
   website: https://bhchoices.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -657,14 +707,20 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Active duty military
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/muskingum-economic-opportunity-action-group
   name: Muskingum Economic Opportunity Action Group
   categories:
@@ -855,42 +911,53 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/zanesville/north-terrace-food-pantry
+  name: North Terrace Food Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 1420 BRANDYWINE BLVD, city: ZANESVILLE, state: oh, zip: '43701'}
+  place: '3988084'
+  geo: {lat: 39.98628, lng: -82.03087}
+  hours:
+  - {days: [wed], open: '16:00', close: '18:00'}
+  external_ids: {oh-mid-ohio-food-collective: '1851'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/zanesville/salvation-army-zanesville-hot-meals
+  name: Salvation Army Zanesville Hot Meals
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 515 PUTNAM AVE, city: ZANESVILLE, state: oh, zip: '43701'}
+  place: '3988084'
+  geo: {lat: 39.93115, lng: -82.0073}
+  external_ids: {oh-mid-ohio-food-collective: '3569'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/south-zanesville-umc-food-pantry
   name: South Zanesville UMC Food Pantry
   org: oh/se-ohio-foodbank
   categories:
   - food-pantry
-  address:
-    street: 53 E MAIN ST
-    city: ZANESVILLE
-    state: oh
-    zip: '43701'
+  address: {street: 53 E MAIN ST, city: ZANESVILLE, state: oh, zip: '43701'}
   place: '3988084'
-  geo:
-    lat: 39.90321
-    lng: -82.01626
+  geo: {lat: 39.90309, lng: -82.01711}
   phone: 740-452-2457
-  external_ids:
-    oh-se-ohio-foodbank: '1891'
+  external_ids: {oh-se-ohio-foodbank: '1891'}
   sources:
   - foodbank/oh-se-ohio-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/spero-health
   name: Spero Health
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 833 James Street
-    city: Zanesville
-    state: oh
-    zip: '43701'
+  address: {street: 833 James Street, city: Zanesville, state: oh, zip: '43701'}
   place: '3988084'
-  geo:
-    lat: 39.97717
-    lng: -82.01423
+  geo: {lat: 39.97717, lng: -82.01423}
   phone: 740-297-8859
   website: https://www.sperohealth.com
   services:
@@ -908,36 +975,38 @@
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/zanesville/trulight-ministries
+  name: Trulight Ministries
+  org: oh/mid-ohio-food-collective
+  categories:
+  - meal-program
+  address: {street: 807 Putnam Ave, city: ZANESVILLE, state: oh, zip: '43701'}
+  place: '3988084'
+  geo: {lat: 39.92632, lng: -82.00706}
+  external_ids: {oh-mid-ohio-food-collective: '5202'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/we-care-food-pantry
   name: We Care Food Pantry
   org: oh/se-ohio-foodbank
   categories:
   - food-pantry
-  address:
-    street: 535 MUNSON AVE
-    city: ZANESVILLE
-    state: oh
-    zip: '43701'
+  address: {street: 535 MUNSON AVE, city: ZANESVILLE, state: oh, zip: '43701'}
   place: '3988084'
-  geo:
-    lat: 39.93173
-    lng: -82.01763
+  geo: {lat: 39.93166, lng: -82.01738}
   phone: 740-452-8478
-  external_ids:
-    oh-se-ohio-foodbank: '1507'
+  external_ids: {oh-se-ohio-foodbank: '1507'}
   sources:
   - foodbank/oh-se-ohio-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/zanesville/zanesville-corps
   name: Zanesville Corps
   categories:

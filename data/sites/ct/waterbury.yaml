@@ -264,26 +264,23 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 80 Prospect Street
-    city: Waterbury
-    state: ct
-    zip: '06702'
+  address: {street: 80 Prospect Street, city: Waterbury, state: ct, zip: '06702'}
   place: 0980000
-  geo:
-    lat: 41.55877
-    lng: -73.04005
+  geo: {lat: 41.55877, lng: -73.04005}
   phone: 860-567-9423 x1350
   website: https://www.cjrimpact.org
   services:
   - Outpatient
   - Residential/24-hour residential
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
   languages:
   - en
   - es
@@ -291,9 +288,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/community-health-center-of-waterbury
   name: COMMUNITY HEALTH CENTER OF WATERBURY
   categories:
@@ -314,15 +309,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 50 Brookside Road
-    city: Waterbury
-    state: ct
-    zip: 06708
+  address: {street: 50 Brookside Road, city: Waterbury, state: ct, zip: 06708}
   place: 0980000
-  geo:
-    lat: 41.57834
-    lng: -73.05977
+  geo: {lat: 41.57834, lng: -73.05977}
   phone: 203-568-7474 x6524
   website: https://www.ctcounseling.org
   services:
@@ -331,15 +320,21 @@
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
   - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Persons with post-traumatic stress disorder (PTSD)
   - Adult women
   - Pregnant/postpartum women
   - Adult men
-  - Seniors or older adults
-  - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -348,23 +343,15 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/connecticut-counseling-centers-inc-midland-clini
   name: Connecticut Counseling Centers Inc Midland Clinic
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 4 Midland Road
-    city: Waterbury
-    state: ct
-    zip: '06705'
+  address: {street: 4 Midland Road, city: Waterbury, state: ct, zip: '06705'}
   place: 0980000
-  geo:
-    lat: 41.54543
-    lng: -72.98789
+  geo: {lat: 41.54543, lng: -72.98789}
   phone: 203-755-8874
   website: https://www.ctcounseling.org
   services:
@@ -372,13 +359,16 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Veterans
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
   - Adult women
   - Pregnant/postpartum women
   - Adult men
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
-  - Clients with HIV or AIDS
   languages:
   - en
   - es
@@ -386,42 +376,33 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/connecticut-renaissance-inc-waterbury-west
   name: Connecticut Renaissance Inc Waterbury West
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 466 West Main Street
-    city: Waterbury
-    state: ct
-    zip: '06702'
+  address: {street: 466 West Main Street, city: Waterbury, state: ct, zip: '06702'}
   place: 0980000
-  geo:
-    lat: 41.55836
-    lng: -73.04888
+  geo: {lat: 41.55836, lng: -73.04888}
   phone: 203-336-5225
   website: https://www.ctrenaissance.org
   services:
   - Residential/24-hour residential
   - Long-term residential
   - Short-term residential
-  - Adult men
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   eligibility: Serves young adults, adults, seniors; men only.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/crosby-high-school-sbhc
   name: Crosby High School SBHC
   categories:
@@ -511,32 +492,33 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 51 Lakeside Boulevard East
-    city: Waterbury
-    state: ct
-    zip: 06708
+  address: {street: 51 Lakeside Boulevard East, city: Waterbury, state: ct, zip: 06708}
   place: 0980000
-  geo:
-    lat: 41.54399
-    lng: -73.07885
+  geo: {lat: 41.54399, lng: -73.07885}
   phone: 203-753-2153
   website: https://www.familyinterventioncenterct.com
   services:
   - Outpatient
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
@@ -545,9 +527,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/gilmartin-school
   name: Gilmartin School
   categories:
@@ -642,19 +622,16 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 34 Murray Street
-    city: Waterbury
-    state: ct
-    zip: '06710'
+  address: {street: 34 Murray Street, city: Waterbury, state: ct, zip: '06710'}
   place: 0980000
-  geo:
-    lat: 41.56365
-    lng: -73.0406
+  geo: {lat: 41.56365, lng: -73.0406}
   phone: 203-597-0643 x1801
   website: https://www.mccaonline.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
@@ -662,6 +639,11 @@
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -669,31 +651,30 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/mccall-behavioral-health-network-renato-outpatie
   name: McCall Behavioral Health Network Renato Outpatient Clinic
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 969 West Main Street
-    city: Waterbury
-    state: ct
-    zip: 06708
+  address: {street: 969 West Main Street, city: Waterbury, state: ct, zip: 06708}
   place: 0980000
-  geo:
-    lat: 41.55662
-    lng: -73.05739
+  geo: {lat: 41.55662, lng: -73.05739}
   phone: 860-496-2100 x2100
   website: https://www.mccallbhn.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -701,9 +682,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/new-opportunities-inc-waterbury-area
   name: New Opportunities, Inc.(Waterbury area)
   categories:
@@ -796,30 +775,25 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 70 Central Avenue
-    city: Waterbury
-    state: ct
-    zip: '06702'
+  address: {street: 70 Central Avenue, city: Waterbury, state: ct, zip: '06702'}
   place: 0980000
-  geo:
-    lat: 41.55905
-    lng: -73.04316
+  geo: {lat: 41.55905, lng: -73.04316}
   phone: 203-346-1931
   website: https://www.ctrenaissance.org
   services:
   - Residential/24-hour residential
+  - Short-term residential
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults, seniors.
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/reed-school
   name: Reed School
   categories:
@@ -983,19 +957,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1309 South Main Street
-    city: Waterbury
-    state: ct
-    zip: '06706'
+  address: {street: 1309 South Main Street, city: Waterbury, state: ct, zip: '06706'}
   place: 0980000
-  geo:
-    lat: 41.53867
-    lng: -73.03579
+  geo: {lat: 41.53867, lng: -73.03579}
   phone: 203-756-8021 x3568
   website: https://www.staywellhealth.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -1009,6 +978,12 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -1017,27 +992,20 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/staywell-health-center-behavioral-health-departm
   name: StayWell Health Center Behavioral Health Department
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 80 Phoenix Avenue
-    city: Waterbury
-    state: ct
-    zip: '06702'
+  address: {street: 80 Phoenix Avenue, city: Waterbury, state: ct, zip: '06702'}
   place: 0980000
-  geo:
-    lat: 41.55744
-    lng: -73.03886
+  geo: {lat: 41.55744, lng: -73.03886}
   phone: 203-756-8021 x3568
   website: https://www.staywellhealth.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -1051,6 +1019,13 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -1059,22 +1034,14 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/staywell-health-center-oasis
   name: StayWell Health Center OASIS
   categories:
   - su-treatment
-  address:
-    street: 402 East Main Street
-    city: Waterbury
-    state: ct
-    zip: '06702'
+  address: {street: 402 East Main Street, city: Waterbury, state: ct, zip: '06702'}
   place: 0980000
-  geo:
-    lat: 41.55415
-    lng: -73.03397
+  geo: {lat: 41.55415, lng: -73.03397}
   phone: 203-755-1143 x3568
   website: https://www.staywellhealth.org
   services:
@@ -1092,13 +1059,16 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/staywell-south-end-health-center
   name: StayWell South End Health Center
   categories:
@@ -1308,17 +1278,10 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 255 Bank Street
-    city: Waterbury
-    state: ct
-    zip: '06702'
+  address: {street: 255 Bank Street, city: Waterbury, state: ct, zip: '06702'}
   place: 0980000
-  geo:
-    lat: 41.55242
-    lng: -73.04147
+  geo: {lat: 41.55242, lng: -73.04147}
   phone: 203-596-9724
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -1340,9 +1303,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ct/waterbury/waterbury-pal
   name: Waterbury Pal
   categories:

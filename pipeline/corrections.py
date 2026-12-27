@@ -10,6 +10,9 @@ to data/ alone does not hold. It is consulted in three places:
 - validate              — hard error if a withheld row is in data/, or if a
                           corrected listing is missing or differs from its entry
 
+The rows that directories hold to test themselves ("Example Site B", 123 Western
+Drive) are withheld in the same places.
+
 Only the file that holds the listing is rewritten. replace_records would re-dump
 all of data/sites, and a one-listing correction should read as one in the diff.
 
@@ -21,6 +24,9 @@ from functools import cache
 from .util import DATA, ROOT, dump_yaml, load_yaml
 
 LIST = ROOT / "pipeline" / "curated" / "corrections.yaml"
+
+MADE_UP = re.compile(r"(?:test|example|sample|dummy) (?:organi[sz]ation|location|site|"
+                     r"pantry|meeting|group|agency|chapter|clinic|record)\b", re.I)
 
 _words = re.compile(r"[a-z0-9]+")
 
@@ -35,9 +41,11 @@ def words(text: str | None) -> list[str]:
 
 
 def withheld(rec: dict) -> bool:
-    """True if `rec` is an upstream row that a correction replaces: it cites the
-    row's source and sits at its address. The street matches on its leading
+    """True if `rec` is made up, or an upstream row that a correction replaces: it
+    cites the row's source and sits at its address. The street matches on its leading
     words, so a feed that starts to spell out "Avenue" is still caught."""
+    if MADE_UP.match(rec.get("_name") or rec.get("name", "")):
+        return True
     addr = rec.get("address") or {}
     for entry in entries():
         for row in entry["replaces"]:

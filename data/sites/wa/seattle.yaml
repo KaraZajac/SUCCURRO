@@ -100,19 +100,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3639 Martin Luther King Jr Way South
-    city: Seattle
-    state: wa
-    zip: '98144'
+  address: {street: 3639 Martin Luther King Jr Way South, city: Seattle, state: wa, zip: '98144'}
   place: '5363000'
-  geo:
-    lat: 47.57089
-    lng: -122.29738
+  geo: {lat: 47.57089, lng: -122.29738}
   phone: 206-695-7600
   website: https://acrs.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Members of military families
@@ -124,6 +120,13 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Veterans
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - ja
@@ -135,9 +138,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/b-f-day-elementary
   name: B.F. Day Elementary
   categories:
@@ -529,27 +530,48 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 17018 15th Avenue NE
-    city: Seattle
-    state: wa
-    zip: '98155'
+  address: {street: 17018 15th Avenue NE, city: Seattle, state: wa, zip: '98155'}
   place: '5363000'
-  geo:
-    lat: 47.75257
-    lng: -122.31292
+  geo: {lat: 47.75257, lng: -122.31292}
   phone: 206-362-7282 x8834
   website: https://www.chs-nw.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
+  - Adolescents
+  - Pregnant/postpartum women
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: wa/seattle/center-for-human-services-silver-lake
+  name: Center for Human Services Silver Lake
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 17018 15th Avenue NE, city: Seattle, state: wa, zip: '98155'}
+  place: '5363000'
+  phone: 206-362-7282 x8834
+  website: https://www.chs-nw.org
+  services:
+  - Outpatient
+  - Young adults
+  - Seniors or older adults
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  eligibility: Serves young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 47.75231, lng: -122.31324}
 - id: wa/seattle/cherly-chow
   name: Cherly Chow
   categories:
@@ -759,39 +781,36 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 8615 14th Avenue South
-    city: Seattle
-    state: wa
-    zip: '98108'
+  address: {street: 8615 14th Avenue South, city: Seattle, state: wa, zip: '98108'}
   place: '5363000'
-  geo:
-    lat: 47.52595
-    lng: -122.31528
+  geo: {lat: 47.52595, lng: -122.31528}
   phone: 206-461-4880
   website: https://www.consejocounseling.org
   services:
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Adult men
   - Seniors or older adults
-  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Veterans
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
+  - Persons with Alzheimer's or dementia
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/cowlitz-indian-tribe-behavioral-health-program
   name: Cowlitz Indian Tribe Behavioral Health Program
   categories:
@@ -979,6 +998,27 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: wa/seattle/downtown-emergency-service-center-crisis-solutio
+  name: Downtown Emergency Service Center Crisis Solutions Center (CSC)
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 515 3rd Avenue, city: Seattle, state: wa, zip: '98104'}
+  place: '5363000'
+  phone: 206-682-2371
+  website: https://www.desc.org
+  services:
+  - Outpatient
+  - Residential/24-hour residential
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 47.60219, lng: -122.33098}
 - id: wa/seattle/downtown-emergency-service-center-main-administr
   name: Downtown Emergency Service Center Main Administration
   categories:
@@ -1548,29 +1588,26 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2111 North Northgate Way
-    city: Seattle
-    state: wa
-    zip: '98133'
+  address: {street: 2111 North Northgate Way, city: Seattle, state: wa, zip: '98133'}
   place: '5363000'
-  geo:
-    lat: 47.7084
-    lng: -122.3333
+  geo: {lat: 47.7084, lng: -122.3333}
   phone: 208-551-1160
   website: https://www.imaginebynorthpoint.com
   services:
   - Partial hospitalization/day treatment
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
-  eligibility: Serves children/adolescents.
+  - Adolescents
+  - Clients who have experienced sexual abuse
+  eligibility: Serves children/adolescents, young adults.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/integrative-counseling-services
   name: Integrative Counseling Services
   categories:
@@ -1717,17 +1754,10 @@
   name: Key Recovery and Life Skills Center
   categories:
   - su-treatment
-  address:
-    street: 10344 14th Avenue South
-    city: Seattle
-    state: wa
-    zip: '98168'
+  address: {street: 10344 14th Avenue South, city: Seattle, state: wa, zip: '98168'}
   place: '5363000'
-  geo:
-    lat: 47.51039
-    lng: -122.31469
+  geo: {lat: 47.51039, lng: -122.31469}
   phone: 206-767-0244
-  website: https://
   services:
   - Residential/24-hour residential
   - Long-term residential
@@ -1736,9 +1766,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/kimball
   name: KImball
   categories:
@@ -3032,34 +3060,28 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2111 North Northgate Way
-    city: Seattle
-    state: wa
-    zip: '98133'
+  address: {street: 2111 North Northgate Way, city: Seattle, state: wa, zip: '98133'}
   place: '5363000'
-  geo:
-    lat: 47.7084
-    lng: -122.3333
+  geo: {lat: 47.7084, lng: -122.3333}
   phone: 208-551-1160
   website: https://www.northpointrecovery.com
   services:
+  - Partial hospitalization/day treatment
   - Outpatient
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   - Adult women
   - Adult men
   - Clients who have experienced sexual abuse
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/northwest-justice-project
   name: Northwest Justice Project
   categories:
@@ -3149,6 +3171,22 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: wa/seattle/opal-food-and-body-wisdom
+  name: Opal Food and Body Wisdom
+  categories:
+  - mh-treatment
+  address: {city: Seattle, state: wa, zip: '98105'}
+  place: '5363000'
+  phone: 206-926-9087
+  website: https://www.opalfoodandbody.com
+  services:
+  - Outpatient
+  - Partial hospitalization/day treatment
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/othello-playground
   name: Othello Playground
   categories:
@@ -3923,30 +3961,31 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3020 South 128th Street
-    city: Seattle
-    state: wa
-    zip: '98168'
+  address: {street: 3020 South 128th Street, city: Seattle, state: wa, zip: '98168'}
   place: '5363000'
-  geo:
-    lat: 47.48901
-    lng: -122.29389
+  geo: {lat: 47.48901, lng: -122.29389}
   phone: 206-596-3982
   website: https://www.ugm.org
   services:
   - Residential/24-hour residential
+  - Long-term residential
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
-  eligibility: Serves young adults, adults, seniors.
+  - Young adults
+  - Adult men
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/robert-clewis-center
   name: Robert Clewis Center
   categories:
@@ -4084,25 +4123,21 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2400 NE 95th Street
-    city: Seattle
-    state: wa
-    zip: '98115'
+  address: {street: 2400 NE 95th Street, city: Seattle, state: wa, zip: '98115'}
   place: '5363000'
-  geo:
-    lat: 47.6982
-    lng: -122.30338
+  geo: {lat: 47.6982, lng: -122.30338}
   phone: 206-525-5050
   website: https://www.ryther.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
   languages:
   - en
   - es
@@ -4111,9 +4146,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/ryther-south-seattle-youth-center
   name: Ryther South Seattle Youth Center
   categories:
@@ -4191,15 +4224,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 9650 15th Avenue SW
-    city: Seattle
-    state: wa
-    zip: '98106'
+  address: {street: 9650 15th Avenue SW, city: Seattle, state: wa, zip: '98106'}
   place: '5363000'
-  geo:
-    lat: 47.51589
-    lng: -122.35362
+  geo: {lat: 47.51589, lng: -122.35362}
   phone: 206-965-1055
   website: https://www.seamar.org
   services:
@@ -4210,14 +4237,15 @@
   - Adolescents
   - Young adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  eligibility: Serves young adults, adults, seniors.
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/sea-mar-chc-mobile-van-1
   name: 'Sea Mar CHC - Mobile Van #1'
   categories:
@@ -5249,27 +5277,22 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1600 East Olive Street
-    city: Seattle
-    state: wa
-    zip: '98122'
+  address: {street: 1600 East Olive Street, city: Seattle, state: wa, zip: '98122'}
   place: '5363000'
-  geo:
-    lat: 47.61675
-    lng: -122.3105
+  geo: {lat: 47.61675, lng: -122.3105}
   phone: 206-901-2000
   website: https://www.sound.health
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/sound-integrated-health-llc
   name: Sound Integrated Health LLC
   categories:
@@ -5301,55 +5324,44 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 11000 Lake City Way NE
-    city: Seattle
-    state: wa
-    zip: '98125'
+  address: {street: 11000 Lake City Way NE, city: Seattle, state: wa, zip: '98125'}
   place: '5363000'
-  geo:
-    lat: 47.70866
-    lng: -122.30093
+  geo: {lat: 47.70866, lng: -122.30093}
   phone: 206-901-2000
   website: https://www.sound.health
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Children/adolescents with serious emotional disturbance (SED)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/sound-northgate
   name: Sound Northgate
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 10700 Meridian Avenue North
-    city: Seattle
-    state: wa
-    zip: '98133'
+  address: {street: 10700 Meridian Avenue North, city: Seattle, state: wa, zip: '98133'}
   place: '5363000'
-  geo:
-    lat: 47.70733
-    lng: -122.33277
+  geo: {lat: 47.70729, lng: -122.33278}
   phone: 206-910-2000
   website: https://www.sound.health
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Young adults
+  - Children/adolescents with serious emotional disturbance (SED)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/sound-rainer-valley
   name: Sound Rainer Valley
   categories:
@@ -5598,15 +5610,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 12650 1st Avenue South
-    city: Seattle
-    state: wa
-    zip: '98168'
+  address: {street: 12650 1st Avenue South, city: Seattle, state: wa, zip: '98168'}
   place: '5363000'
-  geo:
-    lat: 47.48912
-    lng: -122.33345
+  geo: {lat: 47.48912, lng: -122.33345}
   phone: 206-248-3006
   website: https://www.sunrisecenters.com
   services:
@@ -5624,14 +5630,16 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/swedish-medical-center-ballard-addiction-recover
   name: Swedish Medical Center/Ballard Addiction Recovery Services
   categories:
@@ -5910,15 +5918,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 10521 Meridian Avenue North
-    city: Seattle
-    state: wa
-    zip: '98133'
+  address: {street: 10521 Meridian Avenue North, city: Seattle, state: wa, zip: '98133'}
   place: '5363000'
-  geo:
-    lat: 47.70596
-    lng: -122.33475
+  geo: {lat: 47.70596, lng: -122.33475}
   phone: 253-833-7444
   website: https://valleycities.org
   services:
@@ -5926,13 +5928,12 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  eligibility: Serves young adults, adults, seniors.
+  - Persons experiencing first-episode psychosis
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/valley-cities-midway-clinic
   name: Valley Cities Midway Clinic
   categories:
@@ -5988,15 +5989,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 8444 Rainier Avenue South
-    city: Seattle
-    state: wa
-    zip: '98118'
+  address: {street: 8444 Rainier Avenue South, city: Seattle, state: wa, zip: '98118'}
   place: '5363000'
-  geo:
-    lat: 47.52676
-    lng: -122.26959
+  geo: {lat: 47.52667, lng: -122.26961}
   phone: 253-833-7444
   website: https://valleycities.org
   services:
@@ -6004,13 +5999,12 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  eligibility: Serves young adults, adults, seniors.
+  - Persons experiencing first-episode psychosis
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wa/seattle/valley-cities-recovery-place-seattle
   name: Valley Cities Recovery Place Seattle
   categories:

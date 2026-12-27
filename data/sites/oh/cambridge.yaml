@@ -185,32 +185,40 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 841 Steubenville Avenue
-    city: Cambridge
-    state: oh
-    zip: '43725'
+  address: {street: 841 Steubenville Avenue, city: Cambridge, state: oh, zip: '43725'}
   place: '3910996'
-  geo:
-    lat: 40.02633
-    lng: -81.58847
+  geo: {lat: 40.02633, lng: -81.58847}
   phone: 855-692-7247
   website: https://www.crbhs.org
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -219,9 +227,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/cambridge/eagle-healthworks
   name: Eagle Healthworks
   categories:
@@ -270,6 +276,31 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/cambridge/faith-united-methodist-church-produce-market
+  name: Faith United Methodist Church Produce Market
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 518 S 8TH ST, city: CAMBRIDGE, state: oh, zip: '43725'}
+  place: '3910996'
+  geo: {lat: 40.0188, lng: -81.59092}
+  phone: 740-584-1402
+  external_ids: {oh-mid-ohio-food-collective: '739'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/cambridge/feed-my-people
+  name: Feed My People
+  org: oh/mid-ohio-food-collective
+  categories:
+  - meal-program
+  address: {street: 1101 STEUBENVILLE AVE, city: CAMBRIDGE, state: oh, zip: '43725'}
+  place: '3910996'
+  geo: {lat: 40.02612, lng: -81.58455}
+  external_ids: {oh-mid-ohio-food-collective: '3543'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/cambridge/grab-go-columbia-court-laughlin-woods-apartments
   name: Grab & Go Columbia Court - Laughlin Woods Apartments
   categories:
@@ -402,44 +433,58 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/cambridge/grace-pantry
+  name: Grace Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 1101 STEUBENVILLE AVE, city: CAMBRIDGE, state: oh, zip: '43725'}
+  place: '3910996'
+  geo: {lat: 40.02612, lng: -81.58455}
+  phone: 740-705-2171
+  external_ids: {oh-mid-ohio-food-collective: '484'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/cambridge/guernsey-health-choices-inc
   name: Guernsey Health Choices Inc
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1009 Steubenville Avenue
-    city: Cambridge
-    state: oh
-    zip: '43725'
+  address: {street: 1009 Steubenville Avenue, city: Cambridge, state: oh, zip: '43725'}
   place: '3910996'
-  geo:
-    lat: 40.02629
-    lng: -81.58604
+  geo: {lat: 40.02629, lng: -81.58604}
   phone: 740-439-4532
-  website: https://
   services:
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Clients who have experienced trauma
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/cambridge/monroe-metropolitan-housing-authority
   name: Monroe Metropolitan Housing Authority
   categories:
@@ -490,3 +535,16 @@
   sources:
   - hud/resource-locator
   verified: {'on': '2026-12-26', method: api}
+- id: oh/cambridge/salvation-army-cambridge
+  name: Salvation Army Cambridge
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 221 DEWEY AVE, city: CAMBRIDGE, state: oh, zip: '43725'}
+  place: '3910996'
+  geo: {lat: 40.02338, lng: -81.59683}
+  phone: 740-432-7759
+  external_ids: {oh-mid-ohio-food-collective: '1287'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}

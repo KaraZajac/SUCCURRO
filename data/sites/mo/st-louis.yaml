@@ -252,23 +252,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 720 North Union
-    city: St. Louis
-    state: mo
-    zip: '63108'
+  address: {street: 720 North Union, city: St. Louis, state: mo, zip: '63108'}
   place: '2965000'
-  geo:
-    lat: 38.65345
-    lng: -90.27263
+  geo: {lat: 38.65345, lng: -90.27263}
   phone: 314-361-2727
-  external_ids:
-    mo-st-louis-area-foodbank: '17491'
+  hours:
+  - {days: [tue, wed, thu], open: '10:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17491'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/agape-seventh-day-adventist-food-pantry
   name: Agape Seventh-Day Adventist Food Pantry
   org: mo/st-louis-area-foodbank
@@ -296,23 +289,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 7629 Natural Bridge Road
-    city: St. Louis
-    state: mo
-    zip: '63121'
+  address: {street: 7629 Natural Bridge Road, city: St. Louis, state: mo, zip: '63121'}
   place: '2965000'
-  geo:
-    lat: 38.7064
-    lng: -90.3023
+  geo: {lat: 38.7064, lng: -90.3023}
   phone: 314-609-3130
-  external_ids:
-    mo-st-louis-area-foodbank: '17488'
+  hours:
+  - {days: [tue], open: '14:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17488'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/all-saints-svdp
   name: All Saints SVDP
   org: mo/st-louis-area-foodbank
@@ -373,23 +359,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3617 Texas Ave
-    city: Saint Louis
-    state: mo
-    zip: '63118'
+  address: {street: 3617 Texas Ave, city: Saint Louis, state: mo, zip: '63118'}
   place: '2965000'
-  geo:
-    lat: 38.58935
-    lng: -90.22771
+  geo: {lat: 38.58935, lng: -90.22771}
   phone: 417-986-3118
-  external_ids:
-    mo-st-louis-area-foodbank: '17515'
+  hours:
+  - {days: [fri], open: '11:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17515'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/asc-cares-accion-social-comunitaria
   name: Asc Cares (accion Social Comunitaria)
   categories:
@@ -444,20 +423,19 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 10208 West Florissant Avenue
-    city: Saint Louis
-    state: mo
-    zip: '63136'
+  address: {street: 10208 West Florissant Avenue, city: Saint Louis, state: mo, zip: '63136'}
   place: '2965000'
-  geo:
-    lat: 38.75443
-    lng: -90.27777
+  geo: {lat: 38.75443, lng: -90.27777}
   phone: 314-645-6840
   website: https://www.arcamidwest.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient detoxification
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -470,50 +448,52 @@
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/assisted-recovery-centers-of-america-2
   name: Assisted Recovery Centers of America
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1430 Olive Street
-    city: Saint Louis
-    state: mo
-    zip: '63103'
+  address: {street: 1430 Olive Street, city: Saint Louis, state: mo, zip: '63103'}
   place: '2965000'
-  geo:
-    lat: 38.6301
-    lng: -90.2013
+  geo: {lat: 38.63021, lng: -90.20112}
   phone: 314-624-1008
   website: https://www.arcamidwest.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient detoxification
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
   - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/aviary-recovery-center-outpatient-program
   name: Aviary Recovery Center Outpatient Program
   categories:
@@ -614,23 +594,17 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1244 North Union
-    city: St. Louis
-    state: mo
-    zip: '63113'
+  address: {street: 1244 North Union, city: St. Louis, state: mo, zip: '63113'}
   place: '2965000'
-  geo:
-    lat: 38.54153
-    lng: -90.30221
+  geo: {lat: 38.54153, lng: -90.30221}
   phone: 314-361-6446
-  external_ids:
-    mo-st-louis-area-foodbank: '17503'
+  hours:
+  - {days: [tue], open: '09:00', close: '09:30'}
+  - {days: [tue], open: '11:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17503'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/bessie-t-draper-early-childhood-center
   name: BESSIE T. DRAPER EARLY CHILDHOOD CENTER
   categories:
@@ -768,20 +742,18 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 5669 Delmore Boulevard
-    city: Saint Louis
-    state: mo
-    zip: '63106'
+  address: {street: 5669 Delmore Boulevard, city: Saint Louis, state: mo, zip: '63106'}
   place: '2965000'
-  geo:
-    lat: 38.64493
-    lng: -90.20805
+  geo: {lat: 38.64493, lng: -90.20805}
   phone: 718-358-8288 x2025
   website: https://www.phcenters.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
@@ -789,13 +761,21 @@
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/beyond-housing-freedom-school
   name: Beyond Housing Freedom School
   categories:
@@ -938,51 +918,38 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 10324 Ladue Road
-    city: Saint Louis
-    state: mo
-    zip: '63141'
+  address: {street: 10324 Ladue Road, city: Saint Louis, state: mo, zip: '63141'}
   place: '2965000'
-  geo:
-    lat: 38.65469
-    lng: -90.40643
+  geo: {lat: 38.65467, lng: -90.40642}
   phone: 314-949-2080
   website: https://www.birchtreerecovery.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
   - Adult women
   - Adult men
-  - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced sexual abuse
-  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/bjc-behavioral-health-central-site
   name: BJC Behavioral Health Central Site
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3309 South Kings Highway Boulevard
-    city: Saint Louis
-    state: mo
-    zip: '63139'
+  address: {street: 3309 South Kings Highway Boulevard, city: Saint Louis, state: mo, zip: '63139'}
   place: '2965000'
-  geo:
-    lat: 38.59913
-    lng: -90.27086
+  geo: {lat: 38.59913, lng: -90.27086}
   phone: 314-206-3700
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -993,27 +960,21 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/bjc-behavioral-health-south-site
   name: BJC Behavioral Health South Site
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3700 South Lindbergh Boulevard
-    city: Saint Louis
-    state: mo
-    zip: '63127'
+  address: {street: 3700 South Lindbergh Boulevard, city: Saint Louis, state: mo, zip: '63127'}
   place: '2965000'
-  geo:
-    lat: 38.55177
-    lng: -90.4062
+  geo: {lat: 38.55177, lng: -90.4062}
   phone: 913-701-2769
-  website: https://
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
@@ -1022,9 +983,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/boys-girls-club-of-bethalto-inc
   name: Boys & Girls Club of Bethalto, Inc.
   categories:
@@ -1400,23 +1359,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 6408 Michigan Ave
-    city: Saint Louis
-    state: mo
-    zip: '63111'
+  address: {street: 6408 Michigan Ave, city: Saint Louis, state: mo, zip: '63111'}
   place: '2965000'
-  geo:
-    lat: 38.5577
-    lng: -90.25075
+  geo: {lat: 38.5577, lng: -90.25075}
   phone: 314-752-6339
-  external_ids:
-    mo-st-louis-area-foodbank: '17656'
+  hours:
+  - {days: [mon, wed], open: '08:15', close: '11:45'}
+  external_ids: {mo-st-louis-area-foodbank: '17656'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/carondelet-park-rec-complex-ymca
   name: Carondelet Park Rec Complex Ymca
   categories:
@@ -1574,23 +1526,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1341 North Kingshighway
-    city: St. Louis
-    state: mo
-    zip: '63113'
+  address: {street: 1341 North Kingshighway, city: St. Louis, state: mo, zip: '63113'}
   place: '2965000'
-  geo:
-    lat: 38.66116
-    lng: -90.26191
+  geo: {lat: 38.66116, lng: -90.26191}
   phone: 314-367-2633
-  external_ids:
-    mo-st-louis-area-foodbank: '17655'
+  hours:
+  - {days: [tue, thu], open: '08:00', close: '10:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17655'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/christian-love-missionary-baptist-church
   name: Christian Love Missionary Baptist Church
   org: mo/st-louis-area-foodbank
@@ -1618,23 +1563,18 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 2515 South McKnight
-    city: St. Louis
-    state: mo
-    zip: '63124'
+  address: {street: 2515 South McKnight, city: St. Louis, state: mo, zip: '63124'}
   place: '2965000'
-  geo:
-    lat: 38.61747
-    lng: -90.36313
+  geo: {lat: 38.61747, lng: -90.36313}
   phone: 314-962-7026
-  external_ids:
-    mo-st-louis-area-foodbank: '17643'
+  hours:
+  - {days: [wed], open: '11:00', close: '15:00'}
+  - {days: [wed], open: '16:00', close: '18:00'}
+  - {days: [sat], open: '09:00', close: '11:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17643'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/church-of-god-at-baden
   name: Church of God at Baden
   org: mo/st-louis-area-foodbank
@@ -1662,45 +1602,32 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 5868 West Florissant
-    city: St. Louis
-    state: mo
-    zip: '63120'
+  address: {street: 5868 West Florissant, city: St. Louis, state: mo, zip: '63120'}
   place: '2965000'
-  geo:
-    lat: 38.70623
-    lng: -90.24935
+  geo: {lat: 38.70623, lng: -90.24935}
   phone: 314-383-7771
-  external_ids:
-    mo-st-louis-area-foodbank: '17500'
+  hours:
+  - {days: [tue], open: '10:00', close: '13:00'}
+  - {days: [sun], open: '12:00', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17500'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/city-of-peace-pantry
   name: City of Peace Pantry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 6140 Garfield
-    city: St. Louis
-    state: mo
-    zip: '63134'
+  address: {street: 6140 Garfield, city: St. Louis, state: mo, zip: '63134'}
   place: '2965000'
-  geo:
-    lat: 38.74914
-    lng: -90.33331
+  geo: {lat: 38.74914, lng: -90.33331}
   phone: 314-521-1122
-  external_ids:
-    mo-st-louis-area-foodbank: '17685'
+  hours:
+  - {days: [tue], open: '11:00', close: '12:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17685'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/city-of-wellston
   name: City Of Wellston
   categories:
@@ -1728,23 +1655,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4705 Ridgewood
-    city: St. Louis
-    state: mo
-    zip: '63116'
+  address: {street: 4705 Ridgewood, city: St. Louis, state: mo, zip: '63116'}
   place: '2965000'
-  geo:
-    lat: 38.58401
-    lng: -90.27346
+  geo: {lat: 38.58401, lng: -90.27346}
   phone: 314-352-0141
-  external_ids:
-    mo-st-louis-area-foodbank: '17684'
+  hours:
+  - {days: [mon, tue, thu], open: '10:00', close: '11:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17684'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/clarity-healthcare
   name: Clarity Healthcare
   categories:
@@ -1936,22 +1856,15 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 2709 Woodson
-    city: St. Louis
-    state: mo
-    zip: '63114'
+  address: {street: 2709 Woodson, city: St. Louis, state: mo, zip: '63114'}
   place: '2965000'
-  geo:
-    lat: 38.70739
-    lng: -90.3615
-  external_ids:
-    mo-st-louis-area-foodbank: '17639'
+  geo: {lat: 38.70739, lng: -90.3615}
+  hours:
+  - {days: [mon, tue, wed, thu], open: '08:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17639'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/community-health-in-partnership-services
   name: Community Health In Partnership Services
   categories:
@@ -2017,17 +1930,10 @@
   name: Core Collective at Saint Vincent
   categories:
   - mh-treatment
-  address:
-    street: 7401 Florissant Road
-    city: Saint Louis
-    state: mo
-    zip: '63121'
+  address: {street: 7401 Florissant Road, city: Saint Louis, state: mo, zip: '63121'}
   place: '2965000'
-  geo:
-    lat: 38.70526
-    lng: -90.29614
+  geo: {lat: 38.70526, lng: -90.29614}
   phone: 314-261-6011
-  website: https://
   services:
   - Residential/24-hour residential
   - Young adults
@@ -2035,31 +1941,22 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/dc-cafe
   name: DC Cafe
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4324 Margaretta Avenue
-    city: St. Louis
-    state: mo
-    zip: '63115'
+  address: {street: 4324 Margaretta Avenue, city: St. Louis, state: mo, zip: '63115'}
   place: '2965000'
-  geo:
-    lat: 38.67141
-    lng: -90.23454
+  geo: {lat: 38.67141, lng: -90.23454}
   phone: 314-381-0700
-  external_ids:
-    mo-st-louis-area-foodbank: '17578'
+  hours:
+  - {days: [wed], open: '12:00', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17578'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/dellwood-recreation-center
   name: Dellwood Recreation Center
   categories:
@@ -2177,6 +2074,22 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: mo/st-louis/eleanor-health-missouri
+  name: Eleanor Health Missouri
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {city: Saint Louis, state: mo, zip: '63146'}
+  place: '2965000'
+  phone: 888-251-3805
+  website: https://www.eleanorhealth.com
+  services:
+  - Outpatient
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/emmanuel-seventh-day-adventist-church
   name: Emmanuel Seventh-Day Adventist Church
   org: mo/st-louis-area-foodbank
@@ -2204,83 +2117,56 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 7520 Natural Bridge
-    city: Saint Louis
-    state: mo
-    zip: '63121'
+  address: {street: 7520 Natural Bridge, city: Saint Louis, state: mo, zip: '63121'}
   place: '2965000'
-  geo:
-    lat: 38.7049
-    lng: -90.2997
+  geo: {lat: 38.7049, lng: -90.2997}
   phone: 314-222-4877
-  external_ids:
-    mo-st-louis-area-foodbank: '17577'
+  hours:
+  - {days: [mon, tue, wed, thu, fri], open: '12:00', close: '17:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17577'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/estell-ministries-food-pantry
   name: Estell Ministries Food Pantry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3803 Page
-    city: St. Louis
-    state: mo
-    zip: '63113'
+  address: {street: 3803 Page, city: St. Louis, state: mo, zip: '63113'}
   place: '2965000'
-  geo:
-    lat: 38.64772
-    lng: -90.23145
+  geo: {lat: 38.64772, lng: -90.23145}
   phone: 314-409-4517
-  external_ids:
-    mo-st-louis-area-foodbank: '17675'
+  hours:
+  - {days: [thu], open: '10:30', close: '12:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17675'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/etca-ministry
   name: ETCA Ministry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4723 Drive Martin Luther King Drive
-    city: St. Louis
-    state: mo
-    zip: '63113'
+  address: {street: 4723 Drive Martin Luther King Drive, city: St. Louis, state: mo, zip: '63113'}
   place: '2965000'
-  geo:
-    lat: 38.627
-    lng: -90.1994
+  geo: {lat: 38.627, lng: -90.1994}
   phone: 314-813-3992
-  external_ids:
-    mo-st-louis-area-foodbank: '17508'
+  hours:
+  - {days: [mon, wed], open: '19:00', close: '21:00'}
+  - {days: [sat], open: '09:30', close: '14:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17508'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/every-childs-hope-residential-treatment
   name: Every Childs Hope Residential Treatment
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 8240 Saint Charles Rock Road
-    city: Saint Louis
-    state: mo
-    zip: '63114'
+  address: {street: 8240 Saint Charles Rock Road, city: Saint Louis, state: mo, zip: '63114'}
   place: '2965000'
-  geo:
-    lat: 38.69971
-    lng: -90.33476
+  geo: {lat: 38.69971, lng: -90.33476}
   phone: 314-427-3755 x212
-  website: https://
   services:
   - Residential/24-hour residential
   - Clients who have experienced trauma
@@ -2290,9 +2176,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/family-care-health-centers-at-dutchtown
   name: Family Care Health Centers at Dutchtown
   categories:
@@ -2351,23 +2235,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4228 South Kingshighway
-    city: St. Louis
-    state: mo
-    zip: '63109'
+  address: {street: 4228 South Kingshighway, city: St. Louis, state: mo, zip: '63109'}
   place: '2965000'
-  geo:
-    lat: 38.59022
-    lng: -90.27344
+  geo: {lat: 38.59022, lng: -90.27344}
   phone: 314-696-2939
-  external_ids:
-    mo-st-louis-area-foodbank: '17608'
+  hours:
+  - {days: [sat], open: '10:30', close: '11:45'}
+  external_ids: {mo-st-louis-area-foodbank: '17608'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/feed-my-people-south-county
   name: Feed My People South County
   org: mo/st-louis-area-foodbank
@@ -2691,67 +2568,47 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 7925 Minnesota
-    city: St. Louis
-    state: mo
-    zip: '63111'
+  address: {street: 7925 Minnesota, city: St. Louis, state: mo, zip: '63111'}
   place: '2965000'
-  geo:
-    lat: 38.54612
-    lng: -90.26325
+  geo: {lat: 38.54612, lng: -90.26325}
   phone: 314-584-6964
-  external_ids:
-    mo-st-louis-area-foodbank: '17689'
+  hours:
+  - {days: [mon, tue, wed, thu, fri], open: '09:30', close: '11:00'}
+  - {days: [mon, tue, wed, thu, fri], open: '12:00', close: '14:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17689'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/grace-new-covenant-food-pantry
   name: Grace New Covenant Food Pantry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1060 Chambers
-    city: St. Louis
-    state: mo
-    zip: '63137'
+  address: {street: 1060 Chambers, city: St. Louis, state: mo, zip: '63137'}
   place: '2965000'
-  geo:
-    lat: 38.74911
-    lng: -90.22659
+  geo: {lat: 38.74911, lng: -90.22659}
   phone: 314-867-2782
-  external_ids:
-    mo-st-louis-area-foodbank: '17541'
+  hours:
+  - {days: [wed], open: '10:30', close: '12:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17541'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/grace-um-food-pantry
   name: Grace Um Food Pantry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 6199 Waterman
-    city: St. Louis
-    state: mo
-    zip: '63112'
+  address: {street: 6199 Waterman, city: St. Louis, state: mo, zip: '63112'}
   place: '2965000'
-  geo:
-    lat: 38.65114
-    lng: -90.29987
+  geo: {lat: 38.65114, lng: -90.29987}
   phone: 314-863-1992
-  external_ids:
-    mo-st-louis-area-foodbank: '17688'
+  hours:
+  - {days: [tue], open: '09:45', close: '11:45'}
+  external_ids: {mo-st-louis-area-foodbank: '17688'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/greater-paradise-baptist-church
   name: Greater Paradise Baptist Church
   categories:
@@ -2822,45 +2679,31 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 2700 Cherokee
-    city: St. Louis
-    state: mo
-    zip: '63118'
+  address: {street: 2700 Cherokee, city: St. Louis, state: mo, zip: '63118'}
   place: '2965000'
-  geo:
-    lat: 38.59334
-    lng: -90.22791
+  geo: {lat: 38.59334, lng: -90.22791}
   phone: 314-773-9027
-  external_ids:
-    mo-st-louis-area-foodbank: '17540'
+  hours:
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17540'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/harvey-kornblum-jewish-food-pantry
   name: Harvey Kornblum Jewish Food Pantry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 10601 Baur
-    city: St. Louis
-    state: mo
-    zip: '63132'
+  address: {street: 10601 Baur, city: St. Louis, state: mo, zip: '63132'}
   place: '2965000'
-  geo:
-    lat: 38.68565
-    lng: -90.39506
+  geo: {lat: 38.68565, lng: -90.39506}
   phone: 314-993-1000
-  external_ids:
-    mo-st-louis-area-foodbank: '17517'
+  hours:
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '14:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17517'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/hawthorn-childrens-psychiatric-hosp
   name: Hawthorn Childrens Psychiatric Hosp
   categories:
@@ -2949,45 +2792,31 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3156 Pershall Rd, Suite 152
-    city: Saint Louis
-    state: mo
-    zip: '63136'
+  address: {street: '3156 Pershall Rd, Suite 152', city: Saint Louis, state: mo, zip: '63136'}
   place: '2965000'
-  geo:
-    lat: 38.77025
-    lng: -90.27568
+  geo: {lat: 38.77025, lng: -90.27568}
   phone: 314-741-4222
-  external_ids:
-    mo-st-louis-area-foodbank: '17539'
+  hours:
+  - {days: [tue], open: '09:00', close: '12:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17539'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/helping-hands-food-pantry-2
   name: Helping Hands Food Pantry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1120 Trampe
-    city: St. Louis
-    state: mo
-    zip: '63138'
+  address: {street: 1120 Trampe, city: St. Louis, state: mo, zip: '63138'}
   place: '2965000'
-  geo:
-    lat: 38.78768
-    lng: -90.20056
+  geo: {lat: 38.78768, lng: -90.20056}
   phone: 314-741-5667
-  external_ids:
-    mo-st-louis-area-foodbank: '17694'
+  hours:
+  - {days: [thu], open: '10:00', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17694'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/herbert-hoover-boys-and-girls-club
   name: Herbert Hoover Boys And Girls Club
   categories:
@@ -3066,15 +2895,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 5920 Dr Martin Luther King Drive
-    city: Saint Louis
-    state: mo
-    zip: '63112'
+  address: {street: 5920 Dr Martin Luther King Drive, city: Saint Louis, state: mo, zip: '63112'}
   place: '2965000'
-  geo:
-    lat: 38.67395
-    lng: -90.28314
+  geo: {lat: 38.67395, lng: -90.28314}
   phone: 314-922-7139
   website: https://www.hi-techcharities.org
   services:
@@ -3092,6 +2915,10 @@
   - Clients who have experienced trauma
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -3101,9 +2928,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/hilltop-child-development-center
   name: Hilltop Child Development Center
   categories:
@@ -3149,24 +2974,17 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 5555 Mills Mall Blvd
-    street2: Entrance 1
-    city: St. Louis
-    state: mo
-    zip: '63042'
+  address: {street: 5555 Mills Mall Blvd, street2: Entrance 1, city: St. Louis, state: mo, zip: '63042'}
   place: '2965000'
-  geo:
-    lat: 38.76535
-    lng: -90.22028
+  geo: {lat: 38.76535, lng: -90.22028}
   phone: 314-869-7777
-  external_ids:
-    mo-st-louis-area-foodbank: '17512'
+  hours:
+  - {days: [wed], open: '13:00', close: '15:00'}
+  - {days: [sun], open: '11:30', close: '12:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17512'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/hope-house-stl
   name: Hope House STL
   categories:
@@ -3602,23 +3420,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 2149 South Grand
-    city: St. Louis
-    state: mo
-    zip: '63104'
+  address: {street: 2149 South Grand, city: St. Louis, state: mo, zip: '63104'}
   place: '2965000'
-  geo:
-    lat: 38.61201
-    lng: -90.24086
+  geo: {lat: 38.61201, lng: -90.24086}
   phone: 314-776-1410
-  external_ids:
-    mo-st-louis-area-foodbank: '17525'
+  hours:
+  - {days: [tue, wed, thu], open: '10:00', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17525'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/jefferson
   name: Jefferson
   categories:
@@ -3803,23 +3614,17 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 5822 Gravois
-    city: St. Louis
-    state: mo
-    zip: '63116'
+  address: {street: 5822 Gravois, city: St. Louis, state: mo, zip: '63116'}
   place: '2965000'
-  geo:
-    lat: 38.57679
-    lng: -90.27486
+  geo: {lat: 38.57679, lng: -90.27486}
   phone: 314-390-5225
-  external_ids:
-    mo-st-louis-area-foodbank: '17499'
+  hours:
+  - {days: [tue, thu], open: '10:00', close: '18:00'}
+  - {days: [fri], open: '17:00', close: '20:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17499'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/kid-s-world-north-llc
   name: Kid's World North LLC
   categories:
@@ -3845,23 +3650,17 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 7500 Natural Bridge
-    city: St. Louis
-    state: mo
-    zip: '63121'
+  address: {street: 7500 Natural Bridge, city: St. Louis, state: mo, zip: '63121'}
   place: '2965000'
-  geo:
-    lat: 38.70476
-    lng: -90.2994
+  geo: {lat: 38.70476, lng: -90.2994}
   phone: 314-383-4207
-  external_ids:
-    mo-st-louis-area-foodbank: '17696'
+  hours:
+  - {days: [wed, fri], open: '10:00', close: '11:30'}
+  - {days: [wed, fri], open: '12:30', close: '14:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17696'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/lane-tabernacle-christian-methodist-episcopal-ch
   name: Lane Tabernacle Christian Methodist Episcopal Church
   org: mo/st-louis-area-foodbank
@@ -4099,23 +3898,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3137 South Jefferson
-    city: St. Louis
-    state: mo
-    zip: '63118'
+  address: {street: 3137 South Jefferson, city: St. Louis, state: mo, zip: '63118'}
   place: '2965000'
-  geo:
-    lat: 38.59788
-    lng: -90.22492
+  geo: {lat: 38.59788, lng: -90.22492}
   phone: 314-776-1655
-  external_ids:
-    mo-st-louis-area-foodbank: '17640'
+  hours:
+  - {days: [fri], open: '12:30', close: '14:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17640'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/lucas-crossing-elementary
   name: Lucas Crossing Elementary
   categories:
@@ -4463,23 +4255,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3000 North Kingshighway
-    city: St. Louis
-    state: mo
-    zip: '63115'
+  address: {street: 3000 North Kingshighway, city: St. Louis, state: mo, zip: '63115'}
   place: '2965000'
-  geo:
-    lat: 38.67227
-    lng: -90.25398
+  geo: {lat: 38.67227, lng: -90.25398}
   phone: 314-367-6817
-  external_ids:
-    mo-st-louis-area-foodbank: '17524'
+  hours:
+  - {days: [thu], open: '12:00', close: '14:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17524'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/meramec-elc
   name: Meramec ELC
   categories:
@@ -4787,23 +4572,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 5325 Drive Martin Luther King Dr
-    city: St. Louis
-    state: mo
-    zip: '63112'
+  address: {street: 5325 Drive Martin Luther King Dr, city: St. Louis, state: mo, zip: '63112'}
   place: '2965000'
-  geo:
-    lat: 38.66616
-    lng: -90.26842
+  geo: {lat: 38.66616, lng: -90.26842}
   phone: 314-361-7878
-  external_ids:
-    mo-st-louis-area-foodbank: '17490'
+  hours:
+  - {days: [mon, tue, wed], open: '11:00', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17490'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/new-city-fellowship-south-city
   name: New City Fellowship-South City
   categories:
@@ -4860,23 +4638,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4555 Virginia Avenue
-    city: St. Louis
-    state: mo
-    zip: '63111'
+  address: {street: 4555 Virginia Avenue, city: St. Louis, state: mo, zip: '63111'}
   place: '2965000'
-  geo:
-    lat: 38.57395
-    lng: -90.2434
+  geo: {lat: 38.57395, lng: -90.2434}
   phone: 314-832-2142
-  external_ids:
-    mo-st-louis-area-foodbank: '17698'
+  hours:
+  - {days: [wed], open: '14:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17698'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/new-sunny-mount-community-outreach-summer-youth
   name: New Sunny Mount Community Outreach Summer Youth Academy
   categories:
@@ -5064,89 +4835,61 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3415 Taft Ave
-    city: St. Louis
-    state: mo
-    zip: '63111'
+  address: {street: 3415 Taft Ave, city: St. Louis, state: mo, zip: '63111'}
   place: '2965000'
-  geo:
-    lat: 38.58075
-    lng: -90.24384
+  geo: {lat: 38.58075, lng: -90.24384}
   phone: 314-496-0208
-  external_ids:
-    mo-st-louis-area-foodbank: '17520'
+  hours:
+  - {days: [tue], open: '08:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17520'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/our-lady-of-guadalupe
   name: Our Lady of Guadalupe
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1115 South Florissant Rd
-    city: St. Louis
-    state: mo
-    zip: '63121'
+  address: {street: 1115 South Florissant Rd, city: St. Louis, state: mo, zip: '63121'}
   place: '2965000'
-  geo:
-    lat: 38.73003
-    lng: -90.30183
+  geo: {lat: 38.73003, lng: -90.30183}
   phone: 314-522-9264
-  external_ids:
-    mo-st-louis-area-foodbank: '17651'
+  hours:
+  - {days: [wed], open: '08:30', close: '11:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17651'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/our-lady-of-perpetual-help
   name: Our Lady of Perpetual Help
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4335 Warne
-    city: St. Louis
-    state: mo
-    zip: '63107'
+  address: {street: 4335 Warne, city: St. Louis, state: mo, zip: '63107'}
   place: '2965000'
-  geo:
-    lat: 38.67253
-    lng: -90.2189
+  geo: {lat: 38.67253, lng: -90.2189}
   phone: 314-535-9794
-  external_ids:
-    mo-st-louis-area-foodbank: '17489'
+  hours:
+  - {days: [tue, thu, sat], open: '09:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17489'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/our-lady-of-the-holy-cross
   name: Our Lady of the Holy Cross
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 8115 Church Road
-    city: St. Louis
-    state: mo
-    zip: '63147'
+  address: {street: 8115 Church Road, city: St. Louis, state: mo, zip: '63147'}
   place: '2965000'
-  geo:
-    lat: 38.71022
-    lng: -90.23204
+  geo: {lat: 38.71022, lng: -90.23204}
   phone: 314-381-0323
-  external_ids:
-    mo-st-louis-area-foodbank: '17665'
+  hours:
+  - {days: [tue], open: '19:00', close: '20:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17665'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/overland
   name: OVERLAND
   categories:
@@ -5251,45 +4994,31 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 5868 West Florissant Ave
-    city: St. Louis
-    state: mo
-    zip: '63120'
+  address: {street: 5868 West Florissant Ave, city: St. Louis, state: mo, zip: '63120'}
   place: '2965000'
-  geo:
-    lat: 38.7062
-    lng: -90.24931
+  geo: {lat: 38.7062, lng: -90.24931}
   phone: 314-383-7771
-  external_ids:
-    mo-st-louis-area-foodbank: '17707'
+  hours:
+  - {days: [mon, wed, thu], open: '09:00', close: '14:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17707'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/peoples-community-action-corporation-southside-c
   name: People’s Community Action Corporation – Southside Center
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 6827 South Broadway
-    city: St. Louis
-    state: mo
-    zip: '63111'
+  address: {street: 6827 South Broadway, city: St. Louis, state: mo, zip: '63111'}
   place: '2965000'
-  geo:
-    lat: 38.55282
-    lng: -90.25183
+  geo: {lat: 38.55282, lng: -90.25183}
   phone: 314-353-1457
-  external_ids:
-    mo-st-louis-area-foodbank: '17706'
+  hours:
+  - {days: [mon, tue, wed, thu, fri], open: '09:00', close: '14:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17706'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/peter-bunce
   name: Peter Bunce
   categories:
@@ -5819,17 +5548,10 @@
   name: Saint Louis University Hospital
   categories:
   - mh-treatment
-  address:
-    street: 1201 South Grand
-    city: Saint Louis
-    state: mo
-    zip: '63104'
+  address: {street: 1201 South Grand, city: Saint Louis, state: mo, zip: '63104'}
   place: '2965000'
-  geo:
-    lat: 38.6244
-    lng: -90.23848
+  geo: {lat: 38.6244, lng: -90.23848}
   phone: 314-577-8000 x2
-  website: https://
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Young adults
@@ -5841,9 +5563,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/saint-louis-veterans-affairs-med-ctr-opioid-trea
   name: Saint Louis Veterans Affairs Med Ctr Opioid Treatment Program
   categories:
@@ -5906,161 +5626,122 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 800 North Tucker Boulevard
-    city: Saint Louis
-    state: mo
-    zip: '63101'
+  address: {street: 800 North Tucker Boulevard, city: Saint Louis, state: mo, zip: '63101'}
   place: '2965000'
-  geo:
-    lat: 38.63336
-    lng: -90.19557
+  geo: {lat: 38.63336, lng: -90.19557}
   phone: 314-802-0700
   website: https://www.stpatrickcenter.org/
   services:
   - Outpatient
   - Regular outpatient treatment
+  - Veterans
+  - Active duty military
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   - Adult women
   - Adult men
-  - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/salvation-army-euclid
   name: Salvation Army – Euclid
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 2618 North Euclid
-    city: St. Louis
-    state: mo
-    zip: '63113'
+  address: {street: 2618 North Euclid, city: St. Louis, state: mo, zip: '63113'}
   place: '2965000'
-  geo:
-    lat: 38.66726
-    lng: -90.25416
+  geo: {lat: 38.66726, lng: -90.25416}
   phone: 314-376-5121
-  external_ids:
-    mo-st-louis-area-foodbank: '17604'
+  hours:
+  - {days: [mon, tue, thu], open: '15:30', close: '17:00'}
+  - {days: [wed], open: '10:30', close: '12:00'}
+  - {days: [wed], open: '16:30', close: '18:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17604'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/salvation-army-family-haven
   name: Salvation Army – Family Haven
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 10740 West Page
-    city: St. Louis
-    state: mo
-    zip: '63132'
+  address: {street: 10740 West Page, city: St. Louis, state: mo, zip: '63132'}
   place: '2965000'
-  geo:
-    lat: 38.69183
-    lng: -90.39874
-  external_ids:
-    mo-st-louis-area-foodbank: '17708'
+  geo: {lat: 38.69183, lng: -90.39874}
+  hours:
+  - {days: [tue, thu], open: '09:00', close: '11:00'}
+  - {days: [tue, thu], open: '14:30', close: '17:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17708'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/salvation-army-gateway
   name: Salvation Army – Gateway
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 824 Union
-    city: St. Louis
-    state: mo
-    zip: '63123'
+  address: {street: 824 Union, city: St. Louis, state: mo, zip: '63123'}
   place: '2965000'
-  geo:
-    lat: 38.5468
-    lng: -90.29539
+  geo: {lat: 38.5468, lng: -90.29539}
   phone: 314-631-1133
-  external_ids:
-    mo-st-louis-area-foodbank: '17616'
+  hours:
+  - {days: [mon, tue], open: '10:00', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17616'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/salvation-army-temple-corp
   name: Salvation Army – Temple Corp
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 2740 Arsenal
-    city: St. Louis
-    state: mo
-    zip: '63118'
+  address: {street: 2740 Arsenal, city: St. Louis, state: mo, zip: '63118'}
   place: '2965000'
-  geo:
-    lat: 38.59997
-    lng: -90.228
-  external_ids:
-    mo-st-louis-area-foodbank: '17615'
+  geo: {lat: 38.59997, lng: -90.228}
+  hours:
+  - {days: [mon], open: '10:00', close: '12:00'}
+  - {days: [thu], open: '14:00', close: '17:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17615'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/salvation-army-west-page
   name: Salvation Army West Page
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 10740 West Page Ave
-    city: Saint Louis
-    state: mo
-    zip: '63132'
+  address: {street: 10740 West Page Ave, city: Saint Louis, state: mo, zip: '63132'}
   place: '2965000'
-  geo:
-    lat: 38.69205
-    lng: -90.39869
+  geo: {lat: 38.69205, lng: -90.39869}
   phone: 314-423-7770
-  external_ids:
-    mo-st-louis-area-foodbank: '17614'
+  hours:
+  - {days: [tue], open: '09:00', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17614'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/samaritan-united-methodist-church-pantry
   name: Samaritan United Methodist Church Pantry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4234 Washington Boulevard
-    city: St. Louis
-    state: mo
-    zip: '63108'
+  address: {street: 4234 Washington Boulevard, city: St. Louis, state: mo, zip: '63108'}
   place: '2965000'
-  geo:
-    lat: 38.6456
-    lng: -90.2468
+  geo: {lat: 38.6456, lng: -90.2468}
   phone: 314-533-3916
-  external_ids:
-    mo-st-louis-area-foodbank: '17654'
+  hours:
+  - {days: [thu], open: '10:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17654'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/saving-our-children-north-county-resource-agency
   name: Saving Our Children North County Resource Agency
   categories:
@@ -6088,23 +5769,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4501 Westminster Place
-    city: St. Louis
-    state: mo
-    zip: '63108'
+  address: {street: 4501 Westminster Place, city: St. Louis, state: mo, zip: '63108'}
   place: '2965000'
-  geo:
-    lat: 38.64767
-    lng: -90.25583
+  geo: {lat: 38.64767, lng: -90.25583}
   phone: 314-367-0366
-  external_ids:
-    mo-st-louis-area-foodbank: '17497'
+  hours:
+  - {days: [sat], open: '10:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17497'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/slcl-lewis-and-clark
   name: Slcl Lewis And Clark
   categories:
@@ -6317,23 +5991,18 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 5569 Page Boulevard
-    city: St. Louis
-    state: mo
-    zip: '63112'
+  address: {street: 5569 Page Boulevard, city: St. Louis, state: mo, zip: '63112'}
   place: '2965000'
-  geo:
-    lat: 38.66451
-    lng: -90.27783
+  geo: {lat: 38.66451, lng: -90.27783}
   phone: 314-361-4460
-  external_ids:
-    mo-st-louis-area-foodbank: '17493'
+  hours:
+  - {days: [mon, wed, fri], open: '09:00', close: '14:00'}
+  - {days: [tue], open: '18:00', close: '20:30'}
+  - {days: [sun], open: '09:00', close: '17:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17493'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/south-city-ymca
   name: South City Ymca
   categories:
@@ -6472,23 +6141,17 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3140 Meramec
-    city: St. Louis
-    state: mo
-    zip: '63118'
+  address: {street: 3140 Meramec, city: St. Louis, state: mo, zip: '63118'}
   place: '2965000'
-  geo:
-    lat: 38.57954
-    lng: -90.23954
+  geo: {lat: 38.57954, lng: -90.23954}
   phone: 314-352-1460
-  external_ids:
-    mo-st-louis-area-foodbank: '17630'
+  hours:
+  - {days: [mon, thu], open: '10:00', close: '12:00'}
+  - {days: [wed], open: '16:00', close: '18:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17630'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/st-james-missionary-baptist-church
   name: St. James Missionary Baptist Church
   org: mo/st-louis-area-foodbank
@@ -6539,23 +6202,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3221 Woodson
-    city: St. Louis
-    state: mo
-    zip: '63114'
+  address: {street: 3221 Woodson, city: St. Louis, state: mo, zip: '63114'}
   place: '2965000'
-  geo:
-    lat: 38.71394
-    lng: -90.36044
+  geo: {lat: 38.71394, lng: -90.36044}
   phone: 314-429-0216
-  external_ids:
-    mo-st-louis-area-foodbank: '17542'
+  hours:
+  - {days: [tue, thu], open: '10:30', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17542'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/st-louis-aquarium-foundation-at-union-station
   name: St. Louis Aquarium Foundation At Union Station
   categories:
@@ -6630,22 +6286,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4324 Margaretta
-    city: St. Louis
-    state: mo
-    zip: '63115'
+  address: {street: 4324 Margaretta, city: St. Louis, state: mo, zip: '63115'}
   place: '2965000'
-  geo:
-    lat: 38.67141
-    lng: -90.23459
-  external_ids:
-    mo-st-louis-area-foodbank: '17622'
+  geo: {lat: 38.67141, lng: -90.23459}
+  hours:
+  - {days: [tue, wed], open: '13:00', close: '16:00'}
+  - {days: [sat], open: '10:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17622'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/st-louis-housing-authority
   name: St. Louis Housing Authority
   categories:
@@ -7090,88 +6740,60 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 701 North 18th St
-    city: St. Louis
-    state: mo
-    zip: '63103'
+  address: {street: 701 North 18th St, city: St. Louis, state: mo, zip: '63103'}
   place: '2965000'
-  geo:
-    lat: 38.62233
-    lng: -90.21066
+  geo: {lat: 38.62233, lng: -90.21066}
   phone: 314-249-8441
-  external_ids:
-    mo-st-louis-area-foodbank: '17501'
+  hours:
+  - {days: [mon], open: '10:00', close: '12:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17501'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/st-pius-v-st-vincent-de-paul
   name: St. Pius V – St. Vincent de Paul
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 3540 Utah
-    city: St. Louis
-    state: mo
-    zip: '63118'
+  address: {street: 3540 Utah, city: St. Louis, state: mo, zip: '63118'}
   place: '2965000'
-  geo:
-    lat: 38.59726
-    lng: -90.24255
-  external_ids:
-    mo-st-louis-area-foodbank: '17635'
+  geo: {lat: 38.59726, lng: -90.24255}
+  hours:
+  - {days: [tue, fri], open: '14:00', close: '15:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17635'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/st-rita-church-svdp
   name: St. Rita Church SVDP
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 8240 Washington St.
-    city: Saint Louis
-    state: mo
-    zip: '63114'
+  address: {street: 8240 Washington St., city: Saint Louis, state: mo, zip: '63114'}
   place: '2965000'
-  geo:
-    lat: 38.68423
-    lng: -90.33538
+  geo: {lat: 38.68423, lng: -90.33538}
   phone: 314-428-4845
-  external_ids:
-    mo-st-louis-area-foodbank: '17658'
+  hours:
+  - {days: [wed], open: '13:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17658'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/st-vincent-de-paul-church
   name: St. Vincent de Paul Church
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1408 South 10th Street
-    city: St. Louis
-    state: mo
-    zip: '63104'
+  address: {street: 1408 South 10th Street, city: St. Louis, state: mo, zip: '63104'}
   place: '2965000'
-  geo:
-    lat: 38.6131
-    lng: -90.20182
+  geo: {lat: 38.6131, lng: -90.20182}
   phone: 314-231-9328
-  external_ids:
-    mo-st-louis-area-foodbank: '17575'
+  hours:
+  - {days: [tue, thu], open: '09:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17575'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/st-wenceslaus-food-pantry
   name: St. Wenceslaus Food Pantry
   org: mo/st-louis-area-foodbank
@@ -7314,23 +6936,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 120 North Elizabeth
-    city: St. Louis
-    state: mo
-    zip: '63135'
+  address: {street: 120 North Elizabeth, city: St. Louis, state: mo, zip: '63135'}
   place: '2965000'
-  geo:
-    lat: 38.74871
-    lng: -90.29825
+  geo: {lat: 38.74871, lng: -90.29825}
   phone: 314-524-0500
-  external_ids:
-    mo-st-louis-area-foodbank: '17715'
+  hours:
+  - {days: [tue], open: '09:30', close: '11:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17715'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/students-in-transition
   name: Students In Transition
   categories:
@@ -7431,45 +7046,31 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 4520 Lucas and Hunt
-    city: St. Louis
-    state: mo
-    zip: '63121'
+  address: {street: 4520 Lucas and Hunt, city: St. Louis, state: mo, zip: '63121'}
   place: '2965000'
-  geo:
-    lat: 38.74221
-    lng: -90.25426
+  geo: {lat: 38.74221, lng: -90.25426}
   phone: 314-361-0105
-  external_ids:
-    mo-st-louis-area-foodbank: '17560'
+  hours:
+  - {days: [wed], open: '10:00', close: '13:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17560'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/temporarily-closed-life-center-international
   name: Temporarily Closed | Life Center International
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 8500 Halls Ferry
-    city: St. Louis
-    state: mo
-    zip: '63147'
+  address: {street: 8500 Halls Ferry, city: St. Louis, state: mo, zip: '63147'}
   place: '2965000'
-  geo:
-    lat: 38.71533
-    lng: -90.23375
+  geo: {lat: 38.71533, lng: -90.23375}
   phone: 314-687-9070
-  external_ids:
-    mo-st-louis-area-foodbank: '17558'
+  hours:
+  - {days: [tue], open: '17:00', close: '18:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17558'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/the-bridge-st-trinity-lutheran-church
   name: The Bridge - St. Trinity Lutheran Church
   categories:
@@ -7577,23 +7178,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1705 Kienlen
-    city: St. Louis
-    state: mo
-    zip: '63133'
+  address: {street: 1705 Kienlen, city: St. Louis, state: mo, zip: '63133'}
   place: '2965000'
-  geo:
-    lat: 38.67845
-    lng: -90.28573
+  geo: {lat: 38.67845, lng: -90.28573}
   phone: 314-382-7158
-  external_ids:
-    mo-st-louis-area-foodbank: '17527'
+  hours:
+  - {days: [tue], open: '07:30', close: '10:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17527'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/third-baptist-church
   name: Third Baptist Church
   org: mo/st-louis-area-foodbank
@@ -7664,23 +7258,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 6800 Washington
-    city: St. Louis
-    state: mo
-    zip: '63130'
+  address: {street: 6800 Washington, city: St. Louis, state: mo, zip: '63130'}
   place: '2965000'
-  geo:
-    lat: 38.65476
-    lng: -90.3096
+  geo: {lat: 38.65476, lng: -90.3096}
   phone: 314-725-3840
-  external_ids:
-    mo-st-louis-area-foodbank: '17552'
+  hours:
+  - {days: [wed], open: '13:00', close: '15:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17552'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/university-city-high-school
   name: University City High School
   categories:
@@ -7730,23 +7317,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1408 North Kingshighway
-    city: St. Louis
-    state: mo
-    zip: '63113'
+  address: {street: 1408 North Kingshighway, city: St. Louis, state: mo, zip: '63113'}
   place: '2965000'
-  geo:
-    lat: 38.64516
-    lng: -90.23683
+  geo: {lat: 38.64516, lng: -90.23683}
   phone: 314-615-3690
-  external_ids:
-    mo-st-louis-area-foodbank: '17510'
+  hours:
+  - {days: [tue, wed, thu], open: '14:00', close: '16:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17510'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/urban-league-of-metropolitan-st-louis-inc-ulstl
   name: Urban League of Metropolitan St. Louis, Inc. (ULSTL)
   categories:
@@ -7771,22 +7351,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 8960 Jennings Station Road
-    city: St. Louis
-    state: mo
-    zip: '63136'
+  address: {street: 8960 Jennings Station Road, city: St. Louis, state: mo, zip: '63136'}
   place: '2965000'
-  geo:
-    lat: 38.72605
-    lng: -90.24541
-  external_ids:
-    mo-st-louis-area-foodbank: '17550'
+  geo: {lat: 38.72605, lng: -90.24541}
+  hours:
+  - {days: [tue, wed, thu], open: '09:00', close: '12:00'}
+  - {days: [tue, wed, thu], open: '14:00', close: '16:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17550'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/urban-sprouts-child-development-center
   name: Urban Sprouts Child Development Center
   categories:
@@ -7875,23 +7449,19 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 11410 Old Halls Ferry
-    city: St. Louis
-    state: mo
-    zip: '63033'
+  address: {street: 11410 Old Halls Ferry, city: St. Louis, state: mo, zip: '63033'}
   place: '2965000'
-  geo:
-    lat: 38.78137
-    lng: -90.2657
+  geo: {lat: 38.78137, lng: -90.2657}
   phone: 314-741-0112
-  external_ids:
-    mo-st-louis-area-foodbank: '17583'
+  hours:
+  - {days: [tue], open: '10:30', close: '12:30'}
+  - {days: [tue], open: '17:00', close: '19:00'}
+  - {days: [wed], open: '19:00', close: '20:00'}
+  - {days: [sat], open: '10:30', close: '11:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17583'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/washington-avenue-va-clinic
   name: Washington Avenue VA Clinic
   categories: *id001
@@ -7934,23 +7504,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 111 Waymire
-    city: St. Louis
-    state: mo
-    zip: '63119'
+  address: {street: 111 Waymire, city: St. Louis, state: mo, zip: '63119'}
   place: '2965000'
-  geo:
-    lat: 38.60674
-    lng: -90.35399
+  geo: {lat: 38.60674, lng: -90.35399}
   phone: 314-961-5082
-  external_ids:
-    mo-st-louis-area-foodbank: '17628'
+  hours:
+  - {days: [tue, wed, thu, fri], open: '09:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17628'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/wesley-house
   name: Wesley House
   org: mo/st-louis-area-foodbank
@@ -8034,23 +7597,16 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1118 North Grand Boulevard
-    city: St. Louis
-    state: mo
-    zip: '63106'
+  address: {street: 1118 North Grand Boulevard, city: St. Louis, state: mo, zip: '63106'}
   place: '2965000'
-  geo:
-    lat: 38.64412
-    lng: -90.22809
+  geo: {lat: 38.64412, lng: -90.22809}
   phone: 314-531-1040
-  external_ids:
-    mo-st-louis-area-foodbank: '17718'
+  hours:
+  - {days: [tue, thu], open: '10:00', close: '14:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17718'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/st-louis/wilkinson-ecc-roe
   name: Wilkinson Ecc @ Roe
   categories:
@@ -8219,19 +7775,13 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 10014 Diamond
-    city: St. Louis
-    state: mo
-    zip: '63137'
+  address: {street: 10014 Diamond, city: St. Louis, state: mo, zip: '63137'}
   place: '2965000'
-  geo:
-    lat: 38.7489
-    lng: -90.21109
-  external_ids:
-    mo-st-louis-area-foodbank: '17591'
+  geo: {lat: 38.7489, lng: -90.21109}
+  hours:
+  - {days: [tue], open: '11:00', close: '12:00'}
+  - {days: [thu], open: '10:30', close: '11:30'}
+  external_ids: {mo-st-louis-area-foodbank: '17591'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}

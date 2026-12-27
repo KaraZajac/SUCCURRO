@@ -38,6 +38,7 @@
   website: https://concordcounseling.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients who have experienced trauma
@@ -50,7 +51,53 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/westerville/destiny-center-for-recovery
+  name: Destiny Center for Recovery
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 7385 North State Street, city: Westerville, state: oh, zip: '43082'}
+  place: '3983342'
+  phone: 614-498-0078
+  services:
+  - Outpatient
+  - Residential/24-hour residential
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  eligibility: Serves young adults, adults.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/westerville/ethos-food-pantry
+  name: Ethos Food Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 6576 Africa Rd, city: Westerville, state: oh, zip: '43021'}
+  place: '3983342'
+  geo: {lat: 40.19888, lng: -83.00218}
+  hours:
+  - {days: [tue, thu], open: '10:00', close: '13:00'}
+  external_ids: {oh-mid-ohio-food-collective: '4464'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/westerville/faith-covenant-church
+  name: Faith Covenant Church
+  org: oh/mid-ohio-food-collective
+  categories:
+  - meal-program
+  address: {street: 3607 DEMPSEY RD, city: WESTERVILLE, state: oh, zip: '43081'}
+  place: '3983342'
+  geo: {lat: 40.09499, lng: -82.91485}
+  external_ids: {oh-mid-ohio-food-collective: '3981'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/westerville/heart-of-ohio-family-health-ob-gyn-at-st-ann-s
   name: Heart of Ohio Family Health OB-GYN at St. Ann's
   categories:

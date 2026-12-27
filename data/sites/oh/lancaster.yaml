@@ -46,19 +46,16 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1703 North Memorial Drive
-    city: Lancaster
-    state: oh
-    zip: '43130'
+  address: {street: 1703 North Memorial Drive, city: Lancaster, state: oh, zip: '43130'}
   place: '3941720'
-  geo:
-    lat: 39.72971
-    lng: -82.61588
+  geo: {lat: 39.72971, lng: -82.61588}
   phone: 740-653-6145
   website: https://www.va.gov/chillicothe-health-care/locations/lancaster-va-clinic/
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Veterans
   - Active duty military
@@ -67,26 +64,19 @@
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adult men
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/complete-healthcare
   name: Complete Healthcare
   categories:
   - su-treatment
-  address:
-    street: 430 North Memorial Drive
-    city: Lancaster
-    state: oh
-    zip: '43130'
+  address: {street: 430 North Memorial Drive, city: Lancaster, state: oh, zip: '43130'}
   place: '3941720'
-  geo:
-    lat: 39.7187
-    lng: -82.60661
+  geo: {lat: 39.7187, lng: -82.60661}
   phone: 614-882-4343
   website: https://www.CompleteHealth.com
   services:
@@ -104,6 +94,14 @@
   - Seniors or older adults
   - Veterans
   - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -113,9 +111,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/connexion-west
   name: Connexion West
   categories:
@@ -193,6 +189,19 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-12-26', method: api}
+- id: oh/lancaster/lancaster-fairfield-caa
+  name: Lancaster Fairfield CAA
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 1743 E MAIN ST, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.71573, lng: -82.56288}
+  phone: 740-653-4146
+  external_ids: {oh-mid-ohio-food-collective: '238'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/lancaster-fairfield-community-action
   name: Lancaster-Fairfield Community Action
   categories:
@@ -257,54 +266,78 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/lancaster/lancaster-vineyard-food-pantry
+  name: Lancaster Vineyard Food Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 423 W WHEELING ST, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.71532, lng: -82.61066}
+  phone: 740-654-0964
+  hours:
+  - {days: [wed], open: '15:00', close: '18:30'}
+  external_ids: {oh-mid-ohio-food-collective: '314'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/lancaster/lss-fairfield-county-food-pantry
+  name: LSS Fairfield County Food Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 2045 E MAIN ST, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.71601, lng: -82.55345}
+  phone: 740-687-5130
+  external_ids: {oh-mid-ohio-food-collective: '4'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/lutheran-social-services-choicepantry-se-ohio-mo
   name: Lutheran Social Services ChoicePantry - SE Ohio Mobile
   org: oh/se-ohio-foodbank
   categories:
   - food-pantry
-  address:
-    street: 2045 E MAIN ST
-    city: LANCASTER
-    state: oh
-    zip: '43130'
+  address: {street: 2045 E MAIN ST, city: LANCASTER, state: oh, zip: '43130'}
   place: '3941720'
-  geo:
-    lat: 39.71597
-    lng: -82.55204
+  geo: {lat: 39.7157, lng: -82.55358}
   phone: 740-687-5130
-  external_ids:
-    oh-se-ohio-foodbank: '5'
+  external_ids: {oh-se-ohio-foodbank: '5'}
   sources:
   - foodbank/oh-se-ohio-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/lancaster/maywood-mission-pantry
+  name: Maywood Mission Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 1025 S BROAD ST, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.69957, lng: -82.60343}
+  external_ids: {oh-mid-ohio-food-collective: '678'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/mid-ohio-psychological-services
   name: Mid Ohio Psychological Services
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 106 Starret Street
-    city: Lancaster
-    state: oh
-    zip: '43130'
+  address: {street: 106 Starret Street, city: Lancaster, state: oh, zip: '43130'}
   place: '3941720'
-  geo:
-    lat: 39.71378
-    lng: -82.58822
+  geo: {lat: 39.71378, lng: -82.58822}
   phone: 740-687-0042
   website: https://www.mopsohio.com
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/mt-pleasant-elementary
   name: Mt Pleasant Elementary
   categories:
@@ -327,34 +360,44 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/lancaster/new-hope-assembly-of-god-food-pantry
+  name: New Hope Assembly of God Food Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 2020 CINCINNATI ZANESVILLE RD SW, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.69684, lng: -82.64213}
+  phone: 740-687-3553
+  external_ids: {oh-mid-ohio-food-collective: '72'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/ohio-guidestone-starlight-center
   name: Ohio Guidestone STARLight Center
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 336 East Locust Street
-    city: Lancaster
-    state: oh
-    zip: '43130'
+  address: {street: 336 East Locust Street, city: Lancaster, state: oh, zip: '43130'}
   place: '3941720'
-  geo:
-    lat: 39.70953
-    lng: -82.59686
+  geo: {lat: 39.70953, lng: -82.59686}
   phone: 740-672-3855
   website: https://www.ohioguidestone.org
   services:
   - Outpatient
   - Residential/24-hour residential
+  - Outpatient detoxification
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Short-term residential
   - Clients with co-occurring mental and substance use disorders
   - Persons  18 and older with serious mental illness (SMI)
+  - Pregnant/postpartum women
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/pearl-house-center
   name: Pearl House Center
   categories:
@@ -381,15 +424,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 201 South Columbus Street
-    city: Lancaster
-    state: oh
-    zip: '43130'
+  address: {street: 201 South Columbus Street, city: Lancaster, state: oh, zip: '43130'}
   place: '3941720'
-  geo:
-    lat: 39.71237
-    lng: -82.6049
+  geo: {lat: 39.71237, lng: -82.6049}
   phone: 740-687-4500
   website: https://www.therecoverycenter.org
   services:
@@ -397,51 +434,65 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Young adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   - Adolescents
   - Adult women
   - Pregnant/postpartum women
   - Adult men
-  - Veterans
-  - Active duty military
-  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/rise-up-recovery-inc
   name: Rise Up Recovery Inc
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1856 Cedar Hill Road
-    city: Lancaster
-    state: oh
-    zip: '43130'
+  address: {street: 1856 Cedar Hill Road, city: Lancaster, state: oh, zip: '43130'}
   place: '3941720'
-  geo:
-    lat: 39.71373
-    lng: -82.63162
+  geo: {lat: 39.71373, lng: -82.63162}
   phone: 740-796-8835
   website: https://www.rurecoveryinc.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves young adults, adults.
+  - Young adults
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/lancaster/salvation-army-lancaster
+  name: Salvation Army Lancaster
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 228 W HUBERT AVE, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.70316, lng: -82.6038}
+  phone: 740-687-1921
+  external_ids: {oh-mid-ohio-food-collective: '1265'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/sanderson-center
   name: Sanderson Center
   categories:
@@ -463,6 +514,19 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/lancaster/short-east-community-kitchen
+  name: Short East Community Kitchen
+  org: oh/mid-ohio-food-collective
+  categories:
+  - meal-program
+  address: {street: 438 E Wheeling St, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.71479, lng: -82.59379}
+  phone: 740-687-6384
+  external_ids: {oh-mid-ohio-food-collective: '3566'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/southeastern-ohio-legal-services-satellite-l
   name: Southeastern Ohio Legal Services -- Satellite L
   categories:
@@ -524,6 +588,35 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/lancaster/st-mary-st-mark-pantry
+  name: St. Mary/St. Mark Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 331 GAY ST, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.71239, lng: -82.63162}
+  phone: 740-681-9634
+  hours:
+  - {days: [tue], open: '14:15', close: '16:00'}
+  - {days: [sat], open: '09:45', close: '12:00'}
+  external_ids: {oh-mid-ohio-food-collective: '203'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
+- id: oh/lancaster/st-vincent-depaul-society-lancaster
+  name: St. Vincent depaul Society- Lancaster
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 424 E LOCUST ST, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.70958, lng: -82.5953}
+  phone: 740-653-6037
+  external_ids: {oh-mid-ohio-food-collective: '481'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/lancaster/tallmadge-elementary
   name: Tallmadge Elementary
   categories:
@@ -583,3 +676,18 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/lancaster/victory-center-lancaster-pantry
+  name: Victory Center Lancaster Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 625 Garfield Ave, city: LANCASTER, state: oh, zip: '43130'}
+  place: '3941720'
+  geo: {lat: 39.72146, lng: -82.61748}
+  phone: 740-756-7563
+  hours:
+  - {days: [sat], open: '10:00', close: '13:00'}
+  external_ids: {oh-mid-ohio-food-collective: '239'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}

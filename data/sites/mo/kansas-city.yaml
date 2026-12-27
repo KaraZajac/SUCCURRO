@@ -201,46 +201,37 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3100 NE 83rd Street
-    city: Kansas City
-    state: mo
-    zip: '64119'
+  address: {street: 3100 NE 83rd Street, city: Kansas City, state: mo, zip: '64119'}
   place: '2938000'
-  geo:
-    lat: 39.24468
-    lng: -94.5427
+  geo: {lat: 39.24468, lng: -94.5427}
   phone: 816-468-0400
   website: https://www.beaconmh.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Young adults
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/benilde-hall-program
   name: Benilde Hall Program
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3220 East 23rd Street
-    city: Kansas City
-    state: mo
-    zip: '64127'
+  address: {street: 3220 East 23rd Street, city: Kansas City, state: mo, zip: '64127'}
   place: '2938000'
-  geo:
-    lat: 39.08471
-    lng: -94.5452
+  geo: {lat: 39.08471, lng: -94.5452}
   phone: 816-842-5836
   website: https://benildehall.org
   services:
@@ -249,23 +240,23 @@
   - Intensive outpatient treatment
   - Regular outpatient treatment
   - Long-term residential
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
-  - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors; men only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/bethel-ame-church
   name: Bethel Ame Church
   categories:
@@ -661,19 +652,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 600 West 39th Street
-    city: Kansas City
-    state: mo
-    zip: '64111'
+  address: {street: 600 West 39th Street, city: Kansas City, state: mo, zip: '64111'}
   place: '2938000'
-  geo:
-    lat: 39.05708
-    lng: -94.59332
+  geo: {lat: 39.05708, lng: -94.59332}
   phone: 816-421-7608 x227
   website: https://kcindiancenter.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -686,14 +673,18 @@
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/carver-dual-language
   name: Carver Dual Language
   categories:
@@ -791,19 +782,18 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 7447 Holmes Road
-    city: Kansas City
-    state: mo
-    zip: '64131'
+  address: {street: 7447 Holmes Road, city: Kansas City, state: mo, zip: '64131'}
   place: '2938000'
-  geo:
-    lat: 38.99196
-    lng: -94.57996
+  geo: {lat: 38.99196, lng: -94.57996}
   phone: 816-254-3652
   website: https://www.centerstone.org
   services:
   - Outpatient
+  - Residential/24-hour residential
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Short-term residential
   - Seniors or older adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
@@ -811,13 +801,16 @@
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/central-high-school-early-head-start
   name: Central High School Early Head Start
   categories:
@@ -1058,17 +1051,10 @@
   name: COPS Outpatient Treatment Program Counselors Obediently Preventing Subst
   categories:
   - su-treatment
-  address:
-    street: 3800 Agnes Avenue
-    city: Kansas City
-    state: mo
-    zip: '64128'
+  address: {street: 3800 Agnes Avenue, city: Kansas City, state: mo, zip: '64128'}
   place: '2938000'
-  geo:
-    lat: 39.05698
-    lng: -94.54919
+  geo: {lat: 39.05698, lng: -94.54919}
   phone: 816-923-9212
-  website: https://
   services:
   - Outpatient
   - Intensive outpatient treatment
@@ -1080,9 +1066,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/cornerstones-of-care-northland
   name: Cornerstones of Care Northland
   categories:
@@ -1442,34 +1426,26 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 4501 Troost Avenue
-    city: Kansas City
-    state: mo
-    zip: '64110'
+  address: {street: 4501 Troost Avenue, city: Kansas City, state: mo, zip: '64110'}
   place: '2938000'
-  geo:
-    lat: 39.04514
-    lng: -94.57252
+  geo: {lat: 39.04514, lng: -94.57252}
   phone: 816-561-0567
   website: https://www.kcfootprints.org
   services:
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
   - Adult women
   - Adult men
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
-  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/freedom-school-rivers-edge-church
   name: Freedom School - Rivers Edge Church
   categories:
@@ -1927,15 +1903,9 @@
   name: Healing House Inc
   categories:
   - su-treatment
-  address:
-    street: 4505 Saint John Avenue
-    city: Kansas City
-    state: mo
-    zip: '64123'
+  address: {street: 4505 Saint John Avenue, city: Kansas City, state: mo, zip: '64123'}
   place: '2938000'
-  geo:
-    lat: 39.11254
-    lng: -94.52841
+  geo: {lat: 39.11254, lng: -94.52841}
   phone: 816-920-7181
   website: https://www.healinghouse.org
   services:
@@ -1953,13 +1923,18 @@
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/heart-of-america-indian-center
   name: Heart of America Indian Center
   org: mo/harvesters-the-community-food-network
@@ -4482,15 +4457,9 @@
   name: ReDiscover Alt Care
   categories:
   - su-treatment
-  address:
-    street: 3211 Woodland Avenue
-    city: Kansas City
-    state: mo
-    zip: '64109'
+  address: {street: 3211 Woodland Avenue, city: Kansas City, state: mo, zip: '64109'}
   place: '2938000'
-  geo:
-    lat: 39.06754
-    lng: -94.56213
+  geo: {lat: 39.06754, lng: -94.56213}
   phone: 816-966-0900
   website: https://www.rediscovermh.org
   services:
@@ -4508,13 +4477,13 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors; women only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/rediscover-bannister
   name: ReDiscover Bannister
   categories:
@@ -4559,19 +4528,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2600 East 12th Street
-    city: Kansas City
-    state: mo
-    zip: '64127'
+  address: {street: 2600 East 12th Street, city: Kansas City, state: mo, zip: '64127'}
   place: '2938000'
-  geo:
-    lat: 39.09922
-    lng: -94.55104
+  geo: {lat: 39.09922, lng: -94.55104}
   phone: 816-966-0900
   website: https://rediscovermh.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -4584,13 +4548,17 @@
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/rediscover-raytown
   name: ReDiscover Raytown
   categories:
@@ -4672,15 +4640,9 @@
   name: ReDiscover Transitions Clinic
   categories:
   - su-treatment
-  address:
-    street: 1000 East 24th Street
-    city: Kansas City
-    state: mo
-    zip: '64108'
+  address: {street: 1000 East 24th Street, city: Kansas City, state: mo, zip: '64108'}
   place: '2938000'
-  geo:
-    lat: 39.08499
-    lng: -94.57219
+  geo: {lat: 39.08499, lng: -94.57219}
   phone: 816-966-0900
   website: https://www.rediscovermh.org
   services:
@@ -4698,26 +4660,21 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/rediscover-treatment-options-program
   name: ReDiscover Treatment Options Program
   categories:
   - su-treatment
-  address:
-    street: 5904 Bannister Road
-    city: Kansas City
-    state: mo
-    zip: '64134'
+  address: {street: 5904 Bannister Road, city: Kansas City, state: mo, zip: '64134'}
   place: '2938000'
-  geo:
-    lat: 38.95326
-    lng: -94.52002
+  geo: {lat: 38.95326, lng: -94.52002}
   phone: 816-966-0900
   website: https://www.rediscovermh.org
   services:
@@ -4735,13 +4692,14 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/richardson-early-learning
   name: Richardson Early Learning
   categories:
@@ -5502,20 +5460,17 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3801 Dr MLK Jr Boulevard
-    city: Kansas City
-    state: mo
-    zip: '64130'
+  address: {street: 3801 Dr MLK Jr Boulevard, city: Kansas City, state: mo, zip: '64130'}
   place: '2938000'
-  geo:
-    lat: 39.03531
-    lng: -94.53982
+  geo: {lat: 39.03531, lng: -94.53982}
   phone: 816-923-5800
   website: https://www.swopehealth.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
@@ -5525,9 +5480,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/swope-health-services-central
   name: SWOPE HEALTH SERVICES CENTRAL.
   categories:
@@ -5874,20 +5827,16 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 300 West 19th Terrace
-    city: Kansas City
-    state: mo
-    zip: '64108'
+  address: {street: 300 West 19th Terrace, city: Kansas City, state: mo, zip: '64108'}
   place: '2938000'
-  geo:
-    lat: 39.09067
-    lng: -94.58773
+  geo: {lat: 39.09067, lng: -94.58773}
   phone: 816-404-5700
   website: https://www.universityhealthkc.org
   services:
   - Outpatient
   - Residential/24-hour residential
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
@@ -5901,9 +5850,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/kansas-city/united-believers-community-church
   name: United Believers Community Church
   org: mo/harvesters-the-community-food-network

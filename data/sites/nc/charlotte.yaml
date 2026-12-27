@@ -444,77 +444,66 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 9835 Monroe Road
-    city: Charlotte
-    state: nc
-    zip: '28270'
+  address: {street: 9835 Monroe Road, city: Charlotte, state: nc, zip: '28270'}
   place: '3712000'
-  geo:
-    lat: 35.13802
-    lng: -80.73797
+  geo: {lat: 35.13802, lng: -80.73797}
   phone: 704-322-4065
   website: https://www.amitymed.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/anuvia-prevention-and-recovery-center
   name: Anuvia Prevention and Recovery Center
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 100 Billingsley Road
-    city: Charlotte
-    state: nc
-    zip: '28211'
+  address: {street: 100 Billingsley Road, city: Charlotte, state: nc, zip: '28211'}
   place: '3712000'
-  geo:
-    lat: 35.19021
-    lng: -80.80986
+  geo: {lat: 35.19021, lng: -80.80986}
   phone: 704-376-7447
   website: https://www.anuvia.org
   services:
   - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Clients who have experienced trauma
+  - Adolescents
+  - Young adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  languages:
+  - en
+  - es
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/anuvia-prevention-and-recovery-center-2
   name: Anuvia Prevention and Recovery Center
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 429 Billingsley Road
-    city: Charlotte
-    state: nc
-    zip: '28211'
+  address: {street: 429 Billingsley Road, city: Charlotte, state: nc, zip: '28211'}
   place: '3712000'
-  geo:
-    lat: 35.19135
-    lng: -80.80478
+  geo: {lat: 35.19135, lng: -80.80478}
   phone: 704-445-6900
   website: https://www.anuvia.org
   services:
   - Residential/24-hour residential
   - Residential detoxification
   - Short-term residential
+  - Clients with co-occurring mental and substance use disorders
   - Young adults
   - Adult women
   - Pregnant/postpartum women
@@ -524,16 +513,17 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/arbor-glen-recreation-center
   name: Arbor Glen Recreation Center
   categories:
@@ -608,26 +598,21 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 7825 Ballantyne Commons Parkway
-    city: Charlotte
-    state: nc
-    zip: '28277'
+  address: {street: 7825 Ballantyne Commons Parkway, city: Charlotte, state: nc, zip: '28277'}
   place: '3712000'
-  geo:
-    lat: 35.05766
-    lng: -80.81187
+  geo: {lat: 35.05766, lng: -80.81187}
   phone: 704-446-0391
   website: https://atriumhealth.org/locations/detail/atrium-health-addiction-services-ballantyne
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/atrium-health-addiction-services-charlotte
   name: Atrium Health Addiction Services Charlotte
   categories:
@@ -817,39 +802,44 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 10348 Park Road
-    city: Charlotte
-    state: nc
-    zip: '28210'
+  address: {street: 10348 Park Road, city: Charlotte, state: nc, zip: '28210'}
   place: '3712000'
-  geo:
-    lat: 35.09536
-    lng: -80.86777
+  geo: {lat: 35.09536, lng: -80.86777}
   phone: 704-288-1097
   website: https://theblanchardinstitute.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient detoxification
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/boys-girls-club-albemarle-ms
   name: Boys & Girls Club (Albemarle Ms)
   categories:
@@ -1101,15 +1091,9 @@
   name: Carolina Outpatient Detox
   categories:
   - su-treatment
-  address:
-    street: 1117 East Morehead Street
-    city: Charlotte
-    state: nc
-    zip: '28204'
+  address: {street: 1117 East Morehead Street, city: Charlotte, state: nc, zip: '28204'}
   place: '3712000'
-  geo:
-    lat: 35.21107
-    lng: -80.84071
+  geo: {lat: 35.21107, lng: -80.84071}
   phone: 704-665-7355
   website: https://www.carolinaoutpatientdetox.com
   services:
@@ -1127,27 +1111,23 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/carolina-outreach-charlotte
   name: Carolina Outreach Charlotte
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 301 McCullough Drive
-    city: Charlotte
-    state: nc
-    zip: '28262'
+  address: {street: 301 McCullough Drive, city: Charlotte, state: nc, zip: '28262'}
   place: '3712000'
-  geo:
-    lat: 35.30139
-    lng: -80.75737
+  geo: {lat: 35.30139, lng: -80.75737}
   phone: 704-332-8787
   website: https://www.carolinaoutreach.com
   services:
@@ -1165,13 +1145,14 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/charles-h-parker-academic-center
   name: Charles H. Parker Academic Center
   categories:
@@ -1893,26 +1874,20 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 616 Colonnade Drive
-    city: Charlotte
-    state: nc
-    zip: '28205'
+  address: {street: 616 Colonnade Drive, city: Charlotte, state: nc, zip: '28205'}
   place: '3712000'
-  geo:
-    lat: 35.205
-    lng: -80.80275
+  geo: {lat: 35.205, lng: -80.80275}
   phone: 704-273-3942
   website: https://daymarkrecovery.org/locations/bhuc-mecklenburg
   services:
   - Outpatient
+  - Regular outpatient treatment
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/dental-mobile-unit
   name: Dental Mobile Unit
   categories:
@@ -2050,17 +2025,10 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3430 Dalecrest Drive
-    city: Charlotte
-    state: nc
-    zip: '28269'
+  address: {street: 3430 Dalecrest Drive, city: Charlotte, state: nc, zip: '28269'}
   place: '3712000'
-  geo:
-    lat: 35.28367
-    lng: -80.82205
+  geo: {lat: 35.28367, lng: -80.82205}
   phone: 704-281-7261
-  website: https://
   services:
   - Residential/24-hour residential
   - Criminal justice (other than DUI/DWI)/Forensic clients
@@ -2073,9 +2041,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/druid-hills-academy
   name: Druid Hills Academy
   categories:
@@ -2411,15 +2377,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 5104 Reagan Drive
-    city: Charlotte
-    state: nc
-    zip: '28206'
+  address: {street: 5104 Reagan Drive, city: Charlotte, state: nc, zip: '28206'}
   place: '3712000'
-  geo:
-    lat: 35.27659
-    lng: -80.79623
+  geo: {lat: 35.27659, lng: -80.79623}
   phone: 704-596-0505 x102
   website: https://www.genproject1.com
   services:
@@ -2437,6 +2397,8 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -2446,9 +2408,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/girl-scout-little-free-pantry
   name: Girl Scout Little Free Pantry
   categories:
@@ -2653,30 +2613,24 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 11403 North Tryon Street
-    city: Charlotte
-    state: nc
-    zip: '28262'
+  address: {street: 11403 North Tryon Street, city: Charlotte, state: nc, zip: '28262'}
   place: '3712000'
-  geo:
-    lat: 35.33553
-    lng: -80.71644
+  geo: {lat: 35.33553, lng: -80.71644}
   phone: 704-970-4106
   website: https://harmonyrecoverync.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Persons  18 and older with serious mental illness (SMI)
   - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/heartbright-foundation
   name: HeartBright Foundation
   categories:
@@ -2970,15 +2924,9 @@
   name: Integrated BH Management Inc
   categories:
   - su-treatment
-  address:
-    street: 8430 Medical Plaza Drive
-    city: Charlotte
-    state: nc
-    zip: '28262'
+  address: {street: 8430 Medical Plaza Drive, city: Charlotte, state: nc, zip: '28262'}
   place: '3712000'
-  geo:
-    lat: 35.32056
-    lng: -80.77489
+  geo: {lat: 35.32056, lng: -80.77489}
   phone: 347-910-6142
   website: https://ibhmgmt.org/
   services:
@@ -2996,6 +2944,12 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -3005,9 +2959,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/ivory-baker-recreation-center
   name: Ivory Baker Recreation Center
   categories:
@@ -3877,19 +3829,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1508 Cleveland Avenue
-    city: Charlotte
-    state: nc
-    zip: '28203'
+  address: {street: 1508 Cleveland Avenue, city: Charlotte, state: nc, zip: '28203'}
   place: '3712000'
-  geo:
-    lat: 35.21354
-    lng: -80.85393
+  geo: {lat: 35.21354, lng: -80.85393}
   phone: 704-334-6574
-  website: https://
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
@@ -3897,13 +3844,11 @@
   languages:
   - en
   - es
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/new-fellowship-worship-center
   name: New Fellowship Worship Center
   categories:
@@ -3931,17 +3876,10 @@
   name: New Leaf Adolescent Care Inc Corporate
   categories:
   - mh-treatment
-  address:
-    street: 1945 J N Pease Place
-    city: Charlotte
-    state: nc
-    zip: '28262'
+  address: {street: 1945 J N Pease Place, city: Charlotte, state: nc, zip: '28262'}
   place: '3712000'
-  geo:
-    lat: 35.32046
-    lng: -80.77212
+  geo: {lat: 35.32046, lng: -80.77212}
   phone: 704-405-8890
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -3960,9 +3898,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/new-saint-john-missionary-baptist-church
   name: New Saint John Missionary Baptist Church
   categories:
@@ -3992,17 +3928,10 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 5004 Glenview Court
-    city: Charlotte
-    state: nc
-    zip: '28215'
+  address: {street: 5004 Glenview Court, city: Charlotte, state: nc, zip: '28215'}
   place: '3712000'
-  geo:
-    lat: 35.24389
-    lng: -80.76855
+  geo: {lat: 35.24389, lng: -80.76855}
   phone: 704-281-7261
-  website: https://
   services:
   - Residential/24-hour residential
   - Criminal justice (other than DUI/DWI)/Forensic clients
@@ -4016,9 +3945,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/new-waves-of-joy-baptist-church
   name: New Waves Of Joy Baptist Church
   categories:
@@ -4190,19 +4117,15 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 200 Hawthorne Lane
-    city: Charlotte
-    state: nc
-    zip: '28204'
+  address: {street: 200 Hawthorne Lane, city: Charlotte, state: nc, zip: '28204'}
   place: '3712000'
-  geo:
-    lat: 35.21284
-    lng: -80.82334
+  geo: {lat: 35.21284, lng: -80.82334}
   phone: 704-384-4000
   website: https://www.novanthealth.org
   services:
   - Hospital inpatient/24-hour hospital inpatient
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
@@ -4210,9 +4133,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/oakdale-elementary
   name: Oakdale Elementary
   categories:
@@ -4401,19 +4322,16 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 364 Crompton Street
-    city: Charlotte
-    state: nc
-    zip: '28273'
+  address: {street: 364 Crompton Street, city: Charlotte, state: nc, zip: '28273'}
   place: '3712000'
-  geo:
-    lat: 35.11805
-    lng: -80.9149
+  geo: {lat: 35.11805, lng: -80.9149}
   phone: 252-695-0269
   website: https://www.pwstolife.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -4425,14 +4343,19 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/peppertree-apts-community-center
   name: Peppertree Apts. Community Center
   categories:
@@ -4625,15 +4548,9 @@
   name: Queen City Treatment Center
   categories:
   - su-treatment
-  address:
-    street: 4949 Albemarle Road
-    city: Charlotte
-    state: nc
-    zip: '28205'
+  address: {street: 4949 Albemarle Road, city: Charlotte, state: nc, zip: '28205'}
   place: '3712000'
-  geo:
-    lat: 35.20128
-    lng: -80.76314
+  geo: {lat: 35.20128, lng: -80.76314}
   phone: 704-532-4262
   website: https://www.nctreatmentcenters.com
   services:
@@ -4651,13 +4568,13 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/charlotte/rama-road-elementary-1
   name: Rama Road Elementary-1
   categories:
@@ -6137,15 +6054,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 508 Eastway Drive
-    city: Charlotte
-    state: nc
-    zip: '28205'
+  address: {street: 508 Eastway Drive, city: Charlotte, state: nc, zip: '28205'}
   place: '3712000'
-  geo:
-    lat: 35.25079
-    lng: -80.78122
+  geo: {lat: 35.25079, lng: -80.78122}
   phone: 704-248-0246 x1001
   website: https://www.zenithhopecenter.com/
   services:
@@ -6163,6 +6074,10 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - fr
@@ -6171,6 +6086,4 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}

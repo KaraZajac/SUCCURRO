@@ -2,8 +2,8 @@
 
 Hard: id/path mismatch, missing required fields, unknown taxonomy tokens, dangling
 foreign keys, malformed dates/geo, domestic violence programs whose location shows,
-hand corrections that data/ does not carry, a data/merged.yaml that does not fit
-data/orgs.
+links and phone numbers that cannot work, hand corrections that data/ does not carry,
+a data/merged.yaml that does not fit data/orgs.
 Soft: stale verification stamps, sites/meetings missing geo or place.
 
 If the `jsonschema` package is installed, full JSON Schema conformance
@@ -17,6 +17,7 @@ import json
 import re
 import sys
 
+from .contacts import tidy
 from .corrections import entries as corrections, withheld
 from .emit import MERGED, merged_orgs
 from .suppress import CONTACT_FIELDS, denylist, withhold_location
@@ -151,15 +152,19 @@ def main(argv):
                     err(f"{rel}: {rec.get('id')} is a domestic violence program and shows "
                         f"where it is — emit withholds the street, zip and geo on every "
                         f"write (pipeline/suppress.py)")
+                for field in tidy(dict(rec)):
+                    err(f"{rel}: {rec.get('id')} has a {field} that cannot work, "
+                        f"{rec[field]!r} — emit mends or drops these on every write "
+                        f"(pipeline/contacts.py)")
                 for field in CONTACT_FIELDS:
                     if field in rec and deny.blocks(rec[field], field):
                         err(f"{rel}: {rec.get('id')} carries a suppressed {field} "
                             f"(pipeline/curated/suppressed.yaml) — "
                             f"run python3 -m pipeline.suppress")
                 if withheld(rec):
-                    err(f"{rel}: {rec.get('id')} is a feed row that was corrected by hand "
-                        f"(pipeline/curated/corrections.yaml) — "
-                        f"run python3 -m pipeline.corrections")
+                    err(f"{rel}: {rec.get('id')} is a feed row that is made up, or was "
+                        f"corrected by hand (pipeline/curated/corrections.yaml: "
+                        f"run python3 -m pipeline.corrections)")
                 check_verified(rel, rec, kind, today)
                 if kind in ("sites", "meetings") and rec.get("format") != "online":
                     if "geo" not in rec:

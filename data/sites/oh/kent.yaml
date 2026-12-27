@@ -28,14 +28,15 @@
   - Regular outpatient treatment
   - Long-term residential
   - Short-term residential
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/axesspointe-community-health-centers-kent
   name: AxessPointe Community Health Centers/Kent
   categories:
@@ -100,11 +101,15 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/brightview-health
   name: BrightView Health
   categories:
@@ -129,23 +134,16 @@
   org: oh/akron-canton-regional-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1235 Tallmadge Rd
-    city: Kent
-    state: oh
-    zip: '44240'
+  address: {street: 1235 Tallmadge Rd, city: Kent, state: oh, zip: '44240'}
   place: '3939872'
-  geo:
-    lat: 41.10023
-    lng: -81.34997
+  geo: {lat: 41.10015, lng: -81.34889}
   phone: 330-510-1084
-  external_ids:
-    oh-akron-canton-regional-foodbank: '1064'
+  hours:
+  - {days: [tue, thu], open: '09:30', close: '11:30'}
+  external_ids: {oh-akron-canton-regional-foodbank: '1064'}
   sources:
   - foodbank/oh-akron-canton-regional-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/coleman-health-services
   name: Coleman Health Services
   categories:
@@ -172,12 +170,14 @@
   - Clients who have experienced trauma
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/food-blessing-box
   name: Food Blessing Box
   categories:
@@ -259,45 +259,27 @@
   org: oh/akron-canton-regional-foodbank
   categories:
   - meal-program
-  address:
-    street: 1066 S Water St
-    city: Kent
-    state: oh
-    zip: '44240'
+  address: {street: 1066 S Water St, city: Kent, state: oh, zip: '44240'}
   place: '3939872'
-  geo:
-    lat: 41.14375
-    lng: -81.3589
+  geo: {lat: 41.14387, lng: -81.35851}
   phone: 330-673-6963
-  external_ids:
-    oh-akron-canton-regional-foodbank: '436'
+  external_ids: {oh-akron-canton-regional-foodbank: '436'}
   sources:
   - foodbank/oh-akron-canton-regional-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/kent-social-services-kent-state-university-pantr
   name: Kent Social Services (Kent State University)/Pantry
   org: oh/akron-canton-regional-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1066 S Water St
-    city: Kent
-    state: oh
-    zip: '44240'
+  address: {street: 1066 S Water St, city: Kent, state: oh, zip: '44240'}
   place: '3939872'
-  geo:
-    lat: 41.14375
-    lng: -81.3589
-  phone: 330-672-8723
-  external_ids:
-    oh-akron-canton-regional-foodbank: '3762'
+  geo: {lat: 41.14391, lng: -81.35841}
+  phone: 330-672-7876
+  external_ids: {oh-akron-canton-regional-foodbank: '3762'}
   sources:
   - foodbank/oh-akron-canton-regional-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/kent-va-clinic
   name: Kent VA Clinic
   categories:
@@ -322,23 +304,17 @@
   org: oh/akron-canton-regional-foodbank
   categories:
   - meal-program
-  address:
-    street: 1995 Brady Lake Rd
-    city: Kent
-    state: oh
-    zip: '44240'
+  address: {street: 1995 Brady Lake Rd, city: Kent, state: oh, zip: '44240'}
   place: '3939872'
-  geo:
-    lat: 41.16953
-    lng: -81.32269
+  geo: {lat: 41.16892, lng: -81.32227}
   phone: 330-552-3085
-  external_ids:
-    oh-akron-canton-regional-foodbank: '4036'
+  hours:
+  - {days: [sun], open: '09:30', close: '10:30'}
+  - {days: [sun], open: '12:30', close: '13:30'}
+  external_ids: {oh-akron-canton-regional-foodbank: '4036'}
   sources:
   - foodbank/oh-akron-canton-regional-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/plum-creek-park
   name: Plum Creek Park
   categories:
@@ -357,23 +333,14 @@
   org: oh/akron-canton-regional-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1407 Fairchild Ave
-    city: Kent
-    state: oh
-    zip: '44240'
+  address: {street: 1407 Fairchild Ave, city: Kent, state: oh, zip: '44240'}
   place: '3939872'
-  geo:
-    lat: 41.16766
-    lng: -81.38953
+  geo: {lat: 41.1657, lng: -81.38883}
   phone: 330-678-7000
-  external_ids:
-    oh-akron-canton-regional-foodbank: '616'
+  external_ids: {oh-akron-canton-regional-foodbank: '616'}
   sources:
   - foodbank/oh-akron-canton-regional-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/small-steps-little-free-pantry
   name: Small Steps Little Free Pantry
   categories:
@@ -416,43 +383,29 @@
   org: oh/akron-canton-regional-foodbank
   categories:
   - meal-program
-  address:
-    street: 600 S Water St
-    city: Kent
-    state: oh
-    zip: '44240'
+  address: {street: 600 S Water St, city: Kent, state: oh, zip: '44240'}
   place: '3939872'
-  geo:
-    lat: 41.14755
-    lng: -81.3588
+  geo: {lat: 41.1482, lng: -81.35845}
   phone: 330-673-5445
-  external_ids:
-    oh-akron-canton-regional-foodbank: '376'
+  hours:
+  - {days: [sat], open: '11:30', close: '12:30'}
+  external_ids: {oh-akron-canton-regional-foodbank: '376'}
   sources:
   - foodbank/oh-akron-canton-regional-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/the-salvation-army-ravenna-dd2
   name: The Salvation Army (Ravenna) DD2
   org: oh/akron-canton-regional-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1972 Summit Road
-    city: Kent
-    state: oh
-    zip: '44240'
+  address: {street: 1972 Summit Road, city: Kent, state: oh, zip: '44240'}
   place: '3939872'
+  geo: {lat: 41.13839, lng: -81.32235}
   phone: 330-296-7371
-  external_ids:
-    oh-akron-canton-regional-foodbank: '1218'
+  external_ids: {oh-akron-canton-regional-foodbank: '1218'}
   sources:
   - foodbank/oh-akron-canton-regional-foodbank
-  verified:
-    'on': '2026-09-05'
-    method: api
-  geo: {lat: 41.13845, lng: -81.32224}
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/townhall-ii-main
   name: Townhall II Main
   categories:
@@ -468,21 +421,27 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/kent/townsquare-villas-apartments
   name: Townsquare Villas Apartments
   categories:

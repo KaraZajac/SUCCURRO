@@ -699,40 +699,7 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 707 Oceanside Boulevard
-    city: Oceanside
-    state: ca
-    zip: '92054'
-  place: '0653322'
-  phone: 760-726-4900
-  website: https://www.nclifeline.org
-  services:
-  - Outpatient
-  - Clients with co-occurring mental and substance use disorders
-  - Children/adolescents with serious emotional disturbance (SED)
-  languages:
-  - en
-  - es
-  eligibility: Serves children/adolescents.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
-  geo: {lat: 33.18441, lng: -117.36774}
-- id: ca/oceanside/north-county-lifeline-inc-vista
-  name: North County Lifeline Inc Vista
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    street: 3142 Vista Way
-    city: Oceanside
-    state: ca
-    zip: '92056'
+  address: {street: 707 Oceanside Boulevard, city: Oceanside, state: ca, zip: '92054'}
   place: '0653322'
   phone: 760-726-4900
   website: https://www.nclifeline.org
@@ -740,9 +707,10 @@
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Children/adolescents with serious emotional disturbance (SED)
   - Adolescents
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   languages:
   - en
@@ -751,9 +719,35 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 33.18441, lng: -117.36774}
+- id: ca/oceanside/north-county-lifeline-inc-vista
+  name: North County Lifeline Inc Vista
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 3142 Vista Way, city: Oceanside, state: ca, zip: '92056'}
+  place: '0653322'
+  phone: 760-726-4900
+  website: https://www.nclifeline.org
+  services:
+  - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Young adults
+  - Clients with co-occurring mental and substance use disorders
+  - Adolescents
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
   geo: {lat: 33.18258, lng: -117.32539}
 - id: ca/oceanside/north-terrace-elementary
   name: North Terrace Elementary

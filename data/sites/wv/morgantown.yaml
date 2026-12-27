@@ -181,15 +181,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 930 Chestnut Ridge Road
-    city: Morgantown
-    state: wv
-    zip: '26505'
+  address: {street: 930 Chestnut Ridge Road, city: Morgantown, state: wv, zip: '26505'}
   place: '5455756'
-  geo:
-    lat: 39.65473
-    lng: -79.95573
+  geo: {lat: 39.65473, lng: -79.95573}
   phone: 304-598-4214
   website: https://www.wvumedicine.org
   services:
@@ -200,18 +194,24 @@
   - Outpatient detoxification
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Young adults
+  - Seniors or older adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   - Adolescents
   - Adult women
   - Pregnant/postpartum women
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wv/morgantown/milan-puskar-health-right
   name: Milan Puskar Health Right
   categories:
@@ -516,16 +516,6 @@
   verified:
     'on': '2026-12-26'
     method: api
-- id: wv/morgantown/new-morgantown-mall
-  name: New Morgantown Mall
-  org: wv/mountaineer-food-bank
-  categories:
-  - food-pantry
-  address: {street: 9500 Mall Road, city: Morgantown, state: wv, zip: '26501'}
-  place: '5455756'
-  sources:
-  - foodbank/wv-mountaineer-food-bank
-  verified: {'on': '2026-07-21', method: scrape}
 - id: wv/morgantown/north-elementary
   name: North Elementary
   categories:
@@ -569,16 +559,6 @@
   verified:
     'on': '2026-12-26'
     method: api
-- id: wv/morgantown/old-mountaineer-mall
-  name: Old Mountaineer Mall
-  org: wv/mountaineer-food-bank
-  categories:
-  - food-pantry
-  address: {street: 5000 Green Bag Road, city: Morgantown, state: wv, zip: '26501'}
-  place: '5455756'
-  sources:
-  - foodbank/wv-mountaineer-food-bank
-  verified: {'on': '2026-07-21', method: scrape}
 - id: wv/morgantown/presbyterian-child-development-center
   name: Presbyterian Child Development Center
   categories:
@@ -688,17 +668,6 @@
   verified:
     'on': '2026-12-26'
     method: api
-- id: wv/morgantown/south-middle-school-2
-  name: South Middle School
-  org: wv/mountaineer-food-bank
-  categories:
-  - food-pantry
-  address: {street: 500 East Parkway Drive, city: Morgantown, state: wv, zip: '26501'}
-  place: '5455756'
-  sources:
-  - foodbank/wv-mountaineer-food-bank
-  verified: {'on': '2026-07-21', method: scrape}
-  geo: {lat: 39.60929, lng: -79.94541}
 - id: wv/morgantown/suncrest-elementary
   name: Suncrest Elementary
   categories:
@@ -747,46 +716,43 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 301 Scott Avenue
-    city: Morgantown
-    state: wv
-    zip: '26508'
+  address: {street: 301 Scott Avenue, city: Morgantown, state: wv, zip: '26508'}
   place: '5455756'
-  geo:
-    lat: 39.58592
-    lng: -79.96565
+  geo: {lat: 39.58592, lng: -79.96565}
   phone: 304-296-1731 x4916
   website: https://www.valleyhealthcare.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Veterans
   - Clients with co-occurring mental and substance use disorders
   - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wv/morgantown/wellspring-family-services-crittenton-services
   name: Wellspring Family Services Crittenton Services
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 20 Scott Avenue
-    city: Morgantown
-    state: wv
-    zip: '26508'
+  address: {street: 20 Scott Avenue, city: Morgantown, state: wv, zip: '26508'}
   place: '5455756'
-  geo:
-    lat: 39.58817
-    lng: -79.95691
+  geo: {lat: 39.58817, lng: -79.95691}
   phone: 304-292-1716
   website: https://www.crittentonwv.org
   services:
@@ -804,14 +770,13 @@
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: wv/morgantown/westwood-middle
   name: Westwood Middle
   categories:
@@ -839,57 +804,21 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 900 Fairmont Road
-    city: Morgantown
-    state: wv
-    zip: '26501'
+  address: {street: 900 Fairmont Road, city: Morgantown, state: wv, zip: '26501'}
   place: '5455756'
-  geo:
-    lat: 39.63092
-    lng: -79.98378
+  geo: {lat: 39.63092, lng: -79.98378}
   phone: 866-860-9772
   website: https://wisepathrecoverycenters.com
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Residential/24-hour residential
-  - Young adults
-  - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
-  - Clients with HIV or AIDS
-  - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
-  - Persons with traumatic brain injury (TBI)
-  - Persons with eating disorders
-  eligibility: Serves young adults, adults, seniors.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: wv/morgantown/wise-path-recovery-centers-2
-  name: Wise Path Recovery Centers
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    street: 2195 Cheat Road
-    city: Morgantown
-    state: wv
-    zip: '26508'
-  place: '5455756'
-  geo:
-    lat: 39.67341
-    lng: -79.85395
-  phone: 866-860-9772
-  website: https://wisepathrecoverycenters.com
-  services:
   - Outpatient
+  - Hospital inpatient treatment
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -903,10 +832,53 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: wv/morgantown/wise-path-recovery-centers-2
+  name: Wise Path Recovery Centers
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 2195 Cheat Road, city: Morgantown, state: wv, zip: '26508'}
+  place: '5455756'
+  geo: {lat: 39.67341, lng: -79.85395}
+  phone: 866-860-9772
+  website: https://wisepathrecoverycenters.com
+  services:
+  - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}

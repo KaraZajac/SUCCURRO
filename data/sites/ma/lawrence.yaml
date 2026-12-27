@@ -506,17 +506,10 @@
   name: Habit Opco LLC
   categories:
   - su-treatment
-  address:
-    street: 10 Embankment Street
-    city: Lawrence
-    state: ma
-    zip: 01841
+  address: {street: 10 Embankment Street, city: Lawrence, state: ma, zip: 01841}
   place: '2534550'
-  geo:
-    lat: 42.70272
-    lng: -71.16893
+  geo: {lat: 42.70272, lng: -71.16893}
   phone: 978-614-5119
-  website: https://
   services:
   - Outpatient
   - Intensive outpatient treatment
@@ -529,9 +522,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/lawrence/hancock-courts-sf-90-025
   name: Hancock Courts (Sf-90-025)
   categories:
@@ -643,19 +634,14 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 15 Union Street
-    city: Lawrence
-    state: ma
-    zip: 01840
+  address: {street: 15 Union Street, city: Lawrence, state: ma, zip: 01840}
   place: '2534550'
-  geo:
-    lat: 42.7084
-    lng: -71.15311
+  geo: {lat: 42.7084, lng: -71.15311}
   phone: 978-682-7289
   website: https://www.jri.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
@@ -670,9 +656,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/lawrence/lawrence
   name: Lawrence
   categories:
@@ -1096,19 +1080,14 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 482 Lowell Street
-    city: Lawrence
-    state: ma
-    zip: 01841
+  address: {street: 482 Lowell Street, city: Lawrence, state: ma, zip: 01841}
   place: '2534550'
-  geo:
-    lat: 42.70195
-    lng: -71.17952
+  geo: {lat: 42.70195, lng: -71.17952}
   phone: 978-687-4257
   website: https://www.psychologicalcenter.com
   services:
   - Residential/24-hour residential
+  - Long-term residential
   - Young adults
   - Veterans
   - Active duty military
@@ -1119,19 +1098,23 @@
   - Clients who have experienced trauma
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
   - ht
   - pt
-  eligibility: Serves young adults.
+  eligibility: Serves young adults, adults; women only.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/lawrence/riverfront-state-park-sf-90-072
   name: Riverfront State Park (Sf-90-072)
   categories:
@@ -1338,21 +1321,56 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 611 Lowell Street
-    city: Lawrence
-    state: ma
-    zip: 01841
+  address: {street: 611 Lowell Street, city: Lawrence, state: ma, zip: 01841}
   place: '2534550'
-  geo:
-    lat: 42.7009
-    lng: -71.18522
+  geo: {lat: 42.7009, lng: -71.18522}
   phone: 978-655-8752
   website: https://lowellhouseinc.org
   services:
   - Residential/24-hour residential
   - Long-term residential
   - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult men
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+- id: ma/lawrence/vinfen-behavioral-health
+  name: Vinfen Behavioral Health
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 439 South Union Street, city: Lawrence, state: ma, zip: 01841}
+  place: '2534550'
+  geo: {lat: 42.69093, lng: -71.15581}
+  phone: 978-674-6744
+  website: https://vinfen.org
+  services:
+  - Outpatient
+  - Regular outpatient treatment
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
   - Adult men
   - Seniors or older adults
   - Veterans
@@ -1364,35 +1382,7 @@
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
-  languages:
-  - en
-  - es
-  eligibility: Serves young adults, adults, seniors; men only.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: ma/lawrence/vinfen-behavioral-health
-  name: Vinfen Behavioral Health
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    street: 439 South Union Street
-    city: Lawrence
-    state: ma
-    zip: 01841
-  place: '2534550'
-  geo:
-    lat: 42.69093
-    lng: -71.15581
-  phone: 978-674-6744
-  website: https://vinfen.org
-  services:
-  - Outpatient
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1401,23 +1391,15 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/lawrence/vk-new-england-management-llc-lawrence-medical-c
   name: VK New England Management LLC Lawrence Medical Center
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 320 Essex Street
-    city: Lawrence
-    state: ma
-    zip: 01840
+  address: {street: 320 Essex Street, city: Lawrence, state: ma, zip: 01840}
   place: '2534550'
-  geo:
-    lat: 42.70735
-    lng: -71.16189
+  geo: {lat: 42.70735, lng: -71.16189}
   phone: 978-655-5290
   website: https://lawrencemedicalcenter.net/
   services:
@@ -1426,25 +1408,34 @@
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
+  - vi
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ma/lawrence/water-street
   name: Water Street
   categories:

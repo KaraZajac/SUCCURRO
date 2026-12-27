@@ -326,19 +326,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 4010 Sawyer Road
-    city: Sarasota
-    state: fl
-    zip: '34233'
+  address: {street: 4010 Sawyer Road, city: Sarasota, state: fl, zip: '34233'}
   place: '1264175'
-  geo:
-    lat: 27.29683
-    lng: -82.48948
+  geo: {lat: 27.29683, lng: -82.48948}
   phone: 941-782-4150
   website: https://www.centerstone.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -352,14 +348,20 @@
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/sarasota/children-first-emma-e-booker-elementary
   name: Children First @ Emma E. Booker Elementary
   categories:
@@ -386,21 +388,19 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 6000 Deacon Place
-    city: Sarasota
-    state: fl
-    zip: '34238'
+  address: {street: 6000 Deacon Place, city: Sarasota, state: fl, zip: '34238'}
   place: '1264175'
-  geo:
-    lat: 27.26693
-    lng: -82.47856
+  geo: {lat: 27.26693, lng: -82.47856}
   phone: 813-669-7010
   website: https://www.cleanrecoverycenters.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
   - Residential/24-hour residential
+  - Outpatient day treatment or partial hospitalization
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Long-term residential
+  - Short-term residential
   - Seniors or older adults
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
@@ -409,14 +409,20 @@
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Young adults
+  - Adult women
+  - Adult men
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/sarasota/colonial-oaks-park
   name: Colonial Oaks Park
   categories:
@@ -535,6 +541,30 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: fl/sarasota/florida-center-for-early-childhood
+  name: Florida Center for Early Childhood
+  categories:
+  - mh-treatment
+  - lgbtq-affirming
+  address: {street: 4620 17th Street, city: Sarasota, state: fl, zip: '34235'}
+  place: '1264175'
+  phone: 941-371-8820
+  website: https://www.thefloridacenter.org
+  services:
+  - Outpatient
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 27.3522, lng: -82.47788}
 - id: fl/sarasota/fruitville-health-center
   name: Fruitville Health Center
   categories:
@@ -929,34 +959,26 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 6124 South Tamiami Trail
-    city: Sarasota
-    state: fl
-    zip: '34231'
+  address: {street: 6124 South Tamiami Trail, city: Sarasota, state: fl, zip: '34231'}
   place: '1264175'
-  geo:
-    lat: 27.2648
-    lng: -82.52713
+  geo: {lat: 27.2648, lng: -82.52713}
   phone: 941-925-6672
   website: https://www.operationpar.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
-  - Pregnant/postpartum women
   - Clients with co-occurring mental and substance use disorders
+  - Pregnant/postpartum women
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced trauma
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/sarasota/palmer-ranch-ymca
   name: Palmer Ranch Ymca
   categories:
@@ -1573,15 +1595,9 @@
   name: Solstice Health and Wellness
   categories:
   - su-treatment
-  address:
-    street: 1219 South East Avenue
-    city: Sarasota
-    state: fl
-    zip: '34239'
+  address: {street: 1219 South East Avenue, city: Sarasota, state: fl, zip: '34239'}
   place: '1264175'
-  geo:
-    lat: 27.32151
-    lng: -82.52748
+  geo: {lat: 27.32151, lng: -82.52748}
   phone: 941-330-9797
   website: https://www.solsticehw.com/
   services:
@@ -1599,6 +1615,8 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1606,9 +1624,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/sarasota/step-up-suncoast
   name: Step Up Suncoast
   categories:
@@ -1724,19 +1740,16 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3202 North Tamiami Trail
-    city: Sarasota
-    state: fl
-    zip: '34234'
+  address: {street: 3202 North Tamiami Trail, city: Sarasota, state: fl, zip: '34234'}
   place: '1264175'
-  geo:
-    lat: 27.36413
-    lng: -82.5503
+  geo: {lat: 27.36413, lng: -82.5503}
   phone: 954-280-4711
   website: https://www.whitesandstreatment.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -1749,11 +1762,14 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}

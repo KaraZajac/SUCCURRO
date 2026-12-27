@@ -118,10 +118,13 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 ## Treatment & health facilities (federal, public domain)
 
 13. **SAMHSA FindTreatment.gov** — **in-use** (`pipeline/findtreatment.py`,
-    17,662 sites). The developer guide's state-ID queries return empty/garbled
+    19,126 sites). The developer guide's state-ID queries return empty/garbled
     results in practice; a single national radius query (limitType=2, 6,000 km
-    from the CONUS centroid, pageSize=2000) returns the full set. VA-run
-    facilities that duplicate #46 are dropped by `pipeline/reconcile.py`.
+    from the CONUS centroid, pageSize=2000) returns the full set, but shuffled
+    anew for every page, so one pull repeats some 300 rows and misses as many:
+    three pulls in different orders miss none. A facility for both addiction and
+    mental illness has two rows with different details, joined in one record.
+    VA-run facilities that duplicate #46 are dropped by `pipeline/reconcile.py`.
     **Gap:** the export carries 23 special-population codes and none for LGBTQ+
     clients — `sCodes=GL` is rejected by the API as invalid — so the locator
     alone cannot answer "LGBTQ+-affirming treatment near me". Filled by #74.
@@ -283,9 +286,10 @@ map point out of those on every write.
 39. **Pantry level via bank locator platforms (Vivery/AccessFood)** — **rejected
     for scraping** (ToS prohibits); **probe for partnership** (211 Metro Chicago
     precedent). Link2Feed: **rejected** — intake software, not a directory.
-    Per-bank locators are heterogeneous — curated registry + isolated parsers if
-    pursued (ToS-silent Feeding America members are the fallback pantry path if
-    AmpleHarvest never answers).
+    **The locators of other banks** — **in-use** (`pipeline/foodbanklocators.py`,
+    88 banks, 17,274 sites): a registry (`pipeline/curated/foodbank-locators.yaml`)
+    and one parser per platform. Sites change platform every few months; a bank that
+    cannot be read keeps its listings and shows up as SKIPPING in the refresh log.
 40. **feedam.org HSDS 3.0 feed** — **probe (rights-limited)**. Open Open Referral
     HSDS API claiming 566k food-assistance locations aggregated from USDA, HRSA,
     state WIC, 211 networks, AmpleHarvest, OSM. DATA-RIGHTS ruling: the CC
@@ -571,22 +575,27 @@ Knack API, ACA wsom API (session-bound nonce).
 
 ## Sources that refuse GitHub
 
-The monthly refresh runs on GitHub, and some sites turn its runners away. The run
-warns about them and keeps their records at the date of the last pull that worked,
-2026-12-26 for all of these:
+The monthly refresh runs on GitHub, and some sites turn its runners away, not always
+the same ones. The run warns about them and keeps their records at the date of the
+last pull that worked:
 
-- always: the KY, MD, NC and WV domestic violence coalitions (#87)
-- at times: some of the AA feeds (#4), HRSA (#14), Mental Health America, La Leche
-  League (#96), Gamblers Anonymous (#74)
+- the KY, MD, NC and WV domestic violence coalitions (#87) and the ND and TN veteran
+  offices (#48)
+- some of the AA feeds (#4), HRSA (#14), Mental Health America, Clubhouse
+  International, La Leche League (#96), Gamblers Anonymous (#74)
 
 They answer an ordinary connection. Before the records are 180 days old, so by
 2027-06-24, run `make refresh-home` at home or in an office and commit `data/`.
 
 These refuse automated clients everywhere, so their records keep getting older until
 somebody checks them by hand or the site changes its mind: NAFC (2026-07-21),
-Gam-Anon (#75, 2026-07-20), Bereaved Parents of the USA (2026-07-20), PSI
-(2026-09-05), the AA feed of southeastern Pennsylvania (2026-09-15), the online AA
-meetings of aa-intergroup.org (2026-11-05), and the FL and SD veteran offices (#48,
-2026-07-20). CenterLink (2026-07-20) needs its capture
-step; the runaway and homeless youth grantees of ACF (2026-08-05) were taken off the
-web in autumn 2026.
+Gam-Anon (#75, 2026-07-20), Bereaved Parents of the USA (2026-07-20), the AA feed of
+southeastern Pennsylvania (2026-09-15), the online AA meetings of aa-intergroup.org
+(2026-11-05), the FL and SD veteran offices (#48, 2026-07-20), and the food banks (#39)
+of north Alabama, South Jersey, southeast Texas and northwest Pennsylvania (2026-07-21)
+and of northeastern New York (2026-09-05).
+
+Two food banks, Coastal Georgia and FeedMore Western New York (2026-09-05), have moved
+to Vivery, whose terms forbid scraping. CenterLink (2026-07-20) needs its capture step;
+the runaway and homeless youth grantees of ACF (2026-08-05) were taken off the web in
+autumn 2026.

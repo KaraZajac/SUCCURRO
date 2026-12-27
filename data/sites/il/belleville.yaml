@@ -2,17 +2,10 @@
   name: AAA DUI Services Inc
   categories:
   - su-treatment
-  address:
-    street: 300 West Main Street
-    city: Belleville
-    state: il
-    zip: '62220'
+  address: {street: 300 West Main Street, city: Belleville, state: il, zip: '62220'}
   place: '1704845'
-  geo:
-    lat: 38.51332
-    lng: -89.98841
+  geo: {lat: 38.51332, lng: -89.98841}
   phone: 618-550-2384
-  website: https://
   services:
   - Outpatient
   - Regular outpatient treatment
@@ -20,23 +13,15 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/belleville/alpharus-health-swansea
   name: Alpharus Health Swansea
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1 Bronze Pointe Boulevard
-    city: Belleville
-    state: il
-    zip: '62226'
+  address: {street: 1 Bronze Pointe Boulevard, city: Belleville, state: il, zip: '62226'}
   place: '1704845'
-  geo:
-    lat: 38.56581
-    lng: -89.98569
+  geo: {lat: 38.56581, lng: -89.98569}
   phone: 618-234-9002
   website: https://alpharushealth.org/
   services:
@@ -44,6 +29,9 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
   - Young adults
   - Adult women
   - Pregnant/postpartum women
@@ -53,14 +41,15 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/belleville/belleville-head-start
   name: Belleville Head Start
   categories:
@@ -144,53 +133,41 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 12 North 64th Street
-    city: Belleville
-    state: il
-    zip: '62223'
+  address: {street: 12 North 64th Street, city: Belleville, state: il, zip: '62223'}
   place: '1704845'
-  geo:
-    lat: 38.55324
-    lng: -90.03733
+  geo: {lat: 38.55324, lng: -90.03733}
   phone: 618-397-0900
   website: https://www.chestnut.org
   services:
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
   - Adolescents
   - Adult women
   - Adult men
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/belleville/community-interfaith-food-pantry
   name: Community Interfaith Food Pantry
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 1218 West Main St.
-    city: Belleville
-    state: il
-    zip: '62220'
+  address: {street: 1218 West Main St., city: Belleville, state: il, zip: '62220'}
   place: '1704845'
-  geo:
-    lat: 38.51595
-    lng: -89.99901
+  geo: {lat: 38.51595, lng: -89.99901}
   phone: 618-355-9199
-  external_ids:
-    mo-st-louis-area-foodbank: '17570'
+  hours:
+  - {days: [mon, wed, fri], open: '13:00', close: '15:00'}
+  - {days: [tue, sat], open: '09:00', close: '11:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17570'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/belleville/derousse-counseling-and-dui-services
   name: DeRousse Counseling and DUI Services
   categories:
@@ -265,16 +242,10 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 1450 Caseyville Avenue
-    city: Belleville
-    state: il
-    zip: '62226'
+  address: {street: 1450 Caseyville Avenue, city: Belleville, state: il, zip: '62226'}
   place: '1704845'
-  geo:
-    lat: 38.52711
-    lng: -89.98929
-  phone: 772-353-1089
+  geo: {lat: 38.52711, lng: -89.98929}
+  phone: 618-590-5355
   website: https://www.illinoisrecoverycenter.com
   services:
   - Hospital inpatient/24-hour hospital inpatient
@@ -283,44 +254,45 @@
   - Hospital inpatient detoxification
   - Hospital inpatient treatment
   - Outpatient day treatment or partial hospitalization
-  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
   - Residential detoxification
+  - Long-term residential
   - Short-term residential
+  - Intensive outpatient treatment
   - Adult women
   - Pregnant/postpartum women
   - Adult men
   - Seniors or older adults
   - Veterans
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/belleville/law-and-grace-ministries
   name: Law and Grace Ministries
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 428 East A St.
-    city: Belleville
-    state: il
-    zip: '62220'
+  address: {street: 428 East A St., city: Belleville, state: il, zip: '62220'}
   place: '1704845'
-  geo:
-    lat: 38.51433
-    lng: -89.97791
+  geo: {lat: 38.51433, lng: -89.97791}
   phone: 618-235-6977
-  external_ids:
-    mo-st-louis-area-foodbank: '17662'
+  hours:
+  - {days: [mon, wed], open: '10:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17662'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/belleville/pathways-school
   name: Pathways School
   categories:
@@ -349,43 +321,30 @@
   org: mo/st-louis-area-foodbank
   categories:
   - food-pantry
-  address:
-    street: 20 Glory Place
-    city: Belleville
-    state: il
-    zip: '62226'
+  address: {street: 20 Glory Place, city: Belleville, state: il, zip: '62226'}
   place: '1704845'
-  geo:
-    lat: 38.52893
-    lng: -90.01248
-  external_ids:
-    mo-st-louis-area-foodbank: '17709'
+  geo: {lat: 38.52893, lng: -90.01248}
+  hours:
+  - {days: [wed, thu], open: '13:00', close: '16:00'}
+  - {days: [fri], open: '09:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17709'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/belleville/salvation-army-belleville-soup-kitchen
   name: Salvation Army – Belleville Soup Kitchen
   org: mo/st-louis-area-foodbank
   categories:
   - meal-program
-  address:
-    street: 20 Glory Place
-    city: Belleville
-    state: il
-    zip: '62226'
+  address: {street: 20 Glory Place, city: Belleville, state: il, zip: '62226'}
   place: '1704845'
-  geo:
-    lat: 38.52893
-    lng: -90.01248
-  external_ids:
-    mo-st-louis-area-foodbank: '17600'
+  geo: {lat: 38.52893, lng: -90.01248}
+  hours:
+  - {days: [mon, wed, fri], open: '11:00', close: '12:00'}
+  external_ids: {mo-st-louis-area-foodbank: '17600'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/belleville/signal-hill-elem-school
   name: Signal Hill Elem School
   categories:

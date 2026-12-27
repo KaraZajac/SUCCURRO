@@ -227,19 +227,16 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 324 Person Street
-    city: Fayetteville
-    state: nc
-    zip: '28301'
+  address: {street: 324 Person Street, city: Fayetteville, state: nc, zip: '28301'}
   place: '3722920'
-  geo:
-    lat: 35.05058
-    lng: -78.87376
+  geo: {lat: 35.05058, lng: -78.87376}
   phone: 910-438-0939
   website: https://www.carolinaoutreach.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -253,28 +250,25 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/carter-clinic
   name: Carter Clinic
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 2151 Skibo Road
-    city: Fayetteville
-    state: nc
-    zip: '28314'
+  address: {street: 2151 Skibo Road, city: Fayetteville, state: nc, zip: '28314'}
   place: '3722920'
-  geo:
-    lat: 35.04783
-    lng: -78.97529
+  geo: {lat: 35.04783, lng: -78.97529}
   phone: 919-848-0132
   website: https://www.kingdom1medicine.com
   services:
@@ -292,14 +286,16 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/catholic-charities
   name: CATHOLIC CHARITIES
   org: nc/second-harvest-food-bank-of-southeast-north-caro
@@ -497,19 +493,14 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 109 Bradford Avenue
-    city: Fayetteville
-    state: nc
-    zip: '28301'
+  address: {street: 109 Bradford Avenue, city: Fayetteville, state: nc, zip: '28301'}
   place: '3722920'
-  geo:
-    lat: 35.05551
-    lng: -78.89151
+  geo: {lat: 35.05551, lng: -78.89151}
   phone: 910-829-9017
-  website: https://
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -522,14 +513,20 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/cumberland-county-department-of-social-services
   name: Cumberland County Department of Social Services
   categories:
@@ -610,19 +607,17 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 111 Lamon Street
-    city: Fayetteville
-    state: nc
-    zip: '28301'
+  address: {street: 111 Lamon Street, city: Fayetteville, state: nc, zip: '28301'}
   place: '3722920'
-  geo:
-    lat: 35.05949
-    lng: -78.87559
+  geo: {lat: 35.05949, lng: -78.87559}
   phone: 910-483-0324
   website: https://www.elitecaresvc.com
   services:
   - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Veterans
   - Active duty military
@@ -636,14 +631,23 @@
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
-  eligibility: Serves young adults, adults, seniors.
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/emmanuel-church
   name: EMMANUEL CHURCH
   org: nc/second-harvest-food-bank-of-southeast-north-caro
@@ -711,15 +715,9 @@
   name: Fayetteville Comprehensive Trt Center ATS of North Carolina LLC
   categories:
   - su-treatment
-  address:
-    street: 572 Executive Place
-    city: Fayetteville
-    state: nc
-    zip: '28305'
+  address: {street: 572 Executive Place, city: Fayetteville, state: nc, zip: '28305'}
   place: '3722920'
-  geo:
-    lat: 35.04895
-    lng: -78.92409
+  geo: {lat: 35.04895, lng: -78.92409}
   phone: 910-864-8739 x207
   website: https://www.ctcprograms.com/location/fayetteville-comprehensive-treatment-center/
   services:
@@ -737,6 +735,8 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -744,9 +744,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/fayetteville-hispanic-sda-church
   name: FAYETTEVILLE HISPANIC SDA CHURCH
   org: nc/second-harvest-food-bank-of-southeast-north-caro
@@ -1417,15 +1415,9 @@
   name: Life Net Services LLC
   categories:
   - su-treatment
-  address:
-    street: 1014 Hay Street
-    city: Fayetteville
-    state: nc
-    zip: '28305'
+  address: {street: 1014 Hay Street, city: Fayetteville, state: nc, zip: '28305'}
   place: '3722920'
-  geo:
-    lat: 35.05662
-    lng: -78.89769
+  geo: {lat: 35.05662, lng: -78.89769}
   phone: 910-745-8895
   website: https://www.Lifenetservices.org
   services:
@@ -1443,6 +1435,13 @@
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1450,9 +1449,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/lighthouse-harvest-church
   name: LIGHTHOUSE HARVEST CHURCH
   org: nc/second-harvest-food-bank-of-southeast-north-caro
@@ -1588,19 +1585,21 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 6020 Morganton Road
-    city: Fayetteville
-    state: nc
-    zip: '28314'
+  address: {street: 6020 Morganton Road, city: Fayetteville, state: nc, zip: '28314'}
   place: '3722920'
-  geo:
-    lat: 35.07949
-    lng: -78.98996
+  geo: {lat: 35.07949, lng: -78.98996}
   phone: 910-764-4750
   website: https://MurrayForkclinic.com
   services:
   - Outpatient
+  - Hospital inpatient/24-hour hospital inpatient
+  - Residential/24-hour residential
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
+  - Outpatient detoxification
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Residential detoxification
+  - Long-term residential
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -1614,6 +1613,14 @@
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
@@ -1624,19 +1631,13 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/neurology-and-pain-management
   name: Neurology and Pain Management
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 3400 Walsh Parkway
-    city: Fayetteville
-    state: nc
-    zip: '28311'
+  address: {street: 3400 Walsh Parkway, city: Fayetteville, state: nc, zip: '28311'}
   place: '3722920'
   phone: 910-893-9700
   website: https://www.neurologyandpain.org/
@@ -1655,14 +1656,15 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   geo: {lat: 35.15333, lng: -78.89175}
 - id: nc/fayetteville/new-bethel-amez
   name: NEW BETHEL AMEZ
@@ -1752,17 +1754,10 @@
   name: On the Road Again
   categories:
   - su-treatment
-  address:
-    street: 727 Mcgilvary Street
-    city: Fayetteville
-    state: nc
-    zip: '28301'
+  address: {street: 727 Mcgilvary Street, city: Fayetteville, state: nc, zip: '28301'}
   place: '3722920'
-  geo:
-    lat: 35.05274
-    lng: -78.89165
+  geo: {lat: 35.05274, lng: -78.89165}
   phone: 910-323-2875
-  website: https://
   services:
   - Outpatient
   - Intensive outpatient treatment
@@ -1778,6 +1773,9 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1785,9 +1783,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/piney-grove-fwb-food-closet
   name: PINEY GROVE FWB FOOD CLOSET
   org: nc/second-harvest-food-bank-of-southeast-north-caro
@@ -1869,15 +1865,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 5114 Yadkin Road
-    city: Fayetteville
-    state: nc
-    zip: '28303'
+  address: {street: 5114 Yadkin Road, city: Fayetteville, state: nc, zip: '28303'}
   place: '3722920'
-  geo:
-    lat: 35.08424
-    lng: -78.97107
+  geo: {lat: 35.08424, lng: -78.97107}
   phone: 910-779-0454
   website: https://www.renewccnc.com
   services:
@@ -1895,16 +1885,20 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/robeson-street-va-clinic
   name: Robeson Street VA Clinic
   categories: *id001
@@ -2191,23 +2185,16 @@
   name: Sophia B Pierce Associates Inc Stanberry Place
   categories:
   - mh-treatment
-  address:
-    street: P.O. Box 2813
-    city: Fayetteville
-    state: nc
-    zip: '28302'
+  address: {street: P.O. Box 2813, city: Fayetteville, state: nc, zip: '28302'}
   place: '3722920'
   phone: 910-488-8477
-  website: https://
   services:
   - Residential/24-hour residential
   eligibility: Serves young adults, adults.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/southern-avenue
   name: Southern Avenue
   categories:
@@ -2234,15 +2221,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 439 Ramsey Street
-    city: Fayetteville
-    state: nc
-    zip: '28301'
+  address: {street: 439 Ramsey Street, city: Fayetteville, state: nc, zip: '28301'}
   place: '3722920'
-  geo:
-    lat: 35.05862
-    lng: -78.87758
+  geo: {lat: 35.05862, lng: -78.87758}
   phone: 910-830-0990
   website: https://www.southlight.org
   services:
@@ -2251,22 +2232,26 @@
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
-  - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Active duty military
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/st-luke-ame-church
   name: St Luke AME Church
   org: nc/second-harvest-food-bank-of-southeast-north-caro
@@ -2502,31 +2487,27 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2038 Hope Mills Road
-    city: Fayetteville
-    state: nc
-    zip: '28304'
+  address: {street: 2038 Hope Mills Road, city: Fayetteville, state: nc, zip: '28304'}
   place: '3722920'
-  geo:
-    lat: 35.01958
-    lng: -78.96297
+  geo: {lat: 35.01958, lng: -78.96297}
   phone: 910-748-0061
   website: https://thriveaddictions.com/
   services:
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
-  - Adult women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Adult men
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced sexual abuse
-  - Clients who have experienced trauma
   languages:
   - en
   - de
@@ -2534,9 +2515,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nc/fayetteville/transitional-summer-school-westover-high
   name: Transitional Summer School @ Westover High
   categories:

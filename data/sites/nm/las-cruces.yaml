@@ -183,23 +183,23 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3751 Del Rey Boulevard
-    city: Las Cruces
-    state: nm
-    zip: '88012'
+  address: {street: 3751 Del Rey Boulevard, city: Las Cruces, state: nm, zip: '88012'}
   place: '3539380'
-  geo:
-    lat: 32.35674
-    lng: -106.77374
+  geo: {lat: 32.35674, lng: -106.77374}
   phone: 575-382-3500
   website: https://www.mesillavalleyhospital.com
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Partial hospitalization/day treatment
+  - Outpatient
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
   languages:
   - en
   - es
@@ -207,9 +207,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/las-cruces/booker-t-washington-elementary-school-head-start
   name: Booker T Washington Elementary School-Head Start
   categories:
@@ -492,35 +490,28 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1320 South Solano Street
-    city: Las Cruces
-    state: nm
-    zip: '88001'
+  address: {street: 1320 South Solano Street, city: Las Cruces, state: nm, zip: '88001'}
   place: '3539380'
-  geo:
-    lat: 32.29857
-    lng: -106.76263
+  geo: {lat: 32.29857, lng: -106.76263}
   phone: 575-522-4004
   website: https://www.fyiplusnm.org
   services:
   - Outpatient
   - Regular outpatient treatment
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced trauma
+  - Children/adolescents with serious emotional disturbance (SED)
   - Adolescents
   - Young adults
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced trauma
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/las-cruces/hermosa-heights-elementary-school
   name: Hermosa Heights Elementary School
   categories:
@@ -573,32 +564,37 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1635 South Don Roser Drive
-    city: Las Cruces
-    state: nm
-    zip: '88011'
+  address: {street: 1635 South Don Roser Drive, city: Las Cruces, state: nm, zip: '88011'}
   place: '3539380'
-  geo:
-    lat: 32.30033
-    lng: -106.74178
+  geo: {lat: 32.30033, lng: -106.74178}
   phone: 575-636-2506
   website: https://www.inetmedrx2.com/
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
-  - Veterans
-  - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Veterans
+  - Active duty military
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -607,9 +603,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/las-cruces/la-clinca-de-familia-early-head-start
   name: La Clinca de Familia Early Head Start
   categories:
@@ -638,44 +632,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 535 South Miranda Street
-    city: Las Cruces
-    state: nm
-    zip: '88005'
+  address: {street: 535 South Miranda Street, city: Las Cruces, state: nm, zip: '88005'}
   place: '3539380'
-  geo:
-    lat: 32.30445
-    lng: -106.78154
-  phone: 575-526-1105
-  website: https://www.laclinicadefamilia.org
-  services:
-  - Outpatient
-  languages:
-  - en
-  - es
-  eligibility: Serves children/adolescents, young adults, adults, seniors.
-  cost: sliding-scale
-  sources:
-  - samhsa/findtreatment
-  - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: nm/las-cruces/la-clinica-de-familia-inc-childrens-outpatient
-  name: La Clinica De Familia Inc Childrens Outpatient
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    street: 760 North Motel Boulevard
-    city: Las Cruces
-    state: nm
-    zip: '88007'
-  place: '3539380'
-  geo:
-    lat: 32.3058
-    lng: -106.81355
+  geo: {lat: 32.30445, lng: -106.78154}
   phone: 575-526-1105
   website: https://www.laclinicadefamilia.org
   services:
@@ -686,31 +645,27 @@
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: nm/las-cruces/la-clinica-de-familia-inc-wellness-center
-  name: La Clinica De Familia Inc Wellness Center
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+- id: nm/las-cruces/la-clinica-de-familia-inc-childrens-outpatient
+  name: La Clinica De Familia Inc Childrens Outpatient
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 760 North Motel Boulevard
-    city: Las Cruces
-    state: nm
-    zip: '88007'
+  address: {street: 760 North Motel Boulevard, city: Las Cruces, state: nm, zip: '88007'}
   place: '3539380'
-  geo:
-    lat: 32.3058
-    lng: -106.81355
-  phone: 575-528-6440
+  geo: {lat: 32.3058, lng: -106.81355}
+  phone: 575-526-1105
   website: https://www.laclinicadefamilia.org
   services:
   - Outpatient
+  - Outpatient detoxification
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   languages:
   - en
   - es
@@ -718,9 +673,30 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: nm/las-cruces/la-clinica-de-familia-inc-wellness-center
+  name: La Clinica De Familia Inc Wellness Center
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 760 North Motel Boulevard, city: Las Cruces, state: nm, zip: '88007'}
+  place: '3539380'
+  geo: {lat: 32.3058, lng: -106.81355}
+  phone: 575-528-6440
+  website: https://www.laclinicadefamilia.org
+  services:
+  - Outpatient
+  - Outpatient detoxification
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/las-cruces/la-clinica-de-familia-s-community-mental-health
   name: La Clinica de Familia's  Community Mental Health Clinic
   categories:
@@ -1467,15 +1443,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 303 North Alameda Boulevard
-    city: Las Cruces
-    state: nm
-    zip: '88005'
+  address: {street: 303 North Alameda Boulevard, city: Las Cruces, state: nm, zip: '88005'}
   place: '3539380'
-  geo:
-    lat: 32.31093
-    lng: -106.7821
+  geo: {lat: 32.31093, lng: -106.7821}
   phone: 575-523-0111
   website: https://www.ziarecoverycenter.com
   services:
@@ -1493,11 +1463,12 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}

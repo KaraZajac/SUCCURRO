@@ -25,13 +25,9 @@
   name: Authentic Self Behavioral Health
   categories:
   - mh-treatment
-  address:
-    city: Des Moines
-    state: ia
-    zip: '50310'
+  address: {city: Des Moines, state: ia, zip: '50310'}
   place: '1921000'
   phone: 515-491-0815
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -48,9 +44,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/des-moines/axial-clinic-ia-pc-dba-wayspring
   name: Axial Clinic IA PC DBA Wayspring
   categories:
@@ -156,6 +150,29 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: ia/des-moines/bridges-of-iowa-inc
+  name: Bridges of Iowa Inc
+  categories:
+  - su-treatment
+  address: {street: 130 East 3rd Street, city: Des Moines, state: ia, zip: '50309'}
+  place: '1921000'
+  phone: 515-287-8255
+  website: https://www.bridgesofia.org/
+  services:
+  - Outpatient
+  - Residential/24-hour residential
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 41.58577, lng: -93.61276}
 - id: ia/des-moines/brody-middle-school
   name: Brody Middle School
   categories:
@@ -362,19 +379,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1111 University Avenue
-    city: Des Moines
-    state: ia
-    zip: '50314'
+  address: {street: 1111 University Avenue, city: Des Moines, state: ia, zip: '50314'}
   place: '1921000'
-  geo:
-    lat: 41.6007
-    lng: -93.63241
+  geo: {lat: 41.6007, lng: -93.63241}
   phone: 515-697-7916
   website: https://www.cfiowa.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
@@ -383,6 +395,12 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -390,9 +408,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/des-moines/choices-therapy-services-llc-des-moines
   name: Choices Therapy Services LLC Des Moines
   categories:
@@ -478,29 +494,26 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3451 Easton Boulevard
-    city: Des Moines
-    state: ia
-    zip: '50317'
+  address: {street: 3451 Easton Boulevard, city: Des Moines, state: ia, zip: '50317'}
   place: '1921000'
-  geo:
-    lat: 41.6122
-    lng: -93.54854
+  geo: {lat: 41.6122, lng: -93.54854}
   phone: 515-262-0349
   website: https://www.cfrhelps.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/des-moines/community-and-family-resources-des-moines-3806-e
   name: Community and Family Resources Des Moines/3806 Easton
   categories:
@@ -674,29 +687,30 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1223 Center Street
-    city: Des Moines
-    state: ia
-    zip: '50309'
+  address: {street: 1223 Center Street, city: Des Moines, state: ia, zip: '50309'}
   place: '1921000'
-  geo:
-    lat: 41.59253
-    lng: -93.63338
+  geo: {lat: 41.59253, lng: -93.63338}
   phone: 515-218-6125
   website: https://myCovertAction.com
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Veterans
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/des-moines/cowles-elementary-school
   name: Cowles Elementary School
   categories:
@@ -2061,17 +2075,10 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 3832 1/2 Douglas Avenue
-    city: Des Moines
-    state: ia
-    zip: '50310'
+  address: {street: 3832 1/2 Douglas Avenue, city: Des Moines, state: ia, zip: '50310'}
   place: '1921000'
-  geo:
-    lat: 41.6292
-    lng: -93.6694
+  geo: {lat: 41.6292, lng: -93.6694}
   phone: 515-277-2205
-  website: https://
   services:
   - Outpatient
   - Regular outpatient treatment
@@ -2087,14 +2094,15 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/des-moines/lovejoy-elementary-school
   name: Lovejoy Elementary School
   categories:
@@ -2266,29 +2274,36 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1409 Clark Street
-    city: Des Moines
-    state: ia
-    zip: '50314'
+  address: {street: 1409 Clark Street, city: Des Moines, state: ia, zip: '50314'}
   place: '1921000'
-  geo:
-    lat: 41.60636
-    lng: -93.63734
+  geo: {lat: 41.60636, lng: -93.63734}
   phone: 515-643-6500
   website: https://www.mercyone.org/desmoines/house-of-mercy/
   services:
   - Outpatient
+  - Residential/24-hour residential
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Active duty military
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/des-moines/merle-hay
   name: Merle Hay
   categories:
@@ -2432,30 +2447,26 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1801 Hickman Road
-    city: Des Moines
-    state: ia
-    zip: '50314'
+  address: {street: 1801 Hickman Road, city: Des Moines, state: ia, zip: '50314'}
   place: '1921000'
-  geo:
-    lat: 41.61619
-    lng: -93.64152
+  geo: {lat: 41.61619, lng: -93.64152}
   phone: 515-282-6610
   website: https://broadlawns.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Persons with traumatic brain injury (TBI)
   - Persons  18 and older with serious mental illness (SMI)
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/des-moines/northwest-aquatic-center
   name: Northwest Aquatic Center
   categories:
@@ -2558,32 +2569,31 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 620 8th Street
-    city: Des Moines
-    state: ia
-    zip: '50309'
+  address: {street: 620 8th Street, city: Des Moines, state: ia, zip: '50309'}
   place: '1921000'
-  geo:
-    lat: 41.58841
-    lng: -93.62847
+  geo: {lat: 41.58832, lng: -93.62833}
   phone: 515-697-5700
   website: https://www.orchardplace.org
   services:
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
-  - Adolescents
+  - Young adults
+  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
+  languages:
+  - en
+  - es
   eligibility: Serves children/adolescents, young adults.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/des-moines/pacc-micro-pantry
   name: PACC Micro Pantry
   categories:
@@ -3454,19 +3464,15 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2705 East Euclid Avenue
-    city: Des Moines
-    state: ia
-    zip: '50317'
+  address: {street: 2705 East Euclid Avenue, city: Des Moines, state: ia, zip: '50317'}
   place: '1921000'
-  geo:
-    lat: 41.62744
-    lng: -93.56568
+  geo: {lat: 41.62744, lng: -93.56568}
   phone: 515-233-3141
   website: https://www.yss.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Veterans
   - Active duty military
@@ -3479,13 +3485,56 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: ia/des-moines/youth-and-shelter-services-yss-ihyc
+  name: Youth and Shelter Services (YSS) IHYC
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 901 Douglas Avenue, city: Des Moines, state: ia, zip: '50316'}
+  place: '1921000'
+  phone: 515-233-2250
+  website: https://www.yss.org
+  services:
+  - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Young adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 41.62947, lng: -93.60654}
 - id: ia/des-moines/yss-iowa-homeless-youth-centers
   name: YSS - Iowa Homeless Youth Centers
   org: ia/food-bank-of-iowa

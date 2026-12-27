@@ -3,14 +3,8 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 1950 Tower Hill Road
-    city: North Kingstown
-    state: ri
-    zip: 02852
-  geo:
-    lat: 41.52676
-    lng: -71.46219
+  address: {street: 1950 Tower Hill Road, city: North Kingstown, state: ri, zip: 02852}
+  geo: {lat: 41.52676, lng: -71.46219}
   phone: 401-294-6160
   website: https://www.adcare.com/locations/rhode-island
   services:
@@ -28,14 +22,18 @@
   - Veterans
   - Active duty military
   - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '4438980'
 - id: ri/north-kingstown/camp-grosvenor
   name: Camp Grosvenor
@@ -81,6 +79,18 @@
   verified:
     'on': '2026-12-26'
     method: api
+  place: '4474300'
+- id: ri/north-kingstown/north-kingstown-food-pantry
+  name: North Kingstown Food Pantry
+  org: ri/rhode-island-community-food-bank
+  categories:
+  - food-pantry
+  address: {street: 445 School Street, city: North Kingstown, state: ri, zip: 02852}
+  phone: 401-885-3663
+  sources:
+  - foodbank/ri-rhode-island-community-food-bank
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.61525, lng: -71.47106}
   place: '4474300'
 - id: ri/north-kingstown/north-kingstown-site
   name: North Kingstown Site
@@ -141,6 +151,18 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: ri/north-kingstown/tri-county-cap-north-kingstown
+  name: Tri-County CAP North Kingstown
+  org: ri/rhode-island-community-food-bank
+  categories:
+  - food-pantry
+  address: {street: 415 Tower Hill Road, city: North Kingstown, state: ri, zip: 02852}
+  phone: 401-515-2432
+  sources:
+  - foodbank/ri-rhode-island-community-food-bank
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.5632, lng: -71.46423}
+  place: '4438980'
 - id: ri/north-kingstown/tri-county-community-action-agency-south-exeter
   name: Tri-County Community Action Agency - South (Exeter, Charlestown, Narragansett, Westerly, Hopkinton,
     North Kingstown, South Kingstown, Richmond, West Greenwich, New Shoreham)

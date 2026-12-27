@@ -46,23 +46,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1 Weingeroff Blvd
-    city: Cranston
-    state: ri
-    zip: 02910
+  address: {street: 1 Weingeroff Blvd, city: Cranston, state: ri, zip: 02910}
   place: '4419180'
-  geo:
-    lat: 41.76697
-    lng: -71.41845
   phone: 401-946-5291
-  external_ids:
-    ri-rhode-island-community-food-bank: '9548'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.76747, lng: -71.41777}
 - id: ri/cranston/broad-st
   name: BROAD ST.
   categories:
@@ -89,15 +79,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1052 Park Avenue
-    city: Cranston
-    state: ri
-    zip: 02910
+  address: {street: 1052 Park Avenue, city: Cranston, state: ri, zip: 02910}
   place: '4419180'
-  geo:
-    lat: 41.78207
-    lng: -71.44457
+  geo: {lat: 41.78207, lng: -71.44457}
   phone: 401-461-5056
   website: https://www.codacinc.org
   services:
@@ -105,41 +89,29 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
   - Adult women
   - Adult men
-  - Clients with co-occurring mental and substance use disorders
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/cranston/comprehensive-cap-cranston
   name: Comprehensive CAP Cranston
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 311 Doric Avenue
-    city: Cranston
-    state: ri
-    zip: 02910
+  address: {street: 311 Doric Avenue, city: Cranston, state: ri, zip: 02910}
   place: '4419180'
-  geo:
-    lat: 41.77643
-    lng: -71.42742
   phone: 401-562-2272
-  external_ids:
-    ri-rhode-island-community-food-bank: '9549'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.77612, lng: -71.42713}
 - id: ri/cranston/comprehensive-community-action-programs-ccap-cra
   name: Comprehensive Community Action Programs (CCAP) - (Cranston, Foster, Scituate, Coventry)
   categories:
@@ -160,28 +132,6 @@
     'on': '2026-12-26'
     method: scrape
   geo: {lat: 41.77612, lng: -71.42713}
-- id: ri/cranston/coventry-food-services
-  name: Coventry Food Services
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 191 MacArthur Blvd
-    city: Coventry
-    state: ri
-    zip: 02816
-  place: '4419180'
-  geo:
-    lat: 41.69764
-    lng: -71.53966
-  phone: 401-822-9199
-  external_ids:
-    ri-rhode-island-community-food-bank: '9543'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
 - id: ri/cranston/cranston-child-development-center-gansett-site
   name: Cranston Child Development Center - Gansett Site
   categories:
@@ -243,88 +193,80 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1020 Park Avenue
-    city: Cranston
-    state: ri
-    zip: 02910
+  address: {street: 1020 Park Avenue, city: Cranston, state: ri, zip: 02910}
   place: '4419180'
-  geo:
-    lat: 41.78169
-    lng: -71.4432
+  geo: {lat: 41.78169, lng: -71.4432}
   phone: 401-396-7649
   website: https://www.diversitycounseling.net/
   services:
   - Outpatient
   - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Adult men
   - Seniors or older adults
   - Veterans
-  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Active duty military
+  - Members of military families
   - Clients with co-occurring mental and substance use disorders
-  - Clients who have experienced sexual abuse
-  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients with HIV or AIDS
   - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/cranston/edgewood-pawtuxet-food-closet-transfiguration-ch
-  name: 'Edgewood Pawtuxet Food Closet: Transfiguration Church'
+  name: Edgewood Pawtuxet Food Closet
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1665 Broad Street
-    city: Cranston
-    state: ri
-    zip: 02905
+  address: {street: 1665 Broad Street, city: Cranston, state: ri, zip: 02905}
   place: '4419180'
-  geo:
-    lat: 41.78117
-    lng: -71.40119
   phone: 401-461-3146
-  external_ids:
-    ri-rhode-island-community-food-bank: '9547'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.78072, lng: -71.40092}
 - id: ri/cranston/emma-pendleton-bradley-hospital-bradley-center
   name: Emma Pendleton/Bradley Hospital Bradley Center
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    city: Cranston
-    state: ri
-    zip: 02920
+  address: {city: Cranston, state: ri, zip: 02920}
   place: '4419180'
   phone: 401-463-8829
   website: https://www.bradleyhospital.org
   services:
   - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves children/adolescents, adults.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/cranston/family-health-services-cranston
   name: FAMILY HEALTH SERVICES - CRANSTON
   categories:
@@ -369,23 +311,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 12 Lincoln Avenue
-    city: Cranston
-    state: ri
-    zip: 02920
+  address: {street: 12 Lincoln Avenue, city: Cranston, state: ri, zip: 02920}
   place: '4419180'
-  geo:
-    lat: 41.80307
-    lng: -71.44379
   phone: 401-516-8258
-  external_ids:
-    ri-rhode-island-community-food-bank: '9550'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.80288, lng: -71.44369}
 - id: ri/cranston/molar-express-dental-van-mobile-medical-unit-pri
   name: MOLAR EXPRESS-DENTAL VAN / Mobile Medical Unit Primary Care
   categories:
@@ -418,28 +350,6 @@
   verified:
     'on': '2026-12-26'
     method: api
-- id: ri/cranston/pentecostal-church-jesus-christ-fountain-of-life
-  name: Pentecostal Church Jesus Christ Fountain of Life Pantry
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 1025 Plainfield St
-    city: Johnston
-    state: ri
-    zip: 02919
-  place: '4419180'
-  geo:
-    lat: 41.8038
-    lng: -71.46819
-  phone: 401-556-0664
-  external_ids:
-    ri-rhode-island-community-food-bank: '9561'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
 - id: ri/cranston/ri-department-of-corrections
   name: RI Department of Corrections
   categories:
@@ -454,50 +364,6 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-12-26', method: api}
-- id: ri/cranston/society-of-st-vincent-de-paul-coventry-conferenc
-  name: Society of St. Vincent de Paul – Coventry Conference
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 222 MacArthur Blvd.
-    city: Coventry
-    state: ri
-    zip: 02816
-  place: '4419180'
-  geo:
-    lat: 41.69626
-    lng: -71.5386
-  phone: 401-828-3090
-  external_ids:
-    ri-rhode-island-community-food-bank: '9545'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ri/cranston/society-of-st-vincent-de-paul-west-bay-meal-site
-  name: Society of St. Vincent de Paul – West Bay Meal Site Conf.
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 222 MacArthur Blvd.
-    city: Coventry
-    state: ri
-    zip: 02816
-  place: '4419180'
-  geo:
-    lat: 41.69626
-    lng: -71.5386
-  phone: 401-828-3090
-  external_ids:
-    ri-rhode-island-community-food-bank: '9546'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
 - id: ri/cranston/sstar-of-rhode-island-inc-sstarbirth
   name: SSTAR of Rhode Island Inc SSTARBirth
   categories:
@@ -526,28 +392,6 @@
   - samhsa/findtreatment
   verified:
     'on': '2026-12-26'
-    method: api
-- id: ri/cranston/st-anthonys-hope-soup-kitchen
-  name: St. Anthony’s Hope Soup Kitchen
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - meal-program
-  address:
-    street: 1 Sunset Avenue
-    city: West Warwick
-    state: ri
-    zip: 02893
-  place: '4419180'
-  geo:
-    lat: 41.71544
-    lng: -71.52529
-  phone: 401-821-8342
-  external_ids:
-    ri-rhode-island-community-food-bank: '9649'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
     method: api
 - id: ri/cranston/stadium-school
   name: Stadium School
@@ -614,72 +458,6 @@
   - usda/summer-meal-sites
   verified:
     'on': '2026-12-26'
-    method: api
-- id: ri/cranston/west-warwick-assistance-agency
-  name: West Warwick Assistance Agency
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 1293 Main Street
-    city: West Warwick
-    state: ri
-    zip: 02893
-  place: '4419180'
-  geo:
-    lat: 41.70338
-    lng: -71.52421
-  phone: 401-828-0310
-  external_ids:
-    ri-rhode-island-community-food-bank: '9646'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ri/cranston/west-warwick-senior-center-meal-site
-  name: West Warwick Senior Center Meal Site
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 145 Washington Street
-    city: West Warwick
-    state: ri
-    zip: 02893
-  place: '4419180'
-  geo:
-    lat: 41.70238
-    lng: -71.52685
-  phone: 401-822-4450
-  external_ids:
-    ri-rhode-island-community-food-bank: '9647'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ri/cranston/west-warwick-senior-center-pantry
-  name: West Warwick Senior Center Pantry
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 145 Washington Street
-    city: West Warwick
-    state: ri
-    zip: 02893
-  place: '4419180'
-  geo:
-    lat: 41.70238
-    lng: -71.52685
-  phone: 401-822-4450
-  external_ids:
-    ri-rhode-island-community-food-bank: '9648'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
     method: api
 - id: ri/cranston/william-r-dutemple-school
   name: William R. Dutemple School

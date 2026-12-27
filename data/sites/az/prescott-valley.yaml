@@ -55,6 +55,8 @@
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -67,6 +69,9 @@
   - Clients who have experienced trauma
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -91,7 +96,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: az/prescott-valley/glassford-head-start
   name: Glassford Head Start
   categories:
@@ -146,14 +151,16 @@
   - Residential/24-hour residential
   - Long-term residential
   - Short-term residential
-  - Adolescents
   - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -162,7 +169,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: az/prescott-valley/mountain-view-elementary-school
   name: Mountain View Elementary School
   categories:
@@ -217,22 +224,29 @@
   - Intensive outpatient treatment
   - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
+  - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: az/prescott-valley/polara-health-windsong-center
   name: Polara Health Windsong Center
   categories:
@@ -246,6 +260,9 @@
   website: https://www.polarahealth.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
@@ -255,12 +272,18 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: az/prescott-valley/prescott-heights-church
   name: Prescott Heights Church
   categories:
@@ -359,6 +382,8 @@
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
+  - Young adults
+  - Clients with co-occurring mental and substance use disorders
   - Adult women
   - Adult men
   - Criminal justice (other than DUI/DWI)/Forensic clients
@@ -367,7 +392,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: az/prescott-valley/spectrum-healthcare
   name: Spectrum Healthcare
   categories:
@@ -382,22 +407,33 @@
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
-  - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Active duty military
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: az/prescott-valley/stoneridge-centers-for-brain-and-addition-treatm
   name: Stoneridge Centers for Brain and Addition Treatment
   categories:
@@ -411,22 +447,31 @@
   website: https://www.stoneridgecenters.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Seniors or older adults
+  - Veterans
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   - Adult women
   - Pregnant/postpartum women
   - Adult men
-  - Seniors or older adults
-  - Veterans
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}

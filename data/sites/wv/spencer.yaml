@@ -87,9 +87,10 @@
   - food-pantry
   address: {street: 1 Raider Way, city: Spencer, state: wv, zip: '25276'}
   place: '5475820'
+  external_ids: {wv-mountaineer-food-bank: '235666'}
   sources:
   - foodbank/wv-mountaineer-food-bank
-  verified: {'on': '2026-07-21', method: scrape}
+  verified: {'on': '2026-12-27', method: api}
 - id: wv/spencer/spencer-elementary-roane-co
   name: Spencer Elementary (Roane Co)
   categories:
@@ -183,15 +184,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 227 Clay Road
-    city: Spencer
-    state: wv
-    zip: '25276'
+  address: {street: 227 Clay Road, city: Spencer, state: wv, zip: '25276'}
   place: '5475820'
-  geo:
-    lat: 38.7888
-    lng: -81.34841
+  geo: {lat: 38.7888, lng: -81.34841}
   phone: 304-927-5200 x410
   website: https://www.westbrookhealth.org/
   services:
@@ -199,12 +194,14 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Young adults
   - Veterans
+  - Active duty military
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Persons experiencing first-episode psychosis
+  - Children/adolescents with serious emotional disturbance (SED)
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}

@@ -14,14 +14,31 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
 - **No shelter from violence shows where it is, whatever source lists it.** 19 had
   come in with an address through food banks, clinics and the Salvation Army. The
   validation gate now fails on one. Releases v1.0 and v1.1 still have them.
+- **Treatment centers have all their details.** SAMHSA lists a center for both
+  addiction and mental illness twice, and one of the two rows was dropped, not the
+  same one every month. 6,800 centers now carry the services, languages and ages of
+  both. Some 200 centers that each pull used to miss are back.
+- **Links and phone numbers work or are left out.** 1,490 treatment centers linked
+  to an empty address; 64 other listings had one like `http://http://…`, or a number
+  like 999-999-9999. The validation gate now fails on these.
+- **Eleven made-up listings are gone**, rows that directories hold to test
+  themselves ("Example Site B", "Test Organization").
+- **An id stays with its listing.** Every refresh had passed a few hundred ids on to
+  another listing of the same name, and gave a renamed listing a new one.
+- **A source's `retrieved_on` is the day it was last read.** Six claimed a later one.
+  60 links to archived copies, which the refresh had deleted, are back.
 
 ### Recovered coverage
 
-- **1,199 Narcotics Anonymous meetings** in Greater Philadelphia, Wisconsin and
+- **1,183 Narcotics Anonymous meetings** in Greater Philadelphia, Wisconsin and
   Indiana. This was most of the drop noted under v1.1: those regions' servers
   refuse automated clients, and the August refresh deleted their meetings.
 - **3,038 food pantries and meal programs** of the food banks whose download failed
   in a refresh, with the date they were last seen.
+- **Eleven food banks are read again** after their sites changed: Maine, Rhode Island,
+  western Massachusetts, Worcester, West Virginia, Akron-Canton, southeastern Ohio,
+  northeast Louisiana, Columbus (Georgia), San Francisco-Marin, and Mid-Ohio, which
+  now lists 167 pantries instead of its own 8 markets.
 - The **refugee-agency half of 41 organizations**, lost when their directory moved.
 - Hotlines for **16 domestic violence programs** in New York and Virginia that were
   listed without a number.

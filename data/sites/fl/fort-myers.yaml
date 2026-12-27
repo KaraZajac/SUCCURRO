@@ -214,21 +214,19 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 15611 New Hampshire Court
-    city: Fort Myers
-    state: fl
-    zip: '33908'
+  address: {street: 15611 New Hampshire Court, city: Fort Myers, state: fl, zip: '33908'}
   place: '1224125'
-  geo:
-    lat: 26.51578
-    lng: -81.89633
+  geo: {lat: 26.51578, lng: -81.89633}
   phone: 866-939-6292
   website: https://www.calusarecovery.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
   - Residential/24-hour residential
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -240,14 +238,21 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/catholic-charities-children-s-center
   name: Catholic Charities Children'S Center
   categories:
@@ -277,20 +282,17 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3331 East Riverside Drive
-    city: Fort Myers
-    state: fl
-    zip: '33916'
+  address: {street: 3331 East Riverside Drive, city: Fort Myers, state: fl, zip: '33916'}
   place: '1224125'
-  geo:
-    lat: 26.66022
-    lng: -81.84873
+  geo: {lat: 26.66022, lng: -81.84873}
   phone: 239-880-3990
   website: https://www.CeladonRecovery.com
   services:
   - Partial hospitalization/day treatment
   - Residential/24-hour residential
+  - Residential detoxification
+  - Long-term residential
+  - Short-term residential
   - Seniors or older adults
   - Veterans
   - Active duty military
@@ -303,14 +305,17 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/centennial-park
   name: Centennial Park
   categories:
@@ -339,27 +344,24 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 4350 Fowler Street
-    city: Fort Myers
-    state: fl
-    zip: '33901'
+  address: {street: 4350 Fowler Street, city: Fort Myers, state: fl, zip: '33901'}
   place: '1224125'
-  geo:
-    lat: 26.59948
-    lng: -81.86329
+  geo: {lat: 26.59948, lng: -81.86329}
   phone: 239-208-6390
   website: https://www.centerstone.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Adult men
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
   languages:
   - en
   - es
@@ -367,9 +369,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/centerstone-2
   name: Centerstone
   categories:
@@ -1224,15 +1224,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 12651 McGregor Boulevard
-    city: Fort Myers
-    state: fl
-    zip: '33919'
+  address: {street: 12651 McGregor Boulevard, city: Fort Myers, state: fl, zip: '33919'}
   place: '1224125'
-  geo:
-    lat: 26.55892
-    lng: -81.90863
+  geo: {lat: 26.55892, lng: -81.90863}
   phone: 239-314-3223
   website: https://www.mentus.health/
   services:
@@ -1250,6 +1244,10 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -1257,9 +1255,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/michigan-clinic-wic-clinic
   name: Michigan  Clinic WIC Clinic
   categories:
@@ -1536,30 +1532,27 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 9241 Park Royal Drive
-    city: Fort Myers
-    state: fl
-    zip: '33908'
+  address: {street: 9241 Park Royal Drive, city: Fort Myers, state: fl, zip: '33908'}
   place: '1224125'
-  geo:
-    lat: 26.51035
-    lng: -81.90955
+  geo: {lat: 26.51035, lng: -81.90955}
   phone: 239-204-2131
   website: https://www.parkroyalhospital.com
   services:
   - Hospital inpatient/24-hour hospital inpatient
+  - Outpatient
+  - Partial hospitalization/day treatment
   - Hospital inpatient detoxification
   - Hospital inpatient treatment
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
+  - Persons with Alzheimer's or dementia
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/pine-manor-improvement
   name: Pine Manor Improvement
   categories:
@@ -1809,19 +1802,21 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3763 Evans Avenue
-    city: Fort Myers
-    state: fl
-    zip: '33901'
+  address: {street: 3763 Evans Avenue, city: Fort Myers, state: fl, zip: '33901'}
   place: '1224125'
-  geo:
-    lat: 26.60753
-    lng: -81.85841
+  geo: {lat: 26.60753, lng: -81.85841}
   phone: 239-275-3222
   website: https://www.saluscareflorida.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
   languages:
   - en
   - es
@@ -1829,9 +1824,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/saluscare-evans-outpatient
   name: SalusCare Evans Outpatient
   categories:
@@ -1865,19 +1858,20 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2516 Grand Avenue
-    city: Fort Myers
-    state: fl
-    zip: '33901'
+  address: {street: 2516 Grand Avenue, city: Fort Myers, state: fl, zip: '33901'}
   place: '1224125'
-  geo:
-    lat: 26.6313
-    lng: -81.87086
+  geo: {lat: 26.6313, lng: -81.87086}
   phone: 239-275-3222
   website: https://www.saluscareflorida.org
   services:
   - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
+  - Young adults
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1885,9 +1879,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/san-carlos-park-elementary-school
   name: San Carlos Park Elementary School
   categories:
@@ -1985,20 +1977,17 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 4519 Tilton Court
-    city: Fort Myers
-    state: fl
-    zip: '33907'
+  address: {street: 4519 Tilton Court, city: Fort Myers, state: fl, zip: '33907'}
   place: '1224125'
-  geo:
-    lat: 26.59648
-    lng: -81.87602
+  geo: {lat: 26.59648, lng: -81.87602}
   phone: 239-360-5752
   website: https://www.sproutrecovery.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -2009,13 +1998,16 @@
   - Clients with HIV or AIDS
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/summerlin-health-center
   name: Summerlin Health Center
   categories:
@@ -2268,19 +2260,17 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1820 Colonial Boulevard
-    city: Fort Myers
-    state: fl
-    zip: '33907'
+  address: {street: 1820 Colonial Boulevard, city: Fort Myers, state: fl, zip: '33907'}
   place: '1224125'
-  geo:
-    lat: 26.59643
-    lng: -81.87549
+  geo: {lat: 26.59643, lng: -81.87549}
   phone: 239-895-0610
   website: https://www.whitesandstreatment.com
   services:
   - Partial hospitalization/day treatment
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -2294,6 +2284,10 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -2301,27 +2295,23 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/white-sands-alcohol-and-drug-rehab-fort-myers-su
   name: White Sands Alcohol and Drug Rehab Fort Myers/Sunspire
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 14150 Metropolis Avenue
-    city: Fort Myers
-    state: fl
-    zip: '33912'
+  address: {street: 14150 Metropolis Avenue, city: Fort Myers, state: fl, zip: '33912'}
   place: '1224125'
-  geo:
-    lat: 26.53663
-    lng: -81.85398
+  geo: {lat: 26.53663, lng: -81.85398}
   phone: 239-895-0610
   website: https://www.whitesandstreatment.com
   services:
   - Partial hospitalization/day treatment
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -2335,32 +2325,30 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/whitesands-alcohol-and-drug-rehab-fort-myers
   name: WhiteSands Alcohol and Drug Rehab Fort Myers
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1870 Colonial Boulevard
-    city: Fort Myers
-    state: fl
-    zip: '33907'
+  address: {street: 1870 Colonial Boulevard, city: Fort Myers, state: fl, zip: '33907'}
   place: '1224125'
-  geo:
-    lat: 26.59618
-    lng: -81.87438
+  geo: {lat: 26.59618, lng: -81.87438}
   phone: 239-895-0610
   website: https://www.whitesandstreatment.com
   services:
   - Residential/24-hour residential
+  - Residential detoxification
+  - Short-term residential
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -2374,6 +2362,10 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -2382,9 +2374,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: fl/fort-myers/wic-administration
   name: WIC Administration
   categories:

@@ -280,23 +280,18 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1217 1st Street
-    city: Albuquerque
-    state: nm
-    zip: '87102'
+  address: {street: 1217 1st Street, city: Albuquerque, state: nm, zip: '87102'}
   place: '3502000'
-  geo:
-    lat: 35.0955
-    lng: -106.6461
+  geo: {lat: 35.0955, lng: -106.6461}
   phone: 505-785-3507
   website: https://www.abqhch.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients who have experienced trauma
   languages:
   - en
@@ -305,9 +300,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/albuquerque-health-services-nw
   name: Albuquerque Health Services NW
   categories:
@@ -354,15 +347,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 112 Monroe Street NE
-    city: Albuquerque
-    state: nm
-    zip: '87108'
+  address: {street: 112 Monroe Street NE, city: Albuquerque, state: nm, zip: '87108'}
   place: '3502000'
-  geo:
-    lat: 35.07911
-    lng: -106.59113
+  geo: {lat: 35.07911, lng: -106.59113}
   phone: 505-260-9917
   website: https://www.abqhealthservices.com/
   services:
@@ -380,6 +367,7 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced sexual abuse
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -388,9 +376,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/albuquerque-indian-dental-clinic
   name: Albuquerque Indian Dental Clinic
   categories:
@@ -591,32 +577,31 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1611 Central NW
-    city: Albuquerque
-    state: nm
-    zip: '87104'
+  address: {street: 1611 Central NW, city: Albuquerque, state: nm, zip: '87104'}
   place: '3502000'
-  geo:
-    lat: 35.09073
-    lng: -106.66515
+  geo: {lat: 35.09073, lng: -106.66515}
   phone: 505-247-4622
   website: https://www.aliviarcounselingservices.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
-  eligibility: Serves young adults, adults.
+  eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/all-faiths
   name: All Faiths
   categories:
@@ -776,15 +761,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 883 Lead Avenue SE
-    city: Albuquerque
-    state: nm
-    zip: '87102'
+  address: {street: 883 Lead Avenue SE, city: Albuquerque, state: nm, zip: '87102'}
   place: '3502000'
-  geo:
-    lat: 35.0802
-    lng: -106.63842
+  geo: {lat: 35.0802, lng: -106.63842}
   phone: 505-369-1699
   website: https://ascendrecoverycenternm.com/
   services:
@@ -802,13 +781,12 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/atrisco-park
   name: Atrisco Park
   categories:
@@ -1352,32 +1330,37 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1600 San Pedro Drive NE
-    city: Albuquerque
-    state: nm
-    zip: '87110'
+  address: {street: 1600 San Pedro Drive NE, city: Albuquerque, state: nm, zip: '87110'}
   place: '3502000'
-  geo:
-    lat: 35.09284
-    lng: -106.577
+  geo: {lat: 35.09284, lng: -106.577}
   phone: 505-404-0717
   website: https://www.counselingworld.com
   services:
   - Outpatient
   - Intensive outpatient treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
@@ -1386,9 +1369,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/dennis-chavez-community-center
   name: Dennis Chavez Community Center
   categories:
@@ -1482,19 +1463,14 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1110 Pennsylvania Street NE
-    city: Albuquerque
-    state: nm
-    zip: '87110'
+  address: {street: 1110 Pennsylvania Street NE, city: Albuquerque, state: nm, zip: '87110'}
   place: '3502000'
-  geo:
-    lat: 35.08929
-    lng: -106.55895
+  geo: {lat: 35.08929, lng: -106.55895}
   phone: 505-265-0753
   website: https://dragonflyabq.com/
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -1508,6 +1484,14 @@
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -1516,24 +1500,16 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/duke-city-recovery-toolbox-llc
   name: Duke City Recovery Toolbox LLC
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 912 1st Street NW
-    city: Albuquerque
-    state: nm
-    zip: '87102'
+  address: {street: 912 1st Street NW, city: Albuquerque, state: nm, zip: '87102'}
   place: '3502000'
-  geo:
-    lat: 35.09214
-    lng: -106.64627
+  geo: {lat: 35.09214, lng: -106.64627}
   phone: 505-224-9777
   website: https://www.dukecityrecovery.com/
   services:
@@ -1541,6 +1517,9 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Young adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Persons  18 and older with serious mental illness (SMI)
   - Adult women
   - Adult men
   - Clients with co-occurring mental and substance use disorders
@@ -1556,9 +1535,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/east-central-ministries
   name: East Central Ministries
   categories:
@@ -1667,20 +1644,30 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: nm/albuquerque/eleanor-health-new-mexico
+  name: Eleanor Health New Mexico
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {city: Albuquerque, state: nm, zip: '87102'}
+  place: '3502000'
+  phone: 888-251-3805
+  website: https://www.eleanorhealth.com
+  services:
+  - Outpatient
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/ellie-mental-health-southwest-healthworks-llc
   name: Ellie Mental Health Southwest Healthworks LLC
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 5001 Indian School Road Northeast
-    city: Albuquerque
-    state: nm
-    zip: '87110'
+  address: {street: 5001 Indian School Road Northeast, city: Albuquerque, state: nm, zip: '87110'}
   place: '3502000'
-  geo:
-    lat: 35.10271
-    lng: -106.58898
+  geo: {lat: 35.10271, lng: -106.58898}
   phone: 505-548-9023
   website: https://elliementalhealth.com/
   services:
@@ -1698,13 +1685,15 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/embudo
   name: Embudo
   categories:
@@ -1768,38 +1757,34 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 218 Broadway Boulevard SE
-    city: Albuquerque
-    state: nm
-    zip: '87102'
+  address: {street: 218 Broadway Boulevard SE, city: Albuquerque, state: nm, zip: '87102'}
   place: '3502000'
-  geo:
-    lat: 35.08193
-    lng: -106.64454
+  geo: {lat: 35.08193, lng: -106.64454}
   phone: 505-242-6988 x114
   website: https://www.theevolutiongroup.com
   services:
   - Outpatient
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adolescents
   - Adult women
   - Adult men
-  - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced sexual abuse
-  - Clients who have experienced trauma
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/fcch-alameda-center
   name: FCCH/ALAMEDA CENTER
   categories:
@@ -2641,34 +2626,28 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 8601 Golf Course Road NW
-    city: Albuquerque
-    state: nm
-    zip: '87114'
+  address: {street: 8601 Golf Course Road NW, city: Albuquerque, state: nm, zip: '87114'}
   place: '3502000'
-  geo:
-    lat: 35.18153
-    lng: -106.68789
+  geo: {lat: 35.18153, lng: -106.68789}
   phone: 505-305-0902
   website: https://www.icarusbehavioralhealth.com/
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Persons  18 and older with serious mental illness (SMI)
   - Adult women
   - Adult men
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   eligibility: Serves young adults, adults.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/integrated-medical-dental-outreach-van
   name: Integrated Medical/Dental Outreach Van
   categories:
@@ -3459,15 +3438,9 @@
   name: MedMark Treatment Centers Five Points
   categories:
   - su-treatment
-  address:
-    street: 1528 Five Points Road SW
-    city: Albuquerque
-    state: nm
-    zip: '87105'
+  address: {street: 1528 Five Points Road SW, city: Albuquerque, state: nm, zip: '87105'}
   place: '3502000'
-  geo:
-    lat: 35.06679
-    lng: -106.67571
+  geo: {lat: 35.06679, lng: -106.67571}
   phone: 469-830-8461
   website: https://www.medmark.com/locations/new-mexico/five-points
   services:
@@ -3485,6 +3458,11 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -3492,9 +3470,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/mel-aragon
   name: Mel Aragon
   categories:
@@ -3828,15 +3804,9 @@
   name: New Season Albuquerque North Metro Treatment of New Mexico LP
   categories:
   - su-treatment
-  address:
-    street: 9421 Coors Boulevard NW
-    city: Albuquerque
-    state: nm
-    zip: '87114'
+  address: {street: 9421 Coors Boulevard NW, city: Albuquerque, state: nm, zip: '87114'}
   place: '3502000'
-  geo:
-    lat: 35.18767
-    lng: -106.66232
+  geo: {lat: 35.18767, lng: -106.66232}
   phone: 505-445-2400 x31005
   website: https://www.newseason.com/treatment-center-locations/new-mexico/albuquerque-north-treatment-center/
   services:
@@ -3854,13 +3824,15 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/nick-vitale-park
   name: Nick Vitale Park
   categories:
@@ -4188,20 +4160,16 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 146 Quincy Street NE
-    city: Albuquerque
-    state: nm
-    zip: '87108'
+  address: {street: 146 Quincy Street NE, city: Albuquerque, state: nm, zip: '87108'}
   place: '3502000'
-  geo:
-    lat: 35.07984
-    lng: -106.5899
+  geo: {lat: 35.07984, lng: -106.5899}
   phone: 505-550-1306
   website: https://perfectlyimperfectnm.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
@@ -4209,14 +4177,22 @@
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/petroglyphs-elementary-school
   name: Petroglyphs Elementary School
   categories:
@@ -5150,15 +5126,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 203 California Street NE
-    city: Albuquerque
-    state: nm
-    zip: '87108'
+  address: {street: 203 California Street NE, city: Albuquerque, state: nm, zip: '87108'}
   place: '3502000'
-  geo:
-    lat: 35.07791
-    lng: -106.57546
+  geo: {lat: 35.07795, lng: -106.57558}
   phone: 505-206-0288
   website: https://www.stateoftheheartrecovery.com/
   services:
@@ -5166,11 +5136,11 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
   - Adult women
   - Pregnant/postpartum women
   - Adult men
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
@@ -5182,28 +5152,22 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/streetwise-inc
   name: Streetwise Inc
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3232 Candelaria Road NE
-    city: Albuquerque
-    state: nm
-    zip: '87107'
+  address: {street: 3232 Candelaria Road NE, city: Albuquerque, state: nm, zip: '87107'}
   place: '3502000'
-  geo:
-    lat: 35.11623
-    lng: -106.60902
+  geo: {lat: 35.11623, lng: -106.60902}
   phone: 505-323-3785
   website: https://streetnm.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -5215,6 +5179,11 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -5223,9 +5192,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/sun-plaza-apartments
   name: Sun Plaza Apartments
   categories:
@@ -5609,31 +5576,27 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 148 Quincy Street NE
-    city: Albuquerque
-    state: nm
-    zip: '87108'
+  address: {street: 148 Quincy Street NE, city: Albuquerque, state: nm, zip: '87108'}
   place: '3502000'
-  geo:
-    lat: 35.08001
-    lng: -106.59013
+  geo: {lat: 35.08001, lng: -106.59013}
   phone: 505-480-2090
   website: https://perfectlyimperfectnm.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
+  - Young adults
   eligibility: Serves children/adolescents.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/tres-volcanes-community
   name: Tres Volcanes Community
   categories:
@@ -5681,15 +5644,9 @@
   name: Turning Point Recovery Center Inc Detox and Residential Treatment
   categories:
   - su-treatment
-  address:
-    street: 9201 Montgomery Boulevard
-    city: Albuquerque
-    state: nm
-    zip: '87111'
+  address: {street: 9201 Montgomery Boulevard, city: Albuquerque, state: nm, zip: '87111'}
   place: '3502000'
-  geo:
-    lat: 35.13111
-    lng: -106.54018
+  geo: {lat: 35.13111, lng: -106.54018}
   phone: 505-217-1717
   website: https://www.turningpointrc.com
   services:
@@ -5707,13 +5664,18 @@
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/u-turn-for-christ-new-mexico
   name: U Turn for Christ New Mexico
   categories:
@@ -5755,24 +5717,24 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2600 Yale Avenue SE
-    city: Albuquerque
-    state: nm
-    zip: '87106'
+  address: {street: 2600 Yale Avenue SE, city: Albuquerque, state: nm, zip: '87106'}
   place: '3502000'
-  geo:
-    lat: 35.05349
-    lng: -106.62133
+  geo: {lat: 35.05349, lng: -106.62133}
   phone: 505-994-7999
-  website: https://
   services:
   - Outpatient
+  - Outpatient detoxification
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Pregnant/postpartum women
+  - Clients with co-occurring pain and substance use disorders
   languages:
   - en
   - es
@@ -5780,9 +5742,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/university-of-new-mexico-hospital-childrens-psyc
   name: University of New Mexico Hospital Childrens Psychiatric Center
   categories:
@@ -5839,39 +5799,37 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2600 Marble Avenue NE
-    city: Albuquerque
-    state: nm
-    zip: '87106'
+  address: {street: 2600 Marble Avenue NE, city: Albuquerque, state: nm, zip: '87106'}
   place: '3502000'
-  geo:
-    lat: 35.09025
-    lng: -106.61523
+  geo: {lat: 35.09025, lng: -106.61523}
   phone: 505-272-2800
-  website: https://
+  website: https://hsc.unm.edu/
   services:
+  - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
   - Regular outpatient treatment
+  - Seniors or older adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Persons  18 and older with serious mental illness (SMI)
   - Young adults
   - Adult women
   - Pregnant/postpartum women
   - Adult men
-  - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
-  eligibility: Serves young adults, adults, seniors.
+  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/valle-de-bosque-park
   name: Valle De Bosque Park
   categories:
@@ -5966,21 +5924,22 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1501 San Pedro Street SE
-    city: Albuquerque
-    state: nm
-    zip: '87108'
+  address: {street: 1501 San Pedro Street SE, city: Albuquerque, state: nm, zip: '87108'}
   place: '3502000'
-  geo:
-    lat: 35.05462
-    lng: -106.58124
+  geo: {lat: 35.05462, lng: -106.58124}
   phone: 505-265-1711 x2237
   website: https://www.va.gov/new-mexico-health-care/locations
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
   - Residential/24-hour residential
+  - Outpatient detoxification
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Residential detoxification
+  - Long-term residential
+  - Short-term residential
   - Veterans
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
@@ -5988,13 +5947,12 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Clients with co-occurring pain and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: nm/albuquerque/vetsuccess-on-campus-at-university-of-new-mexico
   name: VetSuccess on Campus at University of New Mexico
   categories: *id001

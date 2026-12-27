@@ -412,40 +412,39 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 10366 Rockingham Drive
-    city: Sacramento
-    state: ca
-    zip: '95827'
+  address: {street: 10366 Rockingham Drive, city: Sacramento, state: ca, zip: '95827'}
   place: '0664000'
-  geo:
-    lat: 38.5737
-    lng: -121.30602
+  geo: {lat: 38.5737, lng: -121.30602}
   phone: 916-368-0700
   website: https://betterdecisionsinc.org
   services:
   - Outpatient
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adolescents
   - Adult women
   - Pregnant/postpartum women
   - Adult men
-  - Seniors or older adults
-  - Veterans
   - Active duty military
-  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/sacramento/bhagat-puran-singh-health-initiative-bpshi
   name: Bhagat Puran Singh Health Initiative (BPSHI)
   categories:
@@ -1506,15 +1505,9 @@
   name: Discovery Mood and Anxiety Program
   categories:
   - mh-treatment
-  address:
-    street: 1601 Response Road
-    city: Sacramento
-    state: ca
-    zip: '95815'
+  address: {street: 1601 Response Road, city: Sacramento, state: ca, zip: '95815'}
   place: '0664000'
-  geo:
-    lat: 38.59776
-    lng: -121.42949
+  geo: {lat: 38.59776, lng: -121.42949}
   phone: 855-507-0050
   website: https://discoverymood.com
   services:
@@ -1532,13 +1525,12 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/sacramento/dyer-kelly-head-start-cspp-wrap
   name: Dyer Kelly Head Start/CSPP Wrap
   categories:
@@ -3635,27 +3627,21 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2020 Hurley Way
-    city: Sacramento
-    state: ca
-    zip: '95825'
+  address: {street: 2020 Hurley Way, city: Sacramento, state: ca, zip: '95825'}
   place: '0664000'
-  geo:
-    lat: 38.58856
-    lng: -121.41713
+  geo: {lat: 38.58856, lng: -121.41713}
   phone: 707-205-5254
   website: https://www.monarchrecoverycenters.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/sacramento/morey-ave-child-development-center
   name: Morey Ave. Child Development Center
   categories:
@@ -4677,6 +4663,50 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-12-26', method: api}
+- id: ca/sacramento/river-city-recovery-center-inc-altua
+  name: River City Recovery Center Inc Altua
+  categories:
+  - su-treatment
+  address: {street: 500 22nd Street, city: Sacramento, state: ca, zip: '95816'}
+  place: '0664000'
+  phone: 916-442-3979
+  website: https://www.rivercityrecovery.org
+  services:
+  - Residential/24-hour residential
+  - Long-term residential
+  - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 38.58141, lng: -121.47496}
+- id: ca/sacramento/river-city-recovery-center-inc-starlight
+  name: River City Recovery Center Inc Starlight
+  categories:
+  - su-treatment
+  address: {street: 500 22nd Street, city: Sacramento, state: ca, zip: '95816'}
+  place: '0664000'
+  phone: 916-442-4519
+  website: https://www.rivercityrecovery.org
+  services:
+  - Residential/24-hour residential
+  - Long-term residential
+  - Adult men
+  - Veterans
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced trauma
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 38.58141, lng: -121.47496}
 - id: ca/sacramento/river-oak-center-for-children
   name: River Oak Center for Children
   categories:
@@ -5490,21 +5520,19 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 8001 Bruceville Road
-    city: Sacramento
-    state: ca
-    zip: '95823'
+  address: {street: 8001 Bruceville Road, city: Sacramento, state: ca, zip: '95823'}
   place: '0664000'
-  geo:
-    lat: 38.46729
-    lng: -121.41709
+  geo: {lat: 38.46729, lng: -121.41709}
   phone: 916-288-0300
   website: https://www.sierravistahospital.com
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
   - Partial hospitalization/day treatment
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -5516,13 +5544,17 @@
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/sacramento/smythe-academy-of-arts-and-science-elementary-an
   name: Smythe Academy Of Arts And Science Elementary-Annex
   categories:
@@ -5755,15 +5787,39 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 8912 Volunteer Lane
-    city: Sacramento
-    state: ca
-    zip: '95826'
+  address: {street: 8912 Volunteer Lane, city: Sacramento, state: ca, zip: '95826'}
   place: '0664000'
-  geo:
-    lat: 38.55453
-    lng: -121.37535
+  geo: {lat: 38.55453, lng: -121.37535}
+  phone: 916-344-0199
+  website: https://www.ssyaf.org
+  services:
+  - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Young adults
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
+- id: ca/sacramento/stanford-sierra-youth-and-families-stanford-yout-2
+  name: Stanford Sierra Youth and Families Stanford Youth Solutions
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {city: Sacramento, state: ca, zip: '95826'}
+  place: '0664000'
   phone: 916-344-0199
   website: https://www.ssyaf.org
   services:
@@ -5782,10 +5838,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/sacramento/susan-b-anthony
   name: Susan B. Anthony
   categories:
@@ -6003,28 +6056,24 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 650 Howe Avenue
-    city: Sacramento
-    state: ca
-    zip: '95825'
+  address: {street: 650 Howe Avenue, city: Sacramento, state: ca, zip: '95825'}
   place: '0664000'
-  geo:
-    lat: 38.57692
-    lng: -121.41375
+  geo: {lat: 38.57692, lng: -121.41375}
   phone: 916-441-0123
   website: https://hopecoop.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
+  - Adult women
+  - Adult men
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/sacramento/tlcs-inc-hope-cooperative
   name: TLCS Inc Hope Cooperative
   categories:
@@ -6798,15 +6847,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 2740 Fulton Avenue
-    city: Sacramento
-    state: ca
-    zip: '95821'
+  address: {street: 2740 Fulton Avenue, city: Sacramento, state: ca, zip: '95821'}
   place: '0664000'
-  geo:
-    lat: 38.61516
-    lng: -121.40094
+  geo: {lat: 38.61516, lng: -121.40094}
   phone: 916-252-3783
   website: https://www.yanceyrecovery.org
   services:
@@ -6824,14 +6867,15 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/sacramento/ymca
   name: Ymca
   categories:

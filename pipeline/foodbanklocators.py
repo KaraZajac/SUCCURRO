@@ -20,20 +20,25 @@ within and across banks handles that.
 
 Ownership: each bank gets a source record foodbank/<registry-id>; the module
 owns everything citing the "foodbank/" prefix, so banks later dropped from the
-registry are cleaned up on the next run. A broken bank is skipped loudly; the
-run aborts if fewer than 45 banks or 6,000 records survive.
+registry are cleaned up on the next run. A broken bank is skipped loudly and
+keeps its listings; so does one marked `moved`, which has gone to a platform
+whose terms forbid this. The run aborts if fewer than 45 banks or 6,000 records
+survive.
 
 Usage: python3 -m pipeline.foodbanklocators [--force] [--dry bank-id ...]
 """
 import csv
+import datetime
 import html as htmllib
 import io
 import json
 import re
+import subprocess
 import sys
 import time
 import urllib.parse
 import urllib.request
+from collections import defaultdict
 
 from .emit import Places, norm, replace_records, today, write_source
 from .util import BROWSER_UA, Flow, ROOT, SOURCES, UA, fetch, load_yaml
@@ -181,10 +186,11 @@ def _to24(text, meridiem_hint=None):
 def parse_window(text):
     """'9:00 AM - 5:00 PM' / '3PM-7PM' / '10:00-23:30' -> (open, close)."""
     text = clean(text)
-    m = re.match(r"^([01]?\d|2[0-3]):([0-5]\d)\s*-\s*([01]?\d|2[0-3]):([0-5]\d)$", text)
+    m = re.match(r"^([01]?\d|2[0-3]):([0-5]\d)\s*[-–—]\s*([01]?\d|2[0-3]):([0-5]\d)$", text)
     if m:  # already 24h
-        return (f"{int(m.group(1)):02d}:{m.group(2)}",
-                f"{int(m.group(3)):02d}:{m.group(4)}")
+        open_t = f"{int(m.group(1)):02d}:{m.group(2)}"
+        close_t = f"{int(m.group(3)):02d}:{m.group(4)}"
+        return (open_t, close_t) if open_t != close_t else None  # 00:00-00:00: not known
     m = WINDOW.match(text)
     if not m:
         return None
@@ -293,11 +299,12 @@ def row(name, *, street=None, street2=None, city=None, state=None, zip5=None,
 
 def wpsl_hours(html_table):
     pairs = []
-    for day, cell in re.findall(r"<tr><td>([A-Za-z]+)</td><td>(.*?)</td></tr>",
-                                html_table or ""):
+    for day, cell in re.findall(r"<tr>\s*<td>([A-Za-z]+)</td>\s*<td>(.*?)</td>\s*</tr>",
+                                html_table or "", re.S):
         token = DAY_NAMES.get(day.lower())
-        if token:
-            pairs.append((token, strip_tags(cell)))
+        if token:  # a day can have two windows, morning and afternoon
+            pairs += [(token, strip_tags(part))
+                      for part in re.split(r"</span>|</time>\s*(?=<time)", cell)]
     return hours_from_pairs(pairs)
 
 
@@ -321,7 +328,10 @@ def wpsl_rows(bank, data):
 
 def harvest_wpsl(bank, force):
     if "sweep" not in bank:
-        url = f"{bank['endpoint']}?action=store_search&autoload=1"
+        # the whole list, whatever the position; version 3 of the plugin answers
+        # 0 when there is none
+        lat, lng = bank["center"]
+        url = f"{bank['endpoint']}?action=store_search&autoload=1&lat={lat}&lng={lng}"
         return wpsl_rows(bank, fetch_json(bank, url, "dump.json", force))
     sweeps = bank["sweep"]
     if isinstance(sweeps, dict):
@@ -688,6 +698,25 @@ def harvest_slw(bank, force):
 
 # --- platform: FreshTrak / PantryTrak pantry-finder API -------------------------------------------
 
+def weekly(events):
+    """Hours of the events held every week. The service names dates, a month of them:
+    four weeks in a row is every week. Three may be that with a holiday in between, or
+    the 1st to the 3rd Friday, and then no hours at all are better than half."""
+    held = defaultdict(set)
+    for d in (d for e in events for d in e.get("event_dates") or []):
+        day = datetime.date.fromisoformat(d["date"])
+        held[day.weekday(), f"{d.get('start_time')} - {d.get('end_time')}"].add(day)
+    pairs = []
+    for (weekday, window), days in held.items():
+        in_a_row = max(next(n for n in range(1, 60) if day + datetime.timedelta(weeks=n) not in days)
+                       for day in days)
+        if in_a_row == 3:
+            return []
+        if in_a_row > 3:
+            pairs.append((DAY_TOKENS[weekday], window))
+    return pairs
+
+
 def harvest_freshtrak(bank, force):
     prefixes = tuple(bank.get("zip_prefixes") or ())
     seen, rows = set(), []
@@ -701,14 +730,16 @@ def harvest_freshtrak(bank, force):
             if prefixes and not (zip5 or "").startswith(prefixes):
                 continue  # another bank's territory (the API is bank-agnostic)
             seen.add(r.get("id"))
-            types = ", ".join(sorted({clean(e.get("name")) for e in r.get("events") or []
+            events = r.get("events") or []
+            types = ", ".join(sorted({clean(e.get("name")) for e in events
                                       if clean(e.get("name"))}))
             rows.append(row(
                 r["name"], street=clean(r.get("address")) or None,
                 city=clean(r.get("city")) or None,
                 state=state_code(r.get("state"), bank["state"]), zip5=zip5,
                 phone=clean_phone(r.get("phone")), lat=r.get("latitude"),
-                lng=r.get("longitude"), type_text=types, uid=r.get("id")))
+                lng=r.get("longitude"), type_text=types, uid=r.get("id"),
+                hours=hours_from_pairs(weekly(events))))
     return rows
 
 
@@ -1028,58 +1059,6 @@ def parse_smfoodbank(bank, force):
     return rows
 
 
-def parse_mofc(bank, force):
-    page = fetch_text(bank, bank["endpoint"], "page.html", force)
-    rows = []
-    for block in re.split(r'class="boxed-column-inner"', page)[1:]:
-        block = block[:block.find("</a>")] if "</a>" in block else block
-        nm = re.search(r"<h5>(.*?)</h5>", block, re.S)
-        if not nm:
-            continue
-        name = strip_tags(nm.group(1))
-        if "market" not in name.lower():
-            name = f"Mid-Ohio Market {name}"
-        ps = re.findall(r"<p[^>]*>(.*?)</p>", block, re.S)
-        street = city = zip5 = phone = None
-        pairs = []
-        for p in ps:
-            lines = [strip_tags(x) for x in re.split(r"<br ?/?>", p)]
-            lines = [x for x in lines if x]
-            for ln in lines:
-                cm = re.match(r"^(.+?),\s*OH\s+(\d{5})", ln)
-                dm = re.match(r"^([A-Za-z]+day):\s*(.+)$", ln)
-                if cm:
-                    city, zip5 = cm.group(1), cm.group(2)
-                elif dm and DAY_NAMES.get(dm.group(1).lower()):
-                    pairs.append((DAY_NAMES[dm.group(1).lower()], dm.group(2)))
-                elif not phone and clean_phone(ln):
-                    phone = clean_phone(ln)
-                elif not city and re.match(r"^\d+ ", ln):
-                    street = ln.rstrip(",")
-        rows.append(row(name, street=street, city=city, state="oh", zip5=zip5,
-                        phone=phone, hours=hours_from_pairs(pairs)))
-    return rows
-
-
-def parse_mountaineer(bank, force):
-    page = fetch_text(bank, bank["endpoint"], "page.html", force)
-    rows = []
-    for h2 in re.findall(r"<h2[^>]*>(.*?)</h2>", page, re.S):
-        text = re.sub(r"<br[^>]*>", "\n", h2)
-        lines = [clean(htmllib.unescape(re.sub(r"<[^>]+>", "", x)))
-                 for x in text.split("\n")]
-        lines = [x for x in lines if x]
-        if len(lines) < 2:
-            continue
-        am = re.match(r"^(.+?)\s*\|\s*(.+?),\s*WV\s*(\d{5})", lines[1])
-        if not am:
-            continue
-        rows.append(row(lines[0], street=am.group(1), city=am.group(2),
-                        state="wv", zip5=am.group(3),
-                        type_text="mobile pantry stop"))
-    return rows
-
-
 def _balanced_object(text, key_idx):
     """Extract the {...} JSON object enclosing text[key_idx]."""
     depth, i = 0, key_idx
@@ -1318,47 +1297,57 @@ def parse_fbnyc(bank, force):
 
 
 def parse_sfmarin(bank, force):
-    """SF-Marin food locator: Laravel app, XSRF cookie + POST /resource."""
-    def produce(county):
-        import http.cookiejar
-        jar = http.cookiejar.CookieJar()
-        opener = urllib.request.build_opener(
-            urllib.request.HTTPCookieProcessor(jar))
-        req = urllib.request.Request(f"{bank['endpoint']}/en/{county}",
-                                     headers={"User-Agent": BROWSER_UA})
-        opener.open(req, timeout=120).read()
-        token = urllib.parse.unquote(
-            next(c.value for c in jar if c.name == "XSRF-TOKEN"))
-        body = {"visit_county": county, "visit_zip": "unknown",
-                "visit_senior": "0", "visit_urgent": "0", "visit_disabled": "0",
-                "visit_lang": "en", "visit_calfresh": "0", "visit_hdg": "0"}
-        time.sleep(1.0)
-        req = urllib.request.Request(
-            f"{bank['endpoint']}/resource", data=json.dumps(body).encode(),
-            headers={"User-Agent": BROWSER_UA, "Content-Type": "application/json",
-                     "X-XSRF-TOKEN": token, "X-Requested-With": "XMLHttpRequest"})
-        return opener.open(req, timeout=120).read()
-
+    """SF-Marin food locator: one JSON file with every site, named in the app's
+    settings file."""
+    config = fetch_text(bank, f"{bank['endpoint']}/js/config.js", "config.js", force)
+    m = re.search(r"sitesUrl:\s*'([^']+)'", config)
+    if not m:
+        raise SystemExit("no sitesUrl in the app's settings - layout changed")
+    url = urllib.parse.urljoin(f"{bank['endpoint']}/", m.group(1))
     rows = []
-    for county in bank["counties"]:
-        data = cache_json(bank, f"{county}.json", force,
-                          lambda c=county: produce(c))
-        for r in data.get("ngns") or []:
-            name = clean(r.get("name"))
-            if not name:
-                continue
-            pairs = []
-            if r.get("distro_day") and r.get("distro_start") and r.get("distro_end"):
-                token_day = DAY_NAMES.get(clean(r["distro_day"]).lower())
-                if token_day:
-                    pairs.append((token_day,
-                                  f"{r['distro_start']} - {r['distro_end']}"))
-            rows.append(row(
-                name, street=clean(r.get("address")) or None,
-                city=clean(r.get("city")) or None, state="ca",
-                zip5=clean_zip(r.get("zip")), phone=clean_phone(r.get("phone")),
-                lat=r.get("lat"), lng=r.get("lng"),
-                hours=hours_from_pairs(pairs), uid=r.get("id")))
+    for r in fetch_json(bank, url, "sites.json", force)["sites"]:
+        day = clean(r.get("distro_day")).lower()  # MUL: several, not said which
+        pairs = [(day, f"{r['distro_start']} - {r['distro_end']}")] \
+            if r.get("distro_start") and r.get("distro_end") else []
+        rows.append(row(
+            r["name"], street=clean(r.get("address")) or None,
+            city=clean(r.get("city")) or None, state="ca",
+            zip5=clean_zip(r.get("zip")), phone=clean_phone(r.get("phone")),
+            lat=r.get("lat"), lng=r.get("lng"),
+            hours=hours_from_pairs(pairs), uid=r.get("id")))
+    return rows
+
+
+# "Cranston   02910 PANTRY   Comprehensive CAP Cranston   (401)562-2272   Mon-Tue-Fri"
+RI_ROW = re.compile(r"^(?P<city>[A-Z][A-Za-z. '-]+?)\s+(?P<zip>0\d{4})\s+"
+                    r"(?P<service>PANTRY|MEAL SITE)\s+(?P<name>\S.*?)(?:\s{2,}(?P<rest>.*))?$")
+
+
+def parse_ricfb(bank, force):
+    """Rhode Island CFB: the monthly food assistance list, a PDF table that the
+    locator page links to. The street is under the name; the contact person beside
+    it is never copied."""
+    page = fetch_text(bank, bank["endpoint"], "page.html", force)
+    m = re.search(r'href="([^"]+/FAL[^"/]*\.pdf)"', page)
+    if not m:
+        raise SystemExit("no food assistance list on the page - layout changed")
+    pdf = fetch(m.group(1), CACHE / bank["id"] / "list.pdf", force=force)
+    out = subprocess.run(["pdftotext", "-layout", str(pdf), "-"],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        raise SystemExit(f"pdftotext failed: {out.stderr[:200]}")
+    rows = []
+    lines = out.stdout.replace("\f", "\n").split("\n") + [""]
+    for line, below in zip(lines, lines[1:]):
+        m = RI_ROW.match(line)
+        if not m:
+            continue
+        col = m.start("name")
+        street = re.split(r"\s{2,}", below[col:])[0] if not below[:col].strip() else ""
+        rows.append(row(
+            m["name"], street=clean(street) or None, city=m["city"], state="ri",
+            zip5=m["zip"], phone=clean_phone(re.split(r"\s{2,}", m["rest"] or "")[0][:14]),
+            type_text=m["service"].lower()))
     return rows
 
 
@@ -1588,8 +1577,7 @@ PARSERS = {
     "daretocare": parse_daretocare, "northcountry": parse_northcountry,
     "godspantry": parse_godspantry, "mfbn": parse_mfbn, "ccs": parse_ccs,
     "fbd": parse_fbd, "iowa": parse_iowa, "smfoodbank": parse_smfoodbank,
-    "mofc": parse_mofc, "mountaineer": parse_mountaineer,
-    "shsv": parse_shsv, "feedingsga": parse_feedingsga,
+    "ricfb": parse_ricfb, "shsv": parse_shsv, "feedingsga": parse_feedingsga,
     "cityharvest": parse_cityharvest, "licares": parse_licares,
     "sitewrench": parse_sitewrench, "feedingsd": parse_feedingsd,
     "foodnow": parse_foodnow, "fbnyc": parse_fbnyc, "sfmarin": parse_sfmarin,
@@ -1697,6 +1685,10 @@ def main(argv):
     records, seen, skipped, banks_ok = [], {}, [], 0
     cross_dupes = within_dupes = 0
     for bank in registry:
+        if "moved" in bank:
+            print(f"foodbank: SKIPPING {bank['id']}: {bank['moved']}")
+            skipped.append(bank["id"])
+            continue
         try:
             raws = harvest(bank, force)
         except (Exception, SystemExit) as e:  # noqa: BLE001 - per-bank isolation

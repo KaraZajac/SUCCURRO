@@ -740,17 +740,10 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3265 North Front Street
-    city: Philadelphia
-    state: pa
-    zip: '19140'
+  address: {street: 3265 North Front Street, city: Philadelphia, state: pa, zip: '19140'}
   place: '4260000'
-  geo:
-    lat: 40.00001
-    lng: -75.1287
+  geo: {lat: 40.00001, lng: -75.1287}
   phone: 267-296-7220
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -766,6 +759,10 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -773,9 +770,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/apm-cua-prevention
   name: Apm/Cua Prevention
   categories:
@@ -882,15 +877,9 @@
   name: Aporia Group LLC
   categories:
   - su-treatment
-  address:
-    street: 525 South 4th Street
-    city: Philadelphia
-    state: pa
-    zip: '19147'
+  address: {street: 525 South 4th Street, city: Philadelphia, state: pa, zip: '19147'}
   place: '4260000'
-  geo:
-    lat: 39.93968
-    lng: -75.1495
+  geo: {lat: 39.93968, lng: -75.1495}
   phone: 215-925-3153
   website: https://www.aporiagroup.com
   services:
@@ -908,13 +897,15 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/asian-arts-initiative-sso
   name: Asian Arts Initiative Sso
   categories:
@@ -965,19 +956,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 4301 Rising Sun Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19140'
+  address: {street: 4301 Rising Sun Avenue, city: Philadelphia, state: pa, zip: '19140'}
   place: '4260000'
-  geo:
-    lat: 40.01586
-    lng: -75.12909
+  geo: {lat: 40.01586, lng: -75.12909}
   phone: 267-296-7220
   website: https://www.apmphila.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -991,6 +978,16 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -1000,9 +997,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/aspira-head-start
   name: ASPIRA - Head Start
   categories:
@@ -1361,15 +1356,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 801 West Girard Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19122'
+  address: {street: 801 West Girard Avenue, city: Philadelphia, state: pa, zip: '19122'}
   place: '4260000'
-  geo:
-    lat: 39.97157
-    lng: -75.1498
+  geo: {lat: 39.97157, lng: -75.1498}
   phone: 215-787-2058
   website: https://bewellctr.org
   services:
@@ -1387,6 +1376,7 @@
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -1394,9 +1384,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/behavioral-wellness-center-goldman-clinic
   name: Behavioral Wellness Center Goldman Clinic
   categories:
@@ -1438,57 +1426,24 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 801 West Girard Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19122'
+  address: {street: 801 West Girard Avenue, city: Philadelphia, state: pa, zip: '19122'}
   place: '4260000'
-  geo:
-    lat: 39.97157
-    lng: -75.1498
+  geo: {lat: 39.97157, lng: -75.1498}
   phone: 215-787-2000
   website: https://www.bewellctr.org
   services:
   - Residential/24-hour residential
+  - Hospital inpatient/24-hour hospital inpatient
+  - Hospital inpatient treatment
+  - Long-term residential
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Persons experiencing first-episode psychosis
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults.
-  cost: varies
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: pa/philadelphia/behavorial-center-at-girard-3-north
-  name: Behavorial Center At Girard 3 North
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    street: 801 West Girard Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19122'
-  place: '4260000'
-  geo:
-    lat: 39.97157
-    lng: -75.1498
-  phone: 215-787-2210
-  website: https://
-  services:
-  - Hospital inpatient/24-hour hospital inpatient
-  - Hospital inpatient treatment
-  - Young adults
   - Adult women
+  - Pregnant/postpartum women
   - Adult men
-  - Seniors or older adults
-  - Veterans
-  - Clients with co-occurring mental and substance use disorders
-  - Clients with HIV or AIDS
-  - Clients who have experienced sexual abuse
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
   languages:
@@ -1498,9 +1453,45 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: pa/philadelphia/behavorial-center-at-girard-3-north
+  name: Behavorial Center At Girard 3 North
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 801 West Girard Avenue, city: Philadelphia, state: pa, zip: '19122'}
+  place: '4260000'
+  geo: {lat: 39.97157, lng: -75.1498}
+  phone: 215-787-2210
+  services:
+  - Hospital inpatient/24-hour hospital inpatient
+  - Hospital inpatient treatment
+  - Seniors or older adults
+  - Veterans
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Young adults
+  - Adult women
+  - Adult men
+  - Clients who have experienced sexual abuse
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/belfield-recreation-center
   name: Belfield Recreation Center
   categories:
@@ -5026,15 +5017,9 @@
   categories:
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 4900 Wyalusing Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19131'
+  address: {street: 4900 Wyalusing Avenue, city: Philadelphia, state: pa, zip: '19131'}
   place: '4260000'
-  geo:
-    lat: 39.9694
-    lng: -75.21905
+  geo: {lat: 39.9694, lng: -75.21905}
   phone: 215-473-7033
   website: https://www.cchss.org
   services:
@@ -5052,6 +5037,10 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -5061,9 +5050,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/community-development-services
   name: Community Development Services
   categories:
@@ -5212,39 +5199,32 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 451 South University Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19104'
+  address: {street: 451 South University Avenue, city: Philadelphia, state: pa, zip: '19104'}
   place: '4260000'
-  geo:
-    lat: 39.94827
-    lng: -75.19798
+  geo: {lat: 39.94827, lng: -75.19798}
   phone: 215-596-8000
   website: https://consortiuminc.org/
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
   - Adult women
   - Pregnant/postpartum women
   - Adult men
   - Seniors or older adults
   - Veterans
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/cook-wissahickon-school-pre-k
   name: Cook-Wissahickon School Pre-K
   categories:
@@ -6089,19 +6069,17 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 4700 Wissahickon Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19144'
+  address: {street: 4700 Wissahickon Avenue, city: Philadelphia, state: pa, zip: '19144'}
   place: '4260000'
-  geo:
-    lat: 40.01595
-    lng: -75.17241
+  geo: {lat: 40.01595, lng: -75.17241}
   phone: 215-967-2130
   website: https://www.drexelmed.edu/caringtogether
   services:
   - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Seniors or older adults
   - Veterans
   - Active duty military
@@ -6112,13 +6090,16 @@
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
-  eligibility: Serves young adults, adults, seniors.
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  eligibility: Serves young adults, adults, seniors; women only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/drueding-center
   name: Drueding Center
   org: pa/philabundance
@@ -6689,31 +6670,32 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1528 Walnut Street
-    city: Philadelphia
-    state: pa
-    zip: '19102'
+  address: {street: 1528 Walnut Street, city: Philadelphia, state: pa, zip: '19102'}
   place: '4260000'
-  geo:
-    lat: 39.94964
-    lng: -75.16714
+  geo: {lat: 39.94964, lng: -75.16714}
   phone: 267-669-0300
   website: https://www.ethostreatment.com
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Clients with co-occurring mental and substance use disorders
   - Persons with traumatic brain injury (TBI)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Seniors or older adults
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/ezekiel-baptist-church
   name: Ezekiel Baptist Church
   org: pa/philabundance
@@ -7060,17 +7042,10 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 1233 Locust Street
-    city: Philadelphia
-    state: pa
-    zip: '19107'
+  address: {street: 1233 Locust Street, city: Philadelphia, state: pa, zip: '19107'}
   place: '4260000'
-  geo:
-    lat: 39.94799
-    lng: -75.16193
+  geo: {lat: 39.94799, lng: -75.16193}
   phone: 215-955-8577
-  website: https://
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
@@ -7091,9 +7066,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/feast-for-friends
   name: Feast for Friends
   org: pa/philabundance
@@ -7429,19 +7402,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1880 John F Kennedy Boulevard
-    city: Philadelphia
-    state: pa
-    zip: '19103'
+  address: {street: 1880 John F Kennedy Boulevard, city: Philadelphia, state: pa, zip: '19103'}
   place: '4260000'
-  geo:
-    lat: 39.95415
-    lng: -75.17117
+  geo: {lat: 39.95415, lng: -75.17117}
   phone: 215-544-7600
   website: https://www.forgehealth.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
@@ -7455,9 +7423,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/fourth-street-va-clinic
   name: Fourth Street VA Clinic
   categories: *id001
@@ -7943,51 +7909,42 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1306 Spring Garden Street
-    city: Philadelphia
-    state: pa
-    zip: '19123'
+  address: {street: 1306 Spring Garden Street, city: Philadelphia, state: pa, zip: '19123'}
   place: '4260000'
-  geo:
-    lat: 39.96183
-    lng: -75.15969
+  geo: {lat: 39.96183, lng: -75.15969}
   phone: 215-223-9460 x2418
   website: https://www.gaudenzia.org
   services:
   - Residential/24-hour residential
   - Short-term residential
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Persons with traumatic brain injury (TBI)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/gaudenzia-inc-together-house-men
   name: Gaudenzia Inc Together House Men
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    city: Philadelphia
-    state: pa
-    zip: '19123'
+  address: {city: Philadelphia, state: pa, zip: '19123'}
   place: '4260000'
   phone: 610-239-9600
   website: https://www.gaudenzia.org
   services:
   - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/gaudenzia-inc-washington-house
   name: Gaudenzia Inc Washington House
   categories:
@@ -8046,15 +8003,9 @@
   name: Gaudenzia Re Entry House
   categories:
   - su-treatment
-  address:
-    street: 2100 West Venango Street
-    city: Philadelphia
-    state: pa
-    zip: '19140'
+  address: {street: 2100 West Venango Street, city: Philadelphia, state: pa, zip: '19140'}
   place: '4260000'
-  geo:
-    lat: 40.00881
-    lng: -75.1632
+  geo: {lat: 40.00881, lng: -75.1632}
   phone: 215-438-5082
   website: https://www.gaudenzia.org
   services:
@@ -8072,13 +8023,12 @@
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors; men only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/gemma-services-hagan-hall
   name: Gemma Services Hagan Hall
   categories:
@@ -8781,21 +8731,16 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 4943 North 5th Street
-    city: Philadelphia
-    state: pa
-    zip: '19120'
+  address: {street: 4943 North 5th Street, city: Philadelphia, state: pa, zip: '19120'}
   place: '4260000'
-  geo:
-    lat: 40.02694
-    lng: -75.13234
-  phone: 215-456-1662 x114
+  geo: {lat: 40.02694, lng: -75.13234}
+  phone: 215-456-1662
   website: https://www.gpasspa.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Persons  18 and older with serious mental illness (SMI)
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   languages:
@@ -8808,9 +8753,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/greater-philadelphia-community-alliance-mamie-ni
   name: Greater Philadelphia Community Alliance Mamie Nichols Center
   categories:
@@ -9221,15 +9164,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 7900 Frankford Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19136'
+  address: {street: 7900 Frankford Avenue, city: Philadelphia, state: pa, zip: '19136'}
   place: '4260000'
-  geo:
-    lat: 40.04105
-    lng: -75.02998
+  geo: {lat: 40.04105, lng: -75.02998}
   phone: 215-335-3520 x110
   website: https://www.thehealingway.net
   services:
@@ -9238,14 +9175,14 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
   - Adult women
   - Pregnant/postpartum women
   - Adult men
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -9254,9 +9191,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/health-annex
   name: Health Annex
   categories:
@@ -9408,50 +9343,39 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1420 Walnut Street
-    city: Philadelphia
-    state: pa
-    zip: '19102'
+  address: {street: 1420 Walnut Street, city: Philadelphia, state: pa, zip: '19102'}
   place: '4260000'
-  geo:
-    lat: 39.94853
-    lng: -75.16545
+  geo: {lat: 39.94853, lng: -75.16545}
   phone: 610-644-6464 x8424
   website: https://pa.highfocuscenters.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Young adults
   - Clients with co-occurring mental and substance use disorders
+  - Criminal justice (other than DUI/DWI)/Forensic clients
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/high-focus-centers-rehab-after-work
   name: High Focus Centers Rehab After Work
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 9815 Roosevelt Boulevard
-    city: Philadelphia
-    state: pa
-    zip: '19114'
+  address: {street: 9815 Roosevelt Boulevard, city: Philadelphia, state: pa, zip: '19114'}
   place: '4260000'
-  geo:
-    lat: 40.08568
-    lng: -75.02214
+  geo: {lat: 40.08568, lng: -75.02214}
   phone: 610-644-6464
   website: https://pa.highfocuscenters.com
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
@@ -9460,9 +9384,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/hillcreek
   name: Hillcreek
   categories:
@@ -9789,27 +9711,20 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 501 South 54th Street
-    city: Philadelphia
-    state: pa
-    zip: '19143'
+  address: {street: 501 South 54th Street, city: Philadelphia, state: pa, zip: '19143'}
   place: '4260000'
-  geo:
-    lat: 39.95203
-    lng: -75.23021
+  geo: {lat: 39.95177, lng: -75.22931}
   phone: 215-748-9391
   website: https://www.pennmedicine.org
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Hospital inpatient detoxification
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/houseman-rec-ctr
   name: Houseman Rec Ctr
   categories:
@@ -9997,15 +9912,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 4108 Parkside Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19104'
+  address: {street: 4108 Parkside Avenue, city: Philadelphia, state: pa, zip: '19104'}
   place: '4260000'
-  geo:
-    lat: 39.97523
-    lng: -75.20736
+  geo: {lat: 39.97523, lng: -75.20736}
   phone: 215-871-0300 x4840
   website: https://www.phmc.org
   services:
@@ -10023,14 +9932,14 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors; women only.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/international-christian-school
   name: International Christian School
   categories:
@@ -10361,17 +10270,10 @@
   name: JJPI Safety and Responsibility
   categories:
   - mh-treatment
-  address:
-    street: 1211 Chestnut Street
-    city: Philadelphia
-    state: pa
-    zip: '19107'
+  address: {street: 1211 Chestnut Street, city: Philadelphia, state: pa, zip: '19107'}
   place: '4260000'
-  geo:
-    lat: 39.95057
-    lng: -75.16074
+  geo: {lat: 39.95057, lng: -75.16074}
   phone: 215-665-8670
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -10387,25 +10289,16 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/jjpi-survivor-services
   name: JJPI Survivor Services
   categories:
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 100 South Broad Street
-    city: Philadelphia
-    state: pa
-    zip: '19110'
+  address: {street: 100 South Broad Street, city: Philadelphia, state: pa, zip: '19110'}
   place: '4260000'
-  geo:
-    lat: 39.95068
-    lng: -75.16434
+  geo: {lat: 39.95068, lng: -75.16434}
   phone: 215-985-2500
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -10422,24 +10315,15 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/jjpi-vaux
   name: JJPI Vaux
   categories:
   - mh-treatment
-  address:
-    street: 2300 Master Street
-    city: Philadelphia
-    state: pa
-    zip: '19121'
+  address: {street: 2300 Master Street, city: Philadelphia, state: pa, zip: '19121'}
   place: '4260000'
-  geo:
-    lat: 39.97634
-    lng: -75.17412
+  geo: {lat: 39.97634, lng: -75.17412}
   phone: 215-701-1560
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -10451,25 +10335,16 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/jjpi-youth-srp
   name: JJPI Youth SRP
   categories:
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 100 South Broad Street
-    city: Philadelphia
-    state: pa
-    zip: '19110'
+  address: {street: 100 South Broad Street, city: Philadelphia, state: pa, zip: '19110'}
   place: '4260000'
-  geo:
-    lat: 39.95068
-    lng: -75.16434
+  geo: {lat: 39.95068, lng: -75.16434}
   phone: 215-701-1560
-  website: https://
   services:
   - Outpatient
   - Criminal justice (other than DUI/DWI)/Forensic clients
@@ -10481,9 +10356,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/john-bell-clinic
   name: John Bell Clinic
   categories:
@@ -10542,19 +10415,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 112 North Broad Street
-    city: Philadelphia
-    state: pa
-    zip: '19102'
+  address: {street: 112 North Broad Street, city: Philadelphia, state: pa, zip: '19102'}
   place: '4260000'
-  geo:
-    lat: 39.95494
-    lng: -75.16343
+  geo: {lat: 39.95494, lng: -75.16343}
   phone: 215-568-0860 x3352
   website: https://www.jfkbhc.org/
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -10567,13 +10435,15 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/joseph-e-coleman-branch-library
   name: Joseph E Coleman Branch Library
   categories:
@@ -10867,15 +10737,9 @@
   name: Kensington Hospital Addiction Services
   categories:
   - su-treatment
-  address:
-    street: 136 West Diamond Street
-    city: Philadelphia
-    state: pa
-    zip: '19122'
+  address: {street: 136 West Diamond Street, city: Philadelphia, state: pa, zip: '19122'}
   place: '4260000'
-  geo:
-    lat: 39.98475
-    lng: -75.1566
+  geo: {lat: 39.98475, lng: -75.1566}
   phone: 215-426-8100 x6910
   website: https://www.kensingtonhospital.org
   services:
@@ -10893,6 +10757,16 @@
   - Adult women
   - Pregnant/postpartum women
   - Adult men
+  - Seniors or older adults
+  - Veterans
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -10900,22 +10774,14 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/kensington-hospital-methadone-maintenance-progra
   name: Kensington Hospital Methadone Maintenance Program/OP
   categories:
   - su-treatment
-  address:
-    street: 2100 North Front Street
-    city: Philadelphia
-    state: pa
-    zip: '19122'
+  address: {street: 2100 North Front Street, city: Philadelphia, state: pa, zip: '19122'}
   place: '4260000'
-  geo:
-    lat: 39.98178
-    lng: -75.13307
+  geo: {lat: 39.98178, lng: -75.13307}
   phone: 215-426-8100 x7001
   website: https://www.kensingtonhospital.org
   services:
@@ -10933,6 +10799,9 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -10940,9 +10809,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/kids-paradise-daycare
   name: KIDS PARADISE DAYCARE
   categories:
@@ -11791,15 +11658,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 1930 South Broad Street
-    city: Philadelphia
-    state: pa
-    zip: '19145'
+  address: {street: 1930 South Broad Street, city: Philadelphia, state: pa, zip: '19145'}
   place: '4260000'
-  geo:
-    lat: 39.92648
-    lng: -75.17069
+  geo: {lat: 39.92648, lng: -75.17069}
   phone: 610-647-0330
   website: https://www.malverntreatment.com
   services:
@@ -11817,14 +11678,14 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/mama-tee-1
   name: Mama Tee 1
   place: '4260000'
@@ -12237,21 +12098,17 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1348 Bainbridge Street
-    city: Philadelphia
-    state: pa
-    zip: '19147'
+  address: {street: 1348 Bainbridge Street, city: Philadelphia, state: pa, zip: '19147'}
   place: '4260000'
-  geo:
-    lat: 39.94257
-    lng: -75.16508
+  geo: {lat: 39.94257, lng: -75.16508}
   phone: 215-563-0652 x240
   website: https://www.mazzonicenter.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Young adults
+  - Clients with co-occurring mental and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced trauma
   languages:
@@ -12262,9 +12119,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/mbkcares-33rd-st
   name: Mbkcares (33Rd St.)
   categories:
@@ -13914,30 +13769,30 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 801 West Girard Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19122'
+  address: {street: 801 West Girard Avenue, city: Philadelphia, state: pa, zip: '19122'}
   place: '4260000'
-  geo:
-    lat: 39.97157
-    lng: -75.1498
+  geo: {lat: 39.97157, lng: -75.1498}
   phone: 215-787-2389
   website: https://www.bewellctr.org
   services:
   - Residential/24-hour residential
+  - Hospital inpatient/24-hour hospital inpatient
+  - Hospital inpatient treatment
+  - Long-term residential
+  - Short-term residential
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Persons experiencing first-episode psychosis
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults.
+  - Adult men
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/north-providence-baptist-church
   name: North Providence Baptist Church
   categories:
@@ -14079,25 +13934,28 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2701 North Broad Street
-    city: Philadelphia
-    state: pa
-    zip: '19132'
+  address: {street: 2701 North Broad Street, city: Philadelphia, state: pa, zip: '19132'}
   place: '4260000'
-  geo:
-    lat: 39.99416
-    lng: -75.1539
+  geo: {lat: 39.99416, lng: -75.1539}
   phone: 215-451-7130
   website: https://www.netcenters.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adult women
-  - Adult men
+  - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
   languages:
   - en
   - es
@@ -14105,9 +13963,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/northeast-treatment-centers-net-bridge
   name: Northeast Treatment Centers NET Bridge
   categories:
@@ -14733,31 +14589,28 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1919 Cottman Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19111'
+  address: {street: 1919 Cottman Avenue, city: Philadelphia, state: pa, zip: '19111'}
   place: '4260000'
-  geo:
-    lat: 40.05182
-    lng: -75.06651
+  geo: {lat: 40.05182, lng: -75.06651}
   phone: 215-728-4600
   website: https://www.pathcenter.org
   services:
   - Outpatient
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
   languages:
   - en
   - ru
@@ -14766,9 +14619,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/philadelphia-adult-rehabilitation-center
   name: Philadelphia Adult Rehabilitation Center
   categories:
@@ -15324,11 +15175,7 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 39th and Woodland Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19104'
+  address: {street: 39th and Woodland Avenue, city: Philadelphia, state: pa, zip: '19104'}
   place: '4260000'
   phone: 215-823-4070
   website: https://www.va.gov/philadelphia-health-care/locations/
@@ -15338,22 +15185,27 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adult women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced sexual abuse
-  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   geo: {lat: 39.94988, lng: -75.20134}
 - id: pa/philadelphia/philadelphia-va-regional-benefit-office
   name: Philadelphia VA Regional Benefit Office
@@ -21232,17 +21084,10 @@
   categories:
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 5800 Ridge Avenue
-    city: Philadelphia
-    state: pa
-    zip: '19128'
+  address: {street: 5800 Ridge Avenue, city: Philadelphia, state: pa, zip: '19128'}
   place: '4260000'
-  geo:
-    lat: 40.02873
-    lng: -75.20971
+  geo: {lat: 40.02873, lng: -75.20971}
   phone: 610-656-2495
-  website: https://
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Seniors or older adults
@@ -21254,9 +21099,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/roxborough-ymca
   name: Roxborough Ymca
   categories:
@@ -22340,17 +22183,10 @@
   name: SOAR Corporation
   categories:
   - su-treatment
-  address:
-    street: 9150 Marshall Street
-    city: Philadelphia
-    state: pa
-    zip: '19114'
+  address: {street: 9150 Marshall Street, city: Philadelphia, state: pa, zip: '19114'}
   place: '4260000'
-  geo:
-    lat: 40.07338
-    lng: -75.03085
+  geo: {lat: 40.07338, lng: -75.03085}
   phone: 215-464-4450
-  website: https://
   services:
   - Outpatient
   - Intensive outpatient treatment
@@ -22374,9 +22210,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pa/philadelphia/solis-cohen-elementary-school
   name: Solis-Cohen Elementary School
   categories:

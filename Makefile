@@ -7,12 +7,13 @@ MODULES = findtreatment summermeals hrsa headstart hud bmlt nami pflag feedingam
 help: ## list targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
 
-# These turn GitHub's runners away, some always, some now and then, but answer an
+# These turn GitHub's runners away now and then, but answer an
 # ordinary connection. The monthly refresh keeps their records and old dates.
-HOME_MODULES = tsml hrsa mha lllusa gamblersanon
+HOME_MODULES = tsml hrsa mha clubhouse lllusa gamblersanon
 
 refresh-home: ## re-pull the sources that refuse GitHub; run at home, then commit data/
 	-@for m in $(HOME_MODULES); do echo "== $$m"; python3 -m pipeline.$$m --force; done
+	-python3 -m pipeline.cvso nd tn --force
 	-python3 -m pipeline.dvcoalitions ky md nc wv --force
 	python3 -m pipeline.reconcile
 	python3 -m pipeline.enrich

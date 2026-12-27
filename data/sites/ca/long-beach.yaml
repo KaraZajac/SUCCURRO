@@ -254,10 +254,7 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    city: Long Beach
-    state: ca
-    zip: '90802'
+  address: {city: Long Beach, state: ca, zip: '90802'}
   place: '0643000'
   phone: 310-626-7649
   website: https://www.bestintentionspeerservices.org
@@ -276,6 +273,7 @@
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -285,9 +283,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/bethune
   name: Bethune
   categories:
@@ -551,17 +547,10 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 2501 Atlantic Avenue
-    city: Long Beach
-    state: ca
-    zip: '90806'
+  address: {street: 2501 Atlantic Avenue, city: Long Beach, state: ca, zip: '90806'}
   place: '0643000'
-  geo:
-    lat: 33.80267
-    lng: -118.18559
+  geo: {lat: 33.80267, lng: -118.18559}
   phone: 562-424-6105
-  website: https://
   services:
   - Outpatient
   - Intensive outpatient treatment
@@ -585,9 +574,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/carmelitos
   name: Carmelitos
   categories:
@@ -1298,15 +1285,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3849 Chatwin Avenue
-    city: Long Beach
-    state: ca
-    zip: '90808'
+  address: {street: 3849 Chatwin Avenue, city: Long Beach, state: ca, zip: '90808'}
   place: '0643000'
-  geo:
-    lat: 33.82913
-    lng: -118.12387
+  geo: {lat: 33.82913, lng: -118.12387}
   phone: 562-620-5663
   website: https://www.gratitudelodge.com/drug-rehab/california/los-angeles/long-beach
   services:
@@ -1314,6 +1295,7 @@
   - Residential detoxification
   - Long-term residential
   - Short-term residential
+  - Clients with co-occurring mental and substance use disorders
   - Young adults
   - Adult women
   - Pregnant/postpartum women
@@ -1323,15 +1305,15 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/guidance-center-long-beach-programs
   name: Guidance Center Long Beach Programs
   categories:
@@ -1419,21 +1401,22 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3605 Long Beach Boulevard
-    city: Long Beach
-    state: ca
-    zip: '90807'
+  address: {street: 3605 Long Beach Boulevard, city: Long Beach, state: ca, zip: '90807'}
   place: '0643000'
-  geo:
-    lat: 33.82271
-    lng: -118.18965
+  geo: {lat: 33.82271, lng: -118.18965}
   phone: 562-273-0722
   website: https://www.hycinc.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Clients with co-occurring mental and substance use disorders
+  - Adolescents
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1441,9 +1424,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/herrera
   name: Herrera
   categories:
@@ -1673,15 +1654,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 5861 Cherry Avenue
-    city: Long Beach
-    state: ca
-    zip: '90805'
+  address: {street: 5861 Cherry Avenue, city: Long Beach, state: ca, zip: '90805'}
   place: '0643000'
-  geo:
-    lat: 33.86131
-    lng: -118.1689
+  geo: {lat: 33.86131, lng: -118.1689}
   phone: 562-777-7500
   website: https://www.lacada.com
   services:
@@ -1699,6 +1674,8 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1707,9 +1684,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/legal-aid-fdn-of-los-angeles
   name: Legal Aid Fdn of Los Angeles
   categories:
@@ -2170,30 +2145,27 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2211 East Ocean Boulevard
-    city: Long Beach
-    state: ca
-    zip: '90803'
+  address: {street: 2211 East Ocean Boulevard, city: Long Beach, state: ca, zip: '90803'}
   place: '0643000'
-  geo:
-    lat: 33.76434
-    lng: -118.16548
+  geo: {lat: 33.76434, lng: -118.16548}
   phone: 562-434-4060
   website: https://www.newfoundlife.com
   services:
   - Residential/24-hour residential
+  - Outpatient
   - Long-term residential
   - Short-term residential
-  - Adult women
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves young adults, adults, seniors; women only.
+  - Adult women
+  - Adult men
+  eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/orizaba-park
   name: Orizaba Park
   categories:
@@ -2489,21 +2461,20 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3939 Atlantic Avenue
-    city: Long Beach
-    state: ca
-    zip: '90807'
+  address: {street: 3939 Atlantic Avenue, city: Long Beach, state: ca, zip: '90807'}
   place: '0643000'
-  geo:
-    lat: 33.83063
-    lng: -118.18561
+  geo: {lat: 33.83063, lng: -118.18561}
   phone: 562-473-0827
   website: https://www.roots-recovery.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
   languages:
   - en
   - es
@@ -2511,9 +2482,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/rowi-teen-and-parent-wellness-centers
   name: ROWI Teen and Parent Wellness Centers
   categories:
@@ -2544,15 +2513,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 3125 East 7th Street
-    city: Long Beach
-    state: ca
-    zip: '90804'
+  address: {street: 3125 East 7th Street, city: Long Beach, state: ca, zip: '90804'}
   place: '0643000'
-  geo:
-    lat: 33.77565
-    lng: -118.15508
+  geo: {lat: 33.77565, lng: -118.15508}
   phone: 562-987-5722 x103
   website: https://www.asaferefuge.org
   services:
@@ -2570,24 +2533,26 @@
   - Seniors or older adults
   - Veterans
   - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/safe-refuge-2
   name: Safe Refuge
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 4510 East Pacific Coast Highway
-    city: Long Beach
-    state: ca
-    zip: '90804'
+  address: {street: 4510 East Pacific Coast Highway, city: Long Beach, state: ca, zip: '90804'}
   place: '0643000'
   phone: 562-987-5722 x103
   website: https://www.asaferefuge.org
@@ -2606,29 +2571,31 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   geo: {lat: 33.78778, lng: -118.13962}
 - id: ca/long-beach/safe-refuge-3
   name: Safe Refuge
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 4510 East Pacific Coast Hwy
-    city: Long Beach
-    state: ca
-    zip: '90804'
+  address: {street: 4510 East Pacific Coast Hwy, city: Long Beach, state: ca, zip: '90804'}
   place: '0643000'
   phone: 562-987-5722 x103
   website: https://www.asaferefuge.org
   services:
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Residential/24-hour residential
   - Long-term residential
   - Short-term residential
@@ -2643,14 +2610,16 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   geo: {lat: 33.78778, lng: -118.13962}
 - id: ca/long-beach/safety-consultant-services-inc
   name: Safety Consultant Services Inc
@@ -2954,15 +2923,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 5190 Atlantic Avenue
-    city: Long Beach
-    state: ca
-    zip: '90806'
+  address: {street: 5190 Atlantic Avenue, city: Long Beach, state: ca, zip: '90806'}
   place: '0643000'
-  geo:
-    lat: 33.85083
-    lng: -118.1839
+  geo: {lat: 33.85083, lng: -118.1839}
   phone: 800-996-1051
   website: https://www.tarzanatc.org
   services:
@@ -2973,54 +2936,22 @@
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
-  - Seniors or older adults
-  - Veterans
-  - Active duty military
-  - Members of military families
-  languages:
-  - en
-  - es
-  eligibility: Serves young adults, adults, seniors.
-  cost: sliding-scale
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: ca/long-beach/tarzana-treatment-centers-long-beach-2
-  name: Tarzana Treatment Centers Long Beach
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    street: 2101 Magnolia Avenue
-    city: Long Beach
-    state: ca
-    zip: '90806'
-  place: '0643000'
-  geo:
-    lat: 33.79549
-    lng: -118.19837
-  phone: 800-996-1051
-  website: https://www.tarzanatc.org
-  services:
-  - Residential/24-hour residential
-  - Residential detoxification
-  - Long-term residential
-  - Short-term residential
-  - Young adults
-  - Adult women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
@@ -3028,9 +2959,47 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: ca/long-beach/tarzana-treatment-centers-long-beach-2
+  name: Tarzana Treatment Centers Long Beach
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 2101 Magnolia Avenue, city: Long Beach, state: ca, zip: '90806'}
+  place: '0643000'
+  geo: {lat: 33.79557, lng: -118.19844}
+  phone: 800-996-1051
+  website: https://www.tarzanatc.org
+  services:
+  - Outpatient
+  - Residential/24-hour residential
+  - Residential detoxification
+  - Long-term residential
+  - Short-term residential
+  - Young adults
+  - Seniors or older adults
+  - Veterans
+  - Active duty military
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: ca/long-beach/tcc-cabrillo-gateway
   name: TCC Cabrillo Gateway
   categories:

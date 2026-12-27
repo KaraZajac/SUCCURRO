@@ -16,7 +16,7 @@ Usage: python3 -m pipeline.lifering [--force]
 import re
 import sys
 
-from .emit import Places, keep_upstream_ids, replace_records, write_source
+from .emit import Places, replace_records, write_source
 from .smart import crawl
 from .util import BROWSER_UA, SOURCES, fetch
 
@@ -51,7 +51,6 @@ def main(argv):
     records = crawl(ids, cache_dir, places, source_id, force, brand=BRAND)
     if len(records) < 50:
         raise SystemExit(f"lifering: only {len(records)} US meetings — expected 50+; aborting")
-    keep_upstream_ids("meetings", source_id, "lifering", records)
     replace_records("meetings", source_id, records)
 
 

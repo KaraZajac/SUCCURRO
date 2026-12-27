@@ -14,41 +14,13 @@
   verified:
     'on': '2026-12-26'
     method: scrape
-- id: ri/providence/allendale-baptist-church
-  name: Allendale Baptist Church
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 545 Woonasquatucket Avenue
-    city: North Providence
-    state: ri
-    zip: 02911
-  place: '4459000'
-  geo:
-    lat: 41.85275
-    lng: -71.48068
-  phone: 401-261-4044
-  external_ids:
-    ri-rhode-island-community-food-bank: '9577'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
 - id: ri/providence/amos-house
   name: AMOS House
   categories:
   - su-treatment
-  address:
-    street: 460 Pine Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 460 Pine Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.81252
-    lng: -71.41929
+  geo: {lat: 41.81252, lng: -71.41929}
   phone: 401-272-0220
   website: https://www.amoshouse.com
   services:
@@ -66,6 +38,8 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -73,53 +47,31 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/providence/amos-house-meal-site
   name: Amos House Meal Site
   org: ri/rhode-island-community-food-bank
   categories:
-  - food-pantry
-  address:
-    street: 460 Pine Street
-    city: Providence
-    state: ri
-    zip: 02907
+  - meal-program
+  address: {street: 460 Pine Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.81252
-    lng: -71.41929
   phone: 401-272-0220
-  external_ids:
-    ri-rhode-island-community-food-bank: '9603'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.8129, lng: -71.41909}
 - id: ri/providence/assembly-pentecostal-church-of-god-shalom
   name: Assembly Pentecostal Church of God Shalom
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 145 Chad Brown Street
-    city: Providence
-    state: ri
-    zip: 02908
+  address: {street: 145 Chad Brown Street, city: Providence, state: ri, zip: 02908}
   place: '4459000'
-  geo:
-    lat: 41.83868
-    lng: -71.42712
   phone: 401-421-5112
-  external_ids:
-    ri-rhode-island-community-food-bank: '9619'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.83873, lng: -71.42713}
 - id: ri/providence/beautiful-beginnings-child-care-center
   name: Beautiful Beginnings Child Care Center
   categories:
@@ -146,45 +98,24 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 12 Abbott Park Place
-    city: Providence
-    state: ri
-    zip: 02903
+  address: {street: 12 Abbott Park Place, city: Providence, state: ri, zip: 02903}
   place: '4459000'
-  geo:
-    lat: 41.82072
-    lng: -71.41379
   phone: 401-454-7422
-  external_ids:
-    ri-rhode-island-community-food-bank: '9589'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
 - id: ri/providence/better-lives-ri-meal-site
   name: Better Lives RI Meal Site
   org: ri/rhode-island-community-food-bank
   categories:
-  - food-pantry
-  address:
-    street: 134 Mathewson Street
-    city: Providence
-    state: ri
-    zip: 02903
+  - meal-program
+  address: {street: 134 Mathewson Street, city: Providence, state: ri, zip: 02903}
   place: '4459000'
-  geo:
-    lat: 41.82266
-    lng: -71.41402
   phone: 401-454-7422
-  external_ids:
-    ri-rhode-island-community-food-bank: '9590'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.8226, lng: -71.41409}
 - id: ri/providence/bhg-providence-treatment-center-bhg
   name: BHG Providence Treatment Center BHG
   categories:
@@ -351,27 +282,29 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 345 Blackstone Boulevard
-    city: Providence
-    state: ri
-    zip: 02906
+  address: {street: 345 Blackstone Boulevard, city: Providence, state: ri, zip: 02906}
   place: '4459000'
-  geo:
-    lat: 41.8462
-    lng: -71.38667
+  geo: {lat: 41.8462, lng: -71.38667}
   phone: 401-455-6200
   website: https://www.butler.org/
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
   - Partial hospitalization/day treatment
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Persons with Alzheimer's or dementia
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
   languages:
   - en
   - es
@@ -381,31 +314,19 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/providence/camp-street-ministries
   name: Camp Street Ministries
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 190 1/2 Camp Street
-    city: Providence
-    state: ri
-    zip: 02906
+  address: {street: 190 1/2 Camp Street, city: Providence, state: ri, zip: 02906}
   place: '4459000'
-  geo:
-    lat: 41.8438
-    lng: -71.40233
   phone: 401-421-5474
-  external_ids:
-    ri-rhode-island-community-food-bank: '9600'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.84378, lng: -71.40233}
 - id: ri/providence/chad-brown-tenant-association
   name: Chad Brown Tenant Association
   categories:
@@ -655,24 +576,14 @@
   name: Church of the Master Meal Site
   org: ri/rhode-island-community-food-bank
   categories:
-  - food-pantry
-  address:
-    street: 15 Valley Street
-    city: Providence
-    state: ri
-    zip: 02909
+  - meal-program
+  address: {street: 15 Valley Street, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.81723
-    lng: -71.44065
   phone: 401-861-5568
-  external_ids:
-    ri-rhode-island-community-food-bank: '9626'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81769, lng: -71.44078}
 - id: ri/providence/clarence
   name: Clarence
   categories:
@@ -862,27 +773,17 @@
     method: scrape
   geo: {lat: 41.81886, lng: -71.46114}
 - id: ri/providence/community-action-partnership-of-providence-count-2
-  name: Community Action Partnership of Providence County Pantry
+  name: PVD CAP Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 550 Hartford Ave
-    city: Providence
-    state: ri
-    zip: 02909
+  address: {street: 550 Hartford Ave, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.81815
-    lng: -71.46215
   phone: 401-273-2000
-  external_ids:
-    ri-rhode-island-community-food-bank: '9627'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81894, lng: -71.46167}
 - id: ri/providence/community-care-alliance-acute-stabilization-unit
   name: Community Care Alliance Acute Stabilization Unit
   categories:
@@ -915,23 +816,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1 Benevolent Street
-    city: Providence
-    state: ri
-    zip: 02906
+  address: {street: 1 Benevolent Street, city: Providence, state: ri, zip: 02906}
   place: '4459000'
-  geo:
-    lat: 41.82437
-    lng: -71.40505
   phone: 401-421-7970
-  external_ids:
-    ri-rhode-island-community-food-bank: '9601'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.82447, lng: -71.40555}
 - id: ri/providence/corliss-park
   name: Corliss Park
   categories:
@@ -998,6 +889,18 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: ri/providence/davinci-center-for-community-progress-food-pantr
+  name: DaVinci Center for Community Progress Food Pantry
+  org: ri/rhode-island-community-food-bank
+  categories:
+  - food-pantry
+  address: {street: 470 Charles Street, city: Providence, state: ri, zip: 02904}
+  place: '4459000'
+  phone: 401-272-7474
+  sources:
+  - foodbank/ri-rhode-island-community-food-bank
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.84762, lng: -71.41963}
 - id: ri/providence/davis-park
   name: Davis Park
   categories:
@@ -1137,45 +1040,25 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 857 Eddy Street
-    city: Providence
-    state: ri
-    zip: 02905
+  address: {street: 857 Eddy Street, city: Providence, state: ri, zip: 02905}
   place: '4459000'
-  geo:
-    lat: 41.80444
-    lng: -71.40725
   phone: 401-941-0998
-  external_ids:
-    ri-rhode-island-community-food-bank: '9597'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ri/providence/epiphany-soup-kitchen-at-st-stephens-church
-  name: Epiphany Soup Kitchen at St. Stephen’s Church
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.80449, lng: -71.40709}
+- id: ri/providence/epiphany-soup-kitchen-at-st-stephen-s-church
+  name: Epiphany Soup Kitchen at St. Stephen's Church
   org: ri/rhode-island-community-food-bank
   categories:
   - meal-program
-  address:
-    street: 114 George Street
-    city: Providence
-    state: ri
-    zip: 02906
+  address: {street: 114 George Street, city: Providence, state: ri, zip: 02906}
   place: '4459000'
-  geo:
-    lat: 41.8257
-    lng: -71.40154
-  phone: 401-944-3382
-  external_ids:
-    ri-rhode-island-community-food-bank: '9602'
+  phone: 508-404-8159
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.82544, lng: -71.40237}
 - id: ri/providence/family-service-of-rhode-island
   name: Family Service of Rhode Island
   categories:
@@ -1288,23 +1171,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 35 Swiss Street
-    city: Providence
-    state: ri
-    zip: 02909
+  address: {street: 35 Swiss Street, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.82319
-    lng: -71.43368
   phone: 401-421-1095
-  external_ids:
-    ri-rhode-island-community-food-bank: '9628'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.82346, lng: -71.43247}
 - id: ri/providence/fox-point-boys-girls-club
   name: Fox Point Boys & Girls Club
   categories:
@@ -1382,23 +1255,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 285A Chad Brown Street
-    city: Providence
-    state: ri
-    zip: 02908
+  address: {street: 285A Chad Brown Street, city: Providence, state: ri, zip: 02908}
   place: '4459000'
-  geo:
-    lat: 41.84142
-    lng: -71.42224
   phone: 401-837-0810
-  external_ids:
-    ri-rhode-island-community-food-bank: '9620'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.84137, lng: -71.42245}
 - id: ri/providence/gateway-healthcare-inc
   name: Gateway Healthcare, Inc.
   categories:
@@ -1416,23 +1279,18 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 15 La Salle Square
-    city: Providence
-    state: ri
-    zip: 02903
+  address: {street: 15 La Salle Square, city: Providence, state: ri, zip: 02903}
   place: '4459000'
   phone: 401-365-6811
   website: https://www.brownhealth.org/locations/gateway-healthcare
   services:
   - Residential/24-hour residential
+  - Long-term residential
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   geo: {lat: 41.82262, lng: -71.41696}
 - id: ri/providence/gateway-healthcare-inc-charlestown-house
   name: Gateway Healthcare Inc Charlestown House
@@ -1639,50 +1497,6 @@
   sources:
   - hud/resource-locator
   verified: {'on': '2026-12-26', method: api}
-- id: ri/providence/impact-center-providence-assembly-of-god-meal-si
-  name: Impact Center Providence Assembly of God Meal Site
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 353 Elmwood Avenue
-    city: Providence
-    state: ri
-    zip: 02907
-  place: '4459000'
-  geo:
-    lat: 41.8025
-    lng: -71.42636
-  phone: 401-461-7210
-  external_ids:
-    ri-rhode-island-community-food-bank: '9604'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
-- id: ri/providence/impact-center-providence-assembly-of-god-pantry
-  name: Impact Center Providence Assembly of God Pantry
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 353 Elmwood Avenue
-    city: Providence
-    state: ri
-    zip: 02907
-  place: '4459000'
-  geo:
-    lat: 41.8025
-    lng: -71.42636
-  phone: 401-461-7210
-  external_ids:
-    ri-rhode-island-community-food-bank: '9605'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
 - id: ri/providence/india-point-park
   name: India Point Park
   categories:
@@ -1710,23 +1524,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: '95 Hathaway Ctr #61'
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: '95 Hathaway Ctr #61', city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.77788
-    lng: -71.42334
-  phone: 401-965-1854
-  external_ids:
-    ri-rhode-island-community-food-bank: '9606'
+  phone: 401-941-0775
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.77719, lng: -71.4231}
 - id: ri/providence/james-ahearn-park
   name: James Ahearn Park
   categories:
@@ -1750,27 +1554,17 @@
     'on': '2026-12-26'
     method: api
 - id: ri/providence/jcs-louis-and-goldie-chester-full-plate-kosher-p
-  name: JCS-Louis and Goldie Chester Full Plate Kosher Pantry
+  name: JCS-Louis and Goldie Chester Kosher Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1165 North Main Street, 1st Floor
-    city: Providence
-    state: ri
-    zip: 02904
+  address: {street: 1165 North Main Street, city: Providence, state: ri, zip: 02904}
   place: '4459000'
-  geo:
-    lat: 41.852
-    lng: -71.40151
   phone: 401-331-1244
-  external_ids:
-    ri-rhode-island-community-food-bank: '9594'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.85217, lng: -71.40167}
 - id: ri/providence/jennifer-rivera-park
   name: Jennifer Rivera Park
   categories:
@@ -1842,23 +1636,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 11 Hawthorne Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 11 Hawthorne Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.8012
-    lng: -71.42736
   phone: 401-419-3242
-  external_ids:
-    ri-rhode-island-community-food-bank: '9607'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.80092, lng: -71.42721}
 - id: ri/providence/lippit-park
   name: Lippit Park
   categories:
@@ -1902,23 +1686,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: Cherubim & Seraphim Church, 28 Candace Street
-    city: Providence
-    state: ri
-    zip: 02908
+  address: {street: 28 Candace Street, city: Providence, state: ri, zip: 02908}
   place: '4459000'
-  geo:
-    lat: 41.83493
-    lng: -71.42248
   phone: 401-454-0500
-  external_ids:
-    ri-rhode-island-community-food-bank: '9621'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.83504, lng: -71.42236}
 - id: ri/providence/major-park
   name: Major Park
   categories:
@@ -1990,20 +1764,17 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 66 Burnett Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 66 Burnett Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.80278
-    lng: -71.42691
+  geo: {lat: 41.80278, lng: -71.42691}
   phone: 401-785-0050
-  website: https://
   services:
   - Outpatient
   - Residential/24-hour residential
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
   - Seniors or older adults
   - Veterans
   - Active duty military
@@ -2015,104 +1786,69 @@
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
-  eligibility: Serves young adults, adults, seniors.
+  - pt
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/providence/maranatha-food-pantry-of-church-of-god
   name: Maranatha Food Pantry of Church of God
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1040 Atwells Avenue
-    city: Providence
-    state: ri
-    zip: 02909
+  address: {street: 1040 Atwells Avenue, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.82505
-    lng: -71.45234
   phone: 401-521-4860
-  external_ids:
-    ri-rhode-island-community-food-bank: '9629'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.8252, lng: -71.45245}
 - id: ri/providence/mathewson-street-united-methodist-church-meal-si
   name: Mathewson Street United Methodist Church Meal Site
   org: ri/rhode-island-community-food-bank
   categories:
-  - food-pantry
-  address:
-    street: 134 Mathewson Street
-    city: Providence
-    state: ri
-    zip: 02903
+  - meal-program
+  address: {street: 134 Mathewson Street, city: Providence, state: ri, zip: 02903}
   place: '4459000'
-  geo:
-    lat: 41.82266
-    lng: -71.41402
   phone: 401-331-8900
-  external_ids:
-    ri-rhode-island-community-food-bank: '9592'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.8226, lng: -71.41409}
 - id: ri/providence/mcauley-house-food-pantry
   name: McAuley House Food Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 622 Elmwood Avenue
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 622 Elmwood Avenue, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.79519
-    lng: -71.42435
   phone: 401-941-9013
-  external_ids:
-    ri-rhode-island-community-food-bank: '9608'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.79499, lng: -71.42441}
 - id: ri/providence/mcauley-house-meal-site
   name: McAuley House Meal Site
   org: ri/rhode-island-community-food-bank
   categories:
-  - food-pantry
-  address:
-    street: 622 Elmwood Avenue
-    city: Providence
-    state: ri
-    zip: 02907
+  - meal-program
+  address: {street: 622 Elmwood Avenue, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.79519
-    lng: -71.42435
   phone: 401-941-9013
-  external_ids:
-    ri-rhode-island-community-food-bank: '9609'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.79499, lng: -71.42441}
 - id: ri/providence/mcauley-village
   name: McAuley Village
   categories:
@@ -2140,23 +1876,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 70 Bath Street
-    city: Providence
-    state: ri
-    zip: 02908
+  address: {street: 70 Bath Street, city: Providence, state: ri, zip: 02908}
   place: '4459000'
-  geo:
-    lat: 41.83215
-    lng: -71.42489
   phone: 401-351-6700
-  external_ids:
-    ri-rhode-island-community-food-bank: '9622'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.83253, lng: -71.42512}
 - id: ri/providence/meeting-street
   name: Meeting Street
   categories:
@@ -2295,23 +2021,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 261 Manton Avenue
-    city: Providence
-    state: ri
-    zip: 02909
+  address: {street: 261 Manton Avenue, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.82187
-    lng: -71.44876
   phone: 401-230-1750
-  external_ids:
-    ri-rhode-island-community-food-bank: '9630'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.82184, lng: -71.44892}
 - id: ri/providence/olneyville-library
   name: Olneyville Library
   categories:
@@ -2338,46 +2054,26 @@
   name: One Less Worry Meal Site
   org: ri/rhode-island-community-food-bank
   categories:
-  - food-pantry
-  address:
-    street: 475 Cranston Street
-    city: Providence
-    state: ri
-    zip: 02907
+  - meal-program
+  address: {street: 475 Cranston Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.8102
-    lng: -71.43324
   phone: 401-351-1368
-  external_ids:
-    ri-rhode-island-community-food-bank: '9610'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81005, lng: -71.43312}
 - id: ri/providence/our-lady-of-the-rosary-pantry
   name: Our Lady of the Rosary Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 17 Traverse Street
-    city: Providence
-    state: ri
-    zip: 02903
+  address: {street: 17 Traverse Street, city: Providence, state: ri, zip: 02903}
   place: '4459000'
-  geo:
-    lat: 41.8189
-    lng: -71.39959
   phone: 401-453-0174
-  external_ids:
-    ri-rhode-island-community-food-bank: '9591'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81849, lng: -71.39918}
 - id: ri/providence/pchc-atwood-street-health-center
   name: PCHC Atwood Street Health Center
   categories:
@@ -2605,23 +2301,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: Open Table of Christ UMC, 1520 Broad Street
-    city: Providence
-    state: ri
-    zip: 02905
+  address: {street: 1520 Broad Street, city: Providence, state: ri, zip: 02905}
   place: '4459000'
-  geo:
-    lat: 41.78606
-    lng: -71.40155
   phone: 401-941-2212
-  external_ids:
-    ri-rhode-island-community-food-bank: '9598'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.78596, lng: -71.40162}
 - id: ri/providence/providence-adult-rehabilitation-center
   name: Providence Adult Rehabilitation Center
   categories:
@@ -2656,19 +2342,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 530 North Main Street
-    city: Providence
-    state: ri
-    zip: 02904
+  address: {street: 530 North Main Street, city: Providence, state: ri, zip: 02904}
   place: '4459000'
-  geo:
-    lat: 41.83637
-    lng: -71.41016
+  geo: {lat: 41.83637, lng: -71.41016}
   phone: 401-276-4020
   website: https://www.providencecenter.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
@@ -2682,9 +2363,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/providence/providence-center-child-and-family-services
   name: Providence Center Child and Family Services
   categories:
@@ -2723,15 +2402,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 66 Pavilion Avenue
-    city: Providence
-    state: ri
-    zip: 02905
+  address: {street: 66 Pavilion Avenue, city: Providence, state: ri, zip: 02905}
   place: '4459000'
-  geo:
-    lat: 41.79833
-    lng: -71.40345
+  geo: {lat: 41.79833, lng: -71.40345}
   phone: 401-214-6071
   website: https://www.ctcprograms.com/location/providence-comprehens
   services:
@@ -2749,6 +2422,10 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -2759,9 +2436,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/providence/providence-corps
   name: Providence Corps
   categories:
@@ -2829,23 +2504,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 131 Elmwood Avenue
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 131 Elmwood Avenue, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.80934
-    lng: -71.42504
   phone: 401-390-4924
-  external_ids:
-    ri-rhode-island-community-food-bank: '9611'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.80931, lng: -71.4245}
 - id: ri/providence/providence-va-medical-center
   name: Providence VA Medical Center
   categories: *id001
@@ -2939,23 +2604,13 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 747 Broad Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 747 Broad Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.80368
-    lng: -71.41983
   phone: 401-300-0544
-  external_ids:
-    ri-rhode-island-community-food-bank: '9612'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.80415, lng: -71.41935}
 - id: ri/providence/rhode-island-free-clinic
   name: Rhode Island Free Clinic
   categories:
@@ -3159,27 +2814,21 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 825 Chalkstone Avenue
-    city: Providence
-    state: ri
-    zip: 02908
+  address: {street: 825 Chalkstone Avenue, city: Providence, state: ri, zip: 02908}
   place: '4459000'
-  geo:
-    lat: 41.83518
-    lng: -71.43559
+  geo: {lat: 41.83518, lng: -71.43559}
   phone: 401-456-2000
   website: https://www.chartercare.org
   services:
   - Hospital inpatient/24-hour hospital inpatient
+  - Hospital inpatient detoxification
+  - Hospital inpatient treatment
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/providence/roger-williams-park
   name: Roger Williams Park
   categories:
@@ -3203,93 +2852,53 @@
     'on': '2026-12-26'
     method: api
 - id: ri/providence/salvation-army-providence-corps-food-pantry
-  name: Salvation Army Providence Corps’ Food Pantry
+  name: Salvation Army Providence Corps' Food Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 386 Broad Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 386 Broad Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.81295
-    lng: -71.42135
   phone: 401-831-1119
-  external_ids:
-    ri-rhode-island-community-food-bank: '9613'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81288, lng: -71.42166}
 - id: ri/providence/scalabrini-dukcevich-center
   name: Scalabrini Dukcevich Center
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 300 Laurel Hill Avenue
-    city: Providence
-    state: ri
-    zip: 02909
+  address: {street: 300 Laurel Hill Avenue, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.80826
-    lng: -71.45277
   phone: 401-632-4770
-  external_ids:
-    ri-rhode-island-community-food-bank: '9631'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.8082, lng: -71.45293}
 - id: ri/providence/silver-lake-community-center
   name: Silver Lake Community Center
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 529 Plainfield Street
-    city: Providence
-    state: ri
-    zip: 02909
+  address: {street: 529 Plainfield Street, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.81347
-    lng: -71.4563
   phone: 401-944-8300
-  external_ids:
-    ri-rhode-island-community-food-bank: '9632'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81315, lng: -71.45638}
 - id: ri/providence/society-of-st-vincent-de-paul-st-raymond-confere
-  name: Society of St. Vincent de Paul – St. Raymond Conference
+  name: Society of St. Vincent de Paul - St. Raymond
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1240 North Main Street
-    city: Providence
-    state: ri
-    zip: 02904
+  address: {street: 1240 North Main Street, city: Providence, state: ri, zip: 02904}
   place: '4459000'
-  geo:
-    lat: 41.85397
-    lng: -71.40133
   phone: 401-859-5800
-  external_ids:
-    ri-rhode-island-community-food-bank: '9593'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.85397, lng: -71.40086}
 - id: ri/providence/south-providence-library
   name: South Providence Library
   categories:
@@ -3345,89 +2954,49 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 549 Plainfield Street
-    city: Providence
-    state: ri
-    zip: 02909
+  address: {street: 549 Plainfield Street, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.8134
-    lng: -71.45712
   phone: 401-732-6181
-  external_ids:
-    ri-rhode-island-community-food-bank: '9633'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.813, lng: -71.45734}
 - id: ri/providence/st-charles-of-borromeo-meal-site
   name: St. Charles of Borromeo Meal Site
   org: ri/rhode-island-community-food-bank
   categories:
-  - food-pantry
-  address:
-    street: St Vincent de Paul Ministry, 178 Dexter Street
-    city: Providence
-    state: ri
-    zip: 02907
+  - meal-program
+  address: {street: 178 Dexter Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.81157
-    lng: -71.42891
   phone: 401-273-1108
-  external_ids:
-    ri-rhode-island-community-food-bank: '9614'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81153, lng: -71.42903}
 - id: ri/providence/st-charles-of-borromeo-pantry
   name: St. Charles of Borromeo Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: St Vincent de Paul Ministry, 178 Dexter Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 178 Dexter Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.81157
-    lng: -71.42891
   phone: 401-273-1108
-  external_ids:
-    ri-rhode-island-community-food-bank: '9615'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81153, lng: -71.42903}
 - id: ri/providence/st-edward-food-wellness-center
   name: St. Edward Food & Wellness Center
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 1001 Branch Avenue
-    city: Providence
-    state: ri
-    zip: 02904
+  address: {street: 1001 Branch Avenue, city: Providence, state: ri, zip: 02904}
   place: '4459000'
-  geo:
-    lat: 41.85579
-    lng: -71.43963
   phone: 401-600-1935
-  external_ids:
-    ri-rhode-island-community-food-bank: '9595'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.85527, lng: -71.43957}
 - id: ri/providence/st-james-episcopal-church
   name: St. James Episcopal Church
   categories:
@@ -3449,111 +3018,61 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 160 Cranston Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 160 Cranston Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.81455
-    lng: -71.42541
   phone: 401-735-3880
-  external_ids:
-    ri-rhode-island-community-food-bank: '9616'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.81471, lng: -71.42555}
 - id: ri/providence/st-patrick-church-mary-house-food-pantry
   name: St. Patrick Church Mary House Food Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 244 Smith Street
-    city: Providence
-    state: ri
-    zip: 02908
+  address: {street: 244 Smith Street, city: Providence, state: ri, zip: 02908}
   place: '4459000'
-  geo:
-    lat: 41.83243
-    lng: -71.41969
   phone: 401-421-7070
-  external_ids:
-    ri-rhode-island-community-food-bank: '9623'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.83276, lng: -71.41961}
 - id: ri/providence/st-patrick-church-mary-house-meal-kitchen
   name: St. Patrick Church Mary House Meal Kitchen
   org: ri/rhode-island-community-food-bank
   categories:
-  - food-pantry
-  address:
-    street: 244 Smith Street
-    city: Providence
-    state: ri
-    zip: 02908
+  - meal-program
+  address: {street: 244 Smith Street, city: Providence, state: ri, zip: 02908}
   place: '4459000'
-  geo:
-    lat: 41.83243
-    lng: -71.41969
   phone: 401-421-7070
-  external_ids:
-    ri-rhode-island-community-food-bank: '9624'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.83276, lng: -71.41961}
 - id: ri/providence/st-peter-st-andrew-food-pantry
   name: St. Peter & St. Andrew Food Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 70 Pemberton Street
-    city: Providence
-    state: ri
-    zip: 02908
+  address: {street: 70 Pemberton Street, city: Providence, state: ri, zip: 02908}
   place: '4459000'
-  geo:
-    lat: 41.82877
-    lng: -71.44536
   phone: 401-272-9649
-  external_ids:
-    ri-rhode-island-community-food-bank: '9625'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.82891, lng: -71.44541}
 - id: ri/providence/st-thomas-church
   name: St. Thomas Church
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 65 Fruit Hill Avenue
-    city: Providence
-    state: ri
-    zip: 02909
+  address: {street: 65 Fruit Hill Avenue, city: Providence, state: ri, zip: 02909}
   place: '4459000'
-  geo:
-    lat: 41.83618
-    lng: -71.46783
   phone: 401-272-7118
-  external_ids:
-    ri-rhode-island-community-food-bank: '9634'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.83504, lng: -71.46813}
 - id: ri/providence/summit
   name: Summit
   categories:
@@ -3600,28 +3119,6 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-12-26', method: api}
-- id: ri/providence/tri-county-cap-north-providence
-  name: Tri-County CAP North Providence
-  org: ri/rhode-island-community-food-bank
-  categories:
-  - food-pantry
-  address:
-    street: 11 Emanuel Street
-    city: North Providence
-    state: ri
-    zip: 02911
-  place: '4459000'
-  geo:
-    lat: 41.84545
-    lng: -71.47576
-  phone: 401-519-1913
-  external_ids:
-    ri-rhode-island-community-food-bank: '9576'
-  sources:
-  - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
 - id: ri/providence/va-regional-benefit-satellite-office-at-providen
   name: VA Regional Benefit Satellite Office at Providence VA Medical Center
   categories: *id002
@@ -3724,20 +3221,19 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 110 Elmwood Avenue
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 110 Elmwood Avenue, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.80974
-    lng: -71.42394
+  geo: {lat: 41.80974, lng: -71.42394}
   phone: 401-300-5757
   website: https://www.victalife.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient detoxification
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -3750,6 +3246,14 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
@@ -3759,14 +3263,13 @@
   - he
   - it
   - pt
+  - ru
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ri/providence/wanskuck-boys-girls-club
   name: Wanskuck Boys & Girls Club
   categories:
@@ -3822,45 +3325,25 @@
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 42 Jillson Street
-    city: Providence
-    state: ri
-    zip: 02905
+  address: {street: 42 Jillson Street, city: Providence, state: ri, zip: 02905}
   place: '4459000'
-  geo:
-    lat: 41.79086
-    lng: -71.40505
   phone: 401-461-6650
-  external_ids:
-    ri-rhode-island-community-food-bank: '9599'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.79122, lng: -71.40422}
 - id: ri/providence/west-end-community-center-pantry
   name: West End Community Center Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 109 Bucklin Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 109 Bucklin Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.80442
-    lng: -71.42851
   phone: 401-781-4242
-  external_ids:
-    ri-rhode-island-community-food-bank: '9617'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.80502, lng: -71.42784}
 - id: ri/providence/west-end-rec-ctr-bucklin-pool
   name: West End Rec. Ctr. @ Bucklin Pool
   categories:
@@ -3883,50 +3366,30 @@
   verified:
     'on': '2026-12-26'
     method: api
-- id: ri/providence/womens-refugee-care
-  name: Women’s Refugee Care
+- id: ri/providence/women-s-refugee-care
+  name: Women's Refugee Care
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 570 Broad Street
-    city: Providence
-    state: ri
-    zip: 02907
+  address: {street: 570 Broad Street, city: Providence, state: ri, zip: 02907}
   place: '4459000'
-  geo:
-    lat: 41.80893
-    lng: -71.42031
   phone: 401-545-1532
-  external_ids:
-    ri-rhode-island-community-food-bank: '9618'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.8091, lng: -71.42075}
 - id: ri/providence/your-neighborhood-food-pantry
   name: Your Neighborhood Food Pantry
   org: ri/rhode-island-community-food-bank
   categories:
   - food-pantry
-  address:
-    street: 533 Branch Avenue
-    city: Providence
-    state: ri
-    zip: 02904
+  address: {street: 533 Branch Avenue, city: Providence, state: ri, zip: 02904}
   place: '4459000'
-  geo:
-    lat: 41.85171
-    lng: -71.42294
   phone: 401-919-5233
-  external_ids:
-    ri-rhode-island-community-food-bank: '9596'
   sources:
   - foodbank/ri-rhode-island-community-food-bank
-  verified:
-    'on': '2026-11-05'
-    method: api
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.85168, lng: -71.4231}
 - id: ri/providence/zuccolo-rec-center
   name: Zuccolo Rec. Center
   categories:

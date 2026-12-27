@@ -110,7 +110,8 @@ verified: {on: "2026-07-19", method: api}
 
 First-class provenance records, AUSPEX-style. Every org/site/meeting cites at least
 one. Copyrighted page bodies are never committed — only URL, archive URL, and hash;
-raw snapshots live in gitignored `sources/`.
+raw snapshots live in gitignored `sources/`. `retrieved_on` is the day its newest
+records were read, so it stands still while a source cannot be reached.
 
 ```yaml
 id: nami/affiliate-directory-2026
@@ -132,10 +133,14 @@ everywhere. Never delete a token; deprecate with `superseded_by`.
 
 ## Identity, dedup, precedence
 
-- **Authoritative upstream ids are kept** whenever they exist (Census GEOID, SAMHSA
-  facility id, VA facility id, BMLT meeting id) in an `external_ids:` map, e.g.
-  `external_ids: {samhsa: "CA123456", bmlt: "1234"}`. Dedup across sources joins on
-  these first, then on normalized (name, address) match.
+- **Authoritative upstream ids are kept** whenever they exist (Census GEOID, VA
+  facility id, BMLT meeting id) in an `external_ids:` map, e.g.
+  `external_ids: {bmlt: "1234"}`. Dedup across sources joins on these first, then on
+  normalized (name, address) match.
+- **A listing keeps its id** when its source renames it, and when others of the same
+  name come and go. Each pull is matched with the records on file by upstream id, then
+  by name, address and time (`emit.steady_ids`). Only a move to another town changes an
+  id, because the town is part of it.
 - **Orgs merge by name and state** when different sources list them. The records they
   were made from are in `data/merged.yaml`: pulling one source again replaces its own
   part, and a source that fails to download loses nothing. Domestic violence programs
@@ -144,7 +149,7 @@ everywhere. Never delete a token; deprecate with `superseded_by`.
 - **Layered precedence** (JUDGMENT pattern): a record built from a primary source
   (the org's own feed/site or an official government dataset) supersedes one built
   from an aggregator. Provisional records carry `provisional: true` until verified.
-- **Newest wins** within a source (TOCSIN pattern): re-pulls replace by upstream id.
+- **Newest wins** within a source (TOCSIN pattern): a re-pull replaces its records.
 - **Hand corrections win over every source.** An entry in
   `pipeline/curated/corrections.yaml` replaces the upstream row it names. The listing
   keeps its id, and its `verified.on` stays at the day it was checked until someone

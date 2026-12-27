@@ -56,19 +56,22 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    city: Fajardo
-    state: pr
-    zip: 00738
+  address: {city: Fajardo, state: pr, zip: 00738}
   phone: 787-288-8066 x3706
   website: https://www.assmca.pr.gov/
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
@@ -76,22 +79,14 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: pr/fajardo/continuum-mental-care-corp
   name: Continuum Mental Care Corp
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 55 Calle del Carmen West
-    city: Fajardo
-    state: pr
-    zip: 00738
-  geo:
-    lat: 18.32724
-    lng: -65.65229
+  address: {street: 55 Calle del Carmen West, city: Fajardo, state: pr, zip: 00738}
+  geo: {lat: 18.32724, lng: -65.65229}
   phone: 787-860-3558
   website: https://continuummentalcarecorp.com/
   services:
@@ -99,25 +94,29 @@
   - Outpatient detoxification
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
+  - Seniors or older adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with Alzheimer's or dementia
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
   - Adult women
   - Adult men
-  - Seniors or older adults
-  - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '7227964'
 - id: pr/fajardo/early-head-start-fajardo-volantin
   name: Early Head Start Fajardo Volantin
@@ -529,6 +528,26 @@
     'on': '2026-12-26'
     method: api
   place: '7227964'
+- id: pr/fajardo/tratamiento-ambulatorio-adultos-drug-court-fajar
+  name: Tratamiento Ambulatorio Adultos Drug Court Fajardo
+  categories:
+  - su-treatment
+  address: {city: Fajardo, state: pr, zip: 00738}
+  phone: 787-288-8062 x2900
+  website: https://assmca.pr.gov
+  services:
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors.
+  cost: free
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: pr/fajardo/valle-puerto-real
   name: Valle Puerto Real
   categories:

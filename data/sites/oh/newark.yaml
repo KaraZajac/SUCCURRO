@@ -25,15 +25,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 65 Messimer Drive
-    city: Newark
-    state: oh
-    zip: '43055'
+  address: {street: 65 Messimer Drive, city: Newark, state: oh, zip: '43055'}
   place: '3954040'
-  geo:
-    lat: 40.04415
-    lng: -82.45387
+  geo: {lat: 40.04415, lng: -82.45387}
   phone: 740-522-8477
   website: https://www.bhcpartners.org
   services:
@@ -41,28 +35,24 @@
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   - Clients with co-occurring mental and substance use disorders
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/newark/bethesda-services-llc
   name: Bethesda Services LLC
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 104 East Main Street
-    city: Newark
-    state: oh
-    zip: '43055'
+  address: {street: 104 East Main Street, city: Newark, state: oh, zip: '43055'}
   place: '3954040'
-  geo:
-    lat: 40.0591
-    lng: -82.39821
+  geo: {lat: 40.0591, lng: -82.39821}
   phone: 405-534-2100
   website: https://bethesdaservicesllc.com
   services:
@@ -80,13 +70,13 @@
   - Clients who have experienced trauma
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/newark/brightview-health
   name: BrightView Health
   categories:
@@ -200,20 +190,19 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 18 South 6th Street
-    city: Newark
-    state: oh
-    zip: '43055'
+  address: {street: 18 South 6th Street, city: Newark, state: oh, zip: '43055'}
   place: '3954040'
-  geo:
-    lat: 40.05543
-    lng: -82.40858
+  geo: {lat: 40.05543, lng: -82.40858}
   phone: 614-882-4343
   website: https://www.completehealthcare.com
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient detoxification
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -226,6 +215,16 @@
   - Clients who have experienced trauma
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -235,9 +234,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/newark/daniel-l-kinnard-va-clinic
   name: Daniel L. Kinnard VA Clinic
   categories:
@@ -282,6 +279,19 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: oh/newark/food-pantry-network-of-licking-co
+  name: Food Pantry Network of Licking Co.
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 1035 Brice Street, city: NEWARK, state: oh, zip: '43055'}
+  place: '3954040'
+  geo: {lat: 40.04523, lng: -82.43858}
+  phone: 740-344-7401
+  external_ids: {oh-mid-ohio-food-collective: '88'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/newark/historic-hudson-care-cubby
   name: Historic Hudson Care Cubby
   categories:
@@ -323,19 +333,14 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 62 East Stevens Street
-    city: Newark
-    state: oh
-    zip: '43055'
+  address: {street: 62 East Stevens Street, city: Newark, state: oh, zip: '43055'}
   place: '3954040'
-  geo:
-    lat: 40.07572
-    lng: -82.40843
+  geo: {lat: 40.07572, lng: -82.40843}
   phone: 740-366-7303
-  website: https://
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Veterans
   - Active duty military
@@ -344,14 +349,20 @@
   - Clients who have experienced trauma
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/newark/licking-county-community-clinic
   name: Licking County Community Clinic
   categories:
@@ -488,27 +499,20 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 68 West Church Street
-    city: Newark
-    state: oh
-    zip: '43055'
+  address: {street: 68 West Church Street, city: Newark, state: oh, zip: '43055'}
   place: '3954040'
-  geo:
-    lat: 40.05856
-    lng: -82.40628
+  geo: {lat: 40.05856, lng: -82.40628}
   phone: 740-687-0042
   website: https://www.mopsohio.com
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Criminal justice (other than DUI/DWI)/Forensic clients
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/newark/more-for-less
   name: More For Less
   categories:

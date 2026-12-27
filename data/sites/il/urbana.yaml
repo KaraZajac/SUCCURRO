@@ -88,20 +88,31 @@
   verified:
     'on': '2026-12-26'
     method: scrape
+- id: il/urbana/cunningham-childrens-home
+  name: Cunningham Childrens Home
+  categories:
+  - mh-treatment
+  address: {street: P.O. Box 878, city: Urbana, state: il, zip: '61803'}
+  place: '1777005'
+  phone: 217-367-3728
+  website: https://www.cunningham.org
+  services:
+  - Residential/24-hour residential
+  - Clients who have experienced trauma
+  - Children/adolescents with serious emotional disturbance (SED)
+  eligibility: Serves children/adolescents.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: il/urbana/hall-melchi-llc-pats-prevention-and-treatment-se
   name: Hall Melchi LLC PATS Prevention and Treatment Services
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 300 South Broadway Avenue
-    city: Urbana
-    state: il
-    zip: '61801'
+  address: {street: 300 South Broadway Avenue, city: Urbana, state: il, zip: '61801'}
   place: '1777005'
-  geo:
-    lat: 40.11046
-    lng: -88.20703
+  geo: {lat: 40.11046, lng: -88.20703}
   phone: 217-954-1128
   website: https://www.patsurbana.com
   services:
@@ -119,14 +130,17 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: il/urbana/hermes-clinic
   name: Hermes Clinic
   categories:

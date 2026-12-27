@@ -1,3 +1,27 @@
+- id: oh/st-clairsville/belmont-county-outpatient-clinic
+  name: Belmont County Outpatient Clinic
+  categories:
+  - mh-treatment
+  address: {city: Saint Clairsville, state: oh, zip: '43950'}
+  place: '3969526'
+  phone: 740-695-9321
+  website: https://www.va.gov/pittsburgh-health-care/locations/belmont-county-va-clinic/
+  services:
+  - Outpatient
+  - Seniors or older adults
+  - Veterans
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/st-clairsville/belmont-county-va-clinic
   name: Belmont County VA Clinic
   categories:
@@ -58,15 +82,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 118 West Main Street
-    city: Saint Clairsville
-    state: oh
-    zip: '43950'
+  address: {street: 118 West Main Street, city: Saint Clairsville, state: oh, zip: '43950'}
   place: '3969526'
-  geo:
-    lat: 40.08021
-    lng: -80.90138
+  geo: {lat: 40.08021, lng: -80.90138}
   phone: 855-692-7247
   website: https://www.crbhs.org
   services:
@@ -75,15 +93,28 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -91,9 +122,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/st-clairsville/community-action-commission-of-belmont-county
   name: Community Action Commission of Belmont County
   categories:
@@ -167,29 +196,23 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 68353 Bannock Road
-    city: Saint Clairsville
-    state: oh
-    zip: '43950'
+  address: {street: 68353 Bannock Road, city: Saint Clairsville, state: oh, zip: '43950'}
   place: '3969526'
-  geo:
-    lat: 40.08032
-    lng: -80.90176
+  geo: {lat: 40.08032, lng: -80.90176}
   phone: 740-695-9344
   website: https://www.southeasthc.org
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/st-clairsville/southeast-inc-mobile-medical-unit-eastern-ohio
   name: Southeast Inc., Mobile Medical Unit - Eastern Ohio
   categories:
@@ -217,6 +240,20 @@
   sources:
   - hrsa/health-center-sites
   verified: {'on': '2026-12-26', method: api}
+- id: oh/st-clairsville/st-clairsville-food-pantry
+  name: St. Clairsville Food Pantry
+  org: oh/mid-ohio-food-collective
+  categories:
+  - food-pantry
+  address: {street: 102 ST Patrick, city: SAINT CLAIRSVILLE, state: oh, zip: '43950'}
+  place: '3969526'
+  geo: {lat: 40.0794, lng: -80.90274}
+  hours:
+  - {days: [wed], open: '12:00', close: '15:00'}
+  external_ids: {oh-mid-ohio-food-collective: '464'}
+  sources:
+  - foodbank/oh-mid-ohio-food-collective
+  verified: {'on': '2026-12-27', method: api}
 - id: oh/st-clairsville/st-clairsville-head-start
   name: St. Clairsville Head Start
   categories:

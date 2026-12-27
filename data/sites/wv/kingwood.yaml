@@ -1,14 +1,3 @@
-- id: wv/kingwood/civic-center
-  name: Civic Center
-  org: wv/mountaineer-food-bank
-  categories:
-  - food-pantry
-  address: {street: 311 Tunnelton Street, city: Kingwood, state: wv, zip: '26537'}
-  place: '5444044'
-  sources:
-  - foodbank/wv-mountaineer-food-bank
-  verified: {'on': '2026-07-21', method: scrape}
-  geo: {lat: 39.46756, lng: -79.68973}
 - id: wv/kingwood/kingwood-elementary
   name: Kingwood Elementary
   categories:
@@ -170,19 +159,13 @@
     method: scrape
   geo: {lat: 39.4826, lng: -79.72929}
 - id: wv/kingwood/valley-healthcare-system
-  name: Valley HealthCare System
+  name: Valley Healthcare System
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 202 Tunnelton Street
-    city: Kingwood
-    state: wv
-    zip: '26537'
+  address: {street: 202 Tunnelton Street, city: Kingwood, state: wv, zip: '26537'}
   place: '5444044'
-  geo:
-    lat: 39.47037
-    lng: -79.69027
+  geo: {lat: 39.47037, lng: -79.69027}
   phone: 304-329-1059 x4500
   website: https://www.valleyhealthcare.org
   services:
@@ -190,12 +173,14 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
+  - Young adults
   - Veterans
-  - Active duty military
-  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Adolescents
+  - Active duty military
+  - Members of military families
   - Clients with co-occurring pain and substance use disorders
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
@@ -204,6 +189,4 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}

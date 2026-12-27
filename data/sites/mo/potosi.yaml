@@ -23,11 +23,15 @@
   website: https://www.semobh.org
   services:
   - Outpatient
-  eligibility: Serves young adults, adults, seniors.
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/potosi/citadel-state-school
   name: Citadel State School
   categories:
@@ -90,10 +94,13 @@
   place: '2959330'
   geo: {lat: 37.93342, lng: -90.78579}
   phone: 573-854-8757
+  hours:
+  - {days: [thu], open: '12:00', close: '18:00'}
+  - {days: [sun], open: '13:00', close: '15:00'}
   external_ids: {mo-st-louis-area-foodbank: '17498'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/potosi/housing-authority-of-the-city-of-potosi
   name: Housing Authority Of The City Of Potosi
   categories:
@@ -167,10 +174,12 @@
   place: '2959330'
   geo: {lat: 37.938, lng: -90.78751}
   phone: 573-438-5582
+  hours:
+  - {days: [sat, sun], open: '08:00', close: '12:00'}
   external_ids: {mo-st-louis-area-foodbank: '17704'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/potosi/potosi-high-school
   name: Potosi High School
   categories:
@@ -206,10 +215,12 @@
   place: '2959330'
   geo: {lat: 37.93305, lng: -90.78208}
   phone: 573-438-3237
+  hours:
+  - {days: [mon, tue, wed, thu, fri], open: '11:00', close: '13:00'}
   external_ids: {mo-st-louis-area-foodbank: '17650'}
   sources:
   - foodbank/mo-st-louis-area-foodbank
-  verified: {'on': '2026-12-26', method: api}
+  verified: {'on': '2026-12-27', method: api}
 - id: mo/potosi/st-james-food-pantry
   name: St. James Food Pantry
   org: mo/st-louis-area-foodbank

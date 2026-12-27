@@ -549,16 +549,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 915 Westchester Avenue
-    city: Bronx
-    state: ny
-    zip: '10459'
-  geo:
-    lat: 40.82155
-    lng: -73.8984
+  address: {street: 915 Westchester Avenue, city: Bronx, state: ny, zip: '10459'}
+  geo: {lat: 40.82155, lng: -73.8984}
   phone: 646-224-9300 x6301
-  website: https://
   services:
   - Outpatient
   - Seniors or older adults
@@ -579,36 +572,35 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/basics-inc-franklin-house
   name: BASICS Inc Franklin House
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1064 Franklin Avenue
-    city: Bronx
-    state: ny
-    zip: '10456'
-  geo:
-    lat: 40.82694
-    lng: -73.90696
+  address: {street: 1064 Franklin Avenue, city: Bronx, state: ny, zip: '10456'}
+  geo: {lat: 40.82694, lng: -73.90696}
   phone: 718-764-1560
   website: https://www.acacianetwork.org
   services:
+  - Outpatient
   - Residential/24-hour residential
   - Long-term residential
-  - Adult men
+  - Seniors or older adults
   - Veterans
+  - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
-  - Clients who have experienced sexual abuse
+  - Clients with HIV or AIDS
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -617,9 +609,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/beacon-86-club
   name: BEACON 86 Club
   categories:
@@ -1027,24 +1017,15 @@
   name: Bronx Children and Family Services Northside Center
   categories:
   - mh-treatment
-  address:
-    street: 745 Eagle Avenue
-    city: Bronx
-    state: ny
-    zip: '10456'
-  geo:
-    lat: 40.81936
-    lng: -73.90979
+  address: {street: 745 Eagle Avenue, city: Bronx, state: ny, zip: '10456'}
+  geo: {lat: 40.81936, lng: -73.90979}
   phone: 347-926-5400
-  website: https://
   services:
   - Outpatient
   eligibility: Serves children/adolescents.
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/bronx-citadel-corps-community-center
   name: Bronx Citadel Corps Community Center
   categories:
@@ -1318,14 +1299,8 @@
   name: Bronx Lebanon Hospital Center Inpatient Rehabilitation Program
   categories:
   - su-treatment
-  address:
-    street: 1285 Fulton Avenue
-    city: Bronx
-    state: ny
-    zip: '10456'
-  geo:
-    lat: 40.83218
-    lng: -73.90388
+  address: {street: 1285 Fulton Avenue, city: Bronx, state: ny, zip: '10456'}
+  geo: {lat: 40.83218, lng: -73.90388}
   phone: 718-518-3700
   website: https://www.bronxcare.org/
   services:
@@ -1343,13 +1318,13 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/bronx-legal-services
   name: Bronx  Legal Services
   categories:
@@ -1388,14 +1363,8 @@
   name: Bronx Outreach Center OCCBHC
   categories:
   - su-treatment
-  address:
-    street: 750 Astor Avenue
-    city: Bronx
-    state: ny
-    zip: '10467'
-  geo:
-    lat: 40.85931
-    lng: -73.86527
+  address: {street: 750 Astor Avenue, city: Bronx, state: ny, zip: '10467'}
+  geo: {lat: 40.85931, lng: -73.86527}
   phone: 718-518-9007 x7901
   website: https://www.samaritanvillage.org
   services:
@@ -1413,6 +1382,12 @@
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1421,23 +1396,15 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '3657023'
 - id: ny/bronx/bronx-outreach-center-outpatient-clinic
   name: Bronx Outreach Center Outpatient Clinic
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 750 Astor Avenue
-    city: Bronx
-    state: ny
-    zip: '10467'
-  geo:
-    lat: 40.85931
-    lng: -73.86527
+  address: {street: 750 Astor Avenue, city: Bronx, state: ny, zip: '10467'}
+  geo: {lat: 40.85931, lng: -73.86527}
   phone: 718-518-9007 x7901
   website: https://www.samaritanvillage.org
   services:
@@ -1455,6 +1422,10 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -1463,9 +1434,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '3657023'
 - id: ny/bronx/bronx-outreach-center-outpatient-clinic-2
   name: Bronx Outreach Center Outpatient Clinic
@@ -1473,14 +1442,8 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 900 Arnow Avenue
-    city: Bronx
-    state: ny
-    zip: '10469'
-  geo:
-    lat: 40.8676
-    lng: -73.86105
+  address: {street: 900 Arnow Avenue, city: Bronx, state: ny, zip: '10469'}
+  geo: {lat: 40.8676, lng: -73.86105}
   phone: 718-518-9007 x2100
   website: https://www.samaritanvillage.org
   services:
@@ -1488,16 +1451,29 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -1507,9 +1483,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '3657023'
 - id: ny/bronx/bronx-psychiatric-center-adult-services-building
   name: Bronx Psychiatric Center Adult Services Building
@@ -1922,14 +1896,8 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 1276 Fulton Avenue
-    city: Bronx
-    state: ny
-    zip: '10456'
-  geo:
-    lat: 40.83158
-    lng: -73.90236
+  address: {street: 1276 Fulton Avenue, city: Bronx, state: ny, zip: '10456'}
+  geo: {lat: 40.83158, lng: -73.90236}
   phone: 718-503-7750
   website: https://www.bronxcare.org
   services:
@@ -1947,6 +1915,9 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -1955,9 +1926,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/bronxcare-life-recovery-community-res-life-recov
   name: BronxCare Life Recovery Community Res Life Recovery Center
   categories:
@@ -2277,12 +2246,8 @@
   name: Camelot of Staten Island Inc Prospect Outpatient
   categories:
   - su-treatment
-  address:
-    city: Bronx
-    state: ny
-    zip: '10455'
+  address: {city: Bronx, state: ny, zip: '10455'}
   phone: 718-632-3275
-  website: https://
   services:
   - Outpatient
   - Regular outpatient treatment
@@ -2298,19 +2263,13 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/camelot-of-staten-island-inc-williamsbridge-outp
   name: Camelot of Staten Island Inc Williamsbridge Outpatient
   categories:
   - su-treatment
-  address:
-    city: Bronx
-    state: ny
-    zip: '10469'
+  address: {city: Bronx, state: ny, zip: '10469'}
   phone: 718-632-3275
-  website: https://
   services:
   - Outpatient
   - Regular outpatient treatment
@@ -2326,9 +2285,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/campaign-against-hunger-andrew-jackson-housing-d
   name: Campaign Against Hunger, Andrew Jackson Housing Dev - Mobile Food Pantry
   org: ny/city-harvest
@@ -3357,16 +3314,9 @@
   name: Comp Addiction Treatment Center (CATC) Comprehensive Outpatient Program
   categories:
   - su-treatment
-  address:
-    street: 1400 Pelham Parkway
-    city: Bronx
-    state: ny
-    zip: '10461'
-  geo:
-    lat: 40.85546
-    lng: -73.84581
+  address: {street: 1400 Pelham Parkway, city: Bronx, state: ny, zip: '10461'}
+  geo: {lat: 40.85546, lng: -73.84581}
   phone: 718-918-4465
-  website: https://
   services:
   - Outpatient
   - Outpatient detoxification
@@ -3384,9 +3334,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '3657023'
 - id: ny/bronx/comprehensive-family-care-center
   name: Comprehensive Family Care Center
@@ -3900,14 +3848,8 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 830 Forest Avenue
-    city: Bronx
-    state: ny
-    zip: '10456'
-  geo:
-    lat: 40.82012
-    lng: -73.90517
+  address: {street: 830 Forest Avenue, city: Bronx, state: ny, zip: '10456'}
+  geo: {lat: 40.82012, lng: -73.90517}
   phone: 718-401-5700
   website: https://www.arguscommunity.org
   services:
@@ -3925,14 +3867,16 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/emanuel-pentecostal-faith-church
   name: Emanuel Pentecostal Faith Church
   org: ny/city-harvest
@@ -4173,16 +4117,9 @@
   name: Fortune Society
   categories:
   - mh-treatment
-  address:
-    street: 502 East 163rd Street
-    city: Bronx
-    state: ny
-    zip: '10451'
-  geo:
-    lat: 40.8242
-    lng: -73.90995
+  address: {street: 502 East 163rd Street, city: Bronx, state: ny, zip: '10451'}
+  geo: {lat: 40.8242, lng: -73.90995}
   phone: 212-691-7554
-  website: https://
   services:
   - Outpatient
   - Criminal justice (other than DUI/DWI)/Forensic clients
@@ -4190,9 +4127,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/fortune-society-2
   name: Fortune Society
   org: ny/food-bank-for-new-york-city
@@ -5132,18 +5067,15 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 362 East 148th Street
-    city: Bronx
-    state: ny
-    zip: '10455'
-  geo:
-    lat: 40.81567
-    lng: -73.91971
+  address: {street: 362 East 148th Street, city: Bronx, state: ny, zip: '10455'}
+  geo: {lat: 40.81567, lng: -73.91971}
   phone: 718-402-9000 x4262
   website: https://www.samaritanvillage.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -5157,6 +5089,13 @@
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -5165,9 +5104,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/infinity-bible-church
   name: Infinity Bible Church
   org: ny/city-harvest
@@ -5646,14 +5583,8 @@
   name: JASA Geriatric Mental Health Clinic
   categories:
   - mh-treatment
-  address:
-    street: 1490 Southern Boulevard
-    city: Bronx
-    state: ny
-    zip: '10460'
-  geo:
-    lat: 40.83333
-    lng: -73.88982
+  address: {street: 1490 Southern Boulevard, city: Bronx, state: ny, zip: '10460'}
+  geo: {lat: 40.83333, lng: -73.88982}
   phone: 718-365-4044
   website: https://www.jasa.org
   services:
@@ -5671,6 +5602,7 @@
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
   languages:
   - en
   - es
@@ -5695,21 +5627,13 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/jasa-satellite-at-bay-eden
   name: JASA Satellite at Bay Eden
   categories:
   - mh-treatment
-  address:
-    street: 1220 East 229th Street
-    city: Bronx
-    state: ny
-    zip: '10466'
-  geo:
-    lat: 40.88461
-    lng: -73.84308
+  address: {street: 1220 East 229th Street, city: Bronx, state: ny, zip: '10466'}
+  geo: {lat: 40.88461, lng: -73.84308}
   phone: 718-365-4044
   website: https://www.jasa.org/
   services:
@@ -5727,6 +5651,7 @@
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
   languages:
   - en
   - es
@@ -5751,23 +5676,15 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '3657023'
 - id: ny/bronx/jasa-satellite-at-neighborhood-shopp-casa-boricu
   name: JASA Satellite at Neighborhood SHOPP Casa Boricua Innov Older Adult Center
   categories:
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 910 East 172nd Street
-    city: Bronx
-    state: ny
-    zip: '10460'
-  geo:
-    lat: 40.83388
-    lng: -73.89014
+  address: {street: 910 East 172nd Street, city: Bronx, state: ny, zip: '10460'}
+  geo: {lat: 40.83388, lng: -73.89014}
   phone: 718-365-4044
   website: https://www.jasa.org
   services:
@@ -5785,6 +5702,7 @@
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
   languages:
   - en
   - es
@@ -5810,21 +5728,13 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/jasa-satellite-at-pss-davidson-older-adult-cente
   name: JASA Satellite at PSS Davidson Older Adult Center
   categories:
   - mh-treatment
-  address:
-    street: 950 Union Avenue
-    city: Bronx
-    state: ny
-    zip: '10459'
-  geo:
-    lat: 40.82304
-    lng: -73.90146
+  address: {street: 950 Union Avenue, city: Bronx, state: ny, zip: '10459'}
+  geo: {lat: 40.82304, lng: -73.90146}
   phone: 718-365-4044
   website: https://www.jasa.org
   services:
@@ -5842,6 +5752,7 @@
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
   languages:
   - en
   - es
@@ -5866,9 +5777,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/jerome-avenue-men-s-shelter-health-center
   name: Jerome Avenue Men's Shelter Health Center
   categories:
@@ -6391,14 +6300,8 @@
   name: Life Recovery Center Detoxification Unit
   categories:
   - su-treatment
-  address:
-    street: 1285 Fulton Avenue
-    city: Bronx
-    state: ny
-    zip: '10456'
-  geo:
-    lat: 40.83218
-    lng: -73.90388
+  address: {street: 1285 Fulton Avenue, city: Bronx, state: ny, zip: '10456'}
+  geo: {lat: 40.83218, lng: -73.90388}
   phone: 718-518-3700
   website: https://www.bronxcare.org
   services:
@@ -6416,13 +6319,14 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/longwood-academy-discovery
   name: Longwood Academy-Discovery
   categories:
@@ -7484,43 +7388,38 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 260 East 161st Street
-    city: Bronx
-    state: ny
-    zip: '10451'
-  geo:
-    lat: 40.82554
-    lng: -73.91915
+  address: {street: 260 East 161st Street, city: Bronx, state: ny, zip: '10451'}
+  geo: {lat: 40.82554, lng: -73.91915}
   phone: 718-993-3397 x5032
   website: https://www.montefiore.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  languages:
+  - en
+  - es
+  - ht
+  - fr
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/montefiore-medical-center-wellness-center-at-por
   name: Montefiore Medical Center Wellness Center at Port Morris OTP
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 804 East 138th Street
-    city: Bronx
-    state: ny
-    zip: '10454'
-  geo:
-    lat: 40.80335
-    lng: -73.91056
+  address: {street: 804 East 138th Street, city: Bronx, state: ny, zip: '10454'}
+  geo: {lat: 40.80335, lng: -73.91056}
   phone: 718-665-7500
   website: https://www.montefiore.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Clients with co-occurring mental and substance use disorders
   languages:
   - en
@@ -7530,9 +7429,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/morris-avenue-health-center
   name: Morris Avenue Health Center
   categories:
@@ -7826,25 +7723,23 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 362 East 148th Street
-    city: Bronx
-    state: ny
-    zip: '10455'
-  geo:
-    lat: 40.81567
-    lng: -73.91971
+  address: {street: 362 East 148th Street, city: Bronx, state: ny, zip: '10455'}
+  geo: {lat: 40.81567, lng: -73.91971}
   phone: 718-292-4640 x8284
   website: https://samaritanvillage.org
   services:
   - Outpatient
+  - Outpatient detoxification
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  languages:
+  - en
+  - es
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/mount-carmel-baptist-church
   name: Mount Carmel Baptist Church
   org: ny/city-harvest
@@ -8729,14 +8624,8 @@
   name: Next Steps North Outpatient Clinic 2
   categories:
   - su-treatment
-  address:
-    street: 1510 Waters Place
-    city: Bronx
-    state: ny
-    zip: '10461'
-  geo:
-    lat: 40.84589
-    lng: -73.84082
+  address: {street: 1510 Waters Place, city: Bronx, state: ny, zip: '10461'}
+  geo: {lat: 40.84589, lng: -73.84082}
   phone: 718-597-3888 x8553
   website: https://www.montefiore.org
   services:
@@ -8754,6 +8643,11 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -8761,9 +8655,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '3657023'
 - id: ny/bronx/nora-feury-child-development-center
   name: Nora Feury Child Development Center
@@ -9029,16 +8921,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 234 East 149th Street
-    city: Bronx
-    state: ny
-    zip: '10451'
-  geo:
-    lat: 40.81683
-    lng: -73.92355
+  address: {street: 234 East 149th Street, city: Bronx, state: ny, zip: '10451'}
+  geo: {lat: 40.81683, lng: -73.92355}
   phone: 718-579-5893
-  website: https://
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
@@ -9054,6 +8939,10 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -9078,9 +8967,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/nyc-h-h-jacobi-jacobi-cpep
   name: NYC H H/Jacobi Jacobi CPEP
   categories:
@@ -9225,20 +9112,18 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3424 Kossuth Avenue
-    city: Bronx
-    state: ny
-    zip: '10467'
-  geo:
-    lat: 40.88041
-    lng: -73.88105
+  address: {street: 3424 Kossuth Avenue, city: Bronx, state: ny, zip: '10467'}
+  geo: {lat: 40.88041, lng: -73.88105}
   phone: 718-519-4864 x2081
   website: https://www.nychealthandhospitals.org/
   services:
   - Hospital inpatient/24-hour hospital inpatient
   - Outpatient
   - Partial hospitalization/day treatment
+  - Hospital inpatient treatment
+  - Outpatient day treatment or partial hospitalization
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -9250,31 +9135,31 @@
   - Clients who have experienced trauma
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/nyc-hhc-north-central-bronx-hospital-partial-hos
   name: NYC/HHC North Central Bronx Hospital Partial Hospitalization Program
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 3424 Kossuth Avenue
-    city: Bronx
-    state: ny
-    zip: '10467'
-  geo:
-    lat: 40.88041
-    lng: -73.88105
+  address: {street: 3424 Kossuth Avenue, city: Bronx, state: ny, zip: '10467'}
+  geo: {lat: 40.88041, lng: -73.88105}
   phone: 718-519-2439 x2081
   website: https://www.nychealthandhospitals.org/
   services:
@@ -9292,6 +9177,9 @@
   - Clients who have experienced trauma
   - Persons with traumatic brain injury (TBI)
   - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -9300,9 +9188,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/nyc-hhc-north-central-bronx-hospital-psychiatric
   name: NYC HHC North Central Bronx Hospital Psychiatric Outpatient Unit
   categories:
@@ -9558,26 +9444,31 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1215-1217 Stratford Avenue
-    city: Bronx
-    state: ny
-    zip: '10472'
-  geo:
-    lat: 40.82965
-    lng: -73.87593
+  address: {street: 1215-1217 Stratford Avenue, city: Bronx, state: ny, zip: '10472'}
+  geo: {lat: 40.82965, lng: -73.87593}
   phone: 347-494-0828
   website: https://www.thepacprogram.com
+  services:
+  - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Adolescents
+  - Young adults
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, adults.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/park-tree-community-health-center
   name: Park Tree Community Health Center
   categories:
@@ -10023,24 +9914,20 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 754 East 151st Street
-    city: Bronx
-    state: ny
-    zip: '10455'
-  geo:
-    lat: 40.81462
-    lng: -73.90728
+  address: {street: 754 East 151st Street, city: Bronx, state: ny, zip: '10455'}
+  geo: {lat: 40.81462, lng: -73.90728}
   phone: 718-734-2539 x2447
   website: https://www.acacianetwork.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adult women
-  - Adult men
+  - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Adult women
+  - Adult men
   - Clients who have experienced trauma
   languages:
   - en
@@ -10049,26 +9936,20 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/promesa-inc-inpatient-rehabilitation
   name: Promesa Inc Inpatient Rehabilitation
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1776 Clay Avenue
-    city: Bronx
-    state: ny
-    zip: '10457'
-  geo:
-    lat: 40.84626
-    lng: -73.90425
+  address: {street: 1776 Clay Avenue, city: Bronx, state: ny, zip: '10457'}
+  geo: {lat: 40.84626, lng: -73.90425}
   phone: 347-867-5438 x7663
   website: https://www.acacianetwork.org
   services:
   - Residential/24-hour residential
+  - Residential detoxification
+  - Short-term residential
   - Seniors or older adults
   - Veterans
   - Members of military families
@@ -10080,31 +9961,9 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults, seniors.
-  cost: sliding-scale
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: ny/bronx/promesa-inc-msw-ip-comprehensive-outpt-prog
-  name: PROMESA Inc MSW IP Comprehensive Outpt Prog
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    street: 1776 Clay Avenue
-    city: Bronx
-    state: ny
-    zip: '10457'
-  geo:
-    lat: 40.84626
-    lng: -73.90425
-  phone: 347-649-3011
-  website: https://www.acacianetwork.org
-  services:
-  - Outpatient
-  - Clients with co-occurring mental and substance use disorders
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
@@ -10112,24 +9971,44 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: ny/bronx/promesa-inc-msw-ip-comprehensive-outpt-prog
+  name: PROMESA Inc MSW IP Comprehensive Outpt Prog
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 1776 Clay Avenue, city: Bronx, state: ny, zip: '10457'}
+  geo: {lat: 40.84626, lng: -73.90425}
+  phone: 347-649-3011
+  website: https://www.acacianetwork.org
+  services:
+  - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Clients with co-occurring mental and substance use disorders
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  languages:
+  - en
+  - es
+  eligibility: Serves young adults, adults, seniors.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/promesa-inc-mtar-residential
   name: Promesa Inc MTAR Residential
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1776 Clay Avenue
-    city: Bronx
-    state: ny
-    zip: '10457'
-  geo:
-    lat: 40.84626
-    lng: -73.90425
+  address: {street: 1776 Clay Avenue, city: Bronx, state: ny, zip: '10457'}
+  geo: {lat: 40.84626, lng: -73.90425}
   phone: 347-649-3061 x3061
-  website: https://
   services:
   - Residential/24-hour residential
   - Seniors or older adults
@@ -10142,9 +10021,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/promesa-inc-westchester-center-of-excellence
   name: PROMESA Inc Westchester Center of Excellence
   categories:
@@ -11879,45 +11756,37 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 250 Grand Concourse
-    city: Bronx
-    state: ny
-    zip: '10451'
-  geo:
-    lat: 40.81337
-    lng: -73.92932
+  address: {street: 250 Grand Concourse, city: Bronx, state: ny, zip: '10451'}
+  geo: {lat: 40.81337, lng: -73.92932}
   phone: 718-292-4455 x3029
   website: https://www.samaritanvillage.org
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Clients with co-occurring mental and substance use disorders
   - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Adult men
+  - Veterans
   languages:
   - en
   - es
+  - ru
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/samaritan-daytop-village-inc-samaritan-community
   name: Samaritan Daytop Village Inc Samaritan Community Counseling Center
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 362 East 148th Street
-    city: Bronx
-    state: ny
-    zip: '10455'
-  geo:
-    lat: 40.81567
-    lng: -73.91971
+  address: {street: 362 East 148th Street, city: Bronx, state: ny, zip: '10455'}
+  geo: {lat: 40.81567, lng: -73.91971}
   phone: 718-206-2000
   website: https://www.samaritanvillage.org/
   services:
@@ -11935,6 +11804,9 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -11944,9 +11816,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/sbhc-ces-126
   name: SBHC CES 126
   categories:
@@ -12276,16 +12146,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 880 Morris Avenue
-    city: Bronx
-    state: ny
-    zip: '10451'
-  geo:
-    lat: 40.82585
-    lng: -73.91809
+  address: {street: 880 Morris Avenue, city: Bronx, state: ny, zip: '10451'}
+  geo: {lat: 40.82585, lng: -73.91809}
   phone: 646-437-7580
-  website: https://
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
@@ -12297,9 +12160,7 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/spanish-intervale-sda-church
   name: Spanish Intervale SDA Church
   org: ny/city-harvest
@@ -13423,14 +13284,8 @@
   name: TRI Center Inc Drug Abuse Treatment
   categories:
   - su-treatment
-  address:
-    street: 2488 Grand Concourse Avenue
-    city: Bronx
-    state: ny
-    zip: '10458'
-  geo:
-    lat: 40.86206
-    lng: -73.89696
+  address: {street: 2488 Grand Concourse Avenue, city: Bronx, state: ny, zip: '10458'}
+  geo: {lat: 40.86206, lng: -73.89696}
   phone: 718-584-7204
   website: https://www.tricenter.com
   services:
@@ -13448,13 +13303,13 @@
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/trinity-family-christian-health-center
   name: Trinity Family Christian Health Center
   categories:
@@ -13799,18 +13654,13 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1080 East Gun Hill Road
-    city: Bronx
-    state: ny
-    zip: '10469'
-  geo:
-    lat: 40.87384
-    lng: -73.85616
+  address: {street: 1080 East Gun Hill Road, city: Bronx, state: ny, zip: '10469'}
+  geo: {lat: 40.87384, lng: -73.85616}
   phone: 718-653-1117
   website: https://www.vertexllc.org
   services:
   - Outpatient
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -13824,18 +13674,24 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   languages:
   - en
   - es
   - ru
-  eligibility: Serves young adults, adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '3657023'
 - id: ny/bronx/via-verde-health-center
   name: Via Verde Health Center
@@ -13845,7 +13701,7 @@
   address: {street: 730 Brook Ave, city: Bronx, state: ny, zip: '10455'}
   geo: {lat: 40.81925, lng: -73.91229}
   phone: 718-484-1247
-  website: http://www.montefiore.org/Via Verde
+  website: http://www.montefiore.org/Via%20Verde
   external_ids: {bphc: BPS-H80-015401}
   sources:
   - hrsa/health-center-sites
@@ -13918,25 +13774,22 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1825 Prospect Avenue
-    city: Bronx
-    state: ny
-    zip: '10457'
-  geo:
-    lat: 40.8426
-    lng: -73.891
+  address: {street: 1825 Prospect Avenue, city: Bronx, state: ny, zip: '10457'}
+  geo: {lat: 40.8426, lng: -73.89102}
   phone: 718-583-5150
   website: https://www.vipservices.org
   services:
   - Outpatient
   - Regular outpatient treatment
+  - Young adults
   - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
-  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -13944,22 +13797,14 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/vip-community-services-occbhc
   name: VIP Community Services OCCBHC
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 770 East 176th Street
-    city: Bronx
-    state: ny
-    zip: '10460'
-  geo:
-    lat: 40.84202
-    lng: -73.89031
+  address: {street: 770 East 176th Street, city: Bronx, state: ny, zip: '10460'}
+  geo: {lat: 40.84202, lng: -73.89031}
   phone: 718-583-5150 x8418
   website: https://www.vipservices.org
   services:
@@ -13967,16 +13812,25 @@
   - Intensive outpatient treatment
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
   languages:
   - en
   - es
@@ -13984,9 +13838,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/vip-satellite
   name: VIP Satellite
   categories:
@@ -14005,18 +13857,13 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 489 East 153rd Street
-    city: Bronx
-    state: ny
-    zip: '10455'
-  geo:
-    lat: 40.81842
-    lng: -73.91376
+  address: {street: 489 East 153rd Street, city: Bronx, state: ny, zip: '10455'}
+  geo: {lat: 40.81842, lng: -73.91376}
   phone: 646-217-1896
-  website: https://
   services:
   - Outpatient
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   languages:
   - en
   - es
@@ -14024,9 +13871,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/walton-campus
   name: Walton Campus
   categories:
@@ -14186,14 +14031,8 @@
   name: Wellness Center at Waters Place OTP
   categories:
   - su-treatment
-  address:
-    street: 1510 Waters Place
-    city: Bronx
-    state: ny
-    zip: '10461'
-  geo:
-    lat: 40.84589
-    lng: -73.84082
+  address: {street: 1510 Waters Place, city: Bronx, state: ny, zip: '10461'}
+  geo: {lat: 40.84589, lng: -73.84082}
   phone: 718-829-3440 x8578
   website: https://www.montefiore.org
   services:
@@ -14211,6 +14050,10 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   languages:
   - en
   - es
@@ -14218,34 +14061,30 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '3657023'
 - id: ny/bronx/wellness-center-melrose-next-steps-south-op
   name: Wellness Center Melrose/Next Steps South OP
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 260 East 161st Street
-    city: Bronx
-    state: ny
-    zip: '10451'
-  geo:
-    lat: 40.82554
-    lng: -73.91915
+  address: {street: 260 East 161st Street, city: Bronx, state: ny, zip: '10451'}
+  geo: {lat: 40.82554, lng: -73.91915}
   phone: 718-993-3397 x5047
   website: https://www.montefiore.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  languages:
+  - en
+  - es
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ny/bronx/west-farm-family-practice-ii
   name: West Farm Family Practice II
   categories:

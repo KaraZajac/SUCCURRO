@@ -187,6 +187,24 @@
     'on': '2026-12-26'
     method: scrape
   geo: {lat: 37.08276, lng: -113.60617}
+- id: ut/st-george/forte-strong
+  name: Forte Strong
+  categories:
+  - mh-treatment
+  address: {street: 619 South Bluff Street, city: Saint George, state: ut, zip: '84770'}
+  place: '4965330'
+  phone: 866-763-7033
+  website: https://fortestrong.com
+  services:
+  - Outpatient
+  - Partial hospitalization/day treatment
+  - Young adults
+  eligibility: Serves young adults.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 37.09763, lng: -113.58737}
 - id: ut/st-george/fossil-falls-park
   name: Fossil Falls Park
   categories:
@@ -214,19 +232,15 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1449 North 1400 West
-    city: Saint George
-    state: ut
-    zip: '84770'
+  address: {street: 1449 North 1400 West, city: Saint George, state: ut, zip: '84770'}
   place: '4965330'
-  geo:
-    lat: 37.13313
-    lng: -113.61358
+  geo: {lat: 37.13313, lng: -113.61358}
   phone: 435-688-7572
-  website: https://
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   languages:
   - en
   - es
@@ -234,9 +248,7 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ut/st-george/fourpoints-health-st-george
   name: FourPoints Health - St. George
   categories:
@@ -289,6 +301,33 @@
   verified:
     'on': '2026-12-26'
     method: api
+- id: ut/st-george/high-desert-counseling
+  name: High Desert Counseling
+  categories:
+  - su-treatment
+  - lgbtq-affirming
+  address: {city: Saint George, state: ut, zip: '84770'}
+  place: '4965330'
+  phone: 435-673-2899
+  website: https://www.highdesert.help
+  services:
+  - Outpatient
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
+  - Young adults
+  - Adult women
+  - Adult men
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced trauma
+  eligibility: Serves young adults, adults, seniors.
+  cost: varies
+  sources:
+  - samhsa/findtreatment
+  - samhsa/nsumhss-directory
+  verified: {'on': '2026-12-27', method: api}
 - id: ut/st-george/hope-rising-outpatient
   name: Hope Rising Outpatient
   categories:
@@ -396,15 +435,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 260 West Saint George Boulevard
-    city: Saint George
-    state: ut
-    zip: '84770'
+  address: {street: 260 West Saint George Boulevard, city: Saint George, state: ut, zip: '84770'}
   place: '4965330'
-  geo:
-    lat: 37.11024
-    lng: -113.58887
+  geo: {lat: 37.11024, lng: -113.58887}
   phone: 435-673-2822
   website: https://lionsgaterehab.com
   services:
@@ -412,6 +445,10 @@
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Regular outpatient treatment
+  - Residential/24-hour residential
+  - Residential detoxification
+  - Long-term residential
+  - Short-term residential
   - Young adults
   - Adult women
   - Pregnant/postpartum women
@@ -422,14 +459,16 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ut/st-george/panorama-elementary
   name: Panorama Elementary
   categories:
@@ -527,19 +566,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 192 East 200 North
-    city: Saint George
-    state: ut
-    zip: '84770'
+  address: {street: 192 East 200 North, city: Saint George, state: ut, zip: '84770'}
   place: '4965330'
-  geo:
-    lat: 37.11123
-    lng: -113.57935
+  geo: {lat: 37.11123, lng: -113.57935}
   phone: 435-610-1696 x702
-  website: https://premiercounselingservices.org
+  website: https://www.premiercounselingservices.org
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Regular outpatient treatment
@@ -547,13 +581,15 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced intimate partner violence, domestic violence
   - Clients who have experienced trauma
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Persons with post-traumatic stress disorder (PTSD)
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ut/st-george/renaissance-ranch-saint-george-inpatient
   name: Renaissance Ranch Saint George Inpatient
   categories:
@@ -885,15 +921,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 474 West 200 North
-    city: Saint George
-    state: ut
-    zip: '84770'
+  address: {street: 474 West 200 North, city: Saint George, state: ut, zip: '84770'}
   place: '4965330'
-  geo:
-    lat: 37.11191
-    lng: -113.59345
+  geo: {lat: 37.112, lng: -113.59363}
   phone: 435-634-5600
   website: https://www.sbhc.us
   services:
@@ -901,25 +931,29 @@
   - Outpatient day treatment or partial hospitalization
   - Intensive outpatient treatment
   - Regular outpatient treatment
-  - Adolescents
   - Young adults
-  - Adult women
-  - Adult men
+  - Seniors or older adults
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Adult men
   - Clients with co-occurring pain and substance use disorders
   languages:
   - en
   - es
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ut/st-george/st-george
   name: St. George
   categories:
@@ -984,15 +1018,9 @@
   categories:
   - su-treatment
   - lgbtq-affirming
-  address:
-    street: 3638 Sugar Leo Road
-    city: Saint George
-    state: ut
-    zip: '84790'
+  address: {street: 3638 Sugar Leo Road, city: Saint George, state: ut, zip: '84790'}
   place: '4965330'
-  geo:
-    lat: 37.04487
-    lng: -113.59886
+  geo: {lat: 37.04487, lng: -113.59886}
   phone: 801-427-0416
   website: https://www.stepsrc.com
   services:
@@ -1010,27 +1038,22 @@
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ut/st-george/steps-recovery-center-st-geoege-outpatient-servi
   name: Steps Recovery Center St. Geoege Outpatient Services
   categories:
   - su-treatment
-  address:
-    street: 595 South Bluff Street
-    city: Saint George
-    state: ut
-    zip: '84770'
+  address: {street: 595 South Bluff Street, city: Saint George, state: ut, zip: '84770'}
   place: '4965330'
-  geo:
-    lat: 37.09838
-    lng: -113.58694
+  geo: {lat: 37.09838, lng: -113.58694}
   phone: 801-427-0416
   website: https://www.stepsrc.com
   services:
@@ -1048,13 +1071,16 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ut/st-george/sunset-center
   name: Sunset Center
   categories:
@@ -1150,28 +1176,21 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 377 Riverside Drive
-    city: Saint George
-    state: ut
-    zip: '84790'
+  address: {street: 377 Riverside Drive, city: Saint George, state: ut, zip: '84790'}
   place: '4965330'
-  geo:
-    lat: 37.08364
-    lng: -113.5756
+  geo: {lat: 37.08403, lng: -113.57605}
   phone: 435-862-8273
   website: https://www.therapyassociates.net
   services:
   - Outpatient
+  - Partial hospitalization/day treatment
   - Regular outpatient treatment
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ut/st-george/tonaquint
   name: Tonaquint
   categories:

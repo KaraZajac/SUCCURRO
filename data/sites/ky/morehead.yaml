@@ -81,19 +81,14 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 746 West Main Street
-    city: Morehead
-    state: ky
-    zip: '40351'
+  address: {street: 746 West Main Street, city: Morehead, state: ky, zip: '40351'}
   place: '2153418'
-  geo:
-    lat: 38.17327
-    lng: -83.43976
+  geo: {lat: 38.17327, lng: -83.43976}
   phone: 606-548-1502
-  website: https://
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -106,13 +101,17 @@
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ky/morehead/gateway-area-development-district
   name: Gateway Area Development District
   org: ky/gods-pantry-food-bank-inc
@@ -492,51 +491,41 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3620 Flemingsburg Road
-    city: Morehead
-    state: ky
-    zip: '40351'
+  address: {street: 3620 Flemingsburg Road, city: Morehead, state: ky, zip: '40351'}
   place: '2153418'
-  geo:
-    lat: 38.21468
-    lng: -83.47857
+  geo: {lat: 38.21468, lng: -83.47857}
   phone: 606-548-5552
   website: https://www.mtcomp.org
   services:
   - Residential/24-hour residential
   - Long-term residential
   - Short-term residential
-  - Adult women
   - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Clients with co-occurring mental and substance use disorders
   eligibility: Serves young adults, adults, seniors; women only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ky/morehead/mountain-comprehensive-care-center-revived-recov
   name: Mountain Comprehensive Care Center Revived Recovery
   categories:
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 2710 East U.S. Highway 60
-    city: Morehead
-    state: ky
-    zip: '40351'
+  address: {street: 2710 East U.S. Highway 60, city: Morehead, state: ky, zip: '40351'}
   place: '2153418'
-  geo:
-    lat: 38.20897
-    lng: -83.40171
+  geo: {lat: 38.20897, lng: -83.40171}
   phone: 606-548-5850
   website: https://www.mtcomp.org
   services:
   - Residential/24-hour residential
+  - Long-term residential
+  - Short-term residential
   - Seniors or older adults
   - Veterans
   - Members of military families
@@ -546,28 +535,24 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults, seniors.
+  - Adult men
+  - Clients with co-occurring mental and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ky/morehead/mountain-comprehensive-care-center-revived-recov-2
   name: Mountain Comprehensive Care Center Revived Recovery IOP
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 505 Morgan Fork Road
-    city: Morehead
-    state: ky
-    zip: '40351'
+  address: {street: 505 Morgan Fork Road, city: Morehead, state: ky, zip: '40351'}
   place: '2153418'
-  geo:
-    lat: 38.15243
-    lng: -83.4207
+  geo: {lat: 38.15243, lng: -83.4207}
   phone: 606-548-5551
   website: https://www.mtcomp.org
   services:
@@ -577,39 +562,6 @@
   - Regular outpatient treatment
   - Long-term residential
   - Short-term residential
-  - Adult men
-  - Seniors or older adults
-  - Veterans
-  - Members of military families
-  - Criminal justice (other than DUI/DWI)/Forensic clients
-  - Clients with co-occurring mental and substance use disorders
-  - Clients with co-occurring pain and substance use disorders
-  - Clients with HIV or AIDS
-  eligibility: Serves young adults, adults, seniors; men only.
-  cost: sliding-scale
-  sources:
-  - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
-- id: ky/morehead/mountain-comprehensive-care-center-revived-recov-3
-  name: Mountain Comprehensive Care Center Revived Recovery Transitional Care
-  categories:
-  - su-treatment
-  - mh-treatment
-  address:
-    street: 1709 Highway 519
-    city: Morehead
-    state: ky
-    zip: '40351'
-  place: '2153418'
-  geo:
-    lat: 38.15208
-    lng: -83.42037
-  phone: 606-548-5551
-  website: https://www.mtcomp.org
-  services:
-  - Residential/24-hour residential
   - Seniors or older adults
   - Veterans
   - Members of military families
@@ -623,42 +575,79 @@
   - Persons experiencing first-episode psychosis
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults, seniors.
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  eligibility: Serves young adults, adults, seniors; men only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
+- id: ky/morehead/mountain-comprehensive-care-center-revived-recov-3
+  name: Mountain Comprehensive Care Center Revived Recovery Transitional Care
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 1709 Highway 519, city: Morehead, state: ky, zip: '40351'}
+  place: '2153418'
+  geo: {lat: 38.15208, lng: -83.42037}
+  phone: 606-548-5551
+  website: https://www.mtcomp.org
+  services:
+  - Residential/24-hour residential
+  - Outpatient
+  - Regular outpatient treatment
+  - Long-term residential
+  - Short-term residential
+  - Seniors or older adults
+  - Veterans
+  - Members of military families
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with traumatic brain injury (TBI)
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  eligibility: Serves young adults, adults, seniors; men only.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
 - id: ky/morehead/mountain-comprehensive-care-center-revived-women
   name: Mountain Comprehensive Care Center Revived Womens IOP
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 3640 Flemingsburg Road
-    city: Morehead
-    state: ky
-    zip: '40351'
+  address: {street: 3640 Flemingsburg Road, city: Morehead, state: ky, zip: '40351'}
   place: '2153418'
-  geo:
-    lat: 38.2152
-    lng: -83.47906
+  geo: {lat: 38.2152, lng: -83.47906}
   phone: 606-548-5552
   website: https://www.mtcomp.org
   services:
   - Outpatient
+  - Residential/24-hour residential
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Long-term residential
+  - Short-term residential
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
   - Persons  18 and older with serious mental illness (SMI)
-  eligibility: Serves young adults, adults, seniors.
+  - Adult women
+  - Clients with co-occurring mental and substance use disorders
+  eligibility: Serves young adults, adults, seniors; women only.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ky/morehead/msu-eagle-essentials
   name: MSU Eagle Essentials
   org: ky/gods-pantry-food-bank-inc
@@ -686,31 +675,31 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 321 East Main Street
-    city: Morehead
-    state: ky
-    zip: '40351'
+  address: {street: 321 East Main Street, city: Morehead, state: ky, zip: '40351'}
   place: '2153418'
-  geo:
-    lat: 38.18588
-    lng: -83.43226
+  geo: {lat: 38.18588, lng: -83.43226}
   phone: 606-784-4161 x4074
   website: https://www.pathways-ky.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Veterans
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Pregnant/postpartum women
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ky/morehead/peoples-clinic-foundation-inc
   name: People’s Clinic Foundation, Inc
   categories:

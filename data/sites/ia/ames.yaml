@@ -135,21 +135,17 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 2521 University Boulevard
-    city: Ames
-    state: ia
-    zip: '50010'
+  address: {street: 2521 University Boulevard, city: Ames, state: ia, zip: '50010'}
   place: '1901855'
-  geo:
-    lat: 41.99965
-    lng: -93.64122
+  geo: {lat: 41.99965, lng: -93.64122}
   phone: 515-598-3300
   website: https://www.unitypoint.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
+  - Clients who have experienced trauma
+  - Persons experiencing first-episode psychosis
   - Adolescents
   - Young adults
   - Adult women
@@ -161,13 +157,14 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
-  eligibility: Serves children/adolescents, young adults, seniors.
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: ia/ames/food-at-first
   name: Food at First
   org: ia/food-bank-of-iowa
@@ -343,16 +340,15 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 125 South 3rd Street
-    city: Ames
-    state: ia
-    zip: '50010'
+  address: {street: 125 South 3rd Street, city: Ames, state: ia, zip: '50010'}
   place: '1901855'
   phone: 515-233-2250
   website: https://www.yss.org
   services:
   - Outpatient
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Young adults
   - Seniors or older adults
   - Veterans
@@ -366,14 +362,18 @@
   - Persons with post-traumatic stress disorder (PTSD)
   - Children/adolescents with serious emotional disturbance (SED)
   - Persons  18 and older with serious mental illness (SMI)
+  - Adolescents
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   geo: {lat: 42.02021, lng: -93.61079}
 - id: ia/ames/yss-ember-recovery-beran
   name: YSS Ember Recovery Beran
@@ -409,6 +409,31 @@
     'on': '2026-12-26'
     method: api
   geo: {lat: 42.02532, lng: -93.61365}
+- id: ia/ames/yss-ember-recovery-ember-recovery
+  name: YSS Ember Recovery Ember Recovery
+  categories:
+  - su-treatment
+  - mh-treatment
+  address: {street: 420 Kellogg Avenue, city: Ames, state: ia, zip: '50010'}
+  place: '1901855'
+  phone: 515-233-3141
+  website: https://www.yss.org
+  services:
+  - Partial hospitalization/day treatment
+  - Residential/24-hour residential
+  - Young adults
+  - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  languages:
+  - en
+  - es
+  eligibility: Serves children/adolescents, young adults.
+  cost: sliding-scale
+  sources:
+  - samhsa/findtreatment
+  verified: {'on': '2026-12-27', method: api}
+  geo: {lat: 42.02532, lng: -93.61364}
 - id: ia/ames/yss-ember-recovery-mccay
   name: YSS Ember Recovery McCay
   categories:

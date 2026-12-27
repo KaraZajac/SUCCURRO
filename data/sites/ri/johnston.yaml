@@ -42,25 +42,30 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 1524 Atwood Avenue
-    city: Johnston
-    state: ri
-    zip: 02919
-  geo:
-    lat: 41.8274
-    lng: -71.50166
+  address: {street: 1524 Atwood Avenue, city: Johnston, state: ri, zip: 02919}
+  geo: {lat: 41.8274, lng: -71.50166}
   phone: 401-654-6900
   website: https://www.oceanstaterecovery.org/
   services:
   - Outpatient
   - Partial hospitalization/day treatment
+  - Outpatient day treatment or partial hospitalization
+  - Intensive outpatient treatment
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
   - Veterans
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients who have experienced trauma
   - Persons with post-traumatic stress disorder (PTSD)
+  - Young adults
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
+  - Seniors or older adults
+  - Active duty military
+  - Clients with co-occurring pain and substance use disorders
   languages:
   - en
   - es
@@ -69,36 +74,50 @@
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '4419180'
+- id: ri/johnston/pentecostal-church-jesus-christ-fountain-of-life
+  name: Pentecostal Church Jesus Christ Fountain of Life Pantry
+  org: ri/rhode-island-community-food-bank
+  categories:
+  - food-pantry
+  address: {street: 1025 Plainfield St, city: Johnston, state: ri, zip: 02919}
+  phone: 401-282-8112
+  sources:
+  - foodbank/ri-rhode-island-community-food-bank
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.80335, lng: -71.46823}
+  place: '4419180'
+- id: ri/johnston/st-robert-food-closet
+  name: St. Robert Food Closet
+  org: ri/rhode-island-community-food-bank
+  categories:
+  - food-pantry
+  address: {street: 1804 Atwood Avenue, city: Johnston, state: ri, zip: 02919}
+  phone: 401-231-4987
+  sources:
+  - foodbank/ri-rhode-island-community-food-bank
+  verified: {'on': '2026-12-27', method: scrape}
+  geo: {lat: 41.83781, lng: -71.50527}
+  place: '4431600'
 - id: ri/johnston/tri-county-comm-action-agency
   name: Tri County Comm Action Agency
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1126 Hartford Avenue
-    city: Johnston
-    state: ri
-    zip: 02919
-  geo:
-    lat: 41.82208
-    lng: -71.48601
+  address: {street: 1126 Hartford Avenue, city: Johnston, state: ri, zip: 02919}
+  geo: {lat: 41.8221, lng: -71.48609}
   phone: 401-519-1940
   website: https://www.tricountyri.org
   services:
   - Outpatient
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
-  eligibility: Serves children/adolescents, young adults, seniors.
+  eligibility: Serves children/adolescents, young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
   place: '4419180'
 - id: ri/johnston/tri-county-community-action-agency-north-north-p
   name: Tri-County Community Action Agency - North (North Providence, Johnston, North Smithfield, Smithfield,

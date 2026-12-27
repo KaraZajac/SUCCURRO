@@ -26,10 +26,7 @@
   name: AIDS Alabama Inc
   categories:
   - su-treatment
-  address:
-    city: Birmingham
-    state: al
-    zip: '35218'
+  address: {city: Birmingham, state: al, zip: '35218'}
   place: '0107000'
   phone: 205-918-8184
   website: https://aidsalabama.org
@@ -48,13 +45,15 @@
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: al/birmingham/alabama-school-of-fine-arts
   name: Alabama School Of Fine Arts
   categories:
@@ -169,15 +168,9 @@
   name: AppleGate Recovery Birmingham
   categories:
   - su-treatment
-  address:
-    street: 120 Oxmoor Boulevard
-    city: Birmingham
-    state: al
-    zip: '35209'
+  address: {street: 120 Oxmoor Boulevard, city: Birmingham, state: al, zip: '35209'}
   place: '0107000'
-  geo:
-    lat: 33.46126
-    lng: -86.83425
+  geo: {lat: 33.46126, lng: -86.83425}
   phone: 205-383-4023
   website: https://www.applegaterecovery.com/locations/alabama/birmingham/
   services:
@@ -195,13 +188,16 @@
   - Members of military families
   - Criminal justice (other than DUI/DWI)/Forensic clients
   - Clients with co-occurring mental and substance use disorders
+  - Clients with co-occurring pain and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced sexual abuse
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: al/birmingham/arms-smith-middle-school
   name: ARMS Smith Middle School
   categories:
@@ -521,15 +517,9 @@
   - su-treatment
   - mh-treatment
   - lgbtq-affirming
-  address:
-    street: 7901 Crestwood Boulevard
-    city: Birmingham
-    state: al
-    zip: '35210'
+  address: {street: 7901 Crestwood Boulevard, city: Birmingham, state: al, zip: '35210'}
   place: '0107000'
-  geo:
-    lat: 33.53005
-    lng: -86.71465
+  geo: {lat: 33.53005, lng: -86.71465}
   phone: 205-957-5300
   website: https://www.va.gov/birmingham-health-care/locations/birmingham-east-va-clinic/
   services:
@@ -537,24 +527,25 @@
   - Residential/24-hour residential
   - Intensive outpatient treatment
   - Regular outpatient treatment
+  - Veterans
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   - Adult women
   - Pregnant/postpartum women
   - Adult men
   - Seniors or older adults
-  - Veterans
   - Clients with co-occurring mental and substance use disorders
   - Clients with co-occurring pain and substance use disorders
   - Clients with HIV or AIDS
   - Clients who have experienced sexual abuse
   - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
   - samhsa/nsumhss-directory
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: al/birmingham/birmingham-va-medical-center
   name: Birmingham VA Medical Center
   categories: *id001
@@ -1089,15 +1080,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1909 Bessemer Road
-    city: Birmingham
-    state: al
-    zip: '35208'
+  address: {street: 1909 Bessemer Road, city: Birmingham, state: al, zip: '35208'}
   place: '0107000'
-  geo:
-    lat: 33.49119
-    lng: -86.88375
+  geo: {lat: 33.49119, lng: -86.88375}
   phone: 205-202-5620
   website: https://crossroadstointervention.com
   services:
@@ -1115,6 +1100,8 @@
   - Persons with traumatic brain injury (TBI)
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Children/adolescents with serious emotional disturbance (SED)
+  - Persons  18 and older with serious mental illness (SMI)
   languages:
   - en
   - es
@@ -1122,24 +1109,15 @@
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: al/birmingham/eastside-cmhc-jefferson-county
   name: Eastside CMHC Jefferson County
   categories:
   - mh-treatment
-  address:
-    street: 129 East Park Circle
-    city: Birmingham
-    state: al
-    zip: '35235'
+  address: {street: 129 East Park Circle, city: Birmingham, state: al, zip: '35235'}
   place: '0107000'
-  geo:
-    lat: 33.58562
-    lng: -86.67019
+  geo: {lat: 33.58562, lng: -86.67019}
   phone: 205-367-0283
-  website: https://
   services:
   - Outpatient
   - Young adults
@@ -1150,9 +1128,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: al/birmingham/elyton-head-start-center
   name: Elyton Head Start Center
   categories:
@@ -1263,28 +1239,25 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 1625 12th Avenue South
-    city: Birmingham
-    state: al
-    zip: '35205'
+  address: {street: 1625 12th Avenue South, city: Birmingham, state: al, zip: '35205'}
   place: '0107000'
-  geo:
-    lat: 33.497
-    lng: -86.80059
+  geo: {lat: 33.497, lng: -86.80059}
   phone: 205-933-2430
   website: https://www.fshbhm.org
   services:
   - Outpatient
   - Residential/24-hour residential
+  - Outpatient methadone/buprenorphine or naltrexone treatment
+  - Regular outpatient treatment
+  - Long-term residential
   - Clients with co-occurring mental and substance use disorders
+  - Adult women
+  - Adult men
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: al/birmingham/freedom-prep
   name: Freedom Prep
   categories:
@@ -2348,15 +2321,9 @@
   categories:
   - su-treatment
   - mh-treatment
-  address:
-    street: 48 Medical Park Drive East
-    city: Birmingham
-    state: al
-    zip: '35235'
+  address: {street: 48 Medical Park Drive East, city: Birmingham, state: al, zip: '35235'}
   place: '0107000'
-  geo:
-    lat: 33.59587
-    lng: -86.66773
+  geo: {lat: 33.59587, lng: -86.66773}
   phone: 205-517-7730
   website: https://www.pathwayhealthcare.com
   services:
@@ -2366,21 +2333,30 @@
   - Outpatient methadone/buprenorphine or naltrexone treatment
   - Regular outpatient treatment
   - Young adults
-  - Adult women
-  - Pregnant/postpartum women
-  - Adult men
   - Seniors or older adults
   - Veterans
   - Active duty military
   - Members of military families
+  - Clients with co-occurring mental and substance use disorders
+  - Clients with HIV or AIDS
+  - Clients who have experienced intimate partner violence, domestic violence
+  - Clients who have experienced trauma
+  - Persons with Alzheimer's or dementia
+  - Persons with eating disorders
+  - Persons experiencing first-episode psychosis
+  - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
+  - Adult women
+  - Pregnant/postpartum women
+  - Adult men
   - Criminal justice (other than DUI/DWI)/Forensic clients
+  - Clients with co-occurring pain and substance use disorders
+  - Clients who have experienced sexual abuse
   eligibility: Serves young adults, adults, seniors.
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: al/birmingham/phillips-academy
   name: Phillips Academy
   categories:
@@ -2483,10 +2459,7 @@
   name: Rehabilitation Day Program Jasper House
   categories:
   - mh-treatment
-  address:
-    city: Birmingham
-    state: al
-    zip: '35218'
+  address: {city: Birmingham, state: al, zip: '35218'}
   place: '0107000'
   phone: 205-324-9822
   website: https://www.aidsalabama.org
@@ -2505,13 +2478,12 @@
   - Persons with Alzheimer's or dementia
   - Persons with eating disorders
   - Persons with post-traumatic stress disorder (PTSD)
+  - Persons  18 and older with serious mental illness (SMI)
   eligibility: Serves young adults, adults, seniors.
   cost: sliding-scale
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-27', method: api}
 - id: al/birmingham/robinson-elementary-school
   name: Robinson Elementary School
   categories:
