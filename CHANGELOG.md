@@ -61,7 +61,7 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   separately, and nothing noticed. Another 1,080 pantries, whose sites give no weekly
   hours, now have their opening times in words.
 - The **refugee-agency half of 41 organizations**, lost when their directory moved.
-- **28 more LGBTQ+ centers**, and new phone numbers for 8, from CenterLink's directory.
+- **28 more LGBTQ+ centers**, and new phone numbers for 7, from CenterLink's directory.
 - Hotlines for **16 domestic violence programs** in New York and Virginia that were
   listed without a number.
 - Sources that had stopped refreshing: SMART Recovery and LifeRing, the county
