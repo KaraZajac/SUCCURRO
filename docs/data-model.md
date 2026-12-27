@@ -136,6 +136,11 @@ everywhere. Never delete a token; deprecate with `superseded_by`.
   facility id, VA facility id, BMLT meeting id) in an `external_ids:` map, e.g.
   `external_ids: {samhsa: "CA123456", bmlt: "1234"}`. Dedup across sources joins on
   these first, then on normalized (name, address) match.
+- **Orgs merge by name and state** when different sources list them. The records they
+  were made from are in `data/merged.yaml`: pulling one source again replaces its own
+  part, and a source that fails to download loses nothing. Domestic violence programs
+  are never merged (another record's street address and office phone do not belong next
+  to a hotline), nor are the offices of one agency that a source lists one by one.
 - **Layered precedence** (JUDGMENT pattern): a record built from a primary source
   (the org's own feed/site or an official government dataset) supersedes one built
   from an aggregator. Provisional records carry `provisional: true` until verified.

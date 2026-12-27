@@ -50,8 +50,12 @@ This dataset describes services for people in crisis. Accordingly:
   and, for safety-critical categories (crisis lines, shelters), suppressed from the
   site rather than shown stale.
 - **DV shelter addresses:** confidential shelter locations are *never* published even
-  if discoverable; only hotline/intake contact is recorded. The validator enforces
-  `address`-omission for records tagged `dv-confidential`.
+  if discoverable; only hotline/intake contact is recorded. Food banks, clinics and
+  legal-aid directories list some of these programs too, so the rule holds for every
+  source: a record tagged `domestic-violence`, or whose name says it is a shelter from
+  violence, keeps its city and loses its street, zip and map point on every write
+  (`withhold_location` in `pipeline/suppress.py`). The validation gate fails if one
+  shows where it is.
 - **12-step anonymity:** meeting records carry venue and schedule facts only — never
   names of members or contacts beyond published intergroup phone numbers.
 - **Takedown:** any listed org may request correction or removal; honored without

@@ -13,7 +13,8 @@ Kept: corps community centers, service units/centers/extensions, shelters,
 transitional housing, ARC/Harbor Light rehab centers, food pantries, DV centers,
 Kroc centers, youth/senior/health/child-care sites — GDOS property types and
 service tags mapped onto our taxonomy, upstream tag labels preserved in
-services:. Skipped: thrift stores, donation drop boxes, warehouses, admin
+services:. Where a shelter for people fleeing violence stands is withheld
+(pipeline/suppress.py). Skipped: thrift stores, donation drop boxes, warehouses, admin
 offices, metro-area groupings, camps, correctional-service offices, and
 worship/retail-only records (not help services).
 
@@ -64,6 +65,11 @@ TYPE_CATEGORIES = {
     "Youth Program Center": ["family-youth"],
     "Health Service": ["health"],
 }
+
+# places people stay at. Tagged domestic-violence, one of these loses its address;
+# a community center with that tag is no secret, and people need its address for
+# the pantry, so it goes without the tag instead (services: still says it)
+RESIDENTIAL = {"Domestic Violence Center", "Shelter", "Transitional Housing Shelter"}
 
 # GDOS service tag -> taxonomy tokens; unmapped tags are kept verbatim in services:
 SERVICE_CATEGORIES = {
@@ -161,6 +167,9 @@ def main(argv):
             for cat in SERVICE_CATEGORIES.get(t, []):
                 if cat not in categories:
                     categories.append(cat)
+        if "domestic-violence" in categories and len(categories) > 1 \
+                and ptype not in RESIDENTIAL:
+            categories.remove("domestic-violence")
         if not categories:
             if not ptype or (svc_titles and all(t in NONSOCIAL for t in svc_titles)):
                 # untyped records are overwhelmingly thrift stores; typed corps

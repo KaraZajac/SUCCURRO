@@ -12,11 +12,12 @@ duplicates are removed by layered precedence — currently one rule:
 
 Usage: python3 -m pipeline.reconcile
 """
+import copy
 import re
 import sys
-from pathlib import Path
 
-from .emit import _reflow
+from .emit import MERGED, _reflow, merged_orgs
+from .suppress import withhold_location
 from .util import DATA, Flow, dump_yaml, load_yaml
 
 _norm = re.compile(r"[^a-z0-9]+")
@@ -41,36 +42,54 @@ def source_family(rec):
 MERGE_FILL = ("address", "geo", "phone", "email", "website", "description",
               "service_area", "parent_org")
 
+LEGAL = {"legal-aid", "immigration-legal"}
+
 
 def merge_org_duplicates():
     """Same-name, same-state orgs arriving via different source networks are
     the same organization wearing multiple hats (a food bank that is also a
-    diaper-bank member; a legal-aid org that is also a DV program). Merge:
-    the fuller record wins as base, categories/sources/external_ids union,
-    missing scalars fill from the others, duplicates are deleted.
-    Deterministic, so module re-runs followed by reconcile converge.
+    diaper-bank member; a refugee agency that is also a Catholic Charities).
+    Merge: the fuller record wins as base, categories/sources/external_ids union,
+    missing scalars fill from the others. The records themselves move to
+    data/merged.yaml, where emit finds them when one of the sources is pulled
+    again, so module re-runs followed by reconcile converge. The org keeps the id
+    it is published under, or takes the lowest of theirs.
 
-    A domestic violence program with a phone of its own is left alone: the base
-    keeps its phone, so merging would put an office line where a hotline was."""
+    A name that one source lists more than once is an agency with several offices,
+    each in a town of its own; those stay apart.
+
+    Domestic violence programs are left out. Merged, they took on the other
+    record's street address and office phone and lost their own hotline."""
+    parts = {entry["id"]: entry["parts"] for entry in merged_orgs()}
     groups = {}
-    base_dir = DATA / "orgs"
-    for path in sorted(base_dir.rglob("*.yaml")):
+    for path in sorted((DATA / "orgs").rglob("*.yaml")):
         rec = load_yaml(path)
         key = (norm(rec.get("name", "")), rec["id"].split("/")[0])
-        groups.setdefault(key, []).append((path, rec))
+        groups.setdefault(key, []).append(rec)
 
-    merged = 0
-    for key, entries in groups.items():
-        families = {r["sources"][0].split("/")[0] for _, r in entries}
-        if len(entries) < 2 or len(families) < 2:
+    def path_of(rid):
+        return DATA / "orgs" / f"{rid}.yaml"
+
+    merged = hidden = 0
+    for group in groups.values():
+        entries = [r for r in group if "domestic-violence" not in r["categories"]]
+        if len(entries) < len(group):
+            # a legal-aid directory lists such a program under its street address
+            for rec in entries:
+                if LEGAL.issuperset(rec["categories"]) and withhold_location(
+                        rec, program=True):
+                    dump_yaml(_reflow(rec), path_of(rec["id"]))
+                    hidden += 1
+        sources = [src for r in entries for src in r["sources"]]
+        if (len({r["sources"][0].split("/")[0] for r in entries}) < 2
+                or len(set(sources)) < len(sources)):
             continue
-        entries.sort(key=lambda pr: (-len(pr[1]), pr[1]["id"]))
-        base_path, base = entries[0]
-        for path, other in entries[1:]:
-            if (base.get("phone") and other.get("phone")
-                    and base["phone"] != other["phone"]
-                    and "domestic-violence" in base["categories"] + other["categories"]):
-                continue
+        entries.sort(key=lambda r: (-len(r), r["id"]))
+        rid = next((r["id"] for r in entries if r["id"] in parts),
+                   min(r["id"] for r in entries))
+        made_from = [part for r in entries for part in parts.pop(r["id"], None) or [r]]
+        base = copy.deepcopy(entries[0])
+        for other in entries[1:]:
             for cat in other.get("categories", []):
                 if cat not in base["categories"]:
                     base["categories"].append(cat)
@@ -87,10 +106,15 @@ def merge_org_duplicates():
             if (other.get("verified", {}).get("on", "") >
                     base.get("verified", {}).get("on", "")):
                 base["verified"] = other["verified"]
-            path.unlink()
-            merged += 1
-        dump_yaml(_reflow(base), base_path)
-    print(f"reconcile: merged {merged} cross-source duplicate orgs")
+        for rec in entries:
+            path_of(rec["id"]).unlink()
+        base["id"], parts[rid] = rid, made_from
+        dump_yaml(_reflow(base), path_of(rid))
+        merged += len(entries) - 1
+    dump_yaml([{"id": rid, "parts": [_reflow(part) for part in parts[rid]]}
+               for rid in sorted(parts) if parts[rid]], MERGED)
+    print(f"reconcile: merged {merged} cross-source duplicate orgs, withheld the "
+          f"address of {hidden} legal-aid listings of domestic violence programs")
 
 
 def main(argv):

@@ -22,13 +22,14 @@ import json
 import re
 import sys
 import time
-from urllib.parse import urlsplit
 
-from .emit import replace_records, today, write_source
-from .util import BROWSER_UA, DATA, Flow, SOURCES, fetch, load_yaml, slugify
+from .emit import keep_ids, replace_records, today, write_source
+from .util import BROWSER_UA, Flow, SOURCES, fetch
 
 PHONE_RE = re.compile(r"\(?\b(\d{3})\)?[-. ]\s*(\d{3})[-. ](\d{4})\b")
-LETTERS_RE = re.compile(r"\b(\d{3})\)?[-. ]\s*(\d{3})[-. ]([A-Z]{4})\b")
+# also (555)555-0100, 555 - 555 - 0100, 555-555-SAFE (7233) and (555)-STEPS-94
+LOOSE_RE = re.compile(r"\(?\b(\d{3})\)?[-. –]*((?:[\dA-Z][-. –]*){7})(?![\dA-Z])"
+                      r"(?:\s*[(/]\d{4}\b\)?)?")
 KEYPAD = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "22233344455566677778889999")
 
 # the only keys a DV record may carry (address/geo deliberately absent)
@@ -42,14 +43,17 @@ def strip_tags(fragment: str) -> str:
 
 def phone_fmt(text: str) -> str | None:
     """First US phone in `text` as AAA-BBB-CCCC (tel: hrefs or display). One that
-    ends in letters, like 307-733-SAFE, counts when there is no plain number."""
+    LOOSE_RE has to read, like 307-733-SAFE, counts when there is no plain number."""
     digits = re.sub(r"\D", "", text or "")
     if len(digits) == 11 and digits.startswith("1"):
         digits = digits[1:]
     if len(digits) == 10:
         return f"{digits[:3]}-{digits[3:6]}-{digits[6:]}"
-    m = PHONE_RE.search(text or "") or LETTERS_RE.search(text or "")
-    return "-".join(m.groups()).translate(KEYPAD) if m else None
+    m = PHONE_RE.search(text or "") or LOOSE_RE.search(text or "")
+    if not m:
+        return None
+    digits = re.sub(r"\W", "", "".join(m.groups())).translate(KEYPAD)
+    return f"{digits[:3]}-{digits[3:6]}-{digits[6:]}"
 
 
 def record(state: str, name: str, source_id: str, *, desc: str = "",
@@ -85,7 +89,8 @@ def county_desc(counties: list[str], st: str, unit: str = "County") -> tuple:
 
 # --- NY: NYSCADV -----------------------------------------------------------
 # <h3>COUNTY</h3> then <ul><li> entries; tel: hrefs are corrupted upstream so
-# phones are parsed from display text. Multi-county programs are merged.
+# phones are parsed from display text. Multi-county programs are merged. An <ol>
+# after the list holds more numbers of the program above it.
 
 def parse_nyscadv(page: str, source_id: str) -> list[dict]:
     start = page.find('id="county-listing"')
@@ -94,9 +99,11 @@ def parse_nyscadv(page: str, source_id: str) -> list[dict]:
     sec = page[start:]
     by_name: dict[str, dict] = {}
     heading_re = re.compile(
-        r"<h3[^>]*>(.*?)</h3>(?:(?!</?h3|<ul).)*?<ul>(.*?)</ul>", re.S)
+        r"<h3[^>]*>(.*?)</h3>(?:(?!</?h3|<ul).)*?<ul>(.*?)</ul>(?:<ol>(.*?)</ol>)?",
+        re.S)
     for hm in heading_re.finditer(sec):
-        county = strip_tags(hm.group(1)).strip().title()
+        # "SENECA (COUNTY)", since the Seneca Nation has programs too
+        county = strip_tags(hm.group(1)).title().replace("(County)", "").strip()
         if not county:
             continue
         is_county = county.lower() != "new york city area"
@@ -106,22 +113,24 @@ def parse_nyscadv(page: str, source_id: str) -> list[dict]:
             if am:
                 name, website = strip_tags(am.group(2)), am.group(1)
             else:
-                name, website = PHONE_RE.split(text)[0].strip(" -–"), ""
+                name, website = LOOSE_RE.split(text)[0].strip(" -–"), ""
             name = name.strip(" -–")
             if not name:
                 print(f"ny: unnamed entry under {county} — skipped")
                 continue
-            phones = list(PHONE_RE.finditer(text))
-            phone = (f"{phones[0].group(1)}-{phones[0].group(2)}-"
-                     f"{phones[0].group(3)}") if phones else None
+            phones = list(LOOSE_RE.finditer(text))
+            if not am and not phones:
+                print(f"ny: a note, not a program, under {county} — skipped")
+                continue
+            phone = phone_fmt(phones[0].group()) if phones else None
             if phones:
                 tail = text[phones[-1].end():]
             elif text.startswith(name):
                 tail = text[len(name):]
             else:
                 tail = ""
-            desc = re.sub(r"^(?:[^A-Za-z]+|HOPE\b|or\b|text\b)*", "", tail,
-                          flags=re.I).strip()
+            desc = re.sub(r"^(?:[^A-Za-z(]+|\((?![A-Za-z])|HOPE\b|or\b|text\b)*", "",
+                          tail, flags=re.I).strip()
             label = county if is_county else "New York City area"
             key = name.lower()
             if key in by_name:
@@ -130,6 +139,12 @@ def parse_nyscadv(page: str, source_id: str) -> list[dict]:
             rec = record("ny", name, source_id, phone=phone, website=website)
             rec["_counties"], rec["_svc"] = [label], desc
             by_name[key] = rec
+        more = [re.sub(r"(?<=\d)–(?=\d)", "-", strip_tags(li))
+                for li in re.findall(r"<li>(.*?)</li>", hm.group(3) or "", re.S)]
+        if more:
+            by_name[key]["_svc"] += " " + ". ".join(more) + "."
+            if "phone" not in by_name[key]:
+                by_name[key]["phone"] = phone_fmt(more[0])
 
     records = []
     for rec in by_name.values():
@@ -579,7 +594,7 @@ def parse_va(page: str, source_id: str) -> list[dict]:
             continue
         seen.add(name.lower())
         serves_m = re.search(r"Serves:\s*([^<]+)", body)
-        hot_m = re.search(r"Hotline[^:]*:\s*([^<]+)", body)
+        hot_m = re.search(r"Hotline[^:]*:\s*(?:<a[^>]*>)?([^<]+)", body)
         web_m = re.search(r'Website:\s*<a href="(https?://[^"]+)"', body)
         phone = phone_fmt(hot_m.group(1)) if hot_m else phone_fmt(strip_tags(body))
         serves = serves_m.group(1).strip().rstrip(",. ") if serves_m else ""
@@ -600,16 +615,18 @@ def parse_va(page: str, source_id: str) -> list[dict]:
 
 
 # --- VT: Vermont Network get-help accordion -------------------------------
-# One accordion pane per county; programs serving several counties merge.
+# One accordion pane per county; programs serving several counties merge. The rest
+# of the page has a section on one program for the whole state (SafeSpace) and
+# headings that are not programs, which have no phone.
 
 def parse_vt(page: str, source_id: str) -> list[dict]:
     by_name: dict[str, dict] = {}
     panes = re.split(r'<div class="wp-block-kadence-pane', page)[1:]
+    if panes:
+        panes[-1:] = panes[-1].split("<h2", 1)
     for pane in panes:
-        title_m = re.search(r'kt-blocks-accordion-title">([^<]+)</span>', pane)
-        if not title_m or not title_m.group(1).strip().endswith("County"):
-            continue
-        county = title_m.group(1).strip()[:-len("County")].strip()
+        title_m = re.search(r'kt-blocks-accordion-title">([^<]+) County</span>', pane)
+        county = title_m.group(1).strip() if title_m else None
         heads = list(re.finditer(
             r"<h3[^>]*>\s*(?:<a href=\"(https?://[^\"]+)\"[^>]*>)?(.*?)</h3>",
             pane, re.S))
@@ -620,6 +637,8 @@ def parse_vt(page: str, source_id: str) -> list[dict]:
             seg = pane[hm.end(): heads[i + 1].start() if i + 1 < len(heads)
                        else len(pane)]
             tel_m = re.search(r'href="tel:([^"]+)"', seg)
+            if not county and not tel_m:
+                continue
             key = name.lower()
             if key in by_name:
                 if county not in by_name[key]["_counties"]:
@@ -633,7 +652,9 @@ def parse_vt(page: str, source_id: str) -> list[dict]:
 
     records = []
     for rec in by_name.values():
-        area, sa = county_desc(rec.pop("_counties"), "vt")
+        counties = rec.pop("_counties")
+        area, sa = (county_desc(counties, "vt") if all(counties) else
+                    ("Serves Vermont statewide.", Flow(kind="state", state="vt")))
         rec["description"] = area
         if sa:
             rec["service_area"] = sa
@@ -843,54 +864,6 @@ COALITIONS = {
 
 # coalitions whose directory takes several requests, or a browser UA
 FETCHERS = {"nc": fetch_nc, "oh": fetch_oh, "pr": fetch_pr, "wy": fetch_wy}
-
-
-def likeness(a: dict, b: dict) -> float:
-    """How alike two listings are: up to 2 for the words of the name, 1 more if it
-    is letter for letter the same, 1 each for the phone, the website and a county
-    in common."""
-    def name(rec):
-        return rec.get("_name") or rec["name"]
-
-    def words(rec):
-        return set(slugify(name(rec), 200).split("-"))
-
-    def host(rec):
-        host = urlsplit(rec.get("website") or "").netloc.removeprefix("www.")
-        return "" if host == "facebook.com" else host
-
-    def counties(rec):
-        return set(re.findall(r"(?:Serves |, )([^,]+?) County", rec.get("description", "")))
-
-    return (2 * len(words(a) & words(b)) / len(words(a) | words(b))
-            + (name(a) == name(b))
-            + bool(a.get("phone") and a["phone"] == b.get("phone"))
-            + bool(host(a) and host(a) == host(b))
-            + bool(counties(a) & counties(b)))
-
-
-def keep_ids(st: str, source_id: str, records: list[dict]):
-    """Ids never change, but they start out as names, and a coalition that redoes
-    its site renames half its programs. A program that matches a listing on file by
-    name, or by two other details, keeps that listing's id; best matches first.
-    Listings that reconcile merged with another source are left to it."""
-    on_file = [load_yaml(p) for p in sorted((DATA / "orgs" / st).glob("*.yaml"))]
-    pairs = sorted((-likeness(rec, old), old["id"], i) for old in on_file
-                   if old["sources"] == [source_id]
-                   for i, rec in enumerate(records))
-    taken = {old["id"] for old in on_file if source_id not in old["sources"]}
-    for score, rid, i in pairs:
-        if -score >= 2 and rid not in taken and "id" not in records[i]:
-            records[i]["id"] = rid
-            taken.add(rid)
-    for rec in sorted(records, key=lambda r: r["_name"]):
-        if "id" not in rec:
-            rid = base = f"{st}/{slugify(rec['_name'])}"
-            n = 2
-            while rid in taken:
-                rid, n = f"{base}-{n}", n + 1
-            taken.add(rid)
-            rec["id"] = rid
 
 
 def refresh(st, force):

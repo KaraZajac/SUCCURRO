@@ -46,8 +46,8 @@ const SENTENCES = [
   /Itinerant service point of the parish office\./, /Listed as temporarily closed in the directory\./,
 
   // domestic violence programs
-  /Serves (?:New York|New Jersey|Washington) statewide\./,
-  /Serves (?:New York City area, NY|New York City \(all 5 NYC boroughs\), NY|Statewide \/ Regional County, OH|-- State-Wide County, NC)\./,
+  /Serves (?:New York|New Jersey|Washington|Ohio|Vermont) statewide\./,
+  /Serves (?:New York City area, NY|New York City \(all 5 NYC boroughs\), NY|Central Ohio area, OH|-- State-Wide County, NC)\./,
   new RegExp(`Serves ${NAMES}\\.`),
   /Provides (?:residential|non-residential|both residential and non-residential|residential, transitional and non-residential) domestic violence services(?:\.|$)/,
   /OCFS Licensed and Approved\./, /Operates a shelter\./, /(?:Main Office|Website)$/,
@@ -56,7 +56,8 @@ const SENTENCES = [
   /Counties served: (?:Statewide|(.+?))\.$/,
   /(?:Domestic violence shelter|Dual domestic violence and sexual assault) program(?: based in (.+?, [A-Z]{2}))?\.$/,
   /(?:WVCADV partner domestic violence|ZeroV member domestic violence shelter) program\./,
-  /Member organization of Coordinadora Paz para las Mujeres \(Puerto Rico\)\./, /Listed as: ([A-Z, ]+)\./,
+  /Domestic violence and sexual assault shelter\./, /(?:Service center|Municipal program for women|Homeless shelter or services)(?: in (.+?))?\./,
+  /(?:Member|In the directory) of Coordinadora Paz para las Mujeres \(Puerto Rico\)\./, /Extension: ([\d, ]+)\./, /Office: ([\d-]+)(?: x\. (\d+))?\./,
   /State administrator of federal Family Violence Prevention and Services Act \(FVPSA\) funds for [A-Z][A-Za-z ]+: [^.]+\.$/,
   /Native American tribe or tribal organization receiving an FY \d{4} FVPSA grant for domestic violence shelter and supportive services\./,
   /Runaway and Homeless Youth grantee of the HHS Family and Youth Services Bureau\./,

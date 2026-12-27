@@ -213,7 +213,9 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 Policy reminder (DATA-RIGHTS): confidential shelter locations are never published —
 org/hotline/intake contacts only. `pipeline/dvcoalitions.py` enforces a hotline-safe
 field allowlist (name, county/city context, hotline phone, website — never street
-addresses, even where published).
+addresses, even where published). Food banks, clinics and the Salvation Army list some
+shelters too; `withhold_location` in `pipeline/suppress.py` takes the street, zip and
+map point out of those on every write.
 
 29. **NNEDV state coalition list** — **in-use** (`pipeline/nnedv.py`, 55 orgs).
     Single-page, org-level, policy-safe. (The Oklahoma entry points at the state
@@ -231,12 +233,12 @@ addresses, even where published).
 *Added 2026-07:*
 
 87. **State DV-coalition program directories** — **in-use**
-    (`pipeline/dvcoalitions.py`, 810 orgs across 17 coalitions, one source
-    record + parser each): NY (nyscadv, 111), NC (nccadv, 93), OH (odvn, 80), WA
+    (`pipeline/dvcoalitions.py`, 808 orgs across 17 coalitions, one source
+    record + parser each): NY (nyscadv, 110), NC (nccadv, 93), OH (odvn, 80), WA
     (wscadv, 80), VA (vsdvalliance, 76), PA (pcadv, 59), TN (tncoalition, 54),
     AR (domesticpeace, 42), NJ (njcedv, 39), PR (paz para las mujeres, 37), WY
-    (32), MD (mnadv, 30), DE (dcadv, 16), VT (16), KY (zerov, 15), LA (lcadv,
-    15), WV (15). The 2026-07 sweep covered all 56 NNEDV-listed coalitions;
+    (32), MD (mnadv, 30), DE (dcadv, 16), KY (zerov, 15), LA (lcadv, 15),
+    VT (15), WV (15). The 2026-07 sweep covered all 56 NNEDV-listed coalitions;
     the rest are JS/map-driven, login-gated SaaS (Coalition Manager), or publish
     no local-program list — revisit opportunistically (CA's CPEDV: JS map, no
     XHR found).
@@ -477,6 +479,9 @@ addresses, even where published).
     corps centers, service units, shelters, transitional housing, ARC/Harbor
     Light rehab, food pantries, DV centers, Kroc/youth/senior/health/child-care
     sites. Skipped: thrift stores, drop boxes, admin, camps, worship/retail-only.
+    A community center that also helps with domestic violence keeps its address and
+    goes without the `domestic-violence` tag; a residence with that tag is the other
+    way round.
     Rights: no site-wide ToS exists (verified 2026-07 — the only "legal" page is
     an Indiana-Division copyright notice covering page materials, not facts);
     robots.txt allows all; same API their own front end calls. Facts-only,

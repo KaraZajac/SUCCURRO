@@ -1,8 +1,9 @@
 """Validation gate. Hard errors exit 1; soft findings are reported but non-fatal.
 
 Hard: id/path mismatch, missing required fields, unknown taxonomy tokens, dangling
-foreign keys, malformed dates/geo, confidential-DV records carrying an address,
-hand corrections that data/ does not carry.
+foreign keys, malformed dates/geo, domestic violence programs whose location shows,
+hand corrections that data/ does not carry, a data/merged.yaml that does not fit
+data/orgs.
 Soft: stale verification stamps, sites/meetings missing geo or place.
 
 If the `jsonschema` package is installed, full JSON Schema conformance
@@ -17,7 +18,8 @@ import re
 import sys
 
 from .corrections import entries as corrections, withheld
-from .suppress import CONTACT_FIELDS, denylist
+from .emit import MERGED, merged_orgs
+from .suppress import CONTACT_FIELDS, denylist, withhold_location
 from .util import DATA, ROOT, load_yaml
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -117,6 +119,16 @@ def main(argv):
 
     org_ids = {rec.get("id") for _, _, rec in records_by_kind["orgs"]}
     site_ids = {rec.get("id") for _, _, rec in records_by_kind["sites"]}
+    counted = sum(len(v) for v in records_by_kind.values())
+
+    # The records behind the merged orgs go back to data/orgs when one of their
+    # sources is pulled again, so they pass the same checks.
+    for entry in merged_orgs():
+        ids = {part["id"] for part in entry["parts"]}
+        if len(ids) < 2 or org_ids & ids - {entry["id"]} or entry["id"] not in org_ids:
+            err(f"merged.yaml: {entry['id']} does not fit data/orgs — "
+                f"run python3 -m pipeline.reconcile")
+        records_by_kind["orgs"] += [(MERGED.name, MERGED, part) for part in entry["parts"]]
 
     for kind in entity_kinds:
         for rel, path, rec in records_by_kind[kind]:
@@ -135,6 +147,10 @@ def main(argv):
                     err(f"{rel}: dangling site ref {rec['site']!r}")
                 if rec.get("dv_confidential") and rec.get("address"):
                     err(f"{rel}: dv_confidential record must not carry an address")
+                if withhold_location(dict(rec)):
+                    err(f"{rel}: {rec.get('id')} is a domestic violence program and shows "
+                        f"where it is — emit withholds the street, zip and geo on every "
+                        f"write (pipeline/suppress.py)")
                 for field in CONTACT_FIELDS:
                     if field in rec and deny.blocks(rec[field], field):
                         err(f"{rel}: {rec.get('id')} carries a suppressed {field} "
@@ -172,7 +188,6 @@ def main(argv):
     except ImportError:
         print("conformance: jsonschema not installed — native checks only")
 
-    counted = sum(len(v) for v in records_by_kind.values())
     print(f"checked {counted} entity records, {len(source_ids)} sources, "
           f"{len(places)} places, {len(tokens)} taxonomy tokens, "
           f"{len(deny.by_hash)} suppressed contact values, "

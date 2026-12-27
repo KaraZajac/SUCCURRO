@@ -1,4 +1,4 @@
-"""Contact-value suppression: values that must never be published.
+"""Suppression: contact values and locations that must never be published.
 
 A source may carry a private individual's number in a field meant for an
 organization's public contact line. Honoring a removal request means more than
@@ -9,6 +9,9 @@ pipeline/curated/suppressed.yaml is therefore consulted in three places:
 - emit.replace_records  — every module write, so a re-pull cannot reintroduce it
 - this module's sweep   — one-shot scrub of what is already in data/
 - validate              — hard error, so CI refuses to let one through
+
+emit, reconcile and validate also use withhold_location(), which keeps the address
+and map point of a domestic violence program out of data/, whatever source it is in.
 
 Entries hold the SHA-256 of the normalized value, never the value itself. This
 obscures rather than encrypts (see the header of suppressed.yaml), and is enough
@@ -25,12 +28,21 @@ import sys
 
 import yaml
 
-from .util import DATA, ROOT, load_yaml
+from .util import DATA, ROOT, Flow, load_yaml
 
 LIST = ROOT / "pipeline" / "curated" / "suppressed.yaml"
 
 # fields an entry may name; every one holds a single contact string
 CONTACT_FIELDS = ("phone", "fax", "email", "contact_phone")
+
+# Food banks and clinics list some shelters under other categories, so a name that
+# says what the place is counts as much as the tag does ...
+VIOLENCE_RE = re.compile(
+    r"domestic[\s-]*(?:violence|abuse)|family (?:violence|crisis)|\bbattered\b"
+    r"|spouse abuse|\bsafe[\s-]?house\b", re.I)
+# ... and these are shelters whose names do not say it: (state, name)
+SHELTERS = {("id", "voices against violence"), ("ky", "doves of gateway"),
+            ("ny", "safe horizon"), ("wi", "safe haven")}
 
 
 def normalize(value: str, field: str) -> str:
@@ -55,6 +67,27 @@ def _load_entries() -> list[dict]:
     if not LIST.exists():
         return []
     return load_yaml(LIST) or []
+
+
+def withhold_location(rec: dict, program: bool = False) -> bool:
+    """If `rec` is a domestic violence program, or the caller knows it to be one,
+    reduce its address to the city and drop the map point, in place. Where a
+    shelter stands is never published, even if a source prints it (DATA-RIGHTS.md).
+    True if there was anything to take out."""
+    name = rec.get("_name") or rec["name"]
+    state = rec.get("_state") or rec["id"].split("/")[0]
+    if not (program or "domestic-violence" in rec.get("categories", [])
+            or rec.get("dv_confidential") or VIOLENCE_RE.search(name)
+            or (state, name.lower()) in SHELTERS):
+        return False
+    address = rec.get("address") or {}
+    if "geo" not in rec and not {"street", "zip"} & address.keys():
+        return False
+    rec.pop("geo", None)
+    if address:
+        rec["address"] = Flow({k: address[k] for k in ("city", "state")
+                               if k in address})
+    return True
 
 
 class Denylist:
@@ -121,8 +154,9 @@ def _strip_lines(text: str, field: str, dl: "Denylist") -> tuple[str, int]:
 
 
 def _records(loaded) -> list[dict]:
+    """The records in a data file; for data/merged.yaml, the parts it keeps."""
     body = loaded if isinstance(loaded, list) else [loaded]
-    return [r for r in body if isinstance(r, dict)]
+    return [part for r in body if isinstance(r, dict) for part in r.get("parts", [r])]
 
 
 def sweep(write: bool = True) -> list[tuple[str, str, str]]:
@@ -131,11 +165,11 @@ def sweep(write: bool = True) -> list[tuple[str, str, str]]:
     hits: list[tuple[str, str, str]] = []
     if not dl:
         return hits
-    for kind in ("orgs", "sites", "meetings"):
+    for kind in ("orgs", "sites", "meetings", "merged.yaml"):
         base = DATA / kind
         if not base.exists():
             continue
-        for path in sorted(base.rglob("*.yaml")):
+        for path in sorted(base.rglob("*.yaml")) if base.is_dir() else [base]:
             before = load_yaml(path)
             found = [(r.get("id", "?"), f)
                      for r in _records(before) for f in CONTACT_FIELDS
