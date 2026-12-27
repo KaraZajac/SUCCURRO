@@ -60,9 +60,9 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
 - **1,183 Narcotics Anonymous meetings** in Greater Philadelphia, Wisconsin and
   Indiana. This was most of the drop noted under v1.1: those regions' servers
   refuse automated clients, and the August refresh deleted their meetings.
-- **476 AA and NA meetings with an address, 265 of them in New York City.** Their groups
+- **491 AA and NA meetings with an address, 265 of them in New York City.** Their groups
   meet in a room and online at the same hour, or share a name and an hour with another
-  group in the same city, and the second of the two was dropped as a double. 111 online
+  group in the same city, and the second of the two was dropped as a double. 139 online
   meetings are back for the same reason.
 - **The other days of 71 ACA groups** that meet more than once a week. Each was listed
   for one day, and not always the same one.

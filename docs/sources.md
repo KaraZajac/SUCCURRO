@@ -39,7 +39,7 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
    clients were missing. Non-US servers fetched but state-filtered; a failing
    server keeps its records. Open JSON, no key, no stated restrictions.
 4. **AA — TSML feeds (12 Step Meeting List)** — **in-use** (`pipeline/tsml.py` +
-   `pipeline/curated/feeds.yaml`, 45 feeds, 41,738 meetings; 40,685 AA-only, the
+   `pipeline/curated/feeds.yaml`, 45 feeds, 41,781 meetings; 40,728 AA-only, the
    rest are Recovery Dharma/Refuge Recovery, #7–8). One source record per feed
    (`aa/<feed-id>`); a meeting that two feeds list is kept once. Normalization
    target: Meeting Guide spec (MIT), github.com/code4recovery/spec. Seventeen
