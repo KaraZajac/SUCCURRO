@@ -477,26 +477,27 @@ SOURCES_FNS = [
 def main(argv):
     force = "--force" in argv
     places = Places()
-    total, ok = 0, []
+    failed = []
     for label, fn in SOURCES_FNS:
         try:
             source_id, records, floor = fn(places, force)
         except (SystemExit, Exception) as e:  # noqa: BLE001 — skip-and-report
             print(f"smallchapters: {label} BROKEN — skipped ({e})")
+            failed.append(label)
             continue
         n_chapters = len(records) - 1  # minus the umbrella record
         if n_chapters < floor:
             print(f"smallchapters: {label} only {n_chapters} chapters "
                   f"(floor {floor}) — skipped, existing records kept")
+            failed.append(label)
             continue
-        ok.append((label, source_id, records))
-        total += len(records)
         print(f"{label}: {n_chapters} chapters + umbrella")
-    if total < 180:
-        raise SystemExit(f"smallchapters: only {total} records across "
-                         f"{len(ok)}/{len(SOURCES_FNS)} sources — floor 180")
-    for label, source_id, records in ok:
         replace_records("orgs", source_id, records)
+    # The floors are per source. One for the total held back the four that worked
+    # whenever a fifth did not, from 2026-08 to 2026-12.
+    if failed:
+        raise SystemExit(f"smallchapters: {len(failed)} of {len(SOURCES_FNS)} "
+                         f"sources not refreshed: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

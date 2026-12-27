@@ -18,6 +18,8 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import yaml
+
 from .corrections import withheld
 from .suppress import denylist, withhold_location
 from .util import DATA, Flow, dump_yaml, load_yaml, slugify
@@ -215,12 +217,39 @@ def keep_ids(state: str, source_id: str, records: list[dict]) -> list[tuple[dict
     return matches
 
 
+def keep_upstream_ids(kind: str, source_id: str, key: str, records: list[dict]):
+    """keep_ids for sites or meetings that carry an id of the source's own, in
+    external_ids[key]: one that is on file keeps its id when its name changes, as
+    long as it stays in the same town."""
+    on_file = {}
+    for path in (DATA / kind).rglob("*.yaml"):
+        text = path.read_text()
+        if source_id in text:
+            for old in yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
+                if source_id in old["sources"] and key in old.get("external_ids", {}):
+                    on_file[old["external_ids"][key]] = old["id"]
+    taken = set()
+    for rec in records:
+        old = on_file.get(rec["external_ids"][key], "")
+        if old.startswith(f"{rec['_state']}/{rec['_place_slug']}/"):
+            rec["id"] = old
+            taken.add(old)
+    for rec in sorted(records, key=lambda r: r["_name"]):
+        if "id" not in rec:
+            rid = base = f"{rec['_state']}/{rec['_place_slug']}/{slugify(rec['_name']) or 'unnamed'}"
+            n = 2
+            while rid in taken:
+                rid, n = f"{base}-{n}", n + 1
+            taken.add(rid)
+            rec["id"] = rid
+
+
 def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     """Replace all records of `kind` owned by `source_id` with `records`.
 
     Incoming records carry `_state`, `_place_slug`, `_name` (and everything else
     final). Ids are assigned here, uniquified against records kept from other
-    sources. Records already carrying `id` keep it.
+    sources. Records already carrying `id` keep it, unless another source has it.
 
     A module that owns a whole family ("foodbank/") passes `keep`, a test for the
     records of a source it could not pull this run. A failed download is not
@@ -283,7 +312,7 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
         name = rec.pop("_name")
         stem = slugify(name) or "unnamed"
         prefix = f"{state}/{place_slug}" if kind != "orgs" else state
-        rid = rec.get("id") or f"{prefix}/{stem}"
+        rid = rec.pop("id", None) or f"{prefix}/{stem}"
         n = 2
         while rid in taken:
             rid = f"{prefix}/{stem}-{n}"

@@ -4,12 +4,14 @@ meetings.smartrecovery.org is a server-rendered Django app (Pathminder
 Meetings platform) behind Cloudflare — there is no JSON meeting API; the
 finder UI only does location-radius searches (geocoding via a
 location.pathminder.net proxy). But /sitemap.xml enumerates every meeting
-detail page (~1,250 as of 2026-07), and each detail page carries a
-machine-readable AddEvent calendar block (meeting-local start/end +
-IANA timezone + RRULE BYDAY + program/audience/language labels), a street
-address card for in-person meetings, and a Pathcheck join link for online
-meetings. So: crawl sitemap -> detail pages, cached one file per meeting
-under sources/smart/meetings/.
+detail page (~1,375 as of 2026-12). A page has the format, town, address,
+program, audience, languages and join link of its meeting, but shows the time
+in UTC, for the browser to convert. The calendar file it links to has the local
+start and end, the IANA timezone and the RRULE. So: crawl sitemap -> detail
+pages -> calendar files, cached two files per meeting under
+sources/smart/meetings/. (Until autumn 2026 the page held all of it, in an
+AddEvent block.) Meetings that are not weekly or every so many weeks are left
+out: the site shows a day and a time, which would send people there every week.
 
 Cloudflare's challenge is passive as of 2026-07: plain urllib with the
 browser UA passes, so no headless capture step is needed. If that changes,
@@ -24,10 +26,11 @@ Usage: python3 -m pipeline.smart [--force]
 """
 import re
 import sys
+from html import unescape
 from urllib.parse import unquote
 
 from .bmlt import norm_state
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, keep_upstream_ids, replace_records, today, write_source
 from .util import BROWSER_UA, Flow, SOURCES, fetch, slugify
 
 SITEMAP = "https://meetings.smartrecovery.org/sitemap.xml"
@@ -43,22 +46,26 @@ LANGS = {"english": "en", "spanish": "es", "french": "fr", "portuguese": "pt",
          "farsi": "fa", "persian": "fa", "arabic": "ar", "hindi": "hi",
          "tagalog": "tl", "polish": "pl", "american sign language": "ase"}
 
-COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 TAG_RE = re.compile(r"<[^>]+>")
-ADDEVENT_RE = re.compile(r'class="addeventatc.*?</div>', re.S)
-SPAN_RE = re.compile(
-    r'<span[^>]*class="(start|end|timezone|title|description|recurring)">(.*?)</span>', re.S)
-# <title>SMART Recovery USA - Meeting #9234 Soquel, California</title>
-TITLE_TAG_RE = re.compile(r"<title>[^<]*Meeting #(\d+)\s+([^<]*?)\s*</title>")
-# AddEvent title: "... Meeting: #1067 - Global - West Coast Early Birds" — the part
-# after the id is the meeting's display name when it isn't just "City, State"
-AE_NAME_RE = re.compile(r"Meeting:\s*#\d+\s*-\s*(.*)$")
-DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})$")
-DIRLINK_RE = re.compile(r'href="https://www\.google\.com/maps/dir//([^"?]+)')
-PATHCHECK_RE = re.compile(r'href="(https://[a-z0-9.-]*pathcheck\.net/j/[^"?]+)')
-VENUE_RE = re.compile(r'fa-location-arrow[^>]*></i>[^<]*</div>.*?<p class="card-text">'
-                      r"\s*(.*?)</p>", re.S)
-LABEL_RE = re.compile(r"<strong>(Program|Audiences|Languages spoken):</strong>([^<]*)")
+MODE_RE = re.compile(r'class="pm-mode pm-mode--(online|in-person|hybrid)"')
+NAME_RE = re.compile(r'<h1 class="pm-page-title">(.*?)</h1>', re.S)
+# "4-Point Recovery · Soquel, California", or "· hosted from Hayward, California"
+SUB_RE = re.compile(r'<div class="pm-detail__sub">(.*?)</div>', re.S)
+FACT_RE = re.compile(r'<span class="pm-fact__label">([^<]+)</span>\s*'
+                     r'<span class="pm-fact__value[^"]*">(.*?)(?=<div class="pm-fact">|'
+                     r'<div class="pm-about">|$)', re.S)
+TERM_RE = re.compile(r'data-term-name="([^"]*)"')
+DIRLINK_RE = re.compile(r'href="https://www\.google\.com/maps/dir/\?[^"]*destination=([^"&]+)')
+VENUE_RE = re.compile(r'<span class="pm-address__name">([^<]+)</span>')
+JOIN_RE = re.compile(r'href="(https://meet\.pathminder\.co/j/[^"?]+)')
+CALENDAR_RE = re.compile(r'href="(https://www\.pathminder\.co/meetings/[^/"]+/calendar)/')
+START_RE = re.compile(r"^DTSTART;TZID=([^:]+):(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})", re.M)
+END_RE = re.compile(r"^DTEND[^:]*:\d{8}T(\d{2})(\d{2})", re.M)
+RRULE_RE = re.compile(r"^RRULE:(\S+)", re.M)
+
+
+def text(fragment: str) -> str:
+    return " ".join(unescape(TAG_RE.sub(" ", fragment)).split())
 
 
 def day_of(y: int, m: int, d: int) -> str:
@@ -103,6 +110,17 @@ def parse_address(raw: str, by_state):
     return ", ".join(parts[:-2]) or None, parts[-2], st, zipc
 
 
+def split_at_city(raw: str, city: str, st: str, by_state):
+    """(street, zip) of an address that has no comma before its city, like "11220
+    Clairemont Mesa Blvd San Diego CA 92124". The page names the city elsewhere."""
+    m = re.fullmatch(rf"(.+)[\s,]+{re.escape(city)}[\s,]+([A-Za-z. ]+?)[\s,]*"
+                     r"(?:(\d{5})(?:-\d{4})?)?(?:[\s,]+(?:USA|United States))?[\s,.]*",
+                     unquote(raw).strip(), re.I)
+    if not m or norm_state(m[2].strip(" ."), by_state) != st:
+        return None, None
+    return m[1].strip(" ,"), m[3]
+
+
 # Per-brand knobs so lifering.py (same Pathminder platform) can reuse parse_page.
 BRAND = {
     "program": "smart", "ext_key": "smart", "prefix": "SMART Recovery",
@@ -112,86 +130,73 @@ BRAND = {
 }
 
 
-def parse_page(html: str, mid: int, places: Places, source_id: str, brand=BRAND):
-    """One meeting detail page -> record dict, or (None, why) on skip."""
-    page = COMMENT_RE.sub("", html)
-    block = ADDEVENT_RE.search(page)
-    if not block:
-        return None, "no addeventatc block"
-    spans = {k: v.strip() for k, v in SPAN_RE.findall(block.group(0))}
-
-    dm = DATE_RE.match(spans.get("start", ""))
-    if not dm:
-        return None, "unparseable start time"
-    time = f"{dm[4]}:{dm[5]}"
-    days = []
-    rrule = spans.get("recurring", "")
-    for code in re.findall(r"[A-Z]{2}", rrule.partition("BYDAY=")[2].split(";")[0]):
-        if code in BYDAY and BYDAY[code] not in days:
-            days.append(BYDAY[code])
-    if not days:
-        days = [day_of(int(dm[1]), int(dm[2]), int(dm[3]))]
-    duration = None
-    em = DATE_RE.match(spans.get("end", ""))
-    if em:
-        duration = (int(em[4]) * 60 + int(em[5])) - (int(dm[4]) * 60 + int(dm[5]))
-        if not 0 < duration <= 480:
-            duration = None
+def schedule_of(ics: str) -> tuple[list | None, str | None]:
+    """(schedule in the meeting's local time, its timezone) from a calendar file;
+    no schedule if the meeting does not come round every week or every few weeks."""
+    start, end, rule = (r.search(ics) for r in (START_RE, END_RE, RRULE_RE))
+    if not start or not rule:
+        return None, None
+    rrule = dict(part.split("=", 1) for part in rule[1].split(";") if "=" in part)
+    if rrule.get("FREQ") != "WEEKLY":
+        return None, None
+    tz, y, m, d, hh, mm = start.groups()
+    days = [BYDAY[c] for c in rrule.get("BYDAY", "").split(",") if c in BYDAY]
+    minutes = ((int(end[1]) * 60 + int(end[2]) - int(hh) * 60 - int(mm)) % 1440
+               if end else 0)
     schedule = []
-    for day in days:
-        entry = Flow(day=day, time=time)
-        if duration:
-            entry["duration_min"] = duration
-        iv = re.search(r"INTERVAL=(\d+)", rrule)
-        if iv and int(iv[1]) > 1:
-            entry["note"] = f"every {iv[1]} weeks"
+    for day in days or [day_of(int(y), int(m), int(d))]:
+        entry = Flow(day=day, time=f"{hh}:{mm}")
+        if 0 < minutes <= 480:
+            entry["duration_min"] = minutes
+        if int(rrule.get("INTERVAL", 1)) > 1:
+            entry["note"] = f"every {rrule['INTERVAL']} weeks"
         schedule.append(entry)
+    return schedule, tz
 
-    tm = TITLE_TAG_RE.search(html)
-    if not tm:
-        return None, "unparseable title tag"
-    home_blurb = tm[2].strip()
+
+def parse_page(html: str, ics: str, mid: int, places: Places, source_id: str,
+               brand=BRAND):
+    """One meeting detail page and its calendar file -> record dict, or
+    (None, why) on skip."""
+    mode, name_m, sub_m = (r.search(html) for r in (MODE_RE, NAME_RE, SUB_RE))
+    if not mode or not name_m or not sub_m:
+        return None, "layout changed"
+    schedule, tz = schedule_of(ics)
+    if not schedule:
+        return None, "not weekly"
+
+    fmt = mode[1]
+    home_blurb = text(sub_m[1]).rpartition("·")[2].strip().removeprefix("hosted from ")
     home_city, home_st = parse_city_state(home_blurb, places.by_state)
-
-    # the online card header (join link may instead say "contact the convenor")
-    has_online = ("Meetings can typically be joined" in page
-                  or "This online meeting is run out of" in page
-                  or re.search(r"fa-video[^>]*></i>[^<]*Online Meeting", page) is not None)
-    dirm = DIRLINK_RE.search(page)
-    street = city = st = zipc = None
-    if dirm:
-        street, city, st, zipc = parse_address(dirm[1], places.by_state)
-        if not (city and st) and home_city and home_st:
-            # malformed address string ("Pleasant HIll. CA", missing state...):
-            # keep the meeting, sited at its home city, without street detail
-            street, city, st = None, home_city, home_st
-    if dirm and city and st:
-        fmt = "hybrid" if has_online else "in-person"
-    elif has_online:
-        fmt, city, st = "online", home_city, home_st
-    else:
-        return None, "neither online card nor address"
+    street = zipc = None
+    city, st = home_city, home_st
+    dirm = DIRLINK_RE.search(html)
+    if fmt != "online" and dirm:
+        raw = unescape(dirm[1])
+        found = parse_address(raw, places.by_state)
+        zipc = found[3]
+        if found[1] and found[2]:
+            street, city, st = found[:3]
+        elif home_city and home_st:
+            # a string that is malformed in another way ("Pleasant HIll. CA", missing
+            # state...) leaves the meeting at its home city, without a street
+            street, zip_at_end = split_at_city(raw, home_city, home_st, places.by_state)
+            zipc = zipc or zip_at_end
     if st is None:
         return None, "not a US state"
 
-    labels = dict(LABEL_RE.findall(spans.get("description", "")))
-    program_label = labels.get("Program", "").strip()
-    name = None
-    nm = AE_NAME_RE.search(spans.get("title", ""))
-    if nm:
-        candidate = nm[1].replace("&amp;", "&").strip()
-        # LifeRing in-person titles read "#1038 - Benicia, California - Benicia
-        # LifeRing": drop a leading home "City, State -" before judging the rest
-        candidate = re.sub(rf"^{re.escape(home_blurb)}\s*-\s*", "", candidate,
-                           flags=re.I).strip()
-        # only a real name if it isn't just the home "City, State" repeated
-        if candidate and slugify(candidate) != slugify(home_blurb):
-            name = candidate
-    if not name:
+    facts = {label.strip(): value for label, value in FACT_RE.findall(html)}
+
+    def terms(*labels):
+        return [unescape(t) for label in labels
+                for t in TERM_RE.findall(facts.get(label, ""))]
+
+    program_label = next(iter(terms("Program", "Format")), "")
+    name = text(name_m[1])
+    if not name or name == f"Meeting #{mid}" or slugify(name) == slugify(home_blurb):
         name = f"{brand['prefix']} Meeting #{mid}"
         if program_label and program_label.lower() not in brand["generic_labels"]:
-            label = program_label.replace("&amp;", "&")
-            name = f"{brand['prefix']} {label} Meeting #{mid}"
+            name = f"{brand['prefix']} {program_label} Meeting #{mid}"
 
     rec = {
         "_state": st, "_place_slug": "online", "_name": name,
@@ -201,37 +206,33 @@ def parse_page(html: str, mid: int, places: Places, source_id: str, brand=BRAND)
         "format": fmt,
     }
     types = []
-    for label in (program_label, labels.get("Audiences", "")):
-        for part in label.split(","):
-            token = slugify(part.strip())
-            if token and token not in types and len(types) < 8:
-                types.append(token)
+    for term in terms("Program", "Format", "Audience"):
+        token = slugify(term)
+        if token and token not in types and len(types) < 8:
+            types.append(token)
     if types:
         rec["types"] = types
 
-    if fmt != "online":
+    if fmt == "online":
+        for entry in schedule:
+            entry.setdefault("note", tz)
+    else:
         geoid, place_slug = places.resolve(st, city)
         rec["_place_slug"] = place_slug
-        vm = VENUE_RE.search(page)
-        if vm:
-            first_line = TAG_RE.sub("\n", vm[1]).strip().split("\n")[0].strip()
-            # the card's first line is the venue name unless it's just the address
-            if first_line and not first_line[0].isdigit():
-                rec["venue_name"] = first_line.replace("&amp;", "&")
-        venue = {"street": street, "city": city, "state": st}
-        if zipc:
-            venue["zip"] = zipc
+        vm = VENUE_RE.search(html)
+        if vm and not text(vm[1])[:1].isdigit():
+            rec["venue_name"] = text(vm[1])
+        venue = {"street": street, "city": city, "state": st, "zip": zipc}
         rec["venue"] = Flow({k: v for k, v in venue.items() if v})
         if geoid:
             rec["place"] = geoid
 
-    if has_online:
-        jm = PATHCHECK_RE.search(page)
-        if jm:
-            rec["conference_url"] = jm[1]
+    join = JOIN_RE.search(html)
+    if join and fmt != "in-person":
+        rec["conference_url"] = join[1]
 
     langs = []
-    for part in labels.get("Languages spoken", "").split(","):
+    for part in text(facts.get("Languages", "")).split("·"):
         code = LANGS.get(part.strip().lower())
         if code and code not in langs:
             langs.append(code)
@@ -246,9 +247,9 @@ def parse_page(html: str, mid: int, places: Places, source_id: str, brand=BRAND)
 
 
 def crawl(ids, cache_dir, places: Places, source_id: str, force: bool, brand=BRAND):
-    """Fetch + parse every meeting detail page; returns records. Shared with
-    pipeline.lifering (same platform). Failures are skipped loudly; a cached
-    page that no longer parses (e.g. a captured challenge page) is evicted."""
+    """Fetch + parse every meeting detail page and calendar file; returns records.
+    Shared with pipeline.lifering (same platform). Failures are skipped loudly; a
+    cached page that is not a meeting page (a captured challenge) is evicted."""
     tag = brand["ext_key"]
     records, seen_exact, fetch_failed, parse_failed = [], set(), [], []
     for mid in ids:
@@ -256,6 +257,9 @@ def crawl(ids, cache_dir, places: Places, source_id: str, force: bool, brand=BRA
         try:
             html = fetch(brand["url"].format(mid), cache, force=force,
                          ua=BROWSER_UA).read_text()
+            calendar = CALENDAR_RE.search(html)
+            ics = fetch(calendar[1] + ".ics", cache.with_suffix(".ics"), force=force,
+                        ua=BROWSER_UA).read_text() if calendar else ""
         except SystemExit as e:
             print(f"WARNING: {tag} meeting {mid}: {e}")
             fetch_failed.append(mid)
@@ -264,14 +268,12 @@ def crawl(ids, cache_dir, places: Places, source_id: str, force: bool, brand=BRA
                     f"{tag}: too many fetch failures — Cloudflare likely blocking; "
                     f"re-capture pages with a headless browser into {cache_dir}/meetings/")
             continue
-        rec, why = parse_page(html, mid, places, source_id, brand)
+        rec, why = parse_page(html, ics, mid, places, source_id, brand)
         if rec is None:
             parse_failed.append(f"{mid} ({why})")
-            # real pages without an AddEvent block exist (non-weekly schedules:
-            # "first and third Monday..."); only evict what isn't a real page
-            # (e.g. a captured Cloudflare challenge, which lacks the site chrome)
-            if "addeventatc" in why and "athminder" not in html and cache.exists():
-                cache.unlink()
+            # a captured Cloudflare challenge lacks the site chrome
+            if "athminder" not in html:
+                cache.unlink(missing_ok=True)
             continue
         exact = (rec["_name"].lower(), rec["schedule"][0]["day"],
                  rec["schedule"][0]["time"], rec["_state"], rec["_place_slug"])
@@ -314,6 +316,7 @@ def main(argv):
     records = crawl(ids, cache_dir, places, source_id, force, brand=BRAND)
     if len(records) < 800:
         raise SystemExit(f"smart: only {len(records)} US meetings — expected 800+; aborting")
+    keep_upstream_ids("meetings", source_id, "smart", records)
     replace_records("meetings", source_id, records)
 
 

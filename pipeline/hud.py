@@ -6,14 +6,19 @@ from the primary-contact row and never publish contact-person names.
 Layer 1: Public Housing Agencies (~3,483) as housing-assistance sites.
 Keyless, federal public domain. Raw pages cached under sources/hud/.
 
+Since its certificate of 2026-12-10 the host leaves out the intermediate CA, as
+LIHEAP's does; AIA_CERT_URL is where that certificate says to find it.
+
 Usage: python3 -m pipeline.hud [--force]
 """
 import json
 import sys
 
 from .emit import Places, replace_records, today, write_source
+from .liheap import install_https_context
 from .util import Flow, SOURCES, fetch
 
+AIA_CERT_URL = "http://cacerts.digicert.com/GeoTrustG5TLSRSA4096SHA3842022CA1.crt"
 QUERY = ("https://egis.hud.gov/arcgis/rest/services/hrl/HudResourceLocator/MapServer/"
          "{layer}/query?where=1%3D1&outFields=*&f=json&orderByFields=OBJECTID"
          "&returnGeometry={geom}&outSR=4326&resultRecordCount=1000&resultOffset={offset}")
@@ -129,6 +134,7 @@ def pha_sites(places, source_id, force):
 
 def main(argv):
     force = "--force" in argv
+    install_https_context(AIA_CERT_URL, SOURCES / "hud" / "intermediate-ca.crt")
     places = Places()
     source_id = write_source(
         "hud", "resource-locator",

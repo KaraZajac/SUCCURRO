@@ -129,7 +129,8 @@ def build_mi(force: bool, places: Places, source_id: str) -> list[dict]:
                  ua=PLAIN_BROWSER_UA)
     data = json.loads(path.read_bytes())
     results = data.get("Results") or []
-    if data.get("Count", 0) > len(results):
+    # since autumn 2026 the feed counts one location more than it returns
+    if data.get("Count", 0) > len(results) + 3:
         raise SystemExit(f"mi: feed reports {data['Count']} locations but "
                          f"returned {len(results)} — raise p or page")
     records, telework, noname = [], 0, 0

@@ -3,6 +3,40 @@
 Counts are from `stats.json` in each release bundle. Dataset is CC BY-NC 4.0,
 code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
 
+## Unreleased
+
+### Corrections
+
+- **Domestic violence programs are no longer merged with other listings.** 24 of
+  them had taken on another source's details: a street address (17), or an office
+  number in place of the hotline (8). Three crisis lines in Wyoming were wrong
+  because the coalition's page has the old numbers behind the new ones.
+- **No shelter from violence shows where it is, whatever source lists it.** 19 had
+  come in with an address through food banks, clinics and the Salvation Army. The
+  validation gate now fails on one. Releases v1.0 and v1.1 still have them.
+
+### Recovered coverage
+
+- **1,199 Narcotics Anonymous meetings** in Greater Philadelphia, Wisconsin and
+  Indiana. This was most of the drop noted under v1.1: those regions' servers
+  refuse automated clients, and the August refresh deleted their meetings.
+- **3,038 food pantries and meal programs** of the food banks whose download failed
+  in a refresh, with the date they were last seen.
+- The **refugee-agency half of 41 organizations**, lost when their directory moved.
+- Hotlines for **16 domestic violence programs** in New York and Virginia that were
+  listed without a number.
+- Sources that had stopped refreshing: SMART Recovery and LifeRing, the county
+  veteran offices of twenty states, Clubhouse International, AFSP, HUD, and four
+  small directories.
+- Modules that read many sites (food banks, WIC, NA, domestic violence coalitions,
+  veteran offices) keep the records of one that fails. What a failed source had
+  merged with another is kept in `data/merged.yaml`.
+
+### Known gaps
+
+- Some sites refuse the monthly refresh, or everyone; see *Sources that refuse
+  GitHub* in `docs/sources.md`.
+
 ## v1.1 — 2026-09-15
 
 Data through 2026-09-15. **12,950** organizations · **136,526** sites ·

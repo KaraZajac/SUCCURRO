@@ -64,9 +64,10 @@ CITY_RE = re.compile(r"^(.*?),\s*([A-Za-z]{2})(?:\s+(\d[\d-]*))?$")
 ZIP_RE = re.compile(r"\d{5}(-\d{4})?")
 
 
-def install_https_context():
-    """Trust the missing Entrust intermediate alongside the system roots."""
-    der = fetch(AIA_CERT_URL, CACHE / "EntrustDVTLSIssuingRSACA2.crt").read_bytes()
+def install_https_context(aia_url: str, cache):
+    """Trust the intermediate CA certificate that a server fails to send, alongside
+    the system roots. Shared with pipeline.hud."""
+    der = fetch(aia_url, cache).read_bytes()
     ctx = ssl.create_default_context()
     ctx.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(der))
     install_opener(build_opener(HTTPSHandler(context=ctx)))
@@ -147,7 +148,7 @@ def describe(counties: list[str]) -> str:
 
 def main(argv):
     force = "--force" in argv
-    install_https_context()
+    install_https_context(AIA_CERT_URL, CACHE / "EntrustDVTLSIssuingRSACA2.crt")
     places = Places()
     source_id = write_source(
         "acf", "liheap-clearinghouse",

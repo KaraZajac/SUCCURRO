@@ -31,12 +31,13 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 
 ## Recovery meetings (mutual aid)
 
-3. **NA — BMLT aggregator** — **in-use** (`pipeline/bmlt.py`, 22,397 meetings).
-   The aggregator's `/api/v1/rootservers` lists every root server (44 as of
-   2026-07); each server's own `client_interface/json/?switcher=GetSearchResults`
-   returns its full dump (the aggregator itself returns `[]` for a bare query, so
-   we pull per-server). Non-US servers fetched but state-filtered; a failing
-   server is skipped, not fatal. Open JSON, no key, no stated restrictions.
+3. **NA — BMLT aggregator** — **in-use** (`pipeline/bmlt.py`, 22,458 meetings).
+   The aggregator's `/api/v1/rootservers` lists every root server (43 as of
+   2026-12); its `client_interface/json/?switcher=GetSearchResults` with
+   `root_server_ids=N` returns that server's full dump (`[]` without a filter).
+   Until 2026-12 each server was asked itself, and three that refuse automated
+   clients were missing. Non-US servers fetched but state-filtered; a failing
+   server keeps its records. Open JSON, no key, no stated restrictions.
 4. **AA — TSML feeds (12 Step Meeting List)** — **in-use** (`pipeline/tsml.py` +
    `pipeline/curated/feeds.yaml`, 45 feeds, 41,216 meetings; 40,213 AA-only, the
    rest are Recovery Dharma/Refuge Recovery, #7–8). One source record per feed
@@ -59,14 +60,15 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
    `aa/recoverydharma`, 843 meetings).
 8. **Refuge Recovery** — **in-use** (via `pipeline/tsml.py`, feed
    `aa/refugerecovery`, 160 meetings).
-9. **SMART Recovery** — **in-use** (`pipeline/smart.py`, 1,234 meetings).
+9. **SMART Recovery** — **in-use** (`pipeline/smart.py`, 1,290 meetings).
    The Cloudflare challenge is passive as of 2026-07 — plain urllib with a
-   browser UA passes. No JSON API: `/sitemap.xml` enumerates ~1,250 meeting
-   detail pages (Pathminder Meetings platform), each with an AddEvent block
-   (local start/end, IANA tz, RRULE BYDAY), address card, and join link.
+   browser UA passes. No JSON API: `/sitemap.xml` enumerates ~1,375 meeting
+   detail pages (Pathminder Meetings platform), each with address card, join
+   link and, since autumn 2026, a separate calendar file (local start/end, IANA
+   tz, RRULE); the page itself shows times in UTC.
    Builds entirely from cache; re-capture with Playwright if the challenge
    turns active again.
-10. **LifeRing** — **in-use** (`pipeline/lifering.py`, 157 meetings). Same
+10. **LifeRing** — **in-use** (`pipeline/lifering.py`, 155 meetings). Same
     Pathminder platform as SMART; crawling/parsing shared with `pipeline/smart.py`,
     pointed at meetings.lifering.org.
 11. **Celebrate Recovery** — **held (blocked)**. Locator is now behind
@@ -123,7 +125,7 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
     **Gap:** the export carries 23 special-population codes and none for LGBTQ+
     clients — `sCodes=GL` is rejected by the API as invalid — so the locator
     alone cannot answer "LGBTQ+-affirming treatment near me". Filled by #74.
-14. **HRSA Data Warehouse** — **in-use** (`pipeline/hrsa.py`, 17,574 sites).
+14. **HRSA Data Warehouse** — **in-use** (`pipeline/hrsa.py`, 17,850 sites).
     Daily-refreshed CSV of every FQHC/look-alike service delivery site at a
     stable DD_Files URL. Ryan White HIV care orgs and shortage-area files
     remain unbuilt extensions. Public domain.
@@ -147,8 +149,8 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 18. **Mental Health America affiliates** — **in-use** (`pipeline/mha.py`,
     133 orgs). Affiliates sitemap → per-affiliate page crawl.
 19. **Clubhouse International directory** — **in-use** (`pipeline/clubhouse.py`,
-    253 US orgs). Server-rendered per-letter pages; cf-obfuscated emails decoded;
-    non-US entries filtered.
+    264 US orgs). One page with every clubhouse in data- attributes (per-letter
+    pages until autumn 2026); directors' own emails and non-US entries left out.
 20. **warmline.org** — **probe (secondary)**. Vercel bot-blocked (429s); use as
     cross-check against the NAMI warmline directory (#81).
 21. **SPRC state pages** — **planned (low)**. State suicide-prevention contacts;
@@ -164,8 +166,8 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
     2026), parsed from `pdftotext -layout` by column-center assignment.
     Warmlines are explicitly non-crisis peer lines — records never carry the
     crisis-hotline category.
-82. **AFSP chapters** — **in-use** (`pipeline/afsp.py`, 73 orgs). sitemap-0.xml
-    lists ~334 `/chapter/` URLs but only ~75 are real chapter roots (identified
+82. **AFSP chapters** — **in-use** (`pipeline/afsp.py`, 73 orgs). Its chapters
+    site map lists ~337 `/chapter/` URLs but only ~75 are real chapter roots (identified
     by their "Chapter contact" block); cf-obfuscated emails decoded, state from
     `data-donor-drive-id`. Both Heroku APIs (zip-lookup, support-groups) still
     503 as of 2026-07-20 — the support-group layer stays a probe.
@@ -191,7 +193,8 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 23. **HUD Resource Locator ArcGIS backend** — **in-use** (`pipeline/hud.py`,
     383 CoC orgs + 3,335 PHA sites). Layer 8: CoC contacts (org-level
     phone/email kept, contact-person names never published); layer 1: Public
-    Housing Agencies. Keyless, federal public domain.
+    Housing Agencies. Keyless, federal public domain. Its server leaves out the
+    intermediate CA certificate; the module fetches it, as LIHEAP's (#65) does.
 24. **HUD Housing Inventory Count (HIC/PIT)** — **candidate (QA role only)**.
     Annual bed/unit counts by CoC — aggregates, not addresses; use to verify
     coverage. huduser.gov AHAR datasets. Public domain.
@@ -244,13 +247,7 @@ map point out of those on every write.
     XHR found).
 
     KY, MD, NC and WV turn GitHub's runners away but answer an ordinary
-    connection, so the monthly refresh warns about them and keeps their listings
-    at the date of the last pull that worked (2026-12-26). The 180-day limit is
-    2027-06-24: before then, run this from a home or office connection and
-    commit the result.
-
-        python3 -m pipeline.dvcoalitions ky md nc wv --force
-        make reconcile meta verify
+    connection; see *Sources that refuse GitHub* at the end.
 
     PR's directory also lists homeless shelters; those are recorded as
     `emergency-shelter`. OH's names the counties a program serves only through
@@ -325,9 +322,11 @@ map point out of those on every write.
 47. **National Resource Directory (nrd.gov)** — **probe**. ~16,000 vetted veteran
     resources; no export; sequential-ID detail pages look enumerable; federal =
     public domain; heavy filtering needed (many are link-level, not site-level).
-48. **CVSO rosters (county veteran service officers)** — **probe, per-state**.
-    No national roster (NACVSO is members-only); ~35+ state DVA sites publish
-    county tables; seed from NASDVA's state links (nasdva.us/resources).
+48. **CVSO rosters (county veteran service officers)** — **in-use, per-state**
+    (`pipeline/cvso.py`, 1,586 orgs in 22 states). No national roster (NACVSO is
+    members-only); ~35+ state DVA sites publish county tables; seed from NASDVA's
+    state links (nasdva.us/resources). A state whose page fails keeps its records:
+    FL and SD have refused automated clients since autumn 2026.
 49. **VSO post locators (American Legion ~12.5k, VFW ~6k, DAV)** — **probe**.
     Personify/JSON XHR backends likely; ToS review before scraping. Skip
     third-party aggregators. WWP — rejected (program offices, not services).
@@ -569,3 +568,25 @@ financial (CAAs 66, NFCC), legal (LawHelp 64), OIAA pagination (5), BGCA/YMCA
 Archive-early (fragile endpoints): Mutual Aid Hub Firestore, feedam.org worker
 API, Feeding America ws-api, NDBN KML, Al-Anon storelocator JSON, Nar-Anon
 Knack API, ACA wsom API (session-bound nonce).
+
+## Sources that refuse GitHub
+
+The monthly refresh runs on GitHub, and some sites turn its runners away. The run
+warns about them and keeps their records at the date of the last pull that worked,
+2026-12-26 for all of these:
+
+- always: the KY, MD, NC and WV domestic violence coalitions (#87)
+- at times: some of the AA feeds (#4), HRSA (#14), Mental Health America, La Leche
+  League (#96), Gamblers Anonymous (#74)
+
+They answer an ordinary connection. Before the records are 180 days old, so by
+2027-06-24, run `make refresh-home` at home or in an office and commit `data/`.
+
+These refuse automated clients everywhere, so their records keep getting older until
+somebody checks them by hand or the site changes its mind: NAFC (2026-07-21),
+Gam-Anon (#75, 2026-07-20), Bereaved Parents of the USA (2026-07-20), PSI
+(2026-09-05), the AA feed of southeastern Pennsylvania (2026-09-15), the online AA
+meetings of aa-intergroup.org (2026-11-05), and the FL and SD veteran offices (#48,
+2026-07-20). CenterLink (2026-07-20) needs its capture
+step; the runaway and homeless youth grantees of ACF (2026-08-05) were taken off the
+web in autumn 2026.

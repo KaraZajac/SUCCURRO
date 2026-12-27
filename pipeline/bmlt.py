@@ -1,13 +1,16 @@
 """BMLT ecosystem (Basic Meeting List Toolkit) -> NA meeting records.
 
-The bmltenabled.org aggregator's /api/v1/rootservers endpoint lists every known
-BMLT root server (44 as of 2026-07); each root server's own
-client_interface/json/?switcher=GetSearchResults returns its full meeting dump.
-The aggregator itself returns [] for a bare GetSearchResults, so we pull from
-each root server directly. Raw responses cached under sources/bmlt/ (one file
-per server, named by aggregator server id). Non-US servers are fetched but
-filtered out by state; a server that fails to fetch/parse is skipped with a
-warning rather than aborting the run.
+The bmltenabled.org aggregator collects the meetings of every known BMLT root
+server (54 as of 2026-12): /api/v1/rootservers lists them, and a GetSearchResults
+query with root_server_ids=N returns all of server N's meetings, each with the id it
+has there (source_id). Raw responses cached under sources/bmlt/ (one file per
+server, named by aggregator server id). Non-US servers are fetched but filtered out
+by state. A server that fails to fetch/parse is skipped with a warning rather than
+aborting the run, and its meetings stay as they are, with their old verified.on.
+
+Until 2026-12 this module asked the root servers themselves, since the aggregator
+answers a search without a filter with []. Philadelphia, Wisconsin and Indiana turn
+automated clients away, and the August refresh deleted their 1,195 meetings.
 
 Usage: python3 -m pipeline.bmlt [--force]
 """
@@ -15,10 +18,10 @@ import json
 import re
 import sys
 
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, keep_upstream_ids, replace_records, today, write_source
 from .util import Flow, ROOT, SOURCES, get, slugify
 
-AGGREGATOR = "https://aggregator.bmltenabled.org/main_server/api/v1/rootservers"
+AGGREGATOR = "https://aggregator.bmltenabled.org/main_server"
 
 # weekday_tinyint: 1=Sunday .. 7=Saturday
 DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
@@ -187,7 +190,7 @@ def build_record(row: dict, rs_id: int, places: Places, source_id: str,
     notes = (row.get("comments") or "").strip()
     if notes and len(notes) <= 400:
         rec["notes"] = notes
-    rec["external_ids"] = Flow(bmlt=f"{rs_id}:{row.get('id_bigint')}")
+    rec["external_ids"] = Flow(bmlt=f"{rs_id}:{row['source_id']}")
     rec["sources"] = [source_id]
     rec["verified"] = Flow(on=today(), method="api")
     return rec
@@ -198,7 +201,8 @@ def main(argv):
     places = Places()
     cache_dir = SOURCES / "bmlt"
 
-    servers = fetch_json(AGGREGATOR, cache_dir / "rootservers.json", force)
+    servers = fetch_json(f"{AGGREGATOR}/api/v1/rootservers",
+                         cache_dir / "rootservers.json", force)
     if not isinstance(servers, list) or len(servers) < 30:
         raise SystemExit(f"bmlt: rootservers list looks wrong ({len(servers)} entries)")
 
@@ -210,9 +214,9 @@ def main(argv):
     )
 
     records, seen_ext, seen_exact = [], set(), set()
-    per_server, skipped_servers = {}, []
+    per_server, skipped_servers, unread = {}, [], set()
     for rs in sorted(servers, key=lambda r: r["id"]):
-        rs_id, rs_url = rs["id"], rs["url"].rstrip("/")
+        rs_id = rs["id"]
         # a server whose own center point is outside the US only contributes
         # meetings that carry in-bounds coordinates or a resolvable US city
         us_server = False
@@ -223,18 +227,21 @@ def main(argv):
                                      float(info["centerLongitude"]))
         except (KeyError, TypeError, ValueError, json.JSONDecodeError):
             pass
-        endpoint = f"{rs_url}/client_interface/json/?switcher=GetSearchResults"
+        endpoint = (f"{AGGREGATOR}/client_interface/json/?switcher=GetSearchResults"
+                    f"&root_server_ids={rs_id}")
         try:
             rows = fetch_json(endpoint, cache_dir / f"server-{rs_id}.json", force)
         except (SystemExit, json.JSONDecodeError) as e:
             print(f"WARNING: skipping root server {rs_id} ({rs['name']}): {e}")
             skipped_servers.append(f"{rs_id} {rs['name']}")
+            unread.add(str(rs_id))
             continue
         if isinstance(rows, dict):
             rows = rows.get("meetings") or []
         if not isinstance(rows, list):
             print(f"WARNING: skipping root server {rs_id} ({rs['name']}): unexpected payload")
             skipped_servers.append(f"{rs_id} {rs['name']}")
+            unread.add(str(rs_id))
             continue
         kept = 0
         for row in rows:
@@ -264,7 +271,9 @@ def main(argv):
     print("top servers:", ", ".join(f"{k}: {v}" for k, v in top))
     if skipped_servers:
         print(f"skipped servers: {', '.join(skipped_servers)}")
-    replace_records("meetings", source_id, records)
+    keep_upstream_ids("meetings", source_id, "bmlt", records)
+    replace_records("meetings", source_id, records, keep=lambda rec: rec[
+        "external_ids"]["bmlt"].partition(":")[0] in unread)
 
 
 if __name__ == "__main__":

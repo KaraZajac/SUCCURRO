@@ -1,29 +1,26 @@
 """Clubhouse International directory -> US clubhouse org records (mental-health).
 
-The international directory is server-rendered per starting letter (?fl=A..Z).
-Each entry is a nested div: optional linked name, <br />-separated street lines
-ending in "City, State, USA <zip>" (non-US entries carry their own country and
-are filtered out), then Director/Phone/Fax/Email/Website Address labels.
-Emails are Cloudflare-obfuscated (data-cfemail XOR) and decoded here. Letter
-pages cached under sources/clubhouse-intl/.
+Since autumn 2026 the directory is one page (before, one per letter): every
+clubhouse in the world is a div whose data- attributes hold its name, address, map
+point, phone, email, website and director. Those outside the US are filtered out.
+Many of the emails are the director's own; one that contains a part of the
+director's name is left out, like the name itself.
 
 Usage: python3 -m pipeline.clubhouse [--force]
 """
 import html
 import re
-import string
 import sys
+from collections import defaultdict
 
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, keep_ids, replace_records, today, write_source
 from .util import Flow, SOURCES, fetch
 
-URL = "https://clubhouse-intl.org/what-we-do/international-directory/?fl={letter}"
+URL = "https://clubhouse-intl.org/Clubhouse-Directory"
 
-US_LINE_RE = re.compile(r"^(?P<city>.+?),\s*(?P<state>[A-Za-z. ]+?),\s*USA\.?\s*(?P<zip>\d{5})?(-\d{4})?\s*$")
-WEBSITE_RE = re.compile(r'Website Address:</strong>\s*<a[^>]*href="([^"]+)"')
-NAME_LINK_RE = re.compile(r'<a target="_blank" href="([^"]+)"')
-CFEMAIL_RE = re.compile(r'data-cfemail="([0-9a-f]+)"')
-PHONE_RE = re.compile(r"Phone:\s*(.+)")
+ITEM_RE = re.compile(r'<div class="dir-map-item"([^>]*)>')
+ATTR_RE = re.compile(r'data-([a-z-]+)="([^"]*)"')
+ZIP_RE = re.compile(r"\d{5}(-\d{4})?")
 
 STATE_CODES = {
     "alabama": "al", "alaska": "ak", "arizona": "az", "arkansas": "ar",
@@ -42,104 +39,74 @@ STATE_CODES = {
 }
 
 
-def decode_cfemail(hexstr: str) -> str:
-    data = bytes.fromhex(hexstr)
-    return "".join(chr(b ^ data[0]) for b in data[1:])
-
-
 def norm_phone(raw: str) -> str | None:
-    m = re.search(r"\(?(\d{3})\)?[\s./-]{0,3}(\d{3})[\s./-]{0,3}(\d{4})", raw or "")
-    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else None
+    digits = re.sub(r"\D", "", raw)[-10:]
+    return f"{digits[:3]}-{digits[3:6]}-{digits[6:]}" if len(digits) == 10 else None
 
 
-def to_text(chunk: str) -> list[str]:
-    text = re.sub(r"<br\s*/?>", "\n", chunk)
-    text = re.sub(r"<img[^>]*>", "", text)
-    text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\xa0", " ")
-    return [" ".join(ln.split()) for ln in text.splitlines() if ln.strip()]
-
-
-def parse_entry(chunk: str) -> dict | None:
-    lines = to_text(chunk)
-    if not lines:
-        return None
-    us = next((US_LINE_RE.match(ln) for ln in lines if US_LINE_RE.match(ln)), None)
-    if not us:
-        return None  # non-US clubhouse (or no location line)
-    state = STATE_CODES.get(us["state"].strip().lower())
-    if not state:
-        return None
-    idx = lines.index(us.group(0))
-    name = lines[0]
-    street = [ln for ln in lines[1:idx] if ":" not in ln]
-    entry = {"name": name, "state": state, "city": us["city"].strip(), "street": street}
-    if us["zip"]:
-        entry["zip"] = us["zip"]
-    m = WEBSITE_RE.search(chunk) or NAME_LINK_RE.search(chunk)
-    if m:
-        url = m.group(1).strip()
-        entry["website"] = url if url.startswith("http") else f"https://{url}"
-    phone_line = next((ln for ln in lines if ln.startswith("Phone:")), "")
-    phone = norm_phone(PHONE_RE.sub(r"\1", phone_line)) if phone_line else None
-    if phone:
-        entry["phone"] = phone
-    m = CFEMAIL_RE.search(chunk)
-    if m:
-        entry["email"] = decode_cfemail(m.group(1))
-    return entry
+def clubhouses(page: str) -> list[dict]:
+    """The data- attributes of every US clubhouse on the page."""
+    found = []
+    for tag in ITEM_RE.findall(page):
+        item = {k: " ".join(html.unescape(v).split()) for k, v in ATTR_RE.findall(tag)}
+        # "Hawai`i"
+        state = STATE_CODES.get(re.sub(r"[^a-z ]", "", item["state"].lower()))
+        if item["country"] == "USA" and state:
+            found.append({**item, "state": state})
+    return found
 
 
 def main(argv):
-    force = "--force" in argv
     places = Places()
+    page = fetch(URL, SOURCES / "clubhouse-intl" / "directory.html",
+                 force="--force" in argv).read_text()
+    by_state = defaultdict(list)
+    for item in clubhouses(page):
+        st, city = item["state"], item["city"]
+        address = {"street": item["address"], "city": city, "state": st}
+        if ZIP_RE.fullmatch(item["zip"]):
+            address["zip"] = item["zip"]
+        rec = {
+            "_state": st, "_place_slug": "", "_name": item["name"],
+            "categories": ["mental-health", "peer-support"],
+            "parent_org": "us/clubhouse-international",
+            "address": Flow({k: v for k, v in address.items() if v}),
+        }
+        geoid, _ = places.resolve(st, city)
+        if geoid:
+            rec["place"] = geoid
+        # one entry has "25.8501267 25.8501267"
+        lat, lng = (re.match(r"-?\d+\.\d+", item[k]) for k in ("lat", "lng"))
+        if lat and lng:
+            rec["geo"] = Flow(lat=round(float(lat[0]), 5), lng=round(float(lng[0]), 5))
+        phone = norm_phone(item["phone"])
+        if phone:
+            rec["phone"] = phone
+        mailbox = item["email"].partition("@")[0].lower()
+        if mailbox and not any(len(part) > 2 and part.lower() in mailbox
+                               for part in re.findall(r"\w+", item["director"])):
+            rec["email"] = item["email"]
+        if item["website"]:
+            url = item["website"]
+            rec["website"] = url if url.startswith("http") else f"https://{url}"
+        by_state[st].append(rec)
+
+    records = [rec for recs in by_state.values() for rec in recs]
+    print(f"parsed {len(records)} US clubhouses in {len(by_state)} states")
+    if len(records) < 150:
+        raise SystemExit(f"clubhouse: only {len(records)} records — expected 150+; aborting")
+
     source_id = write_source(
         "clubhouse-intl", "international-directory",
         kind="directory", publisher="Clubhouse International",
         title="Clubhouse International directory (US clubhouses)",
-        url="https://clubhouse-intl.org/what-we-do/international-directory/",
-        tier="primary",
+        url=URL, tier="primary",
     )
-
-    entries, non_us = [], 0
-    for letter in string.ascii_uppercase:
-        cache = SOURCES / "clubhouse-intl" / f"directory-{letter}.html"
-        page = fetch(URL.format(letter=letter), cache, force=force).read_text()
-        i = page.find('class="clubhouse-search-results"')
-        if i < 0:
-            raise SystemExit(f"clubhouse: no results container on ?fl={letter} — layout changed")
-        section = page[i:]
-        for chunk in re.split(r"</div>\s*</div>", section):
-            if "Director:" not in chunk and "Phone:" not in chunk:
-                continue
-            entry = parse_entry(chunk)
-            if entry:
-                entries.append(entry)
-            else:
-                non_us += 1
-    print(f"parsed {len(entries)} US clubhouses ({non_us} non-US/unparsed entries skipped)")
-
-    records = []
-    for e in entries:
-        addr = {"city": e["city"], "state": e["state"]}
-        if e["street"]:
-            addr = {"street": ", ".join(e["street"]), **addr}
-        if e.get("zip"):
-            addr["zip"] = e["zip"]
-        geoid, _ = places.resolve(e["state"], e["city"])
-        rec = {
-            "_state": e["state"], "_place_slug": "", "_name": e["name"],
-            "categories": ["mental-health", "peer-support"],
-            "parent_org": "us/clubhouse-international",
-            "address": Flow(addr),
-        }
-        if geoid:
-            rec["place"] = geoid
-        for f in ("phone", "email", "website"):
-            if e.get(f):
-                rec[f] = e[f]
+    for st, recs in by_state.items():
+        keep_ids(st, source_id, recs)
+    for rec in records:
         rec["sources"] = [source_id]
         rec["verified"] = Flow(on=today(), method="scrape")
-        records.append(rec)
 
     records.append({
         "_state": "us", "_place_slug": "", "_name": "Clubhouse International",
@@ -153,8 +120,6 @@ def main(argv):
         "verified": Flow(on=today(), method="scrape"),
     })
 
-    if len(records) < 150:
-        raise SystemExit(f"clubhouse: only {len(records)} records — expected 150+; aborting")
     replace_records("orgs", source_id, records)
 
 

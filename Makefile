@@ -1,4 +1,4 @@
-.PHONY: help places build meta verify conformance install-hooks site site-dev suppress
+.PHONY: help places build meta verify conformance install-hooks site site-dev suppress refresh-home
 
 MODULES = findtreatment summermeals hrsa headstart hud bmlt nami pflag feedingamerica ndbn \
           mutualaidhub littlefreepantry va tsml nnedv lsc mha clubhouse ccusa eoir liheap fdpir wic lifeline988 centerlink dbsa compassionatefriends lllusa thearc afsp alz smallchapters teamrwb dvcoalitions warmlines afspgroups cvso lawhelpny rhy fvpsa discovered cils orr peerrespites sage standwithtrans lgbtqseed gamblersanon naranon oa debtorsanon gamanon aca oiaa salvationarmy mssociety psi lscoffices taps stateveterans foodbanklocators ihs nafc bgca \
@@ -6,6 +6,18 @@ MODULES = findtreatment summermeals hrsa headstart hud bmlt nami pflag feedingam
 
 help: ## list targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
+
+# These turn GitHub's runners away, some always, some now and then, but answer an
+# ordinary connection. The monthly refresh keeps their records and old dates.
+HOME_MODULES = tsml hrsa mha lllusa gamblersanon
+
+refresh-home: ## re-pull the sources that refuse GitHub; run at home, then commit data/
+	-@for m in $(HOME_MODULES); do echo "== $$m"; python3 -m pipeline.$$m --force; done
+	-python3 -m pipeline.dvcoalitions ky md nc wv --force
+	python3 -m pipeline.reconcile
+	python3 -m pipeline.enrich
+	python3 -m pipeline.meta
+	python3 -m pipeline.validate
 
 places: ## build the national place registry from Census gazetteer
 	python3 -m pipeline.places

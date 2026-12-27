@@ -38,7 +38,7 @@ import subprocess
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urljoin
 from urllib.request import Request, urlopen
 
 from .emit import replace_records, today, write_source
@@ -930,12 +930,23 @@ def clean_city(fragment: str) -> str | None:
 # marks several offices VACANT — those counties still get a record
 # (office identity, no phone).
 
-AR_URL = "https://www.veterans.arkansas.gov/s/Directory-5-20-2026.pdf"
+# The directory comes out with its date in the file name; this page links to the
+# latest.
+AR_URL = "https://www.veterans.arkansas.gov/veteran-services-map"
 AR_HEAD_RE = re.compile(r"^\s*([A-Z][A-Z .&']+?) COUNTY\b")
 # upstream quirks: the county is Hot Spring (the PDF says HOT SPRINGS);
 # Jefferson's city cell wraps "Pine / Bluff" across lines
 AR_COUNTY_FIX = {"Hot Springs": "Hot Spring"}
 AR_CITY_FIX = {"Jefferson": "Pine Bluff"}
+
+
+def fetch_ar(url: str, force: bool) -> str:
+    page = fetch(url, SOURCES / "cvso" / "ar.html",
+                 force=force).read_text(errors="replace")
+    pdf = re.search(r'href="([^"]*/Directory-[^"]+\.pdf)"', page)
+    if not pdf:
+        raise SystemExit("ar: the page has no link to the directory")
+    return pdf_layout_text(urljoin(url, pdf.group(1)), "ar.pdf", force)
 
 
 def parse_ar(text: str, source_id: str) -> list[dict]:
@@ -1226,7 +1237,7 @@ TN_API = ("https://www.tn.gov/veteran/contact-us/county-veterans-services/"
           ".exceldriven.json")
 
 FETCHERS = {
-    "ar": lambda url, force: pdf_layout_text(url, "ar.pdf", force),
+    "ar": fetch_ar,
     "co": lambda url, force: fetch(url, SOURCES / "cvso" / "co.html",
                                    force=force, ua=BROWSER_UA
                                    ).read_text(errors="replace"),
@@ -1264,32 +1275,45 @@ NAMEY_KEYS = {"_state", "_place_slug", "_name", "categories", "description",
               "sources", "verified"}
 
 
+def refresh(st, force):
+    publisher, url, title, parse, floor = STATES[st]
+    if st in FETCHERS:
+        page = FETCHERS[st](url, force)
+    else:
+        page = fetch(url, SOURCES / "cvso" / f"{st}.html",
+                     force=force).read_text(errors="replace")
+    source_id = f"cvso/{st}"
+    records = parse(page, source_id)
+    if len(records) < floor:
+        raise SystemExit(
+            f"{st}: only {len(records)} county offices — floor is {floor}")
+    write_source(
+        "cvso", st, kind="directory", publisher=publisher, title=title,
+        url=url, tier="primary", **SOURCE_EXTRAS.get(st, {}))
+    method = "api" if st in API_STATES else "scrape"
+    for rec in records:
+        extra = set(rec) - NAMEY_KEYS
+        assert not extra, f"{st}: unexpected fields {extra}"
+        rec["verified"] = Flow(on=today(), method=method)
+    replace_records("orgs", source_id, records)
+
+
 def main(argv):
     force = "--force" in argv
     states = [a for a in argv if not a.startswith("-")] or sorted(STATES)
-    total = 0
+    failed = []
     for st in states:
-        publisher, url, title, parse, floor = STATES[st]
-        if st in FETCHERS:
-            page = FETCHERS[st](url, force)
-        else:
-            page = fetch(url, SOURCES / "cvso" / f"{st}.html",
-                         force=force).read_text(errors="replace")
-        source_id = write_source(
-            "cvso", st, kind="directory", publisher=publisher, title=title,
-            url=url, tier="primary", **SOURCE_EXTRAS.get(st, {}))
-        records = parse(page, source_id)
-        if len(records) < floor:
-            raise SystemExit(
-                f"{st}: only {len(records)} county offices — floor is {floor}")
-        method = "api" if st in API_STATES else "scrape"
-        for rec in records:
-            extra = set(rec) - NAMEY_KEYS
-            assert not extra, f"{st}: unexpected fields {extra}"
-            rec["verified"] = Flow(on=today(), method=method)
-        replace_records("orgs", source_id, records)
-        total += len(records)
-    print(f"cvso: {total} county offices across {len(states)} states")
+        # As in dvcoalitions: a state whose page moved keeps its records and their
+        # old verified.on, and the others go on. Arkansas, second in line, kept the
+        # twenty after it from being read from 2026-08 to 2026-12.
+        try:
+            refresh(st, force)
+        except (SystemExit, Exception) as e:  # noqa: BLE001 — skip-and-report
+            print(f"cvso: {st} FAILED, existing records kept ({e})")
+            failed.append(st)
+    if failed:
+        raise SystemExit(f"cvso: {len(failed)} of {len(states)} states "
+                         f"not refreshed: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

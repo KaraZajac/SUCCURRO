@@ -28,10 +28,25 @@ jobs:
             || echo "::warning::pdftotext not installed; the PDF modules will fail"
       - name: re-pull all sources
         run: |
+          # GitHub stops a job after six hours, and at one request a second these two
+          # take 100 minutes. They download in a second checkout while the others run,
+          # and are built from that at the end; what it is missing is fetched then.
+          slow="liheap bgca"
+          git worktree add -q ../ahead
+          (cd ../ahead && for mod in $slow; do python3 -m pipeline.$mod --force & done; wait) > ahead.log 2>&1 &
           python3 -m pipeline.places --force || echo "::warning::places failed"
           for mod in $(make -s modules); do
+            case " $slow " in *" $mod "*) continue ;; esac
             echo "== $mod"
             python3 -m pipeline.$mod --force || echo "::warning::$mod failed"
+          done
+          wait
+          grep -v '^fetched' ahead.log || true
+          mkdir -p sources
+          for mod in $slow; do
+            echo "== $mod"
+            cp -r ../ahead/sources/$mod sources/ || true
+            python3 -m pipeline.$mod || echo "::warning::$mod failed"
           done
           # Not warn-and-continue like the modules above: findtreatment has already
           # rewritten its records by this point, so a silent failure here drops the

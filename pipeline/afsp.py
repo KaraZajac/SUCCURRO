@@ -1,7 +1,7 @@
 """AFSP (American Foundation for Suicide Prevention) chapters -> org records
 (suicide-prevention / peer-support).
 
-afsp.org's sitemap-0.xml lists ~334 /chapter/ URLs, but most are chapter
+afsp.org's sitemap-chapters-0.xml lists ~337 /chapter/ URLs, but most are chapter
 news/event sub-pages; only ~75 are real chapter roots. A root is identified
 by its "Chapter contact" block (sub-pages have none), which carries staff
 contacts as <address> entries with tel: links and Cloudflare-obfuscated
@@ -23,7 +23,7 @@ from collections import Counter
 from .emit import replace_records, today, write_source
 from .util import Flow, SOURCES, fetch
 
-SITEMAP = "https://afsp.org/sitemap-0.xml"
+SITEMAP = "https://afsp.org/sitemap-chapters-0.xml"
 FIND_URL = "https://afsp.org/find-a-local-chapter/"
 
 LOC_RE = re.compile(r"<loc>\s*(https://afsp\.org/chapter/[^<]+?)\s*</loc>")
@@ -81,7 +81,7 @@ def find_state(title: str) -> str:
 
 def main(argv):
     force = "--force" in argv
-    sitemap = fetch(SITEMAP, SOURCES / "afsp" / "sitemap-0.xml",
+    sitemap = fetch(SITEMAP, SOURCES / "afsp" / "sitemap-chapters-0.xml",
                     force=force).read_text()
     urls = sorted(set(LOC_RE.findall(sitemap)))
     if len(urls) < 200:
@@ -91,7 +91,7 @@ def main(argv):
     source_id = write_source(
         "afsp", "chapter-directory",
         kind="directory", publisher="American Foundation for Suicide Prevention",
-        title="AFSP chapter pages (sitemap-0.xml crawl)",
+        title="AFSP chapter pages (crawl of the chapters site map)",
         url=FIND_URL, tier="primary",
     )
 
@@ -105,12 +105,14 @@ def main(argv):
             skipped["sub-page"] += 1  # news/event sub-page, not a chapter root
             continue
         tm = TITLE_RE.search(page)
-        title = html.unescape(tm.group(1)).strip() if tm else ""
+        # "Alabama", or since autumn 2026 "AFSP Alabama Chapter"
+        title = re.sub(r"^AFSP\s+|\s+Chapter$", "",
+                       html.unescape(tm.group(1)).strip()) if tm else ""
         if not title:
             skipped["no-title"] += 1
             print(f"afsp: skip {slug} — chapter root without og:title")
             continue
-        name = title if title.lower().startswith("afsp") else f"AFSP {title}"
+        name = f"AFSP {title}"
 
         st, donor_id = "", ""
         dm = DONOR_RE.search(page)
