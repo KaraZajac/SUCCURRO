@@ -458,7 +458,7 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     for rec in records:
         state, place_slug = rec.pop("_state"), rec.pop("_place_slug")
         rid = rec.pop("id")
-        rec = {"id": rid, "name": rec.pop("_name"), **rec}
+        rec = _reflow({"id": rid, "name": rec.pop("_name"), **rec})
         if kind == "orgs":
             grouped[base / state / f"{rid.split('/')[-1]}.yaml"].append(rec)
         else:

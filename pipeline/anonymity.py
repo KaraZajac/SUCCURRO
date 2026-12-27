@@ -71,7 +71,7 @@ FIRST = re.compile(rf"(?P<ask>{ASK})(?:{FULL}{ASIDE}?)(?P<why>\s*{LATER}[^.;!\0]
                    r"(?:\s+(?:at|on|by|via))?[\s:,.–-]*\0(?:\s*(?i:or|and|[/,&])?\s*\0)*")
 ASKED = re.compile(rf"{ASK}{WHO}[^.;!]{{0,60}}$")  # the number is Dave's, whatever it is next to
 # "Call Dave prior to the meeting", "Dave at apexnaranon@gmail.com", "Dave C. has the key"
-NAMED = re.compile(rf"(?P<ask>{ASK}){WHO}(?=\s+(?:{LATER}|\d))")
+NAMED = re.compile(rf"(?P<ask>{ASK}){WHO}(?=\s+(?:{LATER}|\d|\([A-Za-z]))")
 KEEPER = re.compile(rf"(?:(?P<ask>{ASK}){WHO}|(?:^|(?<=[.;:)/&*]\s)){FULL})"
                     r"(?:(?:\s*(?i:\b(?:at|on|via)\b|[@:,-]))+\s*|\s+)(?=[\w.+'&-]+@[\w.-]+\w)")
 MEMBER = re.compile(rf"\b(?!Bill W|Tony A){NAME}\s+[A-Z]\b(?:\.(?=\s|$))?(?=\s*(?:[,;(.]|$|(?i:has|is|will|via|by)\b))")
