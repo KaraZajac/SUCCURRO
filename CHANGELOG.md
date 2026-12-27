@@ -13,7 +13,8 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   because the coalition's page has the old numbers behind the new ones.
 - **No shelter from violence shows where it is, whatever source lists it.** 19 had
   come in with an address through food banks, clinics and the Salvation Army. The
-  validation gate now fails on one. Releases v1.0 and v1.1 still have them.
+  validation gate now fails on one. Releases v1.0 and v1.1, which had them, were taken
+  down from GitHub on 2026-12-27.
 - **Meetings no longer name the members of a group.** The notes of 580 meetings, most of
   them NA groups in Minnesota and Virginia, held a member's first name, phone number or
   private address. What helps to get in is still there: meeting numbers, dial-ins,
