@@ -72,6 +72,8 @@ geo: {lat: 33.7743, lng: -117.9380}
 phone: "714-897-6670"
 hours:                                 # day tokens mon..sun; 24h HH:MM strings
   - {days: [mon, tue, wed, thu, fri], open: "08:00", close: "16:30"}
+                                       # note: "1st and 3rd Friday" or "by appointment"
+                                       # where they do not hold every week
 services: [Food boxes, SNAP application help]   # source-provided labels, free-form
                                    # (categories: is the controlled vocabulary;
                                    # services: preserves upstream detail verbatim)
@@ -96,6 +98,8 @@ categories: [recovery-meeting]
 org: ca/oc-aa-central-office       # optional FK
 schedule:
   - {day: tue, time: "19:00", duration_min: 60}
+                                   # note: "2nd Tuesday of each month", or the time
+                                   # zone of an online meeting (America/New_York)
 format: in-person                  # in-person | online | hybrid
 types: [open, discussion]          # program-specific tokens (TSML-derived for 12-step)
 venue: {name: St Anselm Church, street: 13091 Galway St, city: Garden Grove, state: ca, zip: "92844"}

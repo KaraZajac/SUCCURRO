@@ -227,20 +227,32 @@ def hours_from_pairs(pairs):
     return sorted(entries, key=lambda e: (DAY_TOKENS.index(e["days"][0]), e["open"])) or None
 
 
-# What narrows opening hours down
+# What narrows opening hours down, in a comment on them ...
 LIMITS = re.compile(
     r"\b(?:1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth|last|every other|bi-?weekly|"
     r"month(?:ly|s)?|alternat\w+|appt|appointments?|closed|only|until|except|starting)\b", re.I)
+# ... and in a text that speaks of other things too, the First Baptist Church say
+_ORD = r"(?:1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth|last)"
+_DAY = r"(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*"
+WEEKS = re.compile(
+    rf"\b(?:{_ORD}(?:\s*(?:,|&|and|or|\+|/|-)+\s*{_ORD})*\s+(?:full\s+|two\s+)?"
+    rf"(?:weeks?|{_DAY}|of (?:the|each|every) month)|every other (?:week|month|{_DAY})|"
+    rf"bi-?weekly|alternat\w+ (?:weeks?|{_DAY})|once a month|monthly|"
+    r"(?:by|make an|need an|for an|with) (?:appt|appointment)|"
+    r"(?:appt|appointments?) (?:only|required|needed|necessary|preferred))\b", re.I)
 
 
-def limits(comment):
-    """The parts of a comment on opening hours that narrow them down, or "". A pantry
-    that opens on the 1st and 3rd Thursday must not look open every Thursday. The rest
-    of it, directions and whom to ask for, is left out."""
+def limits(comment, words=LIMITS):
+    """The parts of a comment that narrow opening hours down, or "". A pantry that
+    opens on the 1st and 3rd Thursday must not look open every Thursday. The rest,
+    directions and whom to ask for, is left out."""
+    text = re.sub(r"([–—&,-]|\b(?:and|or|to|from|until))\s*(?:<br\s*/?>\s*|\n)+", r"\1 ",
+                  htmllib.unescape(comment or ""))  # a sentence that goes on
     parts = map(strip_tags, re.split(
-        r"<br\s*/?>|</(?:p|li|div)>|[;\n]|(?<=[a-z0-9)][.!?])\s+(?=[A-Z*])", comment or ""))
+        r"<br\s*/?>|</(?:p|li|div|tr|h\d)>|[;\n|]|"
+        r"(?<=[a-z0-9)][.!?])\s+(?=(?:<[^>]+>)*[A-Z*])", text))
     found = "; ".join(dict.fromkeys(
-        p.strip(" .,") for p in parts if LIMITS.search(p) and "@" not in p))
+        p.strip(" .,") for p in parts if words.search(p) and "@" not in p))
     return found if len(found) <= 160 else found[:160].rsplit(" ", 1)[0].rstrip(" ,;") + " …"
 
 
@@ -308,12 +320,13 @@ def frange(lo, hi, step):
 
 def row(name, *, street=None, street2=None, city=None, state=None, zip5=None,
         phone=None, email=None, website=None, lat=None, lng=None, hours=None,
-        type_text="", uid=None, description=None):
+        type_text="", uid=None, description=None, comment=None):
+    """comment: whatever texts the source has that may say when it is open."""
     return {"name": clean(htmllib.unescape(str(name or ""))), "street": street,
             "street2": street2, "city": city, "state": state, "zip": zip5,
             "phone": phone, "email": email, "website": website, "lat": lat,
             "lng": lng, "hours": hours, "type": type_text, "uid": uid,
-            "description": description}
+            "description": description, "comment": comment}
 
 
 # --- platform: WP Store Locator (wpsl) --------------------------------------------
@@ -343,7 +356,8 @@ def wpsl_rows(bank, data):
             email=clean(r.get("email")) or None,
             website=clean(r.get("url")) or None, lat=r.get("lat"),
             lng=r.get("lng"), hours=wpsl_hours(r.get("hours")),
-            uid=r.get("id")))
+            uid=r.get("id"),  # Los Angeles writes "2nd Saturday" in the fax field
+            comment=f"{r.get('description') or ''}\n{r.get('fax') or ''}"))
     return rows
 
 
@@ -421,7 +435,8 @@ def harvest_asl(bank, force):
             email=clean(r.get("email")) or None,
             website=clean(r.get("website")) or None, lat=r.get("lat"),
             lng=r.get("lng"), hours=asl_hours(r.get("open_hours")),
-            uid=r.get("id")))
+            uid=r.get("id"),
+            comment=f"{r.get('description') or ''}\n{r.get('description_2') or ''}"))
     return rows
 
 
@@ -468,7 +483,10 @@ def harvest_storepoint(bank, force):
             email=clean(r.get("email")) or None,
             website=clean(r.get("website")) or None, lat=r.get("loc_lat"),
             lng=r.get("loc_long"), hours=hours_from_pairs(pairs),
-            type_text=clean(r.get("tags")), uid=r.get("id")))
+            type_text=clean(r.get("tags")), uid=r.get("id"),
+            comment="\n".join(str(text) for text in (
+                r.get("description"),
+                *(json.loads(r.get("custom_fields") or "null") or {}).values()) if text)))
     return rows
 
 
@@ -491,7 +509,9 @@ def harvest_storerocket(bank, force):
             phone=clean_phone(r.get("phone")),
             website=clean(r.get("url")) or None, lat=r.get("lat"),
             lng=r.get("lng"), hours=hours_from_pairs(pairs),
-            type_text=clean(r.get("location_type_name")), uid=r.get("id")))
+            type_text=clean(r.get("location_type_name")), uid=r.get("id"),
+            comment="\n".join(str(f["pivot_field_value"]) for f in r.get("fields") or []
+                              if f.get("pivot_field_value"))))
     return rows
 
 
@@ -1175,8 +1195,11 @@ def parse_cityharvest(bank, force):
             close_t = (h.get("timeEnd") or "")[:5]
             if days and re.match(r"^\d{2}:\d{2}$", open_t) \
                     and re.match(r"^\d{2}:\d{2}$", close_t) and open_t < close_t:
-                entries.append(Flow(days=sorted(days, key=DAY_TOKENS.index),
-                                    open=open_t, close=close_t))
+                entry = Flow(days=sorted(days, key=DAY_TOKENS.index),
+                             open=open_t, close=close_t)
+                if limits(h.get("notes")):
+                    entry["note"] = limits(h["notes"])
+                entries.append(entry)
         phones = r.get("phoneNumbers") or []
         phone = clean_phone(phones[0].get("phoneNumber")) if phones else None
         geo = (r.get("geolocation") or {}).get("coordinates") or [None, None]
@@ -1691,10 +1714,13 @@ def build_record(bank, raw, places, source_id):
     website = clean(raw.get("website") or "")
     if re.match(r"^https?://\S+$", website):
         rec["website"] = website
+    when = limits(raw.get("comment"), WEEKS)
     if raw.get("hours"):
-        rec["hours"] = raw["hours"]
-    if raw.get("description"):
-        rec["description"] = raw["description"]
+        rec["hours"] = [Flow({**e, "note": when}) if when and "note" not in e else e
+                        for e in raw["hours"]]
+    description = raw.get("description") or (not raw.get("hours") and when)
+    if description:
+        rec["description"] = description
     if raw.get("uid") not in (None, ""):
         rec["external_ids"] = Flow({bank["id"]: str(raw["uid"])})
     rec["sources"] = [source_id]

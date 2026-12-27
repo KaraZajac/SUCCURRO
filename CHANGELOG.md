@@ -18,9 +18,9 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   addiction and mental illness twice, and one of the two rows was dropped, not the
   same one every month. 6,800 centers now carry the services, languages and ages of
   both. Some 200 centers that each pull used to miss are back.
-- **Times say when they do not hold every week.** The site showed some 370 support
-  groups as weekly that meet, say, on the 2nd Saturday, and gave 8,400 online meetings
-  without their time zone. It now shows both, and what limits a pantry's hours.
+- **Times say when they do not hold every week.** 1,460 pantries open on the 2nd
+  Saturday, say, or by appointment, and 370 support groups that meet once or twice a
+  month, looked weekly. 8,400 online meetings had no time zone. The site shows both.
 - **Links and phone numbers work or are left out.** 1,490 treatment centers linked
   to an empty address; 64 other listings had one like `http://http://…`, or a number
   like 999-999-9999. The validation gate now fails on these.
@@ -44,8 +44,8 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   now lists 167 pantries instead of its own 8 markets.
 - **Phone numbers and opening hours of 1,650 pantries** in Oregon, North Carolina,
   Virginia, Washington and Las Vegas. Their food banks' sites had started to send them
-  separately, and nothing noticed. 980 of the hours are limited to certain weeks or to
-  appointments, and say so.
+  separately, and nothing noticed. Another 890 pantries, whose sites give no weekly
+  hours, now have their opening times in words.
 - The **refugee-agency half of 41 organizations**, lost when their directory moved.
 - Hotlines for **16 domestic violence programs** in New York and Virginia that were
   listed without a number.
