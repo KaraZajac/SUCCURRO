@@ -31,6 +31,11 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   438 lead to the address that works. Nine email addresses at such domains are out too,
   since a stranger would get the mail. The refresh asks every site once a month and
   keeps the list in `data/websites.yaml`.
+- **Indianapolis, Nashville and 20 other cities have all their listings on one page.**
+  Census lists them under a name that no address uses, and seven were missing from the
+  place registry. 860 meetings and 202 other listings had been filed under the towns
+  around them: Nashville's under Berry Hill, Indianapolis' under Warren Park and 15 more.
+  These listings have new ids; `docs/moved-2026-12.csv` has the old ones.
 - **Two organizations are withdrawn** because nothing shows that they still exist:
   Career Gear (New York) and Lotus Rising (Las Vegas).
 - **North Carolina's veteran offices** were read from an archived guide of June 2024,

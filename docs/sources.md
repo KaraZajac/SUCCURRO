@@ -18,7 +18,7 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 
 ## Geo backbone
 
-1. **Census Bureau Gazetteer Files** — **in-use** (`pipeline/places.py`, 32,307
+1. **Census Bureau Gazetteer Files** — **in-use** (`pipeline/places.py`, 32,314
    places). National places + county subdivisions with GEOID, LSAD, coordinates.
    Note: `<year>_Gazetteer/` dirs (singular); 2025 files are pipe-delimited.
    `pipeline/geometry.py` adds state outlines from the cartographic boundary

@@ -48,9 +48,6 @@ MAX_STREAK = 10
 
 # One zip per major metro per state (~120 total): the metro's registry
 # place gives the coordinate, the nearest ZCTA centroid gives the zip.
-# A few consolidated cities use their registry names or an in-metro
-# suburb that is in the registry (Lawrence = Indianapolis metro,
-# Belle Meade = Nashville metro).
 METROS = {
     "al": ["Birmingham", "Mobile"], "ak": ["Anchorage"],
     "az": ["Phoenix", "Tucson", "Flagstaff"],
@@ -61,12 +58,12 @@ METROS = {
     "ct": ["Hartford", "Bridgeport"], "dc": ["Washington"],
     "de": ["Wilmington"],
     "fl": ["Miami", "Orlando", "Tampa", "Jacksonville", "Tallahassee"],
-    "ga": ["Atlanta", "Savannah", "Macon-Bibb County"],
-    "hi": ["Urban Honolulu"], "id": ["Boise City", "Idaho Falls"],
+    "ga": ["Atlanta", "Savannah", "Macon"],
+    "hi": ["Honolulu"], "id": ["Boise", "Idaho Falls"],
     "il": ["Chicago", "Springfield", "Rockford"],
-    "in": ["Lawrence", "Fort Wayne", "Evansville"],
+    "in": ["Indianapolis", "Fort Wayne", "Evansville"],
     "ia": ["Des Moines", "Cedar Rapids"], "ks": ["Wichita", "Topeka"],
-    "ky": ["Louisville", "Lexington-Fayette urban county"],
+    "ky": ["Louisville", "Lexington"],
     "la": ["New Orleans", "Shreveport"], "me": ["Portland", "Bangor"],
     "md": ["Baltimore", "Salisbury"], "ma": ["Boston", "Springfield"],
     "mi": ["Detroit", "Grand Rapids", "Marquette"],
@@ -82,9 +79,9 @@ METROS = {
     "oh": ["Columbus", "Cleveland", "Cincinnati"],
     "ok": ["Oklahoma City", "Tulsa"], "or": ["Portland", "Medford", "Bend"],
     "pa": ["Philadelphia", "Pittsburgh", "Harrisburg"],
-    "pr": ["San Juan zona urbana"], "ri": ["Providence"],
+    "pr": ["San Juan"], "ri": ["Providence"],
     "sc": ["Columbia", "Charleston"], "sd": ["Sioux Falls", "Rapid City"],
-    "tn": ["Belle Meade", "Memphis", "Knoxville"],
+    "tn": ["Nashville", "Memphis", "Knoxville"],
     "tx": ["Houston", "Dallas", "San Antonio", "El Paso", "Lubbock"],
     "ut": ["Salt Lake City", "St. George"], "vt": ["Burlington"],
     "va": ["Richmond", "Norfolk", "Roanoke"],

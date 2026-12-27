@@ -37,14 +37,16 @@ class Places:
         self.by_state: dict[str, dict[str, tuple[str, str]]] = {}
         self._grid: dict[tuple[int, int], list] = {}
         for path in sorted((DATA / "places").glob("*.yaml")):
-            index = {}
+            index, former = {}, {}
             for rec in load_yaml(path):
                 index.setdefault(norm(rec["name"]), (rec["id"], rec["slug"]))
+                for alias in rec.get("aliases", []):
+                    former.setdefault(norm(alias), (rec["id"], rec["slug"]))
                 lat, lng = rec["geo"]["lat"], rec["geo"]["lng"]
                 cell = (int(lat * 2), int(lng * 2))  # ~half-degree grid
                 self._grid.setdefault(cell, []).append(
                     (lat, lng, path.stem, rec["id"], rec["slug"]))
-            self.by_state[path.stem] = index
+            self.by_state[path.stem] = former | index  # a name comes before an alias
 
     def resolve(self, state: str, city: str) -> tuple[str | None, str]:
         """Return (geoid or None, place path slug). Unmatched cities still get a

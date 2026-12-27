@@ -9,7 +9,9 @@ two-letter, lowercase) and place slug. Conventions shared with JUDGMENT/TOCSIN/A
   live URL exists.)
 - Enumerated fields are kebab-case tokens validated against `data/taxonomy/`.
 - Foreign keys are id strings; the validator errors on dangling references.
-- Slugs are stable forever. Corrections add `aliases:`; ids never change.
+- Slugs are stable forever. Corrections add `aliases:`; ids never change. One exception
+  was made in December 2026 for cities that had been filed under the towns around them;
+  `docs/moved-2026-12.csv` has the 1,062 old and new ids.
 - Small structured values use YAML flow style (`geo: {lat: 33.7743, lng: -117.9380}`).
 
 ## Entities
@@ -18,7 +20,10 @@ two-letter, lowercase) and place slug. Conventions shared with JUDGMENT/TOCSIN/A
 
 The geo backbone: every incorporated place and census-designated place (plus county
 subdivisions where they are the operative unit, e.g. New England towns), derived from
-the Census Bureau gazetteer. Authoritative upstream id = Census `GEOID`.
+the Census Bureau gazetteer. Authoritative upstream id = Census `GEOID`. The name is the
+one that people use and that stands in addresses: Nashville, not "Nashville-Davidson
+metropolitan government (balance)". A slug that a place had before is in `aliases`; the
+lookup knows it, and the site leads from its old page to the new one.
 
 ```yaml
 - id: "0630000"            # Census GEOID (string — leading zeros matter)
