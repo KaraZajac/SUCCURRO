@@ -442,7 +442,7 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     if hidden:
         notes.append(f"{hidden} locations withheld")
     if tidied:
-        notes.append(f"{tidied} unusable links or phones")
+        notes.append(f"{tidied} unusable links, emails or phones")
     if spared:
         notes.append(f"{spared} kept, source not pulled")
     if pulled > len(records):

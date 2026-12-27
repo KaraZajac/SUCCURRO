@@ -1,4 +1,4 @@
-"""Web addresses and phone numbers that work, or none.
+"""Web and email addresses and phone numbers that work, or none.
 
 Directories fill a blank with "https://", "n/a" or "999-999-9999", and they go on naming
 a website after its domain was sold. A listing that links to nowhere, or to a casino, is
@@ -13,6 +13,7 @@ from .util import DATA, load_yaml
 LINKS = ("website", "url", "conference_url")
 WEBSITES = DATA / "websites.yaml"  # {host: what became of it, or a host that works}
 LINK = re.compile(r"https?://\w[\w-]*(\.[\w-]+)+(:\d+)?([/?#]\S*)?", re.I)
+EMAIL = re.compile(r"[\w.+'&-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
 SHORT_CODES = {"211", "311", "411", "511", "711", "811", "911", "988"}
 
 
@@ -53,6 +54,17 @@ def mended(text: str) -> str | None:
     return url if LINK.fullmatch(url) else None
 
 
+def email(text: str) -> str | None:
+    """The address without what sticks to it ("a@b.org&gt;"). None if there is none, or
+    if the domain is somebody else's by now: they would get the mail."""
+    found = EMAIL.search(text)
+    if not found:
+        return None
+    domain = found[0].rsplit("@", 1)[1].lower()
+    now = websites().get(domain) or websites().get(f"www.{domain}") or "gone"
+    return found[0] if now == "gone" or now.removeprefix("www.") == domain else None
+
+
 def phone(text: str) -> str | None:
     """The number if it can be called: not "443-", "999-999-9999" or an email."""
     digits = re.sub(r"\D", "", text)
@@ -63,9 +75,10 @@ def phone(text: str) -> str | None:
 
 
 def tidy(rec: dict) -> list[str]:
-    """Mend or drop a record's links and phone in place; returns the fields changed."""
+    """Mend or drop a record's links, email and phone in place; returns the fields
+    changed."""
     changed = []
-    for field, check in [(f, link) for f in LINKS] + [("phone", phone)]:
+    for field, check in [(f, link) for f in LINKS] + [("email", email), ("phone", phone)]:
         if isinstance(rec.get(field), str):
             good = check(rec[field])
             if good != rec[field]:

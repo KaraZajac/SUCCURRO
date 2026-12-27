@@ -28,7 +28,8 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   domain was sold. 70 of the 21,000 addresses in the listings showed gambling, porn or a
   fake check in place of a clinic, a food pantry or a children's club, 103 were for
   sale, 18 belonged to somebody else, and 443 were gone: 1,029 links are out. Another
-  438 lead to the address that works. The refresh asks every site once a month and
+  438 lead to the address that works. Nine email addresses at such domains are out too,
+  since a stranger would get the mail. The refresh asks every site once a month and
   keeps the list in `data/websites.yaml`.
 - **Two organizations are withdrawn** because nothing shows that they still exist:
   Career Gear (New York) and Lotus Rising (Las Vegas).

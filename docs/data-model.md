@@ -162,7 +162,8 @@ everywhere. Never delete a token; deprecate with `superseded_by`.
   website after its domain was sold, often to a casino. Once a month `pipeline/links.py`
   asks every listed site for one page and writes the lost ones down in
   `data/websites.yaml`; a listing's link to one of them is left out, or replaced where
-  the file names a host that works. Entries can be made by hand, followed by
+  the file names a host that works. An email address goes when the domain has a new
+  owner. Entries can be made by hand, followed by
   `python3 -m pipeline.links --rewrite`.
 
 ## Freshness
