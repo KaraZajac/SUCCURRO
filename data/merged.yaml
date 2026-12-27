@@ -1,3 +1,63 @@
+- id: az/catholic-charities-community-services
+  parts:
+  - id: az/catholic-charities-community-services
+    name: Catholic Charities Community Services
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 5151 N. 19th Avenue, city: Phoenix, state: az, zip: '85015'}
+    place: '0455000'
+    geo: {lat: 33.50729, lng: -112.08218}
+    phone: 602-285-1999
+    website: https://www.catholiccharitiesaz.org
+    external_ids: {ccusa: '610'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: az/catholic-charities-community-services-2
+    name: Catholic Charities Community Services
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Phoenix, state: az}
+    service_area: {kind: place, name: Phoenix, state: az}
+    place: '0455000'
+    website: https://www.catholiccharitiesaz.org/
+    phone: 602-285-1999
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
+- id: az/catholic-community-services-of-southern-arizona
+  parts:
+  - id: az/catholic-community-services-of-southern-arizona
+    name: Catholic Community Services of Southern Arizona
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 268 W. Adams Street, city: Tucson, state: az, zip: '85705'}
+    place: '0477000'
+    geo: {lat: 32.23632, lng: -110.97465}
+    phone: 520-623-0344
+    website: https://www.ccs-soaz.org
+    external_ids: {ccusa: '611'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: az/catholic-community-services-of-southern-arizona-2
+    name: Catholic Community Services of Southern Arizona
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Tucson, state: az}
+    service_area: {kind: place, name: Tucson, state: az}
+    place: '0477000'
+    website: https://ccs-soaz.org/
+    phone: 520-623-0344
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
 - id: ca/central-california-food-bank
   parts:
   - id: ca/central-california-food-bank
@@ -34,14 +94,13 @@
     categories:
     - family-support
     description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
-    address: {city: Glendale, state: ca}
-    service_area: {kind: place, name: Glendale, state: ca}
-    place: '0630000'
-    website: https://www.iilosangeles.org/
-    phone: 818-244-2550
+    address: {city: El Monte, state: ca}
+    service_area: {kind: place, name: El Monte, state: ca}
+    place: '0622230'
+    website: https://iilosangeles.org/
     sources:
     - acf/orr-state-affiliates
-    verified: {'on': '2026-09-05', method: scrape}
+    verified: {'on': '2026-12-26', method: scrape}
   - id: ca/international-institute-of-los-angeles-2
     name: International Institute of Los Angeles
     categories:
@@ -153,7 +212,7 @@
     phone: 203-336-0141
     sources:
     - acf/orr-state-affiliates
-    verified: {'on': '2026-09-05', method: scrape}
+    verified: {'on': '2026-12-26', method: scrape}
   - id: ct/connecticut-institute-for-refugees-and-immigrant-2
     name: Connecticut Institute for Refugees and Immigrants
     categories:
@@ -254,6 +313,32 @@
     sources:
     - eoir/pro-bono-providers
     verified: {'on': '2026-12-26', method: scrape}
+- id: fl/jcs-south-florida
+  parts:
+  - id: fl/jcs-south-florida
+    name: JCS South Florida
+    categories:
+    - family-support
+    parent_org: us/njhsa
+    address: {city: North Miami, state: fl, zip: '33181'}
+    place: '1249450'
+    website: https://www.jcsfl.org
+    external_ids: {njhsa: '176'}
+    sources:
+    - njhsa/member-locator
+    verified: {'on': '2026-12-26', method: api}
+  - id: fl/jcs-south-florida-2
+    name: JCS South Florida
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Miami, state: fl}
+    service_area: {kind: place, name: Miami, state: fl}
+    place: '1245000'
+    website: https://jcsfl.org/
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
 - id: fl/treasure-coast-food-bank
   parts:
   - id: fl/treasure-coast-food-bank
@@ -283,30 +368,6 @@
     sources:
     - ndbn/member-directory
     verified: {'on': '2026-12-26', method: scrape}
-- id: hi/pacific-gateway-center
-  parts:
-  - id: hi/pacific-gateway-center
-    name: Pacific Gateway Center
-    categories:
-    - family-support
-    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
-    address: {city: Honolulu, state: hi}
-    service_area: {kind: place, name: Honolulu, state: hi}
-    website: https://www.pacificgatewaycenter.org/
-    phone: 808-851-7010
-    sources:
-    - acf/orr-state-affiliates
-    verified: {'on': '2026-09-05', method: scrape}
-  - id: hi/pacific-gateway-center-2
-    name: Pacific Gateway Center
-    categories:
-    - legal-aid
-    - immigration-legal
-    email: ucp@pacificgatewaycenter.org
-    address: {street: 723 C. Umi Street, city: Honolulu, state: hi, zip: '96819'}
-    sources:
-    - eoir/pro-bono-providers
-    verified: {'on': '2026-12-26', method: scrape}
 - id: il/nami-chicago
   parts:
   - id: il/nami-chicago-2
@@ -334,6 +395,90 @@
     website: https://www.namichicago.org/
     sources:
     - 988lifeline/crisis-centers
+    verified: {'on': '2026-12-26', method: scrape}
+- id: la/catholic-charities-archdiocese-of-new-orleans
+  parts:
+  - id: la/catholic-charities-archdiocese-of-new-orleans
+    name: Catholic Charities Archdiocese of New Orleans
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: PO Box 58009, city: New Orleans, state: la, zip: '70158'}
+    place: '2255000'
+    geo: {lat: 29.95014, lng: -90.08487}
+    phone: 504-523-3755
+    website: https://www.ccano.org
+    external_ids: {ccusa: '666'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: la/catholic-charities-archdiocese-of-new-orleans-2
+    name: Catholic Charities Archdiocese of New Orleans
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Metairie, state: la}
+    service_area: {kind: place, name: Metairie, state: la}
+    place: '2250115'
+    website: https://www.ccano.org/
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
+- id: ma/ascentria
+  parts:
+  - id: ma/ascentria
+    name: Ascentria Care Alliance
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: West Springfield, state: ma}
+    service_area: {kind: place, name: West Springfield, state: ma}
+    website: https://www.ascentria.org/service/services-for-new-americans/
+    phone: 413-562-6015
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: ma/ascentria-care-alliance
+    name: Ascentria Care Alliance
+    categories:
+    - family-support
+    - health
+    - seniors
+    parent_org: us/lutheran-services-in-america
+    website: http://www.ascentria.org
+    sources:
+    - lsa/member-network-map
+    verified: {'on': '2026-12-26', method: scrape}
+- id: me/catholic-charities-maine
+  parts:
+  - id: me/catholic-charities-maine
+    name: Catholic Charities Maine
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 307 Congress St, city: Portland, state: me, zip: '04101'}
+    place: '2360545'
+    geo: {lat: 43.66136, lng: -70.2538}
+    phone: 207-781-8550
+    website: https://www.ccmaine.org
+    external_ids: {ccusa: '678'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: me/catholic-charities-maine-2
+    name: Catholic Charities Maine
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Portland, state: me}
+    service_area: {kind: place, name: Portland, state: me}
+    place: '2360545'
+    website: https://www.ccmaine.org/
+    phone: 207-871-7437
+    sources:
+    - acf/orr-state-affiliates
     verified: {'on': '2026-12-26', method: scrape}
 - id: mo/st-louis-area-foodbank
   parts:
@@ -468,6 +613,36 @@
     sources:
     - ndbn/member-directory
     verified: {'on': '2026-12-26', method: scrape}
+- id: ne/catholic-social-services
+  parts:
+  - id: ne/catholic-social-services-of-southern-nebraska
+    name: Catholic Social Services of Southern Nebraska
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 2241 O St, city: Lincoln, state: ne, zip: '68510'}
+    place: '3128000'
+    geo: {lat: 40.81284, lng: -96.68907}
+    phone: 402-474-1600
+    website: https://csshope.org/
+    external_ids: {ccusa: '31685'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: ne/catholic-social-services
+    name: Catholic Social Services of Southern Nebraska
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Lincoln, state: ne}
+    service_area: {kind: place, name: Lincoln, state: ne}
+    place: '3128000'
+    website: https://csshope.org/
+    phone: 402-474-1600
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
 - id: nj/community-foodbank-of-new-jersey
   parts:
   - id: nj/community-foodbank-of-new-jersey
@@ -525,6 +700,71 @@
     sources:
     - eoir/pro-bono-providers
     verified: {'on': '2026-12-26', method: scrape}
+- id: nv/catholic-charities-of-southern-nevada
+  parts:
+  - id: nv/catholic-charities-of-southern-nevada
+    name: Catholic Charities of Southern Nevada
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 1501 N Las Vegas Blvd, city: Las Vegas, state: nv, zip: '89101'}
+    place: '3240000'
+    geo: {lat: 36.18696, lng: -115.13476}
+    phone: 702-385-2662
+    website: https://www.catholiccharities.com
+    external_ids: {ccusa: '707'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: nv/catholic-charities-of-southern-nevada-2
+    name: Catholic Charities of Southern Nevada
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Las Vegas, state: nv}
+    service_area: {kind: place, name: Las Vegas, state: nv}
+    place: '3240000'
+    website: https://www.catholiccharities.com/
+    phone: 702-383-8387
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
+- id: ny/community-action-of-greene-county-inc
+  parts:
+  - id: ny/community-action-of-greene-county-inc
+    name: Community Action of Greene County, Inc.
+    categories:
+    - financial
+    - family-support
+    description: Community Action Agency — local anti-poverty agency in the federal Community Services
+      Block Grant network; programs commonly include utility and rent assistance, weatherization, and
+      family services (offerings vary by agency).
+    address: {street: 7856 Route 9 W, city: Catskill, state: ny, zip: '12414'}
+    place: '3613002'
+    geo: {lat: 42.22954, lng: -73.86952}
+    phone: 518-943-9205
+    email: fohle@cagcny.org
+    website: http://www.cagcny.org
+    external_ids: {wpsl: '86681'}
+    sources:
+    - cap/find-a-cap-locator
+    verified: {'on': '2026-12-26', method: api}
+  - id: ny/community-action-of-greene-county-inc-2
+    name: Community Action of Greene County, Inc.
+    categories:
+    - legal-aid
+    description: Serves Columbia County, Greene County, NY.
+    address: {street: 7856 Rt. 9W, city: Catskill, state: ny, zip: '12414'}
+    place: '3613002'
+    geo: {lat: 42.22946, lng: -73.86958}
+    phone: 518-943-9211
+    email: info@cagcny.org
+    website: https://cagcny.org/
+    external_ids: {lawhelpny: community-action-of-greene-county-inc}
+    sources:
+    - lawhelpny/org-directory
+    verified: {'on': '2026-12-26', method: scrape}
 - id: ny/erie-county-bar-association-volunteer-lawyers-pr
   parts:
   - id: ny/erie-county-bar-association-volunteer-lawyers-pr
@@ -542,7 +782,7 @@
     external_ids: {lawhelpny: erie-county-bar-association-volunteer-lawyers}
     sources:
     - lawhelpny/org-directory
-    verified: {'on': '2026-11-05', method: scrape}
+    verified: {'on': '2026-12-26', method: scrape}
   - id: ny/erie-county-bar-association-volunteer-lawyers-pr-2
     name: Erie County Bar Association Volunteer Lawyers Project, Inc.
     categories:
@@ -581,32 +821,37 @@
     verified: {'on': '2026-12-26', method: api}
     categories:
     - mutual-aid
-- id: ny/hias-new-york
+- id: ny/journey-s-end-refugee-services
   parts:
-  - id: ny/hias-new-york
-    name: HIAS New York
-    categories:
-    - family-support
-    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
-    address: {city: New York, state: ny}
-    service_area: {kind: place, name: New York, state: ny}
-    place: '3651000'
-    website: http://www.hias.org/what/new-york
-    phone: 212-967-4100
-    sources:
-    - acf/orr-state-affiliates
-    verified: {'on': '2026-09-05', method: scrape}
-  - id: ny/hias-new-york-2
-    name: HIAS (New York)
+  - id: ny/journey-s-end-refugee-services
+    name: Journey's End Refugee Services
     categories:
     - legal-aid
     - immigration-legal
-    phone: 212-613-1341
-    website: https://www.hias.org
-    address: {street: '1359 Broadway, Suite 810', city: New York, state: ny, zip: '10018'}
-    place: '3651000'
+    description: Serves Allegany County, Broome County, Cattaraugus County, Chautauqua County, Chemung
+      County, Chenango County, Erie County, Genesee County, Livingston County, Monroe County, Niagara
+      County, Ontario County, Orleans County, Schuyler County, Seneca County, Steuben County, Tioga County,
+      Tompkins County, Wayne County, Wyoming County, Yates County, NY.
+    address: {street: 2495 Main Street Suite 530, city: Buffalo, state: ny, zip: '14214'}
+    place: '3611000'
+    geo: {lat: 42.93534, lng: -78.84231}
+    website: http://www.jersbuffalo.org
+    external_ids: {lawhelpny: journeys-end-refugee-services}
     sources:
-    - eoir/pro-bono-providers
+    - lawhelpny/org-directory
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: ny/journey-s-end-refugee-services-inc
+    name: Journey's End Refugee Services
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Buffalo, state: ny}
+    service_area: {kind: place, name: Buffalo, state: ny}
+    place: '3611000'
+    website: https://www.jersbuffalo.org/
+    phone: 716-882-4963
+    sources:
+    - acf/orr-state-affiliates
     verified: {'on': '2026-12-26', method: scrape}
 - id: ny/safe-horizon
   parts:
@@ -622,7 +867,7 @@
     external_ids: {lawhelpny: safe-horizon-1}
     sources:
     - lawhelpny/org-directory
-    verified: {'on': '2026-11-05', method: scrape}
+    verified: {'on': '2026-12-26', method: scrape}
   - id: ny/safe-horizon-2
     name: Safe Horizon
     categories:
@@ -634,57 +879,95 @@
     sources:
     - eoir/pro-bono-providers
     verified: {'on': '2026-12-26', method: scrape}
-- id: ny/the-legal-aid-society
+- id: oh/catholic-charities-diocese-of-cleveland
   parts:
-  - id: ny/the-legal-aid-society-2
-    name: The Legal Aid Society
+  - id: oh/catholic-charities-diocese-of-cleveland
+    name: Catholic Charities Diocese of Cleveland
     categories:
-    - legal-aid
-    - immigration-legal
-    phone: 212-577-3300
-    website: https://www.legalaidnyc.org
-    address: {street: '49 Thomas Street, 5th Floor', city: New York, state: ny, zip: '10013'}
-    place: '3651000'
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 7911 Detroit Ave, city: Cleveland, state: oh, zip: '44102'}
+    place: '3916000'
+    geo: {lat: 41.48062, lng: -81.73892}
+    phone: 216-334-2900
+    website: https://www.ccdocle.org/
+    external_ids: {ccusa: '745'}
     sources:
-    - eoir/pro-bono-providers
+    - ccusa/agency-locator
     verified: {'on': '2026-12-26', method: scrape}
-  - id: ny/the-legal-aid-society
-    name: The Legal Aid Society
-    categories:
-    - legal-aid
-    description: Serves New York statewide.
-    service_area: {kind: state, state: ny}
-    external_ids: {lawhelpny: legal-aid-society-0}
-    sources:
-    - lawhelpny/org-directory
-    verified: {'on': '2026-11-05', method: scrape}
-- id: oh/international-institute-of-akron
-  parts:
-  - id: oh/international-institute-of-akron
-    name: International Institute of Akron
+  - id: oh/catholic-charities-diocese-of-cleveland-2
+    name: Catholic Charities, Diocese of Cleveland
     categories:
     - family-support
     description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
-    address: {city: Akron, state: oh}
-    service_area: {kind: place, name: Akron, state: oh}
-    place: '3901000'
-    website: https://www.iiakron.org/
-    phone: 330-376-5106
+    address: {city: Cleveland, state: oh}
+    service_area: {kind: place, name: Cleveland, state: oh}
+    place: '3916000'
+    website: https://www.ccdocle.org/
+    phone: 216-939-3737
     sources:
     - acf/orr-state-affiliates
-    verified: {'on': '2026-09-05', method: scrape}
-  - id: oh/international-institute-of-akron-2
-    name: International Institute of Akron
+    verified: {'on': '2026-12-26', method: scrape}
+- id: oh/catholic-charities-of-southwest-ohio
+  parts:
+  - id: oh/catholic-charities-southwestern-ohio
+    name: Catholic Charities Southwestern Ohio
     categories:
-    - legal-aid
-    - immigration-legal
-    phone: 330-376-5106
-    email: info@iiakron.org
-    website: https://www.iiakron.org
-    address: {street: '530 S. Main Street, Suite 1762', city: Akron, state: oh, zip: '44311'}
-    place: '3901000'
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 7162 Reading Rd, city: Cincinnati, state: oh, zip: '45237'}
+    place: '3915000'
+    geo: {lat: 39.19134, lng: -84.46126}
+    phone: 513-241-7745
+    website: https://www.ccswoh.org
+    external_ids: {ccusa: '744'}
     sources:
-    - eoir/pro-bono-providers
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: oh/catholic-charities-of-southwest-ohio
+    name: Catholic Charities Southwestern Ohio
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Cincinnati, state: oh}
+    service_area: {kind: place, name: Cincinnati, state: oh}
+    place: '3915000'
+    website: https://www.ccswoh.org/
+    phone: 513-241-7745
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
+- id: oh/catholic-social-services-of-the-miami-valley
+  parts:
+  - id: oh/catholic-social-services-of-the-miami-valley
+    name: Catholic Social Services of the Miami Valley
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 922 W Riverview Ave, city: Dayton, state: oh, zip: '45402'}
+    place: '3921000'
+    geo: {lat: 39.76042, lng: -84.20931}
+    phone: 937-223-7217
+    website: https://www.cssmv.org
+    external_ids: {ccusa: '747'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: oh/catholic-social-services-of-the-miami-valley-2
+    name: Catholic Social Services of the Miami Valley
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Dayton, state: oh}
+    service_area: {kind: place, name: Dayton, state: oh}
+    place: '3921000'
+    website: https://cssmv.org/
+    phone: 937-223-7217
+    sources:
+    - acf/orr-state-affiliates
     verified: {'on': '2026-12-26', method: scrape}
 - id: oh/the-legal-aid-society-of-cleveland
   parts:
@@ -741,6 +1024,46 @@
     sources:
     - eoir/pro-bono-providers
     verified: {'on': '2026-12-26', method: scrape}
+  - id: or/catholic-charities-of-oregon-3
+    name: Catholic Charities of Oregon
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Portland, state: or}
+    service_area: {kind: place, name: Portland, state: or}
+    place: '4159000'
+    website: https://www.catholiccharitiesoregon.org/
+    phone: 971-222-1883
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
+- id: or/lutheran-community-services-northwest
+  parts:
+  - id: or/lutheran-community-services-northwest-2
+    name: Lutheran Community Services Northwest
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Portland, state: or}
+    service_area: {kind: place, name: Portland, state: or}
+    place: '4159000'
+    website: https://lcsnw.org/
+    phone: 503-231-7480
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: or/lutheran-community-services-northwest
+    name: Lutheran Community Services Northwest
+    categories:
+    - family-support
+    - health
+    - housing
+    - seniors
+    parent_org: us/lutheran-services-in-america
+    website: http://www.lcsnw.org
+    sources:
+    - lsa/member-network-map
+    verified: {'on': '2026-12-26', method: scrape}
 - id: pa/hias-pennsylvania
   parts:
   - id: pa/hias-pennsylvania
@@ -751,11 +1074,11 @@
     address: {city: Philadelphia, state: pa}
     service_area: {kind: place, name: Philadelphia, state: pa}
     place: '4260000'
-    website: http://www.hiaspa.org
+    website: https://hiaspa.org/
     phone: 215-832-0900
     sources:
     - acf/orr-state-affiliates
-    verified: {'on': '2026-09-05', method: scrape}
+    verified: {'on': '2026-12-26', method: scrape}
   - id: pa/hias-pennsylvania-2
     name: HIAS (Pennsylvania)
     categories:
@@ -767,6 +1090,66 @@
     place: '4260000'
     sources:
     - eoir/pro-bono-providers
+    verified: {'on': '2026-12-26', method: scrape}
+- id: tx/catholic-charities-archdiocese-of-san-antonio
+  parts:
+  - id: tx/catholic-charities-archdiocese-of-san-antonio
+    name: Catholic Charities Archdiocese of San Antonio
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 202 W French Pl, city: San Antonio, state: tx, zip: '78212'}
+    place: '4865000'
+    geo: {lat: 29.4497, lng: -98.4962}
+    phone: 210-222-1294
+    website: https://www.ccaosa.org
+    external_ids: {ccusa: '732'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: tx/catholic-charities-archdiocese-of-san-antonio-in
+    name: Catholic Charities, Archdiocese of San Antonio
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: San Antonio, state: tx}
+    service_area: {kind: place, name: San Antonio, state: tx}
+    place: '4865000'
+    website: https://ccaosa.org/
+    phone: 210-222-1294
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
+- id: tx/catholic-charities-of-the-texas-panhandle
+  parts:
+  - id: tx/catholic-charities-of-the-texas-panhandle
+    name: Catholic Charities of the Texas Panhandle
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: 2004 N Spring St, city: Amarillo, state: tx, zip: '79107'}
+    place: '4803000'
+    geo: {lat: 35.21166, lng: -101.8379}
+    phone: 806-376-4571
+    website: https://www.cctxp.org
+    external_ids: {ccusa: '735'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: tx/catholic-charities-of-the-texas-panhandle-2
+    name: Catholic Charities of the Texas Panhandle
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Amarillo, state: tx}
+    service_area: {kind: place, name: Amarillo, state: tx}
+    place: '4803000'
+    website: https://cctxp.org/
+    phone: 806-376-4571
+    sources:
+    - acf/orr-state-affiliates
     verified: {'on': '2026-12-26', method: scrape}
 - id: tx/south-texas-food-bank
   parts:
@@ -825,6 +1208,19 @@
     sources:
     - eoir/pro-bono-providers
     verified: {'on': '2026-12-26', method: scrape}
+  - id: ut/catholic-community-services-of-utah-3
+    name: Catholic Community Services of Utah
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Salt Lake City, state: ut}
+    service_area: {kind: place, name: Salt Lake City, state: ut}
+    place: '4967000'
+    website: https://www.ccsutah.org/
+    phone: 801-977-9119
+    sources:
+    - acf/orr-state-affiliates
+    verified: {'on': '2026-12-26', method: scrape}
 - id: ut/utah-food-bank
   parts:
   - id: ut/utah-food-bank
@@ -853,4 +1249,33 @@
     external_ids: {ndbn: '14031'}
     sources:
     - ndbn/member-directory
+    verified: {'on': '2026-12-26', method: scrape}
+- id: va/catholic-charities-diocese-of-arlington
+  parts:
+  - id: va/catholic-charities-diocese-of-arlington
+    name: Catholic Charities Diocese of Arlington
+    categories:
+    - family-support
+    - financial
+    parent_org: us/catholic-charities-usa
+    address: {street: '200 N Glebe Rd, Suite 506', city: Arlington, state: va, zip: '22203'}
+    place: '5103000'
+    geo: {lat: 38.87202, lng: -77.10358}
+    phone: 703-841-3830
+    website: https://www.ccda.net
+    external_ids: {ccusa: '728'}
+    sources:
+    - ccusa/agency-locator
+    verified: {'on': '2026-12-26', method: scrape}
+  - id: va/catholic-charities-of-the-diocese-of-arlington
+    name: Catholic Charities, Diocese of Arlington
+    categories:
+    - family-support
+    description: Refugee resettlement agency — local affiliate listed in the ORR state directory.
+    address: {city: Arlington, state: va}
+    service_area: {kind: place, name: Arlington, state: va}
+    place: '5103000'
+    website: https://ccda.net/
+    sources:
+    - acf/orr-state-affiliates
     verified: {'on': '2026-12-26', method: scrape}

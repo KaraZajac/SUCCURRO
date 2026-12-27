@@ -451,6 +451,9 @@ map point out of those on every write.
     heterogeneous. **ABA Free Legal Answers** — planned, low (state-level virtual
     clinic records). The BMF gap audit flags legal as 38.5% covered — WI
     (Madison, Milwaukee) is the loudest single-state miss.
+    LawHelpNY is **in-use** (`pipeline/lawhelpny.py`, 425 orgs, a throttled crawl of
+    the pages in its sitemap). In autumn 2026 it withdrew 245 of its 672 organization
+    pages, which now answer 403.
 
 ## Utility & financial assistance
 
@@ -469,6 +472,9 @@ map point out of those on every write.
     JSON blob, one GET; three territory entries patched). SVdP: **probe**
     (~4,400 conferences, probe locator). Salvation Army: built — see #98.
     Per-agency program sites remain a later hyper-local layer.
+    ORR local resettlement providers — **in-use** (`pipeline/orr.py`, 277 orgs in 46
+    states, one page). It replaced the per-state pages in autumn 2026 and gives no
+    phone numbers; a provider that was on those keeps its number.
 
 *Added 2026-07:*
 

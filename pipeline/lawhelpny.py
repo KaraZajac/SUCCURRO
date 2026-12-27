@@ -1,7 +1,7 @@
 """LawHelpNY organization directory -> org records (legal-aid).
 
-lawhelpny.org (Pro Bono Net) enumerates ~670 /organization/<slug> pages in
-sitemap.xml, each server-rendered with a schema.org JSON-LD LegalService
+lawhelpny.org (Pro Bono Net) enumerates its /organization/<slug> pages in
+sitemap.xml (672 in July 2026; 431 since it withdrew many that autumn), each server-rendered with a schema.org JSON-LD LegalService
 block: name, description, telephone, contactPoint.email, postal address,
 geo. Quirk: the JSON-LD areaServed is uniformly {"State": "New York"} on
 every page — the real per-org coverage is the page's "Locations Served"
@@ -130,9 +130,9 @@ def main(argv):
     sitemap = fetch(SITEMAP, SOURCES / "lawhelpny" / "sitemap.xml",
                     force=force).read_text()
     urls = sorted(set(LOC_RE.findall(sitemap)))
-    if len(urls) < 500:
+    if len(urls) < 350:
         raise SystemExit(f"lawhelpny: only {len(urls)} organization URLs in "
-                         "the sitemap — expected ~670")
+                         "the sitemap — expected ~430")
 
     source_id = write_source(
         "lawhelpny", "org-directory",
@@ -222,9 +222,9 @@ def main(argv):
         print("skipped:", dict(skipped))
     for field in ("address", "place", "geo", "phone", "email", "website"):
         print(f"enriched {got[field]}/{len(records)} orgs with {field}")
-    if len(records) < 400:
+    if len(records) < 340:
         raise SystemExit(f"lawhelpny: only {len(records)} orgs kept — "
-                         "floor is 400")
+                         "floor is 340")
     replace_records("orgs", source_id, records)
 
 
