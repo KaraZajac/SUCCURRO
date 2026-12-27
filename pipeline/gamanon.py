@@ -19,7 +19,7 @@ import re
 import sys
 
 from .bmlt import norm_state
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import Flow, SOURCES, fetch
 
 URL = "https://gam-anon.org/meeting-directory/us-meetings"
@@ -107,7 +107,7 @@ def main(argv):
         events.append((m.start(), "i", (m.group(1), m.group(2))))
     events.sort(key=lambda e: e[0])
 
-    records, seen_exact = [], set()
+    records, seen = [], {}
     skips: dict[str, int] = {}
     section = None
     for _, kind, payload in events:
@@ -176,11 +176,8 @@ def main(argv):
         rec["sources"] = [source_id]
         rec["verified"] = Flow(on=today(), method="scrape")
 
-        exact = (name.lower(), day, time, st, rec["_place_slug"])
-        if exact in seen_exact:
-            continue
-        seen_exact.add(exact)
-        records.append(rec)
+        if not seen_before(rec, seen):
+            records.append(rec)
 
     print(f"gamanon: kept {len(records)}; skips: {skips}")
     if len(records) < 50:

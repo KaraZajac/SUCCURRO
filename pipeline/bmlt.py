@@ -18,7 +18,7 @@ import json
 import re
 import sys
 
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import Flow, ROOT, SOURCES, get, slugify
 
 AGGREGATOR = "https://aggregator.bmltenabled.org/main_server"
@@ -213,7 +213,7 @@ def main(argv):
         url="https://aggregator.bmltenabled.org/", tier="primary",
     )
 
-    records, seen_ext, seen_exact = [], set(), set()
+    records, seen_ext, seen = [], set(), {}
     per_server, skipped_servers, unread = {}, [], set()
     for rs in sorted(servers, key=lambda r: r["id"]):
         rs_id = rs["id"]
@@ -251,14 +251,10 @@ def main(argv):
             if rec is None:
                 continue
             ext = rec["external_ids"]["bmlt"]
-            entry = rec["schedule"][0]
-            city = (row.get("location_municipality") or "").strip().lower()
-            exact = (rec["_name"].lower(), entry["day"], entry["time"],
-                     rec["_state"], city)
-            if ext in seen_ext or exact in seen_exact:
+            city = (row.get("location_municipality") or "").strip()
+            if ext in seen_ext or seen_before(rec, seen, city):
                 continue
             seen_ext.add(ext)
-            seen_exact.add(exact)
             records.append(rec)
             kept += 1
         if kept:

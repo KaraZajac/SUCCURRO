@@ -33,7 +33,7 @@ from collections import Counter
 from urllib.parse import urlencode
 
 from .bmlt import norm_state
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import BROWSER_UA, Flow, SOURCES, fetch
 
 SITE = "https://www.nationalmssociety.org"
@@ -287,7 +287,7 @@ def main(argv):
             got = [blocks[i] for i in ids if i in blocks]
             resolved.append((slug, label, {"blocks": got} if got else None))
 
-    records, seen_exact, skips = [], set(), Counter()
+    records, seen, skips = [], {}, Counter()
     for slug, label, doc in resolved:
         if doc is None:
             skips["no CMS doc"] += 1
@@ -296,12 +296,9 @@ def main(argv):
         if rec is None:
             skips[why] += 1
             continue
-        exact = (rec["_name"].lower(), rec["schedule"][0]["day"],
-                 rec["schedule"][0]["time"], rec["_state"], rec["_place_slug"])
-        if exact in seen_exact:
+        if seen_before(rec, seen):
             skips["duplicate"] += 1
             continue
-        seen_exact.add(exact)
         records.append(rec)
 
     by_fmt = Counter(r["format"] for r in records)

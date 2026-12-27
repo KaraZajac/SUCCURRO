@@ -19,7 +19,8 @@ Country=United States returns filtered_count 2,070 of all_count 2,991 in
 Timezone, meeting-local Time_Local, DayCode 1=Sun..7=Sat, Focus/Type,
 address fields, Notes/Location HTML, LangValue, OpenClosed). Day/time are
 taken from the unadjusted DayCode/Time_Local pair (the *_TZ_Adjusted
-fields are relative to the query timezone). Rows without a US state
+fields are relative to the query timezone). A group that meets on several
+days has a row for each, all with its SID. Rows without a US state
 (mostly telephone/online) cannot shard into state files and are skipped
 with a count. Raw pages cached under sources/aca/; the nonce is refetched
 every run (it is session-bound and expires).
@@ -37,7 +38,7 @@ from urllib.parse import urlencode
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
 from .bmlt import norm_state
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import BROWSER_UA, Flow, ROOT, SOURCES, slugify
 
 SEARCH_PAGE = "https://adultchildren.org/meeting-search/"
@@ -223,7 +224,7 @@ def main(argv):
         url=SEARCH_PAGE, tier="primary",
     )
 
-    records, seen_sid, seen_exact = [], set(), set()
+    groups: dict[str, dict] = {}
     skips: dict[str, int] = {}
     raw = 0
     for page in range(1, pages + 1):
@@ -234,20 +235,21 @@ def main(argv):
             if rec is None:
                 skips[why] = skips.get(why, 0) + 1
                 continue
-            sid = rec["external_ids"]["aca"]
-            entry = rec["schedule"][0]
-            exact = (rec["_name"].lower(), entry["day"], entry["time"],
-                     rec["_state"], rec["_place_slug"])
-            if sid in seen_sid or exact in seen_exact:
-                continue
-            seen_sid.add(sid)
-            seen_exact.add(exact)
+            days = groups.setdefault(rec["external_ids"]["aca"], rec)["schedule"]
+            if rec["schedule"][0] not in days:
+                days.append(rec["schedule"][0])
+
+    records, seen = [], {}
+    week = list(DAY_CODES.values())
+    for rec in groups.values():
+        rec["schedule"].sort(key=lambda entry: (week.index(entry["day"]), entry["time"]))
+        if not seen_before(rec, seen):
             records.append(rec)
 
     by_fmt: dict[str, int] = {}
     for r in records:
         by_fmt[r["format"]] = by_fmt.get(r["format"], 0) + 1
-    print(f"aca: kept {len(records)} of {raw} US rows ({by_fmt}); skips: {skips}")
+    print(f"aca: kept {len(records)} groups of {raw} US rows ({by_fmt}); skips: {skips}")
     if len(records) < 1000:
         raise SystemExit(f"aca: only {len(records)} meetings — expected 1,000+; aborting")
     replace_records("meetings", source_id, records)

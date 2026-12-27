@@ -27,7 +27,7 @@ import sys
 from urllib.parse import quote
 
 from .bmlt import STATE_NAMES
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import Flow, SOURCES, fetch
 
 BASE = "https://gamblersanonymous.org"
@@ -264,7 +264,7 @@ def main(argv):
         url="https://gamblersanonymous.org/find-a-meeting/", tier="primary",
     )
 
-    records, seen_ext, seen_exact = [], set(), set()
+    records, seen_ext, seen = [], set(), {}
     skips: dict[str, int] = {}
     fail_state = {"run": 0, "unread": False}
 
@@ -276,14 +276,10 @@ def main(argv):
                 skips[why] = skips.get(why, 0) + 1
                 continue
             ext = (rec.get("external_ids") or {}).get("gamblersanon")
-            entry = rec["schedule"][0]
-            exact = (rec["_name"].lower(), entry["day"], entry["time"],
-                     rec["_state"], rec["_place_slug"])
-            if (ext and ext in seen_ext) or exact in seen_exact:
+            if (ext and ext in seen_ext) or seen_before(rec, seen):
                 continue
             if ext:
                 seen_ext.add(ext)
-            seen_exact.add(exact)
             records.append(rec)
             kept += 1
         return kept
@@ -319,7 +315,7 @@ def main(argv):
         return (fail_state["unread"]
                 and (rec.get("external_ids") or {}).get("gamblersanon") not in seen_ext
                 and (rec["name"].lower(), first["day"], first["time"], state,
-                     place_slug) not in seen_exact)
+                     place_slug) not in seen)
 
     replace_records("meetings", source_id, records, keep)
 

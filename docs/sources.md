@@ -31,7 +31,7 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 
 ## Recovery meetings (mutual aid)
 
-3. **NA — BMLT aggregator** — **in-use** (`pipeline/bmlt.py`, 22,458 meetings).
+3. **NA — BMLT aggregator** — **in-use** (`pipeline/bmlt.py`, 22,511 meetings).
    The aggregator's `/api/v1/rootservers` lists every root server (43 as of
    2026-12); its `client_interface/json/?switcher=GetSearchResults` with
    `root_server_ids=N` returns that server's full dump (`[]` without a filter).
@@ -39,9 +39,9 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
    clients were missing. Non-US servers fetched but state-filtered; a failing
    server keeps its records. Open JSON, no key, no stated restrictions.
 4. **AA — TSML feeds (12 Step Meeting List)** — **in-use** (`pipeline/tsml.py` +
-   `pipeline/curated/feeds.yaml`, 45 feeds, 41,216 meetings; 40,213 AA-only, the
+   `pipeline/curated/feeds.yaml`, 45 feeds, 41,738 meetings; 40,685 AA-only, the
    rest are Recovery Dharma/Refuge Recovery, #7–8). One source record per feed
-   (`aa/<feed-id>`); cross-feed dedup on (name, day, time, city). Normalization
+   (`aa/<feed-id>`); a meeting that two feeds list is kept once. Normalization
    target: Meeting Guide spec (MIT), github.com/code4recovery/spec. Seventeen
    more intergroups run TSML with *restricted* feeds — sharing-key request
    emails drafted (`docs/outreach.md` batch 2, not yet sent). The AAWS Meeting
@@ -80,7 +80,7 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 
 *Added 2026-07 (round-2 fellowship sweep):*
 
-74. **Gamblers Anonymous** — **in-use** (`pipeline/gamblersanon.py`, 1,425
+74. **Gamblers Anonymous** — **in-use** (`pipeline/gamblersanon.py`, 1,451
     meetings). The WP Event Manager detail pages (2,996 in sitemaps, worldwide)
     publish *no* times — only the site's server-side finder renders them:
     `/usa-meetings/` (per-state, term=147) + `/virtual-meetings/` (term=133),
@@ -106,12 +106,13 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
     Two server-rendered tables (f2f + virtual; the virtual table needs the
     `mytimezone` param to render) merged per meeting id, plus a detail-page
     crawl for venue/end-time/format.
-79. **Adult Children of Alcoholics** — **in-use** (`pipeline/aca.py`, 1,510
-    meetings). The wsom REST search (`POST /wp-json/wsom/v1/meeting-search/`)
+79. **Adult Children of Alcoholics** — **in-use** (`pipeline/aca.py`, 1,560
+    groups). The wsom REST search (`POST /wp-json/wsom/v1/meeting-search/`)
     *is* drivable without a browser — send scalars only and omit the
     `Focus[]`/`Type[]` arrays entirely (sending them empty filters to zero — the
     failure mode in the research notes); needs the page's X-WP-Nonce + cookies.
-    2,070 US rows of 2,991 in the DB; stateless online/phone rows skipped.
+    2,094 US rows of 3,009 in the DB, one for each day a group meets; stateless
+    online/phone rows skipped.
 80. **SAA** — **held (scope decision)**. ~700 US meetings, plain Drupal views
     pagination with full addresses — technically trivial, but **policy decision
     needed before building** (sensitivity of listing attendees' venue patterns

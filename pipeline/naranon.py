@@ -28,7 +28,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .bmlt import in_us_bounds, norm_state
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import Flow, ROOT, SOURCES, UA
 
 API = ("https://api.knack.com/v1/scenes/scene_18/views/view_26/records"
@@ -228,7 +228,7 @@ def main(argv):
         url="https://www.nar-anon.org/find-a-meeting", tier="primary",
     )
 
-    records, seen_ext, seen_exact = [], set(), set()
+    records, seen_ext, seen = [], set(), {}
     skips: dict[str, int] = {}
     raw = 0
     for page in range(1, total_pages + 1):
@@ -239,13 +239,9 @@ def main(argv):
             if rec is None:
                 skips[why] = skips.get(why, 0) + 1
                 continue
-            entry = rec["schedule"][0]
-            exact = (rec["_name"].lower(), entry["day"], entry["time"],
-                     rec["_state"], rec["_place_slug"])
-            if row["id"] in seen_ext or exact in seen_exact:
+            if row["id"] in seen_ext or seen_before(rec, seen):
                 continue
             seen_ext.add(row["id"])
-            seen_exact.add(exact)
             records.append(rec)
 
     by_fmt: dict[str, int] = {}

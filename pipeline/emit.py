@@ -15,6 +15,7 @@ new one gets an id that no record on disk has.
 import datetime
 import re
 from collections import Counter, defaultdict
+from math import hypot
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -229,6 +230,40 @@ def keep_ids(state: str, source_id: str, records: list[dict]) -> list[tuple[dict
             taken.add(rid)
             matches.append((records[i], on_file[n]))
     return matches
+
+
+def seen_before(rec: dict, seen: dict[tuple, list[dict]], town: str | None = None) -> bool:
+    """Whether `seen` has this meeting already; if not, it has from now on.
+
+    Directories repeat themselves, and those of neighbors overlap. But a name, an hour
+    and a town do not make a meeting: a group that meets in a church and on Zoom at once
+    is two listings, and so are two groups of one name in one city. Until December 2026
+    the second was dropped, and 490 AA meetings with it that have an address."""
+    first = rec["schedule"][0]
+    key = (rec["_name"].lower(), first["day"], first["time"], rec["_state"],
+           rec["_place_slug"] if town is None else town.lower())
+    others = seen.setdefault(key, [])
+    if any(_same_spot(rec, other) for other in others):
+        return True
+    others.append(rec)
+    return False
+
+
+def _same_spot(a: dict, b: dict) -> bool:
+    """Whether two meetings can be in the same place: nothing says otherwise."""
+    if (a["format"] == "online") != (b["format"] == "online"):
+        return False
+    if a["format"] == "online":
+        # one room has many addresses: zoom.us/j/1, us02web.zoom.us/j/1?pwd=2
+        rooms = {urlsplit(rec.get("conference_url") or "").path for rec in (a, b)}
+        return len(rooms - {""}) < 2
+    street, street2 = (norm((rec.get("venue") or {}).get("street") or "") for rec in (a, b))
+    if street and street == street2:
+        return True
+    if a.get("geo") and b.get("geo"):
+        (lat, lng), (lat2, lng2) = ((g["lat"], g["lng"]) for g in (a["geo"], b["geo"]))
+        return hypot(lat - lat2, (lng - lng2) * 0.78) < 0.003  # 300 yards
+    return not (street and street2)
 
 
 def _number(rec: dict) -> tuple:

@@ -26,7 +26,7 @@ import re
 import sys
 
 from .bmlt import norm_state
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import Flow, SOURCES, fetch, slugify
 
 BASE = "https://debtorsanonymous.org"
@@ -246,7 +246,7 @@ def main(argv):
     print(f"debtorsanon: {len(f2f)} US in-person rows, {len(virtual)} US virtual "
           f"meetings (virtual skips: {vskips})")
 
-    records, seen_exact, unread = [], set(), set()
+    records, seen, unread = [], {}, set()
     skips: dict[str, int] = {}
     for mid in sorted(set(f2f) | set(virtual), key=int):
         base = f2f.get(mid) or virtual[mid]
@@ -326,12 +326,8 @@ def main(argv):
         rec["sources"] = [source_id]
         rec["verified"] = Flow(on=today(), method="scrape")
 
-        exact = (name.lower(), schedule[0]["day"], schedule[0]["time"],
-                 st, rec["_place_slug"])
-        if exact in seen_exact:
-            continue
-        seen_exact.add(exact)
-        records.append(rec)
+        if not seen_before(rec, seen):
+            records.append(rec)
 
     by_fmt: dict[str, int] = {}
     for r in records:

@@ -4,8 +4,8 @@ Harvests every feed in pipeline/curated/feeds.yaml (12 Step Meeting List
 WordPress JSON: day 0=Sunday, attendance_option, formatted_address, types).
 One source record per feed (aa/<feed-id>); the module owns all records citing
 the "aa/" prefix, so feeds later dropped from the registry are cleaned up on
-the next run. Adjacent intergroups list overlapping meetings — exact
-(name, day, time, city) dedup across feeds handles that.
+the next run. Adjacent intergroups list overlapping meetings; emit.seen_before
+drops the second listing.
 
 Usage: python3 -m pipeline.tsml [--force]
 """
@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import BROWSER_UA, DATA, Flow, ROOT, SOURCES, UA, fetch, load_yaml, slugify
 
 FEEDS = ROOT / "pipeline" / "curated" / "feeds.yaml"
@@ -181,7 +181,7 @@ def main(argv):
     if not feeds:
         raise SystemExit(f"tsml: no feeds in {FEEDS}")
 
-    records, seen_exact, skipped_feeds = [], set(), []
+    records, seen, skipped_feeds = [], {}, []
     for feed in feeds:
         cache = SOURCES / "tsml" / f"{feed['id']}.json"
         try:
@@ -210,11 +210,8 @@ def main(argv):
             if rec is None:
                 continue
             city, _, _, _ = parse_address(row.get("formatted_address"), feed["state"])
-            exact = (rec["_name"].lower(), rec["schedule"][0]["day"],
-                     rec["schedule"][0]["time"], rec["_state"], (city or "").lower())
-            if exact in seen_exact:
+            if seen_before(rec, seen, city or ""):
                 continue
-            seen_exact.add(exact)
             records.append(rec)
             kept += 1
         print(f"{feed['id']}: {kept}/{len(rows)} kept")

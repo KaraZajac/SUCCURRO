@@ -33,7 +33,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .bmlt import norm_state
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import Flow, ROOT, SOURCES, UA, fetch, slugify
 
 API = "https://oa.org/wp-json/oa-meetings/v1/meetings_search"
@@ -267,7 +267,7 @@ def main(argv):
     print(f"oa: {sum(len(v) for v in by_mid.values())} rows, "
           f"{len(by_mid)} distinct meetings")
 
-    records, seen_exact = [], set()
+    records, seen = [], {}
     skips: dict[str, int] = {}
     stats: dict[str, int] = {}
     for mid in sorted(by_mid, key=int):
@@ -275,13 +275,8 @@ def main(argv):
         if rec is None:
             skips[why] = skips.get(why, 0) + 1
             continue
-        entry = rec["schedule"][0]
-        exact = (rec["_name"].lower(), entry["day"], entry["time"],
-                 rec["_state"], rec["_place_slug"])
-        if exact in seen_exact:
-            continue
-        seen_exact.add(exact)
-        records.append(rec)
+        if not seen_before(rec, seen):
+            records.append(rec)
 
     by_fmt: dict[str, int] = {}
     for r in records:

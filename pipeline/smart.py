@@ -30,7 +30,7 @@ from html import unescape
 from urllib.parse import unquote
 
 from .bmlt import norm_state
-from .emit import Places, replace_records, today, write_source
+from .emit import Places, replace_records, seen_before, today, write_source
 from .util import BROWSER_UA, Flow, SOURCES, fetch, slugify
 
 SITEMAP = "https://meetings.smartrecovery.org/sitemap.xml"
@@ -252,7 +252,7 @@ def crawl(ids, cache_dir, places: Places, source_id: str, force: bool, brand=BRA
     to keep. Shared with pipeline.lifering (same platform). Failures are skipped loudly;
     a cached page that is not a meeting page (a captured challenge) is evicted."""
     tag = brand["ext_key"]
-    records, seen_exact, fetch_failed, parse_failed = [], set(), [], []
+    records, seen, fetch_failed, parse_failed = [], {}, [], []
     unread = set()
     for mid in ids:
         cache = cache_dir / "meetings" / f"{mid}.html"
@@ -279,12 +279,8 @@ def crawl(ids, cache_dir, places: Places, source_id: str, force: bool, brand=BRA
             if "athminder" not in html:
                 cache.unlink(missing_ok=True)
             continue
-        exact = (rec["_name"].lower(), rec["schedule"][0]["day"],
-                 rec["schedule"][0]["time"], rec["_state"], rec["_place_slug"])
-        if exact in seen_exact:
-            continue
-        seen_exact.add(exact)
-        records.append(rec)
+        if not seen_before(rec, seen):
+            records.append(rec)
 
     by_fmt = {}
     for r in records:
