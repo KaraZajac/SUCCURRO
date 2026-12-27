@@ -73,8 +73,9 @@ data by default.
 
 **Outstanding.**
 - The v1.0 deposits (`10.5281/zenodo.21634584`, `10.5281/zenodo.21634634`)
-  still carry the value in `sites.jsonl` and `hsds/phone.csv`. Zenodo versions
-  are immutable; removing it needs a restriction request to Zenodo support.
+  still carry the value in `sites.jsonl` and `hsds/phone.csv`. The files of a
+  Zenodo version cannot be changed, but its owner can restrict them at any time:
+  edit the record, set the visibility to restricted, publish.
 - The value predates the removal in public git history.
 - Upstream correction at USDA FNS is requested but not confirmed. Until it
   lands, the denylist is what keeps the value out on each refresh.
