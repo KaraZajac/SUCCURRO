@@ -330,7 +330,9 @@ map point out of those on every write.
     (`pipeline/cvso.py`, 1,586 orgs in 22 states). No national roster (NACVSO is
     members-only); ~35+ state DVA sites publish county tables; seed from NASDVA's
     state links (nasdva.us/resources). A state whose page fails keeps its records:
-    FL and SD have refused automated clients since autumn 2026.
+    FL has refused automated clients since autumn 2026, and SD is read from the newest
+    copy at the Internet Archive, whose date its records carry. NC's list is of
+    August 2024; the agency still publishes it.
 49. **VSO post locators (American Legion ~12.5k, VFW ~6k, DAV)** — **probe**.
     Personify/JSON XHR backends likely; ToS review before scraping. Skip
     third-party aggregators. WWP — rejected (program offices, not services).
@@ -586,8 +588,9 @@ worked. On the 20th a second run (`make refresh-again`) asks these once more:
 - the KY, MD, NC, WV and WY domestic violence coalitions (#87) and the ND, TN and WI
   veteran offices (#48)
 
-They all answer an ordinary connection: `make refresh-home` reads them at home or in an
-office, then commit `data/`. The food banks of western Massachusetts, West Michigan,
+All but Postpartum Support International, which let in one run of six, answer an ordinary
+connection: `make refresh-home` reads them at home or in an office, then commit `data/`.
+The food banks of western Massachusetts, West Michigan,
 northwest Minnesota and Delaware (#39) refuse now and then too, and wait for the next
 month.
 
@@ -599,11 +602,11 @@ These refuse automated clients everywhere, so their records keep getting older u
 somebody checks them by hand or the site changes its mind: NAFC (2026-07-21),
 Gam-Anon (#75, 2026-07-20), Bereaved Parents of the USA (2026-07-20), the AA feed of
 southeastern Pennsylvania (2026-09-15), the online AA meetings of aa-intergroup.org
-(2026-11-05), the FL and SD veteran offices (#48, 2026-07-20), and the food banks (#39)
-of north Alabama, South Jersey, southeast Texas and northwest Pennsylvania (2026-07-21)
-and of northeastern New York (2026-09-05).
+(2026-11-05), the FL veteran offices (#48, 2026-07-20), and the food banks (#39) of north
+Alabama, South Jersey, southeast Texas and northwest Pennsylvania (2026-07-21) and of
+northeastern New York (2026-09-05).
 
 Two food banks, Coastal Georgia and FeedMore Western New York (2026-09-05), have moved
-to Vivery, whose terms forbid scraping. CenterLink (2026-07-20) needs its capture step;
-the runaway and homeless youth grantees of ACF (2026-08-05) were taken off the web in
-autumn 2026.
+to Vivery, whose terms forbid scraping. CenterLink (#53, 2026-12-27) needs its capture
+step, with a browser, twice a year. The runaway and homeless youth grantees of ACF
+(2026-08-05) were taken off the web in autumn 2026.

@@ -82,6 +82,7 @@ def capture():
             (CACHE / f"search-p{pageno}.json").write_text(json.dumps(d, indent=1))
             print(f"captured page {pageno}/{n_pages}: {len(d.get('Result', []))} listings")
             pageno += 1
+            page.wait_for_timeout(10_000)  # robots.txt asks for it
         browser.close()
 
 

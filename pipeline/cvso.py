@@ -19,10 +19,7 @@ headers — client fingerprinting, not UA); PDF-only left unbuilt: TX
 mean crawling ~250 county sites — skipped); state-office systems only
 (no county roster): AK, AZ, CT, DE, GA, HI, ID, KY, MD, ME, MO*, MT,
 NM, NV, OK, RI, UT, VT, WA, WV, WY (*MO's ArcGIS feed is state-run
-offices; MI similar). NC's county roster is no longer on the live DMVA
-site (the 2026 refresh points veterans at county websites); it is
-parsed from the DMVA Resource Guide 2024-25 PDF via the Internet
-Archive (archive_url on the source record).
+offices; MI similar). SD is read from the Internet Archive (ARCHIVED).
 
 FACTS-ONLY: the office is the record, not the person — officer personal
 names and personal emails are never recorded; phone is the published
@@ -38,7 +35,7 @@ import subprocess
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote_plus, urljoin
+from urllib.parse import quote, quote_plus, urljoin
 from urllib.request import Request, urlopen
 
 from .emit import replace_records, today, write_source
@@ -768,6 +765,21 @@ SD_COUNTY_RE = re.compile(
     r"</strong>")
 
 
+def newest_copy(url: str, st: str, force: bool) -> tuple[str, str]:
+    """The newest copy of a page at the Internet Archive, and its day."""
+    now = today().replace("-", "")
+    found = json.loads(fetch(
+        f"https://archive.org/wayback/available?url={quote(url, safe='')}&timestamp={now}",
+        SOURCES / "cvso" / f"{st}-copy.json", force=force).read_text())
+    copy = found["archived_snapshots"].get("closest")
+    if not copy:
+        raise SystemExit(f"{st}: no copy at the Internet Archive")
+    t = copy["timestamp"]
+    page = fetch(f"https://web.archive.org/web/{t}id_/{url}",
+                 SOURCES / "cvso" / f"{st}.html", force=force)
+    return page.read_text(errors="replace"), f"{t[:4]}-{t[4:6]}-{t[6:8]}"
+
+
 def parse_sd(page: str, source_id: str) -> list[dict]:
     cut = page.find("TRIBAL")
     body = page[:cut] if cut > 0 else page
@@ -1041,10 +1053,10 @@ def parse_fl(text: str, source_id: str) -> list[dict]:
     return records
 
 
-# --- NC: DMVA Resource Guide 2024-25 county-offices chapter ----------------
-# The live milvets.nc.gov no longer publishes a county roster; the
-# 2024-25 Resource Guide PDF (fetched from the Internet Archive) holds a
-# 4-column COUNTY VETERANS SERVICE OFFICES chapter. Page-wide gutter
+# --- NC: county offices, a four-page PDF -----------------------------------
+# The county-offices chapter of the DMVA Resource Guide 2024-25, which the
+# agency also publishes by itself (last changed in August 2024): four columns
+# under COUNTY VETERANS SERVICE OFFICES. Page-wide gutter
 # splitting breaks on the pages' decorative sidebars, so cells (2+
 # space-separated runs) are assigned to per-page column anchors derived
 # from the county-heading x-positions; margin/page-number cells fall
@@ -1053,9 +1065,7 @@ def parse_fl(text: str, source_id: str) -> list[dict]:
 # served-through note. Forsyth and Lincoln are absent from the chapter
 # upstream (98 of 100 counties).
 
-NC_URL = "https://www.milvets.nc.gov/dmva-resource-guide-202425/open"
-NC_ARCHIVE = ("https://web.archive.org/web/20240614012836if_/"
-              "https://www.milvets.nc.gov/dmva-resource-guide-202425/open")
+NC_URL = "https://www.milvets.nc.gov/documents/files/services-county/open"
 NC_HEAD_RE = re.compile(r"^([A-Z][A-Z .\-']+?) COUNTY( ANNEX)?$")
 NC_CELL_RE = re.compile(r" {2,}")
 NC_COUNTY_FIX = {"Mcdowell": "McDowell", "Swaine": "Swain"}
@@ -1126,7 +1136,7 @@ def parse_nc(text: str, source_id: str) -> list[dict]:
     records = []
     for county in order:
         seg = "\n".join(county_txt[county])
-        cm = re.search(r"([A-Za-z][A-Za-z .'-]+?),?\s+NC,?\s+\d{5}", seg)
+        city = city_of(seg, "nc")
         desc = ""
         if re.search(r"is served by", seg, re.I):
             desc = (f"County veterans service point for {county} County, "
@@ -1135,7 +1145,7 @@ def parse_nc(text: str, source_id: str) -> list[dict]:
                     "veterans and their families with VA benefit claims.")
         records.append(record(
             "nc", county, source_id, desc=desc,
-            city=clean_city(cm.group(1)) if cm else None,
+            city=clean_city(city) if city else None,
             phone=phone_fmt(seg)))
     return records
 
@@ -1226,6 +1236,9 @@ STATES = {
            parse_wi, 65),
 }
 
+# the agency's own site answers programs with "not found" since autumn 2026
+ARCHIVED = {"sd"}
+
 # API-backed states (verified.method = api instead of scrape)
 API_STATES = {"il", "or", "tn"}
 
@@ -1242,7 +1255,7 @@ FETCHERS = {
                                    force=force, ua=BROWSER_UA
                                    ).read_text(errors="replace"),
     "fl": lambda url, force: pdf_layout_text(url, "fl.pdf", force),
-    "nc": lambda url, force: pdf_layout_text(NC_ARCHIVE, "nc.pdf", force),
+    "nc": lambda url, force: pdf_layout_text(url, "nc.pdf", force),
     "il": lambda url, force: fetch(IL_API, SOURCES / "cvso" / "il.json",
                                    force=force).read_text(errors="replace"),
     "la": fetch_la,
@@ -1258,15 +1271,13 @@ FETCHERS = {
                                    force=force).read_text(errors="replace"),
 }
 
-# per-state extra source-record fields (NC's live URL 404s since the
-# 2026 milvets refresh; the guide is fetched from the Internet Archive)
+# per-state extra source-record fields
 SOURCE_EXTRAS = {
-    "nc": {"archive_url": NC_ARCHIVE,
-           "notes": "County roster from the DMVA Resource Guide 2024-25 "
-                    "PDF. The live URL 404s since the 2026 milvets.nc.gov "
-                    "refresh (which points veterans at county websites "
-                    "instead of publishing a roster); fetched from the "
-                    "Internet Archive snapshot in archive_url."},
+    "nc": {"notes": "The agency last changed this list in August 2024; it also "
+                    "points veterans at the websites of the counties."},
+    "sd": {"notes": "The agency's site turns programs away, so this is read from "
+                    "the newest copy at the Internet Archive; the listings carry "
+                    "the day of that copy."},
 }
 
 # officer-name patterns must never reach a record (facts-only assert)
@@ -1277,7 +1288,10 @@ NAMEY_KEYS = {"_state", "_place_slug", "_name", "categories", "description",
 
 def refresh(st, force):
     publisher, url, title, parse, floor = STATES[st]
-    if st in FETCHERS:
+    day = today()
+    if st in ARCHIVED:
+        page, day = newest_copy(url, st, force)
+    elif st in FETCHERS:
         page = FETCHERS[st](url, force)
     else:
         page = fetch(url, SOURCES / "cvso" / f"{st}.html",
@@ -1294,7 +1308,7 @@ def refresh(st, force):
     for rec in records:
         extra = set(rec) - NAMEY_KEYS
         assert not extra, f"{st}: unexpected fields {extra}"
-        rec["verified"] = Flow(on=today(), method=method)
+        rec["verified"] = Flow(on=day, method=method)
     replace_records("orgs", source_id, records)
 
 
