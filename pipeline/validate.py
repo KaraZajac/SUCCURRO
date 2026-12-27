@@ -20,6 +20,7 @@ import re
 import sys
 from collections import Counter
 
+from .anonymity import withhold_people
 from .contacts import tidy
 from .corrections import entries as corrections, withheld
 from .emit import MERGED, merged_orgs
@@ -165,6 +166,9 @@ def main(argv):
                     err(f"{rel}: {rec.get('id')} is a domestic violence program and shows "
                         f"where it is — emit withholds the street, zip and geo on every "
                         f"write (pipeline/suppress.py)")
+                if withhold_people(dict(rec)):
+                    err(f"{rel}: {rec.get('id')} names a member of the group — "
+                        f"run python3 -m pipeline.anonymity")
                 for field in tidy(dict(rec)):
                     err(f"{rel}: {rec.get('id')} has a {field} that cannot work or leads "
                         f"elsewhere, {rec[field]!r} — run python3 -m pipeline.links --rewrite "

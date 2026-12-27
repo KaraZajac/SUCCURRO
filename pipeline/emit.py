@@ -18,6 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .anonymity import withhold_people
 from .contacts import tidy
 from .corrections import withheld
 from .suppress import denylist, withhold_location
@@ -399,11 +400,13 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
     # A removal request outlives the pull it came from: a suppressed contact
     # value is stripped on every write, so re-running a module or the monthly
     # refresh cannot reintroduce it (pipeline/curated/suppressed.yaml). The place
-    # where a domestic violence program is stays out in the same way.
-    hidden = tidied = 0
+    # where a domestic violence program is stays out in the same way, and so do the
+    # members that a 12-step group names in its notes.
+    hidden = unnamed = tidied = 0
     for rec in records:
         scrubbed += len(dl.scrub(rec))
         hidden += withhold_location(rec)
+        unnamed += withhold_people(rec)
         tidied += len(tidy(rec))
 
     # So does a correction: the row it replaces is withheld on every write, or the
@@ -443,6 +446,8 @@ def replace_records(kind: str, source_id: str, records: list[dict], keep=None):
         notes.append(f"{scrubbed} suppressed values stripped")
     if hidden:
         notes.append(f"{hidden} locations withheld")
+    if unnamed:
+        notes.append(f"{unnamed} without the member they named")
     if tidied:
         notes.append(f"{tidied} unusable links, emails or phones")
     if spared:

@@ -57,7 +57,11 @@ This dataset describes services for people in crisis. Accordingly:
   (`withhold_location` in `pipeline/suppress.py`). The validation gate fails if one
   shows where it is.
 - **12-step anonymity:** meeting records carry venue and schedule facts only — never
-  names of members or contacts beyond published intergroup phone numbers.
+  names of members or contacts beyond published intergroup phone numbers. Many groups
+  name a member to call in the notes of their meeting; every write takes the name, the
+  number and the private address out and says "contact the group" where a sentence needs
+  it (`pipeline/anonymity.py`). Helplines and the mailbox of a group stay. The
+  validation gate fails if a listing names a member.
 - **Takedown:** any listed org may request correction or removal; honored without
   argument. Contact in README.
 - **Suppressed contact values.** A source sometimes publishes a private

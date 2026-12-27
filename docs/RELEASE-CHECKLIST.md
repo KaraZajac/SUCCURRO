@@ -37,8 +37,8 @@ Legend: **[auto]** = tooled, runnable · **[K]** = needs Kara's judgment or acco
 
 - [ ] **[auto]** No record tagged `domestic-violence` or `dv_confidential`
       carries a street address (validator + per-module asserts).
-- [ ] **[auto]** Recovery meeting records carry no personal contact fields
-      (spot-check for `@` in notes; fellowship anonymity).
+- [ ] **[auto]** Recovery meeting records carry no personal contacts (validator,
+      `pipeline/anonymity.py`; spot-check the notes for names it does not know).
 - [ ] **[auto]** Staleness report reviewed: how many safety-critical records
       exceed their threshold, and whether the site suppression is working.
 - [ ] **[K]** Any takedown request received since the last release has been
