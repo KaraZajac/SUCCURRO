@@ -247,11 +247,13 @@ def parse_page(html: str, ics: str, mid: int, places: Places, source_id: str,
 
 
 def crawl(ids, cache_dir, places: Places, source_id: str, force: bool, brand=BRAND):
-    """Fetch + parse every meeting detail page and calendar file; returns records.
-    Shared with pipeline.lifering (same platform). Failures are skipped loudly; a
-    cached page that is not a meeting page (a captured challenge) is evicted."""
+    """Fetch + parse every meeting detail page and calendar file; returns records, and
+    a test for the listings on file whose pages could not be read, for replace_records
+    to keep. Shared with pipeline.lifering (same platform). Failures are skipped loudly;
+    a cached page that is not a meeting page (a captured challenge) is evicted."""
     tag = brand["ext_key"]
     records, seen_exact, fetch_failed, parse_failed = [], set(), [], []
+    unread = set()
     for mid in ids:
         cache = cache_dir / "meetings" / f"{mid}.html"
         try:
@@ -263,6 +265,8 @@ def crawl(ids, cache_dir, places: Places, source_id: str, force: bool, brand=BRA
         except SystemExit as e:
             print(f"WARNING: {tag} meeting {mid}: {e}")
             fetch_failed.append(mid)
+            if "Error 404" not in str(e):  # that one is over
+                unread.add(str(mid))
             if len(fetch_failed) > 60:
                 raise SystemExit(
                     f"{tag}: too many fetch failures — Cloudflare likely blocking; "
@@ -290,7 +294,7 @@ def crawl(ids, cache_dir, places: Places, source_id: str, force: bool, brand=BRA
     if parse_failed:
         print("parse skips:", ", ".join(parse_failed[:20]),
               "..." if len(parse_failed) > 20 else "")
-    return records
+    return records, lambda rec: rec["external_ids"][tag] in unread
 
 
 def main(argv):
@@ -313,10 +317,10 @@ def main(argv):
         url="https://meetings.smartrecovery.org/meetings/", tier="primary",
     )
 
-    records = crawl(ids, cache_dir, places, source_id, force, brand=BRAND)
+    records, keep = crawl(ids, cache_dir, places, source_id, force, brand=BRAND)
     if len(records) < 800:
         raise SystemExit(f"smart: only {len(records)} US meetings — expected 800+; aborting")
-    replace_records("meetings", source_id, records)
+    replace_records("meetings", source_id, records, keep)
 
 
 if __name__ == "__main__":

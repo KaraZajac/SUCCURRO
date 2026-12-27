@@ -89,3 +89,21 @@ def dump_yaml(records, path: Path):
 def load_yaml(path: Path):
     with path.open() as f:
         return yaml.load(f, Loader=_Loader)
+
+
+# What Imunify360, Cloudflare, SiteGround and Incapsula send to a program they keep out.
+TURNED_AWAY = re.compile(
+    rb"<title>\s*(?:One moment, please|Just a moment|Attention Required|Robot Challenge"
+    rb"|Bot Verification)|/\.well-known/sgcaptcha/|Request unsuccessful\. Incapsula", re.I)
+_download = get
+
+
+def get(url: str, *args, **kwargs) -> bytes:
+    """Such a page often arrives as if it were the one asked for. Read as that, it has no
+    listings, and a source with a page for every state would lose the states it was
+    turned away for. So it is a failed download like any other."""
+    body = _download(url, *args, **kwargs)
+    if page := TURNED_AWAY.search(body[:5000]):
+        what = page[0].decode().removeprefix("<title>").strip()
+        raise SystemExit(f"fetch failed: {url} (turned away: {what})")
+    return body

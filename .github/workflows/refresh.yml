@@ -1,12 +1,20 @@
 name: refresh
 # Monthly re-pull of every source. A failing individual source warns but does
 # not block the others; the validation gate is the hard stop before commit.
+# A run that saved its data turns red all the same when somebody should look: a
+# source lost listings or details, or goes out of date before the next run.
 # verified.on stamps update on every refresh by design — freshness is a
 # first-class field — so refresh commits are large but mechanical.
 on:
   schedule:
     - cron: "17 8 5 * *"
+    # a second try, from another address, for the sources that turned the first away
+    - cron: "17 8 20 * *"
   workflow_dispatch:
+    inputs:
+      again:
+        description: only the sources that turn GitHub away now and then
+        type: boolean
 
 permissions:
   contents: write
@@ -26,7 +34,13 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y poppler-utils \
             || echo "::warning::pdftotext not installed; the PDF modules will fail"
+      - name: re-pull the sources that turn GitHub away now and then
+        if: inputs.again || github.event.schedule == '17 8 20 * *'
+        run: |
+          exec > >(tee refresh.log) 2>&1  # for the summary at the end
+          make refresh-again
       - name: re-pull all sources
+        if: "!(inputs.again || github.event.schedule == '17 8 20 * *')"
         run: |
           exec > >(tee refresh.log) 2>&1  # for the summary at the end
           # GitHub stops a job after six hours, and at one request a second these two
@@ -57,14 +71,10 @@ jobs:
           python3 -m pipeline.reconcile
           python3 -m pipeline.enrich
           python3 -m pipeline.meta
-      - name: list what could not be read or looks wrong
-        if: always()
-        run: |
-          # the run's page shows ten warnings at most, this shows all
-          grep -E '^::warning::|SKIPPING|FAILED|BROKEN|^WARNING' refresh.log \
-            | sed -E 's/^::warning:://; s/^/- /' >> "$GITHUB_STEP_SUMMARY" || true
       - name: validation gate
-        run: python3 -m pipeline.validate
+        run: |
+          set -o pipefail
+          python3 -m pipeline.validate 2>&1 | tee gate.log
       - name: commit if changed
         run: |
           git config user.name "succurro-refresh"
@@ -79,3 +89,24 @@ jobs:
             git pull --rebase && continue
           done
           exit 1
+      - name: say what could not be read, and turn red if somebody should look
+        if: always()
+        run: |
+          # GitHub writes to the owner about a red run; nobody reads a green one.
+          touch refresh.log gate.log
+          { grep '^::error::' refresh.log; grep -E '^(DUE|ERROR): ' gate.log; } \
+            | sed -E 's/^(::error::|DUE: )//' > look.txt || true
+          grep -E '^::warning::|SKIPPING|FAILED|BROKEN|^WARNING' refresh.log \
+            | sed 's/^::warning:://' > unread.txt || true
+          {
+            if [ -s look.txt ]; then
+              echo "### Somebody should look at this"
+              sed 's/^/- /' look.txt
+            fi
+            if [ -s unread.txt ]; then
+              echo "### Not read this time; the listings stay as they were"
+              sed 's/^/- /' unread.txt
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat look.txt
+          test ! -s look.txt

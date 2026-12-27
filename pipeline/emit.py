@@ -314,22 +314,35 @@ def steady_ids(prefix_of, records: list[dict], before: dict[str, dict], taken: s
 
 
 def report_losses(before: list[dict], records: list[dict]):
-    """Warn when a detail that a source's listings had is gone from most of them. A
-    site that starts to load its phone numbers from somewhere else breaks no parser,
-    they are just missing: by December 2026, 1,600 pantries were without theirs."""
+    """Warn when listings are gone by the dozen, or a detail is gone from most of them. A
+    site that turns us away halfway leaves out whole states: Indiana had 437 NA meetings
+    in July 2026 and 51 from August on. One that starts to load its phone numbers from
+    somewhere else breaks no parser either: by December, 1,600 pantries had none."""
     old, new = defaultdict(list), defaultdict(list)
     for recs, by_source in ((before, old), (records, new)):
         for rec in recs:
             by_source[rec["sources"][0]].append(rec)
-    for sid in sorted(old.keys() & new.keys()):
+
+    def states(recs):
+        return Counter(rec.get("_state") or rec["id"].split("/")[0] for rec in recs)
+
+    for sid, was in sorted(old.items()):
+        now = new[sid]
+        if len(was) >= 20 and len(now) < .7 * len(was):
+            print(f"::error::{sid}: {len(was)} listings before, {len(now)} now")
+        else:
+            left = states(now)
+            for state, n in sorted(states(was).items()):
+                if n >= 20 and left[state] < n / 2:
+                    print(f"::error::{sid}: {n} listings in {state.upper()} before, "
+                          f"{left[state]} now")
         # geo and place come later, from enrich
-        fields = {key for rec in old[sid] for key in rec} - {"id", "name", "geo", "place"}
-        for field in sorted(fields):
-            was, now = (sum(field in rec for rec in recs) / len(recs)
-                        for recs in (old[sid], new[sid]))
-            if len(old[sid]) >= 10 and was > .4 and now < was / 2:
-                print(f"::warning::{sid}: {field} was in {was:.0%} of the listings, "
-                      f"now in {now:.0%}")
+        fields = {key for rec in was for key in rec} - {"id", "name", "geo", "place"}
+        for field in sorted(fields) if len(was) >= 10 and now else []:
+            had, has = (sum(field in rec for rec in recs) / len(recs) for recs in (was, now))
+            if had > .4 and has < had / 2:
+                print(f"::error::{sid}: {field} was in {had:.0%} of the listings, "
+                      f"now in {has:.0%}")
 
 
 def replace_records(kind: str, source_id: str, records: list[dict], keep=None):

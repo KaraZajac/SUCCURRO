@@ -48,10 +48,10 @@ def main(argv):
         url="https://meetings.lifering.org/meetings/", tier="primary",
     )
 
-    records = crawl(ids, cache_dir, places, source_id, force, brand=BRAND)
+    records, keep = crawl(ids, cache_dir, places, source_id, force, brand=BRAND)
     if len(records) < 50:
         raise SystemExit(f"lifering: only {len(records)} US meetings — expected 50+; aborting")
-    replace_records("meetings", source_id, records)
+    replace_records("meetings", source_id, records, keep)
 
 
 if __name__ == "__main__":

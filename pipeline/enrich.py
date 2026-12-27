@@ -6,8 +6,10 @@ Two gap-fillers over data/sites and data/meetings, applied in place:
    "Anchroage" that name-matching missed.
 2. geocoding: site records with a street address but no geo are batched to
    the Census geocoder (free, public domain). Results are cached in
-   sources/geocode/cache.json keyed by normalized address, so re-runs and
-   refreshes only geocode new addresses.
+   sources/geocode/cache.json keyed by normalized address, so re-runs only
+   geocode new addresses. The monthly refresh starts without a cache and asks
+   for all 4,700; if the geocoder does not answer, an address keeps the
+   position it has in the last commit.
 
 Deterministic given the cache; the cache itself is regenerable.
 
@@ -17,17 +19,22 @@ import csv
 import io
 import json
 import re
+import subprocess
 import sys
+import tarfile
+import time
 import uuid
-from pathlib import Path
+from http.client import HTTPException
 from urllib.request import Request, urlopen
 
-from .emit import Places
-from .util import DATA, SOURCES, UA, Flow, dump_yaml, load_yaml
+import yaml
+
+from .emit import Places, _reflow
+from .util import DATA, ROOT, SOURCES, UA, Flow, _Loader, dump_yaml, load_yaml
 
 GEOCODER = "https://geocoding.geo.census.gov/geocoder/locations/addressbatch"
 CACHE = SOURCES / "geocode" / "cache.json"
-BATCH = 5000
+BATCH = 1000
 
 _norm = re.compile(r"[^a-z0-9]+")
 
@@ -38,7 +45,9 @@ def addr_key(a):
 
 
 def geocode_batch(rows):
-    """rows: list of (key, street, city, state, zip). Returns {key: (lat, lng)}."""
+    """rows: list of (key, street, city, state, zip). Returns {key: (lat, lng)}, with
+    None for an address the geocoder does not know. It answers every address on a line
+    of its own; one that is not in the result was not answered."""
     body = io.StringIO()
     writer = csv.writer(body)
     for i, (key, street, city, state, zipc) in enumerate(rows):
@@ -56,16 +65,35 @@ def geocode_batch(rows):
         "User-Agent": UA,
         "Content-Type": f"multipart/form-data; boundary={boundary}",
     })
-    with urlopen(req, timeout=600) as resp:
+    with urlopen(req, timeout=120) as resp:
         text = resp.read().decode("utf-8", "replace")
     out = {}
     for line in csv.reader(io.StringIO(text)):
-        if len(line) < 6 or line[2] != "Match":
+        if len(line) < 3 or not line[0].isdigit():
             continue
-        idx = int(line[0])
-        lng, lat = line[5].split(",")
-        out[rows[idx][0]] = (round(float(lat), 5), round(float(lng), 5))
+        key = rows[int(line[0])][0]
+        out[key] = None
+        if line[2] == "Match":
+            lng, lat = line[5].split(",")
+            out[key] = (round(float(lat), 5), round(float(lng), 5))
     return out
+
+
+def last_positions():
+    """{address key: (lat, lng)} of the sites in the last commit."""
+    try:
+        files = subprocess.run(["git", "archive", "HEAD", "data/sites"], cwd=ROOT,
+                               capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError) as e:
+        print(f"enrich: no last commit to look in ({e})")
+        return {}
+    known = {}
+    with tarfile.open(fileobj=io.BytesIO(files)) as tar:
+        for member in filter(tarfile.TarInfo.isfile, tar):
+            for rec in yaml.load(tar.extractfile(member), Loader=_Loader) or []:
+                if rec.get("geo") and rec.get("address"):
+                    known[addr_key(rec["address"])] = (rec["geo"]["lat"], rec["geo"]["lng"])
+    return known
 
 
 def main(argv):
@@ -88,14 +116,24 @@ def main(argv):
                                     (a.get("state") or "").upper(), a.get("zip", ""))
         todo = list(pending.values())
         print(f"geocoding {len(todo)} new addresses (cache holds {len(cache)})")
-        for i in range(0, len(todo), BATCH):
-            chunk = todo[i:i + BATCH]
-            results = geocode_batch(chunk)
-            for key, _, _, _, _ in chunk:
-                cache[key] = results.get(key)  # None = no match, cached too
-            CACHE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        for pause in (0, 30, 300):  # the refresh is hours in by now, so it can wait
+            time.sleep(pause if todo else 0)
+            for i in range(0, len(todo), BATCH):
+                try:
+                    cache.update(geocode_batch(todo[i:i + BATCH]))
+                except (OSError, HTTPException, ValueError, IndexError) as e:
+                    print(f"enrich: {e or type(e).__name__}")
             CACHE.write_text(json.dumps(cache))
-            print(f"  batch {i // BATCH + 1}: {len(results)}/{len(chunk)} matched")
+            todo = [row for row in todo if row[0] not in cache]
+        matched = sum(cache.get(key) is not None for key in pending)
+        print(f"  {matched}/{len(pending)} matched")
+        if todo:
+            known = last_positions()
+            again = {row[0]: known[row[0]] for row in todo if row[0] in known}
+            print(f"::warning::the geocoder did not answer for {len(todo)} addresses; "
+                  f"{len(again)} keep the position they had")
+            cache.update(again)  # but not on disk: the next run asks for them again
 
     # pass 2: apply geo from cache + nearest-place assignment
     geo_added = place_added = 0
@@ -119,7 +157,7 @@ def main(argv):
                         place_added += 1
                         changed = True
             if changed:
-                dump_yaml(records, path)
+                dump_yaml([_reflow(rec) for rec in records], path)
     print(f"enrich: {geo_added} geo added, {place_added} place FKs assigned")
 
 

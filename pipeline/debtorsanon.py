@@ -182,14 +182,14 @@ def parse_virtual_rows(force, by_state):
 
 
 def parse_detail(mid, force, by_state):
-    """Detail page enrichment; {} on fetch failure (loud)."""
+    """Detail page enrichment; None on fetch failure (loud)."""
     try:
         raw = fetch(DETAIL_URL.format(mid),
                     SOURCES / "debtorsanon" / "detail" / f"{mid}.html",
                     force=force).read_text()
     except SystemExit as e:
         print(f"WARNING: debtorsanon detail {mid}: {e}")
-        return {}
+        return None
     page = re.sub(r"</br>", "<br>", raw)
     info = {}
     hm = H2_RE.search(page)
@@ -246,11 +246,14 @@ def main(argv):
     print(f"debtorsanon: {len(f2f)} US in-person rows, {len(virtual)} US virtual "
           f"meetings (virtual skips: {vskips})")
 
-    records, seen_exact = [], set()
+    records, seen_exact, unread = [], set(), set()
     skips: dict[str, int] = {}
     for mid in sorted(set(f2f) | set(virtual), key=int):
         base = f2f.get(mid) or virtual[mid]
         detail = parse_detail(mid, force, places.by_state)
+        if detail is None:
+            unread.add(mid)
+            continue
         st = base["state"] or detail.get("state")
         if st not in places.by_state:
             skips["bad state"] = skips.get("bad state", 0) + 1
@@ -336,7 +339,8 @@ def main(argv):
     print(f"debtorsanon: kept {len(records)} ({by_fmt}); skips: {skips}")
     if len(records) < 100:
         raise SystemExit(f"debtorsanon: only {len(records)} meetings — expected 100+; aborting")
-    replace_records("meetings", source_id, records)
+    replace_records("meetings", source_id, records,
+                    keep=lambda rec: rec["external_ids"]["damid"] in unread)
 
 
 if __name__ == "__main__":

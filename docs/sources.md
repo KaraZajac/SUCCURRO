@@ -576,16 +576,24 @@ Knack API, ACA wsom API (session-bound nonce).
 ## Sources that refuse GitHub
 
 The monthly refresh runs on GitHub, and some sites turn its runners away, not always
-the same ones. The run warns about them and keeps their records at the date of the
-last pull that worked:
+the same ones: 2 AA feeds in one run of December 2026, 22 in the next. The run's page
+lists them, and their records stay as they were, with the date of the last pull that
+worked. On the 20th a second run (`make refresh-again`) asks these once more:
 
-- the KY, MD, NC and WV domestic violence coalitions (#87) and the ND and TN veteran
-  offices (#48)
-- some of the AA feeds (#4), HRSA (#14), Mental Health America, Clubhouse
-  International, La Leche League (#96), Gamblers Anonymous (#74)
+- the AA feeds (#4), HRSA (#14), Mental Health America (#18), Clubhouse International,
+  La Leche League (#96), Gamblers Anonymous (#74), Postpartum Support International
+  (#97)
+- the KY, MD, NC, WV and WY domestic violence coalitions (#87) and the ND, TN and WI
+  veteran offices (#48)
 
-They answer an ordinary connection. Before the records are 180 days old, so by
-2027-06-24, run `make refresh-home` at home or in an office and commit `data/`.
+They all answer an ordinary connection: `make refresh-home` reads them at home or in an
+office, then commit `data/`. The food banks of western Massachusetts, West Michigan,
+northwest Minnesota and Delaware (#39) refuse now and then too, and wait for the next
+month.
+
+A run that saved its data turns red all the same when somebody should look: a source
+lost listings or details, or its records go out of date (after 180 days, meetings after
+90) within a month. GitHub writes to the owner about a red run.
 
 These refuse automated clients everywhere, so their records keep getting older until
 somebody checks them by hand or the site changes its mind: NAFC (2026-07-21),

@@ -246,7 +246,7 @@ def main(argv):
         url=URL, tier="primary",
     )
 
-    records, proto_meetings = [], []
+    records, proto_meetings, unread = [], [], set()
     stats = Counter()
     for ch in chapters:
         name = (ch.get("chapter_name") or "").strip()
@@ -296,6 +296,7 @@ def main(argv):
         except SystemExit as e:
             print(f"WARNING: pflag {slug}: {e}")
             stats["page fetch failed"] += 1
+            unread.add(slug)
             continue
         events = parse_events(page)
         if not events:
@@ -411,7 +412,8 @@ def main(argv):
     if n < 10:
         raise SystemExit(f"pflag: only {n} meetings parsed — layout changed? "
                          "(orgs written; meetings left untouched)")
-    replace_records("meetings", meet_source, proto_meetings)
+    replace_records("meetings", meet_source, proto_meetings,
+                    keep=lambda rec: rec["external_ids"]["pflag_chapter"] in unread)
 
 
 if __name__ == "__main__":

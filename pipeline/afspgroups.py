@@ -335,7 +335,9 @@ def main(argv):
     if len(records) < 150:
         raise SystemExit(f"afspgroups: only {len(records)} groups — "
                          "floor is 150")
-    replace_records("orgs", source_id, records)
+    # a group near a place we could not ask about has not turned up, that is all
+    replace_records("orgs", source_id, records, keep=lambda rec: (
+        failed and rec["external_ids"]["datocms"] not in by_id))
 
 
 if __name__ == "__main__":

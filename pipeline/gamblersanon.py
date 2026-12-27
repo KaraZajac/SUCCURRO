@@ -234,6 +234,7 @@ def crawl_search(label, url_fn, cache_dir, force, fail_state):
         except SystemExit as e:
             print(f"WARNING: gamblersanon {label} p{page}: {e}")
             fail_state["run"] += 1
+            fail_state["unread"] = True
             if fail_state["run"] > 60:
                 raise SystemExit("gamblersanon: >60 consecutive fetch failures — aborting")
             page += 1
@@ -265,7 +266,7 @@ def main(argv):
 
     records, seen_ext, seen_exact = [], set(), set()
     skips: dict[str, int] = {}
-    fail_state = {"run": 0}
+    fail_state = {"run": 0, "unread": False}
 
     def add_cards(cards, virtual):
         kept = 0
@@ -310,7 +311,17 @@ def main(argv):
     # phone listings); the finder itself yields ~1.6k US meetings.
     if len(records) < 1200:
         raise SystemExit(f"gamblersanon: only {len(records)} records — expected 1,200+; aborting")
-    replace_records("meetings", source_id, records)
+
+    def keep(rec):
+        # what has not turned up may be on a page that could not be read
+        first = rec["schedule"][0]
+        state, place_slug, _ = rec["id"].split("/")
+        return (fail_state["unread"]
+                and (rec.get("external_ids") or {}).get("gamblersanon") not in seen_ext
+                and (rec["name"].lower(), first["day"], first["time"], state,
+                     place_slug) not in seen_exact)
+
+    replace_records("meetings", source_id, records, keep)
 
 
 if __name__ == "__main__":

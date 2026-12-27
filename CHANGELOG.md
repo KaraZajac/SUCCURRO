@@ -57,7 +57,13 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   small directories.
 - Modules that read many sites (food banks, WIC, NA, domestic violence coalitions,
   veteran offices) keep the records of one that fails. What a failed source had
-  merged with another is kept in `data/merged.yaml`.
+  merged with another is kept in `data/merged.yaml`. Modules that read a page for each
+  meeting, chapter or state keep the listings of a page that fails.
+- The refresh tells when something is lost. It names a source whose listings or
+  details fall away, and one that goes out of date; then the run turns red, with its
+  data saved. A page that says "One moment, please" to a program no longer passes for
+  an empty list, and the map positions of 4,400 places no longer depend on one request
+  to the Census geocoder.
 
 ### Known gaps
 

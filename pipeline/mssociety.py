@@ -255,7 +255,7 @@ def main(argv):
     # the route label (and whose docs use bare-UUID ids outside the eventPage*
     # pull) get their textBlock ids read out of the page's LWR view resource;
     # those blocks are then pulled in one batched follow-up query.
-    resolved, pending = [], []
+    resolved, pending, unread = [], [], set()
     for slug, label, view in routes:
         doc = by_key.get(norm(label)) or by_key.get(norm(slug))
         if doc is not None or view not in view_hashes:
@@ -268,6 +268,7 @@ def main(argv):
                        force=force, ua=BROWSER_UA).read_text(errors="replace")
         except SystemExit as e:
             print(f"WARNING: mssociety {slug}: {e}")
+            unread.add(slug)
             js = ""
         ids = [f"{u[:8]}-{u[8:12]}-{u[12:16]}-{u[16:20]}-{u[20:]}"
                for u in dict.fromkeys(CONTENT_ID_RE.findall(js))]
@@ -309,7 +310,8 @@ def main(argv):
     if len(records) < 120:
         raise SystemExit(f"mssociety: only {len(records)} meetings — "
                          "expected 150+; aborting")
-    replace_records("meetings", source_id, records)
+    replace_records("meetings", source_id, records,
+                    keep=lambda rec: rec["external_ids"]["ms_society"] in unread)
 
 
 if __name__ == "__main__":

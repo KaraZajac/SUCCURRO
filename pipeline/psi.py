@@ -115,7 +115,7 @@ def main(argv):
         url=INDEX, tier="primary",
     )
 
-    records, seen_exact, skips = [], set(), Counter()
+    records, seen_exact, skips, unread = [], set(), Counter(), set()
     for slug in slugs:
         url = f"https://postpartum.net/group/{slug}/"
         try:
@@ -124,6 +124,7 @@ def main(argv):
         except SystemExit as e:
             print(f"WARNING: psi {slug}: {e}")
             skips["fetch failed"] += 1
+            unread.add(slug)
             continue
         tm = TITLE_RE.search(page)
         pm = SCHED_P_RE.search(page)
@@ -159,7 +160,8 @@ def main(argv):
     print(f"psi: kept {len(records)} of {len(slugs)} groups; skips: {dict(skips)}")
     if len(records) < 25:
         raise SystemExit(f"psi: only {len(records)} groups — expected 30+; aborting")
-    replace_records("meetings", source_id, records)
+    replace_records("meetings", source_id, records,
+                    keep=lambda rec: rec["external_ids"]["psi"] in unread)
 
 
 if __name__ == "__main__":

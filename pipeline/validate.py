@@ -5,6 +5,8 @@ foreign keys, malformed dates/geo, domestic violence programs whose location sho
 links and phone numbers that cannot work, hand corrections that data/ does not carry,
 a data/merged.yaml that does not fit data/orgs.
 Soft: stale verification stamps, sites/meetings missing geo or place.
+Due: a source whose listings go stale within a month, because nothing has read it since.
+The monthly refresh turns red over these, so that somebody does.
 
 If the `jsonschema` package is installed, full JSON Schema conformance
 (schemas/succurro.schema.json) runs as well; the native checks above never depend
@@ -16,6 +18,7 @@ import datetime
 import json
 import re
 import sys
+from collections import Counter
 
 from .contacts import tidy
 from .corrections import entries as corrections, withheld
@@ -28,6 +31,7 @@ STALE_DAYS = {"orgs": 180, "sites": 180, "meetings": 90}
 
 errors: list[str] = []
 findings: list[str] = []
+checked: Counter = Counter()  # listings by source, limit and the day of the last check
 
 
 def err(msg):
@@ -61,9 +65,18 @@ def check_verified(rel, rec, kind, today):
         return
     check_date(rel, "verified.on", v["on"])
     if DATE_RE.match(str(v["on"])):
+        checked[(rec.get("sources") or ["?"])[0], STALE_DAYS[kind], v["on"]] += 1
         age = (today - datetime.date.fromisoformat(v["on"])).days
         if age > STALE_DAYS[kind]:
             soft(f"{rel}: stale — verified {age} days ago (threshold {STALE_DAYS[kind]})")
+
+
+def due(today):
+    """One line for every ten listings or more that go stale before the next refresh."""
+    for (source, limit, day), n in sorted(checked.items()):
+        stale = datetime.date.fromisoformat(day) + datetime.timedelta(limit + 1)
+        if n >= 10 and today < stale <= today + datetime.timedelta(31):
+            yield f"{source}: {n} listings, last checked on {day}, are out of date from {stale}"
 
 
 def main(argv):
@@ -201,6 +214,8 @@ def main(argv):
         print(f"FINDING: {f}")
     if findings:
         print(f"{len(findings)} soft findings (non-fatal)")
+    for d in due(today):
+        print(f"DUE: {d}")
     for e in errors:
         print(f"ERROR: {e}", file=sys.stderr)
     if errors:
