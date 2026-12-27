@@ -227,6 +227,10 @@ def hours_from_pairs(pairs):
     return sorted(entries, key=lambda e: (DAY_TOKENS.index(e["days"][0]), e["open"])) or None
 
 
+# A text that says when a place is open
+WHEN = re.compile(r"\b(?:(?:Mon|Fri|Sun)(?:days?)?|Tue(?:s|sdays?)?|Wed(?:nesdays?)?|"
+                  r"Thu(?:rs|rsdays?)?|Sat(?:urdays?)?|call|closed|appts?|appointments?)\b|"
+                  r"\d ?[AP]M\b", re.I)
 # What narrows opening hours down, in a comment on them ...
 LIMITS = re.compile(
     r"\b(?:1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth|last|every other|bi-?weekly|"
@@ -339,7 +343,10 @@ def wpsl_hours(html_table):
         if token:  # a day can have two windows, morning and afternoon
             pairs += [(token, strip_tags(part))
                       for part in re.split(r"</span>|</time>\s*(?=<time)", cell)]
-    return hours_from_pairs(pairs)
+    hours = hours_from_pairs(pairs)
+    # what the plugin fills in: all 401 pantries of Los Angeles "open" at those hours
+    default = [{"days": ["mon", "tue", "wed", "thu", "fri"], "open": "09:00", "close": "17:00"}]
+    return None if hours == default else hours
 
 
 def wpsl_rows(bank, data):
@@ -347,6 +354,10 @@ def wpsl_rows(bank, data):
     for r in data:
         if not isinstance(r, dict) or not clean(r.get("store")):
             continue
+        hours = wpsl_hours(r.get("hours"))
+        # Los Angeles and St. Louis write "2nd Saturday 9-11 AM" in the fax field
+        words = strip_tags(r.get("fax"))
+        words = words if WHEN.search(words) or WEEKS.search(words) else ""
         rows.append(row(
             r["store"], street=clean(r.get("address")) or None,
             street2=clean(r.get("address2")) or None,
@@ -355,9 +366,9 @@ def wpsl_rows(bank, data):
             zip5=clean_zip(r.get("zip")), phone=clean_phone(r.get("phone")),
             email=clean(r.get("email")) or None,
             website=clean(r.get("url")) or None, lat=r.get("lat"),
-            lng=r.get("lng"), hours=wpsl_hours(r.get("hours")),
-            uid=r.get("id"),  # Los Angeles writes "2nd Saturday" in the fax field
-            comment=f"{r.get('description') or ''}\n{r.get('fax') or ''}"))
+            lng=r.get("lng"), hours=hours, uid=r.get("id"),
+            description=None if hours else words,
+            comment=f"{r.get('description') or ''}\n{words}"))
     return rows
 
 
@@ -417,7 +428,9 @@ def asl_hours(raw):
         for v in vals:
             if isinstance(v, str) and v not in ("0", "1"):
                 pairs.append((day[:3].lower(), v))
-    return hours_from_pairs(pairs)
+    hours = hours_from_pairs(pairs)
+    default = [{"days": list(DAY_TOKENS), "open": "09:30", "close": "18:30"}]
+    return None if hours == default else hours  # what the plugin fills in
 
 
 def harvest_asl(bank, force):
@@ -1367,9 +1380,6 @@ def parse_sfmarin(bank, force):
 # "Cranston   02910 PANTRY   Comprehensive CAP Cranston   (401)562-2272   Mon-Tue-Fri"
 RI_ROW = re.compile(r"^(?P<city>[A-Z][A-Za-z. '-]+?)\s+(?P<zip>0\d{4})\s+"
                     r"(?P<service>PANTRY|MEAL SITE)\s+(?P<name>\S.*?)(?:\s{2,}(?P<rest>.*))?$")
-RI_WHEN = re.compile(r"\b(?:(?:Mon|Fri|Sun)(?:days?)?|Tue(?:s|sdays?)?|Wed(?:nesdays?)?|"
-                     r"Thu(?:rs|rsdays?)?|Sat(?:urdays?)?|call|closed|appts?|appointments?)\b|"
-                     r"\d ?[AP]M\b", re.I)
 
 
 def ri_when(line, below, col):
@@ -1382,7 +1392,7 @@ def ri_when(line, below, col):
         said += ("" if said.endswith("-") else " ") + more[col - 3:].strip()
     sentences = re.split(r"(?<!St\.)(?<!\b[A-Z]\.)(?<=[.;])\s+", said)
     when = " ".join(itertools.takewhile(
-        lambda s: RI_WHEN.search(s) or LIMITS.search(s), sentences))
+        lambda s: WHEN.search(s) or LIMITS.search(s), sentences))
     return re.sub(r"\s*\([^)]*$", "", when).rstrip("; ")
 
 

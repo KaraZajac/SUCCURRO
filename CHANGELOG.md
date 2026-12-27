@@ -18,9 +18,12 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   addiction and mental illness twice, and one of the two rows was dropped, not the
   same one every month. 6,800 centers now carry the services, languages and ages of
   both. Some 200 centers that each pull used to miss are back.
-- **Times say when they do not hold every week.** 1,460 pantries open on the 2nd
-  Saturday, say, or by appointment, and 370 support groups that meet once or twice a
-  month, looked weekly. 8,400 online meetings had no time zone. The site shows both.
+- **The 401 pantries of Los Angeles are not open from 9 to 5.** A map plugin fills
+  those hours in where a food bank gives none, and 32 other pantries had such hours
+  too. Los Angeles writes the real ones in the fax field; they are shown instead.
+- **Times say when they do not hold every week.** 1,330 pantries are open on the 2nd
+  Saturday, say, or by appointment, and 370 support groups meet once or twice a month;
+  they looked weekly. 8,400 online meetings had no time zone. The site shows both.
 - **Links and phone numbers work or are left out.** 1,490 treatment centers linked
   to an empty address; 64 other listings had one like `http://http://…`, or a number
   like 999-999-9999. The validation gate now fails on these.
@@ -44,7 +47,7 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   now lists 167 pantries instead of its own 8 markets.
 - **Phone numbers and opening hours of 1,650 pantries** in Oregon, North Carolina,
   Virginia, Washington and Las Vegas. Their food banks' sites had started to send them
-  separately, and nothing noticed. Another 890 pantries, whose sites give no weekly
+  separately, and nothing noticed. Another 1,080 pantries, whose sites give no weekly
   hours, now have their opening times in words.
 - The **refugee-agency half of 41 organizations**, lost when their directory moved.
 - Hotlines for **16 domestic violence programs** in New York and Virginia that were
