@@ -29,12 +29,13 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   Saturday, say, or by appointment, and 370 support groups meet once or twice a month;
   they looked weekly. 8,400 online meetings had no time zone. The site shows both.
 - **Links no longer lead to casinos.** Directories go on naming a website after its
-  domain was sold. 70 of the 21,000 addresses in the listings showed gambling, porn or a
-  fake check in place of a clinic, a food pantry or a children's club, 103 were for
-  sale, 18 belonged to somebody else, and 443 were gone: 1,029 links are out. Another
-  438 lead to the address that works. Nine email addresses at such domains are out too,
+  domain was sold. 73 of the 21,000 addresses in the listings showed gambling, porn or a
+  fake check in place of a clinic, a food pantry or a children's club, 107 were for
+  sale, 18 belonged to somebody else, and 431 were gone: 1,030 links are out. Another
+  451 lead to the address that works. Nine email addresses at such domains are out too,
   since a stranger would get the mail. The refresh asks every site once a month and
-  keeps the list in `data/websites.yaml`.
+  keeps the list in `data/websites.yaml`; a site has to be gone twice in a row before
+  its links go.
 - **Indianapolis, Nashville and 20 other cities have all their listings on one page.**
   Census lists them under a name that no address uses, and seven were missing from the
   place registry. 860 meetings and 202 other listings had been filed under the towns
@@ -59,6 +60,12 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
 - **1,183 Narcotics Anonymous meetings** in Greater Philadelphia, Wisconsin and
   Indiana. This was most of the drop noted under v1.1: those regions' servers
   refuse automated clients, and the August refresh deleted their meetings.
+- **476 AA and NA meetings with an address, 265 of them in New York City.** Their groups
+  meet in a room and online at the same hour, or share a name and an hour with another
+  group in the same city, and the second of the two was dropped as a double. 111 online
+  meetings are back for the same reason.
+- **The other days of 71 ACA groups** that meet more than once a week. Each was listed
+  for one day, and not always the same one.
 - **3,038 food pantries and meal programs** of the food banks whose download failed
   in a refresh, with the date they were last seen.
 - **Eleven food banks are read again** after their sites changed: Maine, Rhode Island,
@@ -84,7 +91,9 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   details fall away, and one that goes out of date; then the run turns red, with its
   data saved. A page that says "One moment, please" to a program no longer passes for
   an empty list, and the map positions of 4,400 places no longer depend on one request
-  to the Census geocoder.
+  to the Census geocoder, or on what it knows that day.
+- Every organization whose address names a city that Census knows has the `place` of it,
+  2,214 more than before.
 
 ### Known gaps
 

@@ -158,6 +158,11 @@ everywhere. Never delete a token; deprecate with `superseded_by`.
 - **Layered precedence** (JUDGMENT pattern): a record built from a primary source
   (the org's own feed/site or an official government dataset) supersedes one built
   from an aggregator. Provisional records carry `provisional: true` until verified.
+- **A meeting is a name, an hour and a place.** A group that meets in a church and on
+  Zoom at once is two listings, one under its town and one under `online`; two groups of
+  one name in one city are two as well (`emit.seen_before`). A group that meets on
+  several days has a listing for each, or one with several entries in `schedule`, as its
+  directory has it.
 - **Newest wins** within a source (TOCSIN pattern): a re-pull replaces its records.
 - **Hand corrections win over every source.** An entry in
   `pipeline/curated/corrections.yaml` replaces the upstream row it names. The listing
@@ -167,8 +172,9 @@ everywhere. Never delete a token; deprecate with `superseded_by`.
   website after its domain was sold, often to a casino. Once a month `pipeline/links.py`
   asks every listed site for one page and writes the lost ones down in
   `data/websites.yaml`; a listing's link to one of them is left out, or replaced where
-  the file names a host that works. An email address goes when the domain has a new
-  owner. Entries can be made by hand, followed by
+  the file names a host that works. A site that is not there is `missing` at first, and
+  `gone`, without links, when the next check a month later finds nothing either. An email
+  address goes when the domain has a new owner. Entries can be made by hand, followed by
   `python3 -m pipeline.links --rewrite`.
 
 ## Freshness

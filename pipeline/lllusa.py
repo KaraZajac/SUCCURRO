@@ -22,7 +22,7 @@ from .emit import Places, replace_records, today, write_source
 from .util import Flow, SOURCES, fetch
 
 URL = "https://lllusa.org/wp-json/wpgmza/v1/markers?filter={}"
-MAP_PAGE = "https://lllusa.org/find-local-support/"
+MAP_PAGE = "https://lllusa.org/locator/"
 
 ZIP_RE = re.compile(r"^\d{5}(-\d{4})?$")
 TAIL_RE = re.compile(r"^(?P<st>[A-Za-z][A-Za-z. ]*?)\.?\s*(?P<zip>\d{5}(-\d{4})?)?$")
@@ -104,7 +104,7 @@ def main(argv):
     source_id = write_source(
         "lllusa", "group-map",
         kind="api-feed", publisher="La Leche League USA",
-        title="LLL USA find-local-support map (WP Go Maps markers API)",
+        title="LLL USA map of local groups (WP Go Maps markers API)",
         url=MAP_PAGE, tier="primary",
     )
 

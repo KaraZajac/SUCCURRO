@@ -19,8 +19,10 @@ SHORT_CODES = {"211", "311", "411", "511", "711", "811", "911", "988"}
 
 @functools.cache
 def websites() -> dict[str, str]:
-    """What links.py found out about the websites that listings name."""
-    return load_yaml(WEBSITES) if WEBSITES.exists() else {}
+    """What links.py found out about the websites that listings name. One that was not
+    there for the first time last month keeps its links."""
+    found = load_yaml(WEBSITES) if WEBSITES.exists() else {}
+    return {host: what for host, what in found.items() if what != "missing"}
 
 
 def host_of(url: str) -> str:
@@ -56,13 +58,14 @@ def mended(text: str) -> str | None:
 
 def email(text: str) -> str | None:
     """The address without what sticks to it ("a@b.org&gt;"). None if there is none, or
-    if the domain is somebody else's by now: they would get the mail."""
+    if the domain is somebody else's by now: they would get the mail. Whoever only moved
+    the website reads it at the old domain still."""
     found = EMAIL.search(text)
     if not found:
         return None
     domain = found[0].rsplit("@", 1)[1].lower()
     now = websites().get(domain) or websites().get(f"www.{domain}") or "gone"
-    return found[0] if now == "gone" or now.removeprefix("www.") == domain else None
+    return found[0] if now == "gone" or "." in now else None
 
 
 def phone(text: str) -> str | None:

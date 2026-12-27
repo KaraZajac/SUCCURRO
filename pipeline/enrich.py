@@ -1,15 +1,16 @@
 """Cross-cutting enrichment post-pass. Runs after modules (make build).
 
-Two gap-fillers over data/sites and data/meetings, applied in place:
-1. place assignment: records with geo but no place FK get the nearest
-   registry place (state-matched) — fixes city-name variants like
-   "Anchroage" that name-matching missed.
+Two gap-fillers, applied in place:
+1. place assignment: sites and meetings with geo but no place FK get the
+   nearest registry place (state-matched) — fixes city-name variants like
+   "Anchroage" that name-matching missed. Orgs get the place their address
+   names; half of the modules leave that out.
 2. geocoding: site records with a street address but no geo are batched to
    the Census geocoder (free, public domain). Results are cached in
    sources/geocode/cache.json keyed by normalized address, so re-runs only
    geocode new addresses. The monthly refresh starts without a cache and asks
-   for all 4,700; if the geocoder does not answer, an address keeps the
-   position it has in the last commit.
+   for all 4,700; if the geocoder does not answer, or does not know an address
+   any more, that keeps the position it has in the last commit.
 
 Deterministic given the cache; the cache itself is regenerable.
 
@@ -126,14 +127,15 @@ def main(argv):
                     print(f"enrich: {e or type(e).__name__}")
             CACHE.write_text(json.dumps(cache))
             todo = [row for row in todo if row[0] not in cache]
-        matched = sum(cache.get(key) is not None for key in pending)
-        print(f"  {matched}/{len(pending)} matched")
-        if todo:
+        without = [key for key in pending if cache.get(key) is None]
+        print(f"  {len(pending) - len(without)}/{len(pending)} matched")
+        if without:
             known = last_positions()
-            again = {row[0]: known[row[0]] for row in todo if row[0] in known}
-            print(f"::warning::the geocoder did not answer for {len(todo)} addresses; "
-                  f"{len(again)} keep the position they had")
+            again = {key: known[key] for key in without if key in known}
             cache.update(again)  # but not on disk: the next run asks for them again
+            print(f"  {len(again)} keep the position they had")
+        if todo:
+            print(f"::warning::the geocoder did not answer for {len(todo)} addresses")
 
     # pass 2: apply geo from cache + nearest-place assignment
     geo_added = place_added = 0
@@ -158,6 +160,15 @@ def main(argv):
                         changed = True
             if changed:
                 dump_yaml([_reflow(rec) for rec in records], path)
+    for path in sorted((DATA / "orgs").rglob("*.yaml")):
+        rec = load_yaml(path)
+        a = rec.get("address") or {}
+        if a.get("city") and not rec.get("place"):
+            geoid, _ = places.resolve(a["state"], a["city"])
+            if geoid:
+                rec["place"] = geoid
+                place_added += 1
+                dump_yaml(_reflow(rec), path)
     print(f"enrich: {geo_added} geo added, {place_added} place FKs assigned")
 
 

@@ -9,6 +9,8 @@ data/websites.yaml which ones not to link to:
   taken over     gambling, porn, a fake check for robots
   for sale       a broker's page, or one with nothing but ads
   gone           no such domain, or a web host's notice in place of a site
+  missing        the same, for the first time: many are back the next day, so listings
+                 keep the link until the check a month later finds the site gone too
   www.a.org      the address without its www., or with one, where only that works
   unrelated      by hand: somebody else's by now, for any other reason; an entry by hand
                  can also name the organization's new site
@@ -141,6 +143,13 @@ def fetch(url: str, trusting=False) -> Page | None:
         return Page(host=host) if BROKER.search(host) else None  # they refuse as well
 
 
+def no_address(error: Exception) -> bool:
+    """Whether a site could not be reached because its name leads nowhere."""
+    why = error.reason if isinstance(error, URLError) else error
+    return (isinstance(why, socket.gaierror)
+            and why.errno in (socket.EAI_NONAME, socket.EAI_NODATA))
+
+
 def ask(url: str) -> Page | None:
     """What the site shows; None if it refuses or does not answer."""
     page, gone = None, False
@@ -149,10 +158,8 @@ def ask(url: str) -> Page | None:
         if not page or page.verdict() != "gone":
             return page
     except Exception as e:  # noqa: BLE001 - whatever a stranger's server does
-        why = e.reason if isinstance(e, URLError) else e
-        gone = (isinstance(why, socket.gaierror)
-                and why.errno in (socket.EAI_NONAME, socket.EAI_NODATA))
-        if not gone and "CERTIFICATE" not in repr(why).upper():
+        gone = no_address(e)
+        if not gone and "CERTIFICATE" not in repr(e).upper():
             return None
     # no such domain, a bad certificate, a web host's notice: or only with (out) the www.
     host = host_of(url)
@@ -162,8 +169,11 @@ def ask(url: str) -> Page | None:
         if found and found.status == 200 and not found.verdict():
             found.instead = other
             return found
-    except Exception:  # noqa: BLE001
-        pass
+        if gone and not found:
+            return None  # www.des.az.gov is no address, but des.az.gov is, and refuses us
+    except Exception as e:  # noqa: BLE001
+        if gone and not no_address(e):
+            return None
     if page or gone:
         return page or Page(gone=True)
     try:
@@ -203,6 +213,18 @@ def by_hand(host: str, entry: str) -> bool:
     return entry == "unrelated" or "." in entry and other
 
 
+def entry(host: str, was: str | None, page: Page | None) -> str | None:
+    """What the list says of a site from now on, None for nothing, after what it `was`."""
+    now = page and page.verdict()
+    if by_hand(host, was or "") or now == "gone" and was in ("taken over", "for sale"):
+        return was  # a stranger who takes the page down still has the domain
+    if now == "gone":
+        return "gone" if was in ("missing", "gone") else "missing"
+    if now or was == "missing" or page and page.its_own(host):
+        return now
+    return was
+
+
 def rewrite() -> int:
     """Bring the listings on file into line with the list; returns how many changed."""
     websites.cache_clear()
@@ -224,16 +246,14 @@ def main(argv):
     if "--rewrite" in argv:
         print(f"links: {rewrite()} listings brought into line")
         return
-    before = websites()
+    before = load_yaml(WEBSITES) if WEBSITES.exists() else {}
     urls = addresses() | {host: f"https://{host}/" for host in before}
     pages = check(urls)
 
     def news(answers):
-        """{host: verdict} where the answer says something else than the list."""
-        return {host: page.verdict() for host, page in answers.items()
-                if page and page.verdict() != before.get(host)
-                and (page.verdict() or page.its_own(host))
-                and not by_hand(host, before.get(host, ""))}
+        """{host: entry} where the answer changes what the list says."""
+        after = {host: entry(host, before.get(host), page) for host, page in answers.items()}
+        return {host: now for host, now in after.items() if now != before.get(host)}
 
     # ask again, and slowly, before anything changes: name servers have bad moments
     first = news(pages)
@@ -244,7 +264,8 @@ def main(argv):
     answered = sum(page is not None for page in pages.values())
     print(f"links: {answered} of {len(urls)} sites answered; new: {dict(counts)}")
     for host, now in sorted(changes.items(), key=lambda item: (item[1] or "", item[0])):
-        print(f"  {host}: {now or 'fine again'} {pages[host].title[:60]!r}")
+        title = pages[host].title if pages[host] else ""
+        print(f"  {host}: {now or 'fine again'} {title[:60]!r}")
     if before and len(changes) > 300:
         raise SystemExit("links: too many at once to believe; nothing changed")
     if "--dry" in argv:
