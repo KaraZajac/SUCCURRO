@@ -81,46 +81,28 @@
   description: 'WIC clinic — Special Supplemental Nutrition Program for Women, Infants, and Children:
     healthy food benefits, nutrition counseling, and breastfeeding support for pregnant and postpartum
     parents and children under 5.'
-  address:
-    street: 1975 McPherson Ave
-    city: North Bend
-    state: or
-    zip: '97459'
-  geo:
-    lat: 43.40729
-    lng: -124.22609
+  address: {street: 1975 McPherson Ave, city: North Bend, state: or, zip: '97459'}
+  geo: {lat: 43.40729, lng: -124.22609}
   place: '4153000'
   phone: 541-751-2401
   website: http://www.co.coos.or.us/ph/wic/
-  external_ids:
-    wic: or-wic:10
+  external_ids: {wic: 'or-wic:10'}
   sources:
   - wic/or-wic
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
 - id: or/north-bend/hauser-community-church
   name: Hauser Community Church
   categories:
   - meal-program
-  address:
-    street: 69411 Wildwood Rd.
-    city: North Bend
-    state: or
-    zip: '97459'
+  address: {street: 69411 Wildwood Rd., city: North Bend, state: or, zip: '97459'}
   description: Free summer meals for kids and teens (2026 season) — sponsored by North Bend SD 13.
   place: '4153000'
-  geo:
-    lat: 43.51141
-    lng: -124.21194
+  geo: {lat: 43.51141, lng: -124.21194}
   phone: (541) 751-6779
-  external_ids:
-    usda_master: Cycle 01_OR_SFSP_0058
+  external_ids: {usda_master: Cycle 01_OR_SFSP_0058}
   sources:
   - usda/summer-meal-sites
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
 - id: or/north-bend/north-bay-health-center
   name: North Bay Health Center
   categories:
@@ -139,23 +121,15 @@
   name: NORTH BEND
   categories:
   - child-care
-  address:
-    street: 2710 Oak St
-    city: North Bend
-    state: or
-    zip: '97459'
+  address: {street: 2710 Oak St, city: North Bend, state: or, zip: '97459'}
   description: Head Start early childhood program — 49 funded slots; operated by Oregon Coast Community
     Action.
   place: '4153000'
-  geo:
-    lat: 43.39692
-    lng: -124.24639
+  geo: {lat: 43.39692, lng: -124.24639}
   phone: 541-756-1821
   sources:
   - acf/head-start-locations
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
 - id: or/north-bend/north-bend-housing-authority
   name: North Bend Housing Authority
   categories:
@@ -190,29 +164,14 @@
   - va-facility
   - health
   description: Primary Care CBOC
-  address:
-    street: 2191 Marion Street
-    city: North Bend
-    state: or
-    zip: '97459'
+  address: {street: 2191 Marion Street, city: North Bend, state: or, zip: '97459'}
   place: '4153000'
-  geo:
-    lat: 43.40429
-    lng: -124.236
+  geo: {lat: 43.40429, lng: -124.236}
   phone: 541-756-8002
   website: https://www.va.gov/roseburg-health-care/locations/north-bend-va-clinic/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - fri
-    open: 08:00
-    close: '16:30'
-  - days:
-    - thu
-    open: 09:00
-    close: '16:30'
+  - {days: [mon, tue, wed, fri], open: '08:00', close: '16:30'}
+  - {days: [thu], open: '09:00', close: '16:30'}
   services:
   - COVID-19 vaccines
   - Homeless Veteran care
@@ -222,13 +181,10 @@
   - Primary care
   - Social work
   - Toxic exposure screening
-  external_ids:
-    va: vha_653GA
+  external_ids: {va: vha_653GA}
   sources:
   - va/facilities-api
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
 - id: or/north-bend/waterfall-clinic-inc
   name: WATERFALL CLINIC, INC.
   categories:

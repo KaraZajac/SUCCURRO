@@ -4,31 +4,16 @@
   - va-facility
   - health
   description: Primary Care CBOC
-  address:
-    street: 2240 E. Winrow Avenue, Raymond W. Bliss Army Health Center
-    city: Fort Huachuca
-    state: az
-    zip: '85613'
-  geo:
-    lat: 31.55274
-    lng: -110.359
+  address: {street: '2240 E. Winrow Avenue, Raymond W. Bliss Army Health Center', city: Fort Huachuca,
+    state: az, zip: '85613'}
+  geo: {lat: 31.55274, lng: -110.359}
   phone: 520-415-7420
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 08:00
-    close: '16:30'
+  - {days: [mon, tue, wed, thu, fri], open: '08:00', close: '16:30'}
   services:
   - PrimaryCare
-  external_ids:
-    va: vha_678GH
+  external_ids: {va: vha_678GH}
   sources:
   - va/facilities-api
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
   place: 0466820

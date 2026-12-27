@@ -35,92 +35,57 @@
   - va-facility
   - health
   description: Multi-Specialty CBOC
-  address:
-    street: 11618 Clayton Boulevard
-    city: Clayton
-    state: nc
-    zip: '27520'
+  address: {street: 11618 Clayton Boulevard, city: Clayton, state: nc, zip: '27520'}
   place: '3712860'
-  geo:
-    lat: 35.65539
-    lng: -78.47288
+  geo: {lat: 35.65539, lng: -78.47288}
   phone: 919-359-6810
   website: https://www.va.gov/durham-health-care/locations/clayton-east-raleigh-va-clinic/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 07:30
-    close: '16:00'
+  - {days: [mon, tue, wed, thu, fri], open: '07:30', close: '16:00'}
   services:
   - Dermatology
   - Nutrition
   - Podiatry
   - PrimaryCare
-  external_ids:
-    va: vha_558GH
+  external_ids: {va: vha_558GH}
   sources:
   - va/facilities-api
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
 - id: nc/clayton/clayton-head-start
   name: CLAYTON HEAD START
   categories:
   - child-care
-  address:
-    street: 301 Champion St
-    city: Clayton
-    state: nc
-    zip: '27520'
+  address: {street: 301 Champion St, city: Clayton, state: nc, zip: '27520'}
   description: Head Start early childhood program — 20 funded slots; operated by Johnston-Lee-Harnett
     Community Action, Inc..
   place: '3712860'
-  geo:
-    lat: 35.64056
-    lng: -78.45115
+  geo: {lat: 35.64056, lng: -78.45115}
   phone: 919-553-3681
   sources:
   - acf/head-start-locations
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
 - id: nc/clayton/clayton-vineyard-church
   name: Clayton Vineyard Church
   org: nc/inter-faith-food-shuttle
   categories:
   - food-pantry
-  address:
-    street: 1641 Old U.S. Hwy 70
-    city: Clayton
-    state: nc
-    zip: '27520'
+  address: {street: 1641 Old U.S. Hwy 70, city: Clayton, state: nc, zip: '27520'}
   place: '3712860'
   sources:
   - foodbank/nc-inter-faith-food-shuttle
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
   geo: {lat: 35.67048, lng: -78.4792}
 - id: nc/clayton/claytonwin
   name: ClaytonWIN
   categories:
   - food-pantry
   place: '3712860'
-  geo:
-    lat: 35.65499
-    lng: -78.45704
+  geo: {lat: 35.65499, lng: -78.45704}
   website: https://mapping.littlefreepantry.org/pantry/4510
-  external_ids:
-    lfp: '4510'
+  external_ids: {lfp: '4510'}
   sources:
   - littlefreepantry/map
-  verified:
-    'on': '2026-12-26'
-    method: scrape
+  verified: {'on': '2026-12-26', method: scrape}
 - id: nc/clayton/faith-tabernacle-ministry
   name: Faith Tabernacle Ministry
   org: nc/food-bank-of-central-eastern-north-carolina

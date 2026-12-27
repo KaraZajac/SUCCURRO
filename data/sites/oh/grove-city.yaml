@@ -15,11 +15,7 @@
   name: Buckeye Ranch Inc
   categories:
   - mh-treatment
-  address:
-    street: 5665 Hoover Road
-    city: Grove City
-    state: oh
-    zip: '43123'
+  address: {street: 5665 Hoover Road, city: Grove City, state: oh, zip: '43123'}
   place: '3932592'
   phone: 614-875-2371
   website: https://www.buckeyeranch.org
@@ -34,9 +30,7 @@
   cost: varies
   sources:
   - samhsa/findtreatment
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
   geo: {lat: 39.84756, lng: -83.07199}
 - id: oh/grove-city/grove-city-food-pantry-and-emergency-services
   name: Grove City Food Pantry and Emergency Services
@@ -56,26 +50,13 @@
   - va-facility
   - health
   description: Multi-Specialty CBOC
-  address:
-    street: 5775 North Meadows Drive
-    city: Grove City
-    state: oh
-    zip: '43123'
+  address: {street: 5775 North Meadows Drive, city: Grove City, state: oh, zip: '43123'}
   place: '3932592'
-  geo:
-    lat: 39.84366
-    lng: -83.08458
+  geo: {lat: 39.84366, lng: -83.08458}
   phone: 614-257-5800
   website: https://www.va.gov/central-ohio-health-care/locations/grove-city-va-clinic/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 07:30
-    close: '16:30'
+  - {days: [mon, tue, wed, thu, fri], open: '07:30', close: '16:30'}
   services:
   - Audiology and speech
   - Cardiology
@@ -87,13 +68,10 @@
   - Primary care
   - Social work
   - Suicide prevention
-  external_ids:
-    va: vha_757GB
+  external_ids: {va: vha_757GB}
   sources:
   - va/facilities-api
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
 - id: oh/grove-city/mid-ohio-market-gantz-road
   name: Mid-Ohio Market at Gantz Rd
   org: oh/mid-ohio-food-collective

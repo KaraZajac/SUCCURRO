@@ -4,25 +4,12 @@
   - va-facility
   - health
   description: Other Outpatient Services (OOS)
-  address:
-    street: 56 Clarion Plaza
-    city: Monroe Township
-    state: pa
-    zip: '16214'
-  geo:
-    lat: 41.19208
-    lng: -79.39424
+  address: {street: 56 Clarion Plaza, city: Monroe Township, state: pa, zip: '16214'}
+  geo: {lat: 41.19208, lng: -79.39424}
   phone: 814-226-3900
   website: https://www.va.gov/butler-health-care/locations/clarion-county-va-clinic/
   hours:
-  - days:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    open: 08:00
-    close: '16:30'
+  - {days: [mon, tue, wed, thu, fri], open: '08:00', close: '16:30'}
   services:
   - Audiology and speech
   - Cardiology
@@ -40,11 +27,8 @@
   - Social work
   - Telehealth
   - Travel reimbursement
-  external_ids:
-    va: vha_529GD
+  external_ids: {va: vha_529GD}
   sources:
   - va/facilities-api
-  verified:
-    'on': '2026-12-26'
-    method: api
+  verified: {'on': '2026-12-26', method: api}
   place: '4213800'
