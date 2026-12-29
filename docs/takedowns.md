@@ -38,10 +38,13 @@ row is withheld at `emit.replace_records`, and the validation gate fails if it
 returns — verified by running the Head Start module with and without the entry,
 which withheld that one row and changed no other listing.
 
+**Confirmed.** The requester has confirmed on issue #1 that the phone number
+listed is the right one. The issue was closed on 2026-12-28.
+
 **Outstanding.**
-- The phone number is to be confirmed with the requester on issue #1.
-- ACF has not been asked to correct its row. Until it does, the entry in
-  `corrections.yaml` is what keeps the old listing out on each refresh.
+- ACF's layer still carries the old row. The school is taking it up with Macomb
+  Community Action. Until it is corrected, the entry in `corrections.yaml` is
+  what keeps the old listing out on each refresh.
 - v1.0 and v1.1 on Zenodo carry the old listing; the next release will not.
 
 ## 2026-09-15 — personal number published as a site contact (USDA SFSP)
