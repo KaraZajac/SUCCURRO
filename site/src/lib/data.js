@@ -174,26 +174,40 @@ const within = (geo, area) => !area || ["lat", "lng"].every((k) => geo[k] >= are
 
 const middle = (numbers) => numbers.sort((a, b) => a - b)[Math.floor(numbers.length / 2)];
 
+// The middle of some listings of a place, and how many of them have a position.
+function middleOf(state, slug, some = () => true) {
+  const at = [...sitesFor(state, slug), ...meetingsFor(state, slug)].filter(some)
+    .map((r) => r.geo).filter((g) => g?.lat && g?.lng);
+  // a listing filed under the wrong state would put its town there
+  const geo = at.length && { lat: middle(at.map((g) => g.lat)), lng: middle(at.map((g) => g.lng)) };
+  return geo && within(geo, around(state)) ? { geo, count: at.length } : null;
+}
+
 // What a served place is called, and where it is. The Census registry knows most
-// of them. About 2,000 are not in it: parts of cities (Flushing, Van Nuys), townships
-// (Upper Darby, Pennsylvania), and slips in the directories. Those get their name from
-// the address and the middle of their listings as position. Without one they are
-// missing from the maps, from "near me" and from ZIP searches.
+// of them. About 2,000 are not in it: parts of cities (Flushing, Van Nuys), villages
+// outside of any town (Conifer, Colorado), and slips in the directories. Those get their
+// name from the address and the middle of their listings as position. Without one they
+// are missing from the maps, from "near me" and from ZIP searches.
+//
+// A place of the registry has that position, too, if ten or more listings with its name in
+// their address are far away. Census puts the middle of San Francisco out at sea, and
+// California has two Lakesides. The dev server skips this, or it would read every listing.
 export function placeInfo(state, slug) {
   const key = `_place/${state}/${slug}`;
   if (cache.has(key)) return cache.get(key);
   let info = registry(state).get(slug);
+  if (info && import.meta.env?.PROD) {
+    const at = middleOf(state, slug, (r) => (r.address || r.venue)?.city);
+    if (at?.count >= 10 && MILES(at.geo, info.geo) > 12) info = { ...info, geo: at.geo };
+  }
   if (!info && state === "pr") {
     const rec = registry(state).get(`${slug}-comunidad`);
     if (rec) info = { ...rec, name: rec.name.replace(/ comunidad$/, "") };
   }
   if (!info) {
     info = { slug, state, name: nameFrom(slug, state) };
-    const at = slug === "online" || slug === "unknown" ? []
-      : [...sitesFor(state, slug), ...meetingsFor(state, slug)].map((r) => r.geo).filter((g) => g?.lat && g?.lng);
-    // a listing filed under the wrong state would put its town there
-    const geo = at.length && { lat: middle(at.map((g) => g.lat)), lng: middle(at.map((g) => g.lng)) };
-    if (geo && within(geo, around(state))) info.geo = geo;
+    const at = slug === "online" || slug === "unknown" ? null : middleOf(state, slug);
+    if (at) info.geo = at.geo;
   }
   cache.set(key, info);
   return info;

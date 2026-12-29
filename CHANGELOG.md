@@ -114,7 +114,7 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   GitHub* in `docs/sources.md`.
 - About 2,000 listings whose address names no town are on the page of a neighboring one.
   They go by their position to the town whose middle is nearest, and Census puts that of
-  San Francisco out at sea: 340 of the city's are on the pages of Daly City and Sausalito.
+  San Francisco out at sea: 339 of the city's are on the pages of Daly City and Sausalito.
 - 1,872 AA meetings in San Francisco, Marin County and Las Vegas have no address, because
   their intergroups write it in a form that the module does not read. It also takes some
   600 online and hybrid meetings there and around San José for in-person ones.
@@ -124,6 +124,10 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   name: East Saint Louis next to East St. Louis.
 - 120 listings have an address that was cut in the wrong place, which puts them on a page
   like "Suite 104 Westlake Village", or on none.
+- 75 listings are not in the United States: 56 little free pantries in Canada, 18 AA
+  meetings in Mexico and an office in Germany, most of them on the page of the American
+  town that is nearest. And 58 clinics of the Indian Health Service have a position far
+  from their address, as in the agency's own list.
 
 ## v1.1 — 2026-09-15
 
