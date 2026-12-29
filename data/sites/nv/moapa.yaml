@@ -25,6 +25,21 @@
   sources:
   - ihs/find-health-care
   verified: {'on': '2026-12-26', method: api}
+- id: nv/moapa/moapa-education-support-center-mesc
+  name: Moapa Education Support Center (MESC)
+  org: nv/three-square-food-bank
+  categories:
+  - meal-program
+  address: {street: 17 ½ Lincoln St., city: Moapa, state: nv, zip: '89025'}
+  place: '3247840'
+  geo: {lat: 36.67174, lng: -114.65612}
+  phone: 702-799-8515
+  hours:
+  - {days: [mon, tue], open: '15:00', close: '16:00', note: Supper (Kid's Cafe)}
+  external_ids: {nv-three-square-food-bank: moapa-education-support-center}
+  sources:
+  - foodbank/nv-three-square-food-bank
+  verified: {'on': '2026-12-27', method: scrape}
 - id: nv/moapa/moapa-head-start
   name: Moapa Head Start
   categories:
@@ -38,3 +53,16 @@
   - acf/head-start-locations
   verified: {'on': '2026-12-26', method: api}
   place: '3247840'
+- id: nv/moapa/moapa-mobile-pantry
+  name: Moapa Mobile Pantry
+  org: nv/three-square-food-bank
+  categories:
+  - food-pantry
+  address: {street: 1340 Hwy. 168, city: Moapa, state: nv, zip: '89025'}
+  place: '3247840'
+  geo: {lat: 36.4493, lng: -115.1698}
+  phone: 702-499-9856
+  external_ids: {nv-three-square-food-bank: moapa-mobile-pantry}
+  sources:
+  - foodbank/nv-three-square-food-bank
+  verified: {'on': '2026-12-27', method: scrape}

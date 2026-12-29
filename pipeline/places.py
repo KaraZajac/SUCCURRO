@@ -2,7 +2,8 @@
 
 Places (incorporated places + CDPs) give city/town resolution nationwide; county
 subdivisions add the towns of New England, where the town, not the place, is the
-operative municipal unit, and the boroughs of New York City.
+operative municipal unit, the boroughs of New York City, and the townships that stand in
+addresses elsewhere (pipeline/curated/townships.yaml).
 Output: data/places/<state>.yaml, one list per state, sorted by slug.
 
 A city goes by its everyday name, the one that stands in addresses: Census has Nashville
@@ -17,7 +18,8 @@ import datetime
 import re
 import sys
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
+from pathlib import Path
 
 from .util import DATA, SOURCES, Flow, dump_yaml, fetch, load_yaml, slugify
 
@@ -73,6 +75,11 @@ COUSUB_STATES = {"ct", "ma", "me", "nh", "ri", "vt"}
 # no LSAD. The rest is woodland (grants, gores, purchases, unorganized territories).
 COUSUB_KIND = {"town": "town", "plantation": "other", "Reservation": "other"}
 
+# elsewhere, GEOID -> everyday name of the townships that stand in addresses
+TOWNSHIPS = {geoid: name for names in load_yaml(
+    Path(__file__).parent / "curated" / "townships.yaml").values()
+    for name, geoid in names.items()}
+
 
 def clean_name(name: str) -> str:
     for suffix in SUFFIXES:
@@ -81,11 +88,19 @@ def clean_name(name: str) -> str:
     return name
 
 
-def names(row: dict) -> tuple[str, list[str]]:
+def names(row: dict, twins: Counter) -> tuple[str, list[str]]:
     """The everyday name of a place, and the slugs of its other ones."""
     if row["GEOID"] in EVERYDAY:
         name, *former = EVERYDAY[row["GEOID"]]
         return name, former
+    if row["GEOID"] in TOWNSHIPS:
+        name = TOWNSHIPS[row["GEOID"]]
+        bare = name.removesuffix(" Township")
+        # a "Colerain Township" may be the other one, if the state has two
+        if bare == name and (row["NAME"].endswith(" town") or twins[_twin(row)] > 1):
+            return name, []
+        return name, [slug for slug in (slugify(f"{bare} Township"), slugify(f"{bare} Twp"))
+                      if slug != slugify(name)]
     name = clean_name(row["NAME"])
     # "Agawam Town city": what Massachusetts calls a town that has a city council
     if row["USPS"] == "MA" and name.endswith(" Town"):
@@ -95,6 +110,10 @@ def names(row: dict) -> tuple[str, list[str]]:
     if both and row.get("LSAD") != "57":
         return both[2], [slugify(name), slugify(both[1])]
     return name, []
+
+
+def _twin(row: dict) -> tuple[str, str]:
+    return row["USPS"], row["NAME"].replace(" charter ", " ")
 
 
 def read_gazetteer(year: int, kind: str, force: bool) -> list[dict]:
@@ -125,6 +144,8 @@ def kind_of(row: dict, kind_source: str) -> str | None:
         if (row["USPS"].lower() in COUSUB_STATES
                 and (row["FUNCSTAT"] in ("A", "C") or row["GEOID"] in EVERYDAY)):
             return COUSUB_KIND.get(row["NAME"].rsplit(" ", 1)[-1])
+        if row["GEOID"] in TOWNSHIPS:
+            return row["NAME"].rsplit(" ", 1)[-1]  # township; town in New York
         return None
     # keep active/consolidated governments, statistical entities (CDPs), nonfunctioning-
     # but-real ones (Washington DC is coded N), and the balance of a consolidated city (F)
@@ -135,11 +156,12 @@ def kind_of(row: dict, kind_source: str) -> str | None:
 
 def build_records(rows: list[dict], kind_source: str) -> dict[str, list[dict]]:
     by_state: dict[str, list[dict]] = defaultdict(list)
+    twins = Counter(map(_twin, rows))
     for row in rows:
         kind = kind_of(row, kind_source)
         if not kind:
             continue
-        name, aliases = names(row)
+        name, aliases = names(row, twins)
         try:
             geo = Flow(lat=round(float(row["INTPTLAT"]), 5),
                        lng=round(float(row["INTPTLONG"]), 5))

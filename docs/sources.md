@@ -18,9 +18,9 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 
 ## Geo backbone
 
-1. **Census Bureau Gazetteer Files** — **in-use** (`pipeline/places.py`, 33,290
+1. **Census Bureau Gazetteer Files** — **in-use** (`pipeline/places.py`, 33,498
    places). National places + county subdivisions (New England's towns, New York
-   City's boroughs) with GEOID, LSAD, coordinates.
+   City's boroughs, 208 townships that stand in addresses) with GEOID, LSAD, coordinates.
    Note: `<year>_Gazetteer/` dirs (singular); 2025 files are pipe-delimited, and the
    one of the county subdivisions has no LSAD any more.
    `pipeline/geometry.py` adds state outlines from the cartographic boundary
@@ -29,7 +29,13 @@ Counts for in-use entries are from the 2026-07-20 build (`data/meta.yaml`:
 2. **Census ZCTA relationship files + geocoder API** — **in-use**
    (`pipeline/zips.py` → `data/crosswalk/zips.yaml`, ~33k ZCTA centroids for
    search-by-zip; `pipeline/enrich.py` batches address gaps to the free Census
-   geocoder, cached in `sources/geocode/`). Public domain.
+   geocoder, cached in `sources/geocode/`). The same module takes the names of post
+   offices from the ZIP Code Business Patterns, the Census Bureau's count of businesses
+   per ZIP code: 3,560 names that stand in addresses and that the gazetteer does not have
+   → `data/crosswalk/post-offices.yaml`, each with the place it is in according to the
+   cartographic boundary files. It is not part of the monthly refresh; run it after a new
+   gazetteer. Public domain.
+   https://www.census.gov/programs-surveys/cbp/data/datasets.html
 
 ## Recovery meetings (mutual aid)
 

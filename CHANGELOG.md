@@ -14,7 +14,7 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
 - **No shelter from violence shows where it is, whatever source lists it.** 19 had
   come in with an address through food banks, clinics and the Salvation Army. The
   validation gate now fails on one. Releases v1.0 and v1.1, which had them, were taken
-  down from GitHub on 2026-12-27.
+  down from GitHub on 2026-12-27, and their tags the day after.
 - **Meetings no longer name the members of a group.** The notes of 580 meetings, most of
   them NA groups in Minnesota and Virginia, held a member's first name, phone number or
   private address. What helps to get in is still there: meeting numbers, dial-ins,
@@ -47,6 +47,13 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   their neighbors: 761 of Brooklyn's under New York, most of Queens' under villages on
   Long Island, and those of Westport, Connecticut, under six parts of the town. They have
   new ids as well, in the same list. A page that this left empty leads to the new one.
+- **So do the townships, neighborhoods and villages of the rest of the country.** Where
+  Census does not list the name in an address, the listing went to the nearest town: those
+  in Upper Darby, Pennsylvania, to Millbourne, those in North Hollywood to Burbank, those
+  in Conifer, Colorado, to Aspen Park. The registry has 208 more townships now, and the
+  names of 3,560 post offices come from the Census Bureau
+  (`data/crosswalk/post-offices.yaml`). 979 meetings and 504 other listings have new ids,
+  in the same list.
 - **Two organizations are withdrawn** because nothing shows that they still exist:
   Career Gear (New York) and Lotus Rising (Las Vegas).
 - **North Carolina's veteran offices** were read from an archived guide of June 2024,
@@ -98,17 +105,25 @@ code BSD-3-Clause (MIT up to v1.1); see DATA-RIGHTS.md.
   data saved. A page that says "One moment, please" to a program no longer passes for
   an empty list, and the map positions of 4,400 places no longer depend on one request
   to the Census geocoder, or on what it knows that day.
-- Every organization whose address names a city that Census knows has the `place` of it,
-  2,465 more than before.
+- Every organization whose address names a town that Census or the post office knows has
+  the `place` of it, 2,601 more than before.
 
 ### Known gaps
 
 - Some sites refuse the monthly refresh, or everyone; see *Sources that refuse
   GitHub* in `docs/sources.md`.
-- Up to 1,500 listings are on the page of a neighboring town, because the registry does
-  not know the name in their address: 455 in townships, most of them in Pennsylvania and
-  New Jersey, and others in neighborhoods, such as Madison in Nashville and North
-  Hollywood in Los Angeles.
+- About 2,000 listings whose address names no town are on the page of a neighboring one.
+  They go by their position to the town whose middle is nearest, and Census puts that of
+  San Francisco out at sea: 340 of the city's are on the pages of Daly City and Sausalito.
+- 1,872 AA meetings in San Francisco, Marin County and Las Vegas have no address, because
+  their intergroups write it in a form that the module does not read. It also takes some
+  600 online and hybrid meetings there and around San José for in-person ones.
+- Some 300 listings are on the page of a namesake in their state. California has two
+  Lakesides: those of the one near San Diego are on the page of the one near Bakersfield.
+- Some 600 listings are on a second page of their town, under another spelling of its
+  name: East Saint Louis next to East St. Louis.
+- 120 listings have an address that was cut in the wrong place, which puts them on a page
+  like "Suite 104 Westlake Village", or on none.
 
 ## v1.1 — 2026-09-15
 

@@ -14,6 +14,7 @@ new one gets an id that no record on disk has.
 """
 import datetime
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from math import hypot
 from pathlib import Path
@@ -33,6 +34,9 @@ def norm(text: str) -> str:
 
 
 NEIGHBORHOODS = Path(__file__).parent / "curated" / "neighborhoods.yaml"
+SPELLINGS = Path(__file__).parent / "curated" / "spellings.yaml"
+OFFICES = DATA / "crosswalk" / "post-offices.yaml"
+NEW_ENGLAND = {"ct", "ma", "me", "nh", "ri", "vt"}
 # how the ZIP codes of New York City begin
 BOROUGHS = {"100": "manhattan", "101": "manhattan", "102": "manhattan",
             "103": "staten-island", "104": "bronx", "11004": "queens", "11005": "queens",
@@ -41,28 +45,44 @@ BOROUGHS = {"100": "manhattan", "101": "manhattan", "102": "manhattan",
 
 
 class Places:
-    """City-name and coordinate -> place lookup built from data/places/."""
+    """City-name and coordinate -> place lookup built from data/places/.
 
-    def __init__(self):
+    A listing goes on the page of the town in its address. Census does not know every
+    name on the mail: Van Nuys is a part of Los Angeles, and Conifer, Colorado, is in no
+    town at all. The names of post offices have a page of their own, and so do the few
+    others in neighborhoods.yaml; their place is the town they are in, or the nearest."""
+
+    def __init__(self, offices=True):
         self.by_state: dict[str, dict[str, tuple[str, str]]] = {}
+        self.offices: dict[str, dict[str, str]] = {}
         self._grid: dict[tuple[int, int], list] = {}
         self._zips: list[tuple[float, float, str]] = []
-        parts = load_yaml(NEIGHBORHOODS)
+        parts, slips = load_yaml(NEIGHBORHOODS), load_yaml(SPELLINGS)
+        mail = load_yaml(OFFICES) if offices else {}
         for path in sorted((DATA / "places").glob("*.yaml")):
             index, former, within = {}, {}, {}
+            offices = {name: (geoid, slugify(name))
+                       for name, geoid in mail.get(path.stem, {}).items()}
             for rec in load_yaml(path):
-                index.setdefault(norm(rec["name"]), (rec["id"], rec["slug"]))
+                # Cañon City is Canon City to some, and Caon City to others
+                for name in (rec["name"], unicodedata.normalize("NFKD", rec["name"])):
+                    index.setdefault(norm(name), (rec["id"], rec["slug"]))
                 for alias in rec.get("aliases", []):
                     former.setdefault(norm(alias), (rec["id"], rec["slug"]))
                 for name in parts.get(f"{path.stem}/{rec['slug']}", []):
                     within[norm(name)] = (rec["id"], slugify(name))  # a page of its own
-                if path.stem == "ny" and rec["slug"] in BOROUGHS.values():
-                    continue  # the ZIP code finds them
+                if len(rec["id"]) == 10 and path.stem not in NEW_ENGLAND:
+                    continue  # the ZIP code finds a borough, and only the name a township:
+                    # the registry has not all of them, and would draw in their neighbors
                 lat, lng = rec["geo"]["lat"], rec["geo"]["lng"]
                 cell = (int(lat * 2), int(lng * 2))  # ~half-degree grid
                 self._grid.setdefault(cell, []).append(
                     (lat, lng, path.stem, rec["id"], rec["slug"]))
+            pages = {spot[1]: spot for spot in (*offices.values(), *(within | index).values())}
+            former |= {norm(name): pages[slug]
+                       for name, slug in slips.get(path.stem, {}).items() if slug in pages}
             self.by_state[path.stem] = within | former | index  # a name comes first
+            self.offices[path.stem] = {norm(name): spot[0] for name, spot in offices.items()}
 
     def resolve(self, state: str, city: str) -> tuple[str | None, str]:
         """Return (geoid or None, place path slug). Unmatched cities still get a
@@ -73,20 +93,20 @@ class Places:
             return None, "unknown"  # a street address leaked into the city field
         state = state.lower()
         index = self.by_state.get(state, {})
-        key = norm(city)
-        if key in index:
-            return index[key]
+        keys = [norm(city)]
         # common alias: Saint/St., Mount/Mt., Fort/Ft.
         for a, b in (("saint", "st"), ("mount", "mt"), ("fort", "ft")):
-            if key.startswith(a):
-                alt = b + key[len(a):]
-                if alt in index:
-                    return index[alt]
-            if key.startswith(b):
-                alt = a + key[len(b):]
-                if alt in index:
-                    return index[alt]
-        return None, slugify(city) or "unknown"
+            if keys[0].startswith(a):
+                keys.append(b + keys[0][len(a):])
+            if keys[0].startswith(b):
+                keys.append(a + keys[0][len(b):])
+        for key in keys:
+            if key in index:
+                return index[key]
+        # a post office of that name: the place it is in, and the page of the name
+        offices = self.offices.get(state, {})
+        geoid = next((offices[key] for key in keys if key in offices), None)
+        return geoid, slugify(city) or "unknown"
 
     def nearest(self, lat: float, lng: float) -> tuple[str, str, str] | None:
         """Nearest registry place to a coordinate: (state, geoid, slug), or None

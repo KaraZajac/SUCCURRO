@@ -23,9 +23,10 @@ from collections import Counter
 from .anonymity import withhold_people
 from .contacts import tidy
 from .corrections import entries as corrections, withheld
-from .emit import MERGED, NEIGHBORHOODS, merged_orgs, norm
+from .emit import MERGED, NEIGHBORHOODS, OFFICES, SPELLINGS, merged_orgs, norm
 from .suppress import CONTACT_FIELDS, denylist, withhold_location
-from .util import DATA, ROOT, load_yaml
+from .places import TOWNSHIPS
+from .util import DATA, ROOT, load_yaml, slugify
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 STALE_DAYS = {"orgs": 180, "sites": 180, "meetings": 90}
@@ -98,9 +99,13 @@ def main(argv):
             if rec.get("state") != path.stem:
                 err(f"{rel}: place {rec.get('id')} state {rec.get('state')} != file {path.stem}")
 
+    for geoid, name in TOWNSHIPS.items():
+        if geoid not in places:
+            err(f"townships.yaml: {name} ({geoid}) is not in data/places")
     # pipeline/curated/neighborhoods.yaml says which city a neighborhood is in
     slugs = {(p.get("state"), p.get("slug")) for p in places.values()}
     names = {(p.get("state"), norm(p.get("name", ""))) for p in places.values()}
+    pages = set(slugs)
     for key, parts in load_yaml(NEIGHBORHOODS).items():
         state, slug = key.split("/")
         if (state, slug) not in slugs:
@@ -108,6 +113,20 @@ def main(argv):
         for name in parts:
             if (state, norm(name)) in names:
                 err(f"neighborhoods.yaml: Census has {name}, {state.upper()} itself")
+            pages.add((state, slugify(name)))
+    # the names of post offices, each with the place it is in (pipeline/zips.py)
+    for state, offices in (load_yaml(OFFICES) or {}).items():
+        for name, geoid in offices.items():
+            if places.get(geoid, {}).get("state") != state:
+                err(f"post-offices.yaml: {name}, {state.upper()} is in no place of the state")
+            pages.add((state, slugify(name)))
+    # pipeline/curated/spellings.yaml says which page a misspelled town goes on
+    for state, spellings in load_yaml(SPELLINGS).items():
+        for name, slug in spellings.items():
+            if (state, slug) not in pages:
+                err(f"spellings.yaml: {state}/{slug} is no page of a town")
+            if (state, norm(name)) in names:
+                err(f"spellings.yaml: Census has {name}, {state.upper()} itself")
 
     source_ids = set()
     for rel, path, rec in load_all("sources"):

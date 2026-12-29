@@ -37,6 +37,22 @@
   sources:
   - ihs/find-health-care
   verified: {'on': '2026-12-26', method: api}
+- id: wa/wellpinit/spokane-indian-tribe
+  name: Spokane Indian Tribe
+  org: wa/second-harvest-inland-northwest
+  categories:
+  - food-pantry
+  address: {street: 6208 Ford-Wellpinit Rd, city: Wellpinit, state: wa, zip: '99040'}
+  place: '5357465'
+  geo: {lat: 47.88828, lng: -117.98952}
+  phone: 509-258-7145
+  website: https://newhungercoalition.org/food-bank/wellpinit-food-bank/
+  hours:
+  - {days: [mon, tue, wed, thu, fri], open: '07:30', close: '16:00'}
+  external_ids: {wa-second-harvest-inland-northwest: spokane-indian-tribe}
+  sources:
+  - foodbank/wa-second-harvest-inland-northwest
+  verified: {'on': '2026-12-27', method: scrape}
 - id: wa/wellpinit/spokane-tribe-of-indians-head-start
   name: Spokane Tribe of Indians Head Start
   categories:
@@ -50,3 +66,18 @@
   - acf/head-start-locations
   verified: {'on': '2026-12-26', method: api}
   place: '5357465'
+- id: wa/wellpinit/spokane-tribe-of-indians-wellpinit-wic-clinic
+  name: Spokane Tribe of Indians-Wellpinit WIC Clinic
+  categories:
+  - food
+  - family-support
+  description: 'WIC clinic — Special Supplemental Nutrition Program for Women, Infants, and Children:
+    healthy food benefits, nutrition counseling, and breastfeeding support for pregnant and postpartum
+    parents and children under 5.'
+  address: {street: 6228 E Old School Road, city: Wellpinit, state: wa, zip: '99040'}
+  geo: {lat: 47.88968, lng: -117.988}
+  place: '5357465'
+  external_ids: {wic: 'wa-doh:67'}
+  sources:
+  - wic/wa-doh
+  verified: {'on': '2026-12-26', method: api}

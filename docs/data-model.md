@@ -20,10 +20,11 @@ two-letter, lowercase) and place slug. Conventions shared with JUDGMENT/TOCSIN/A
 ### Place — `data/places/<state>.yaml` (one file per state, list of records)
 
 The geo backbone: every incorporated place and census-designated place, the towns of New
-England and the boroughs of New York City, derived from the Census Bureau gazetteer.
-Authoritative upstream id = Census `GEOID`: seven digits for a place, ten for a town or a
-borough. Where a town and the place in its middle have one name, the place stands for
-both. The name is the one that people use and that stands in addresses: Nashville, not
+England, the boroughs of New York City, and the townships that stand in addresses elsewhere
+(`pipeline/curated/townships.yaml`), derived from the Census Bureau gazetteer.
+Authoritative upstream id = Census `GEOID`: seven digits for a place, ten for a town, a
+township or a borough. Where a town and the place in its middle have one name, the place
+stands for both. The name is the one that people use and that stands in addresses: Nashville, not
 "Nashville-Davidson metropolitan government (balance)". A slug that a place had before is
 in `aliases`; the lookup knows it, and the site leads from its old page to the new one.
 
@@ -66,9 +67,11 @@ would mean 100k+ files; a per-place file keeps a town's services one diffable un
 Record ids remain `<state>/<place-slug>/<slug>`. `org:` is optional — standalone
 facilities (e.g. a treatment center that is its own operator) omit it. Records for
 cities that don't match a registry place still shard under the slugified city name;
-the validator soft-finds the missing `place` FK. A neighborhood that stands in addresses
-in place of its city shards under its own name, with the city as `place`: Flushing is in
-Queens (`pipeline/curated/neighborhoods.yaml`).
+the validator soft-finds the missing `place` FK. A neighborhood or village that stands in
+addresses shards under its own name, with the town that it is in, or else the nearest, as
+`place`: North Hollywood is in Los Angeles. Most of these names are those of post offices
+(`data/crosswalk/post-offices.yaml`), others are in `pipeline/curated/neighborhoods.yaml`,
+and `pipeline/curated/spellings.yaml` has what some sources write for a town's name.
 
 ```yaml
 id: ca/garden-grove/oc-food-bank-distribution-center
